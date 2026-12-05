@@ -1,0 +1,23 @@
+{
+  "id": "openai_mrcr_v2",
+  "org": "openai_eval",
+  "pool": "R",
+  "public": true,
+  "note": "OpenAI MRCR v2",
+  "scores": {
+    "Sakana Fugu-Ultra": 93.6,
+    "Qwen3.8 Max": 92.9,
+    "Qwen3.7 Plus": 91.7,
+    "Qwen3.7 Max": 90.4,
+    "Sakana Fugu": 86.6,
+    "Gemini 3.5 Flash": 77.3,
+    "Mercury 3": 75.5,
+    "Gemini 3.5 Flash-Lite": 72.2,
+    "Gemma 4 31B": 66.4,
+    "Pokee-Isaac 28B": 60.7,
+    "Gemma 4 26B A4B": 44.1,
+    "Gemma 4 12B": 43.4,
+    "Gemma 4 E4B": 25.4,
+    "Gemma 4 E2B": 19.1
+  }
+}

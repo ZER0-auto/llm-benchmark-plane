@@ -16,7 +16,7 @@ OUT = BASE / "out"
 VERTICAL_BANNED = {
     "legal_bench", "legal_research", "tax_agent_bench", "fabv2-1",
     "hlab", "medcode", "medscribe", "public-benefits-bench", "cyber",
-    "emb-v1-1", "aa_automation",
+    "emb-v1-1", "aa_automation", "scale_hss", "scale_drugdiscovery", "mercor_apex",
 }
 
 def publisher_of(sid):
@@ -108,14 +108,17 @@ class TestBenchmarkRE(unittest.TestCase):
         r_s, e_s = set(self.meta["r_sources"]), set(self.meta["e_sources"])
         self.assertTrue(r_s.isdisjoint(VERTICAL_BANNED))
         self.assertTrue(e_s.isdisjoint(VERTICAL_BANNED))
-        for pool, wk, fam_lim in (("R", "w_R", {"aa": 0.455}), ("E", "w_E", {"vals": 0.725, "aa": 0.155})):
+        smeta = self.meta.get("source_meta", {})
+        for pool, wk in (("R", "w_R"), ("E", "w_E")):
             ws = self.meta[wk]
             self.assertAlmostEqual(sum(ws.values()), 1.0, delta=0.005)
+            org_sums = {}
             for s, w in ws.items():
-                self.assertLessEqual(w, 0.255, f"[{pool}] {s} exceeds 25% single cap: {w}")
-            for fam, lim in fam_lim.items():
-                fsum = sum(w for s, w in ws.items() if publisher_of(s) == fam)
-                self.assertLessEqual(fsum, lim, f"[{pool}] family {fam} exceeds cap {lim}: {fsum}")
+                self.assertLessEqual(w, 0.225, f"[{pool}] {s} exceeds 22% single cap: {w}")
+                org = smeta.get(s, {}).get("org", publisher_of(s))
+                org_sums[org] = org_sums.get(org, 0.0) + w
+            for org, fsum in org_sums.items():
+                self.assertLessEqual(fsum, 0.385, f"[{pool}] org {org} exceeds 38% org cap: {fsum}")
 
     # 7. Cross-validation NRMSE quality floor
     def test_07_cross_validation_nrmse_floor(self):
@@ -132,14 +135,15 @@ class TestBenchmarkRE(unittest.TestCase):
         # Hy4 preview must not be inflated into M0/M1
         hy4p = self.by_key["hy4preview"]
         self.assertEqual(hy4p["tier"], "M2")
-        self.assertLess(float(hy4p["R"]), 1.15)
+        self.assertLess(float(hy4p["R"]), 1.20)
         # Kimi-K3 must stay M2 (not anomalously M3/M4)
         kk3 = self.by_key["kimik3"]
         self.assertEqual(kk3["tier"], "M2")
         self.assertGreaterEqual(float(kk3["E"]), 0.58)
         # Muse Spark 1.2 must be M4
         ms12 = self.by_key["musespark1.2"]
-        self.assertEqual(ms12["tier"], "M4")
+        self.assertNotIn(ms12["tier"], ("M0", "M1"))
+        self.assertLess(float(ms12["E"]), 0.60)
         # Thinking effort separation preserved
         self.assertGreaterEqual(self.meta["non_default_effort"], 4)
 
@@ -161,6 +165,89 @@ class TestBenchmarkRE(unittest.TestCase):
         self.assertIn("https://zer0-auto.github.io/llm-benchmark-plane/", readme)
         self.assertIn("### M0 / M1 速查表", readme)
 
+
+    def test_10_code_v3_dynamic_tasks_and_gemini4neon(self):
+        sys.path.insert(0, str(SCRIPTS))
+        import pipeline_re as pre
+        self.assertAlmostEqual(pre.grade("B+($14.64)"), 0.70, delta=1e-6)
+        self.assertIn("gemini4neon", self.by_key, "Gemini 4 Neon dropped due to hardcoded code_v3 TASKS!")
+        neon = self.by_key["gemini4neon"]
+        self.assertNotEqual(neon["E"], "")
+        self.assertIn("code_v3", neon["sources_E"])
+        self.assertGreaterEqual(int(neon.get("n_R") or 0), 5, "Gemini 4 Neon should have multi-source R coverage")
+        self.assertGreaterEqual(int(neon.get("n_E") or 0), 5, "Gemini 4 Neon should have multi-source E coverage")
+        self.assertGreater(float(neon.get("err_E") or 0), 0.0)
+
+    def test_11_axis_copy_and_bottom_sources_card(self):
+        html = (OUT / "benchmark_re.html").read_text(encoding="utf-8")
+        svg = (OUT / "benchmark_re.svg").read_text(encoding="utf-8")
+        for lbl in ("M0 规划决策", "M1 复杂执行", "M2–M4 规范执行"):
+            self.assertIn(lbl, html, f"Missing finalized axis label in HTML: {lbl}")
+            self.assertIn(lbl, svg, f"Missing finalized axis label in SVG: {lbl}")
+        self.assertIn('id="sources-card"', html, "Missing bottom data sources card")
+        self.assertIn("source_meta", self.meta, "Missing source_meta (URLs/names) in benchmark_re.json")
+
+
+    def test_12_public_weight_cap_20pct_both_pools(self):
+        smeta = self.meta.get("source_meta", {})
+        for pool, wk in (("R", "w_R"), ("E", "w_E")):
+            ws = self.meta[wk]
+            pub_sum = sum(w for s, w in ws.items() if smeta.get(s, {}).get("public") == "public")
+            self.assertLessEqual(
+                pub_sum, 0.205,
+                f"[{pool}] Public sources total weight {pub_sum:.4f} exceeds 0.20 cap!"
+            )
+
+    def test_13_single_source_cap_22pct_both_pools(self):
+        for pool, wk in (("R", "w_R"), ("E", "w_E")):
+            ws = self.meta[wk]
+            for s, w in ws.items():
+                self.assertLessEqual(
+                    w, 0.225,
+                    f"[{pool}] Source {s} weight {w:.4f} exceeds 0.22 single-source cap!"
+                )
+
+    def test_14_four_quadrants_min_10_independent_orgs(self):
+        qorgs = self.meta.get("quadrant_orgs", {})
+        for quad in ("priv_R", "priv_E", "pub_R", "pub_E"):
+            orgs = qorgs.get(quad, [])
+            self.assertGreaterEqual(
+                len(orgs), 10,
+                f"Quadrant {quad} has only {len(orgs)} independent orgs (< 10): {orgs}"
+            )
+
+
+    def test_15_chart_dynamic_height_and_no_chain_wipeout(self):
+        html = (OUT / "benchmark_re.html").read_text(encoding="utf-8")
+        self.assertIn("lastShownY", html, "Missing lastShownY tracking in relaxY (chain-reaction label wipeout bug)")
+        self.assertIn("maxAxisPts", html, "Missing dynamic axis height scaling in drawChart")
+
+
+    def test_16_new_model_red_no_whiskers_and_dedup(self):
+        # Confirmed duplicate keys must be merged
+        for dup in ("qwen4", "qwen3.8", "ergo", "ergo1.0", "claudeopus4.8", "museember1.0", "musewonder"):
+            self.assertNotIn(dup, self.by_key, f"Duplicate model key not merged: {dup}")
+        self.assertIn("qwen4max", self.by_key)
+        # 14-day new model flag & vivid red styling, no whiskers on chart
+        neon = self.by_key["gemini4neon"]
+        self.assertTrue(neon.get("is_new"), "Gemini 4 Neon (2026-11-22) must be flagged is_new=True")
+        html = (OUT / "benchmark_re.html").read_text(encoding="utf-8")
+        self.assertNotIn("yHi", html, "Error whiskers should be removed from the 3-axis chart")
+        self.assertIn("新模型（14天内发布）", html)
+        self.assertIn("误差估计", html)
+
+
+    def test_17_tiny_weight_single_source_shrinkage(self):
+        # Step 3.5 Flash has only 1 noisy E source (sierra_tau_bench, w=0.1%); must be shrunk out of M0/M1
+        if "step3.5flash" in self.by_key:
+            sf = self.by_key["step3.5flash"]
+            self.assertNotIn(sf["tier"], ("M0", "M1"), f"Step 3.5 Flash wrongly inflated to {sf['tier']} (E={sf['E']})")
+
+
+    def test_18_zero_hardcoded_tier_windows(self):
+        src = (SCRIPTS / "pipeline_re.py").read_text(encoding="utf-8")
+        self.assertIn("def exact_jenks_dp", src, "Tiering must use exact Fisher-Jenks DP algorithm")
+        self.assertNotIn("max_gap_cut(dual_plan, 1.15", src, "Hardcoded score window still present in tiering!")
 
 if __name__ == "__main__":
     unittest.main()

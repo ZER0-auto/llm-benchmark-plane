@@ -31,15 +31,15 @@ TCOL = {
 def build_static_svg(meta_obj, row_list):
     """生成适配 GitHub README (~830px 栏宽) 的清晰静态三轴矢量图 out/benchmark_re.svg。"""
     cuts = meta_obj["cuts"]
-    dual = [r for r in row_list if r["avail"] == "双池"]
+    dual = [r for r in row_list if r["avail"] == "双池" or (r.get("is_preview") and r["effort"] == "default" and r["tier"] in ("M0", "M1", "仅R") and (r.get("E") or r.get("R") or 0) >= 0.90)]
     # 980px 画布在 GitHub 830px 栏宽下缩放约 0.85x，12.5px 字号实显 ~10.6px，清晰可读
     W, H, TOP, BOT = 980, 1180, 88, 1135
     axes = [
-        {"key": "S_plan", "label": "M0 规划", "sub": "0.7R + 0.3E", "x": 185,
+        {"key": "S_plan", "label": "M0 规划决策", "sub": "0.7R + 0.3E", "x": 185,
          "cut": cuts["M0"], "cutLbl": "M0", "cutCol": "#b45309"},
-        {"key": "S_exec", "label": "M1 执行", "sub": "0.3R + 0.7E", "x": 495,
+        {"key": "S_exec", "label": "M1 复杂执行", "sub": "0.3R + 0.7E", "x": 495,
          "cut": cuts["M1"], "cutLbl": "M1", "cutCol": "#1d4ed8"},
-        {"key": "E", "label": "M2–M4 纯执行", "sub": "1.0E", "x": 805,
+        {"key": "E", "label": "M2–M4 规范执行", "sub": "1.0E", "x": 805,
          "cut": cuts["M2"], "cutLbl": "M2", "cutCol": "#15803d",
          "cut2": cuts["M3"], "cut2Lbl": "M3 截止", "cut2Col": "#64748b"},
     ]
@@ -138,17 +138,18 @@ def build_static_svg(meta_obj, row_list):
         for arr, d in ((right_side, 1), (left_side, -1)):
             for p in arr:
                 r = p["r"]
-                col = TCOL.get(r["tier"], "#475569")
+                is_new = bool(r.get("is_new"))
+                col = "#dc2626" if is_new else TCOL.get(r["tier"], "#475569")
                 lx = x + d * 12
-                op = "0.55" if r["tier"] == "M4" else "1"
-                parts.append(f'<circle cx="{x}" cy="{p["y"]:.1f}" r="4.2" fill="{col}" stroke="{col}" stroke-width="1" opacity="{op}"/>')
+                op = "0.55" if (r["tier"] == "M4" and not is_new) else "1"
+                parts.append(f'<circle cx="{x}" cy="{p["y"]:.1f}" r="{4.8 if is_new else 4.2}" fill="{col}" stroke="{col}" stroke-width="1" opacity="{op}"/>')
                 if not p["hid"]:
                     parts.append(f'<line x1="{x}" y1="{p["y"]:.1f}" x2="{lx - d * 2}" y2="{p["ly"]:.1f}" stroke="{col}" stroke-width="0.8" opacity="0.4"/>')
                     star = "★" if r.get("free_channels") else ""
                     sn = r["name"] if len(r["name"]) <= 15 else r["name"][:14] + "…"
                     lbl = f"{star}{sn} {p['v']:.2f}" if d > 0 else f"{p['v']:.2f} {star}{sn}"
                     anc = "start" if d > 0 else "end"
-                    fw = ' font-weight="600"' if r["tier"] in ("M1", "M2") else ""
+                    fw = ' font-weight="700"' if is_new else (' font-weight="600"' if r["tier"] in ("M1", "M2") else "")
                     parts.append(f'<text x="{lx}" y="{p["ly"] + 4:.1f}" class="lbl" fill="{col}" opacity="{op}" text-anchor="{anc}"{fw}>{esc(lbl)}</text>')
 
     parts.append("</svg>")
@@ -262,6 +263,18 @@ tr.is-m4{color:#94a3b8}
 .b-low{background:#fef3c7;color:#92400e}
 .b-free{background:#f3e8ff;color:#6b21a8;border:1px solid #d8b4fe}
 .b-shr{background:#f1f5f9;color:#475569}
+.src-card{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.src-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px}
+@media(max-width:860px){.src-grid{grid-template-columns:1fr}}
+.src-col h3{font-size:12.5px;margin:0 0 8px;color:var(--ink);display:flex;justify-content:space-between}
+.src-row{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #f1f5f9;font-size:12px}
+.src-row:last-child{border-bottom:none}
+.src-row a{color:var(--ink);text-decoration:none;font-weight:500;flex:1}
+.src-row a:hover{color:#1d4ed8;text-decoration:underline}
+.src-meta{color:var(--mut);font-variant-numeric:tabular-nums;font-size:11.5px;white-space:nowrap}
+.src-foot{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mut);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.src-foot a{color:#475569;text-decoration:none;background:#f8fafc;border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.src-foot a:hover{border-color:#94a3b8;color:#0f172a}
 </style></head><body><div class="wrap">
 <h1>LLM 能力分档</h1>
 <div class="sub" id="subline"></div>
@@ -269,7 +282,7 @@ tr.is-m4{color:#94a3b8}
 <div class="legend" id="legend"></div>
 <div class="controls">
   <input type="search" id="q" placeholder="搜索模型或渠道…">
-  <button class="btn on" data-f="dual">双池</button>
+  <button class="btn on" data-f="dual">主力 + 新模型</button>
   <button class="btn" data-f="all">全部</button>
   <button class="btn" data-f="free">免费可用</button>
   <button class="btn" data-f="low">低思考</button>
@@ -292,8 +305,8 @@ tr.is-m4{color:#94a3b8}
         <th data-k="tier">档位</th>
         <th data-k="name">模型</th>
         <th data-k="effort_tags">思考</th>
-        <th data-k="S_plan" class="num">M0 规划</th>
-        <th data-k="S_exec" class="num">M1 执行</th>
+        <th data-k="S_plan" class="num">M0 规划决策</th>
+        <th data-k="S_exec" class="num">M1 复杂执行</th>
         <th data-k="R" class="num">R</th>
         <th data-k="E" class="num">E</th>
         <th data-k="n_total" class="num">源数(R/E)</th>
@@ -304,6 +317,7 @@ tr.is-m4{color:#94a3b8}
     </table>
   </div>
 </div>
+<div class="src-card" id="sources-card"></div>
 <div class="tip" id="tip"></div>
 </div>
 
@@ -321,11 +335,12 @@ document.getElementById("refbar").innerHTML =
   `<span>数量：M0 <b>${META.tier_counts.M0||0}</b> · M1 <b>${META.tier_counts.M1||0}</b> · M2 <b>${META.tier_counts.M2||0}</b> · M3 <b>${META.tier_counts.M3||0}</b> · M4 <b>${META.tier_counts.M4||0}</b> · 仅R <b>${META.tier_counts["仅R"]||0}</b></span>`;
 
 document.getElementById("legend").innerHTML =
-  `<span><i class="dot" style="background:var(--m0)"></i>M0 规划</span>`+
-  `<span><i class="dot" style="background:var(--m1)"></i>M1 执行</span>`+
-  `<span><i class="dot" style="background:var(--m2)"></i>M2 细则执行</span>`+
-  `<span><i class="dot" style="background:var(--m3)"></i>M3 轻量</span>`+
+  `<span><i class="dot" style="background:var(--m0)"></i>M0 规划决策</span>`+
+  `<span><i class="dot" style="background:var(--m1)"></i>M1 复杂执行</span>`+
+  `<span><i class="dot" style="background:var(--m2)"></i>M2 规范执行</span>`+
+  `<span><i class="dot" style="background:var(--m3)"></i>M3 简单任务</span>`+
   `<span><i class="dot" style="background:var(--m4)"></i>M4 不推荐</span>`+
+  `<span><i class="dot" style="background:#dc2626"></i>新模型（14天内发布）</span>`+
   `<span>★ 免费可用</span>`;
 
 let filter = "dual", query = "", sortKey = "rank", sortAsc = true, pinnedKey = null;
@@ -341,7 +356,7 @@ function el(n, a={}, p){
 
 function getFiltered(){
   return ROWS.filter(r => {
-    if(filter === "dual" && r.avail !== "双池") return false;
+    if(filter === "dual" && r.avail !== "双池" && !(r.is_preview && r.effort === "default" && ((r.E !== "" && Number(r.E) >= 0.85) || (r.R !== "" && Number(r.R) >= 0.95)))) return false;
     if(filter === "low" && r.effort === "default") return false;
     if(filter === "free" && !r.free_channels) return false;
     if(query){
@@ -354,11 +369,21 @@ function getFiltered(){
 
 function drawChart(list){
   svg.innerHTML = "";
-  const W = 1380, H = 1200, TOP = 62, BOT = 1160;
+  const W = 1380, TOP = 62;
+  const maxAxisPts = Math.max(
+    list.filter(r => r.S_plan !== "" && Number(r.S_plan) >= 0).length,
+    list.filter(r => r.S_exec !== "" && Number(r.S_exec) >= 0).length,
+    list.filter(r => r.E !== "" && Number(r.E) >= 0).length,
+    40
+  );
+  const H = Math.max(1350, Math.min(3600, Math.ceil((maxAxisPts / 2) * 17.5) + 180));
+  const BOT = H - 40;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.style.height = H + "px";
   const AXES = [
-    { key: "S_plan", label: "M0 规划", sub: "0.7R + 0.3E", x: 225, cut: CUTS.M0, cutLbl: "M0", cutCol: "#b45309" },
-    { key: "S_exec", label: "M1 执行", sub: "0.3R + 0.7E", x: 690, cut: CUTS.M1, cutLbl: "M1", cutCol: "#1d4ed8" },
-    { key: "E",      label: "M2–M4 纯执行", sub: "1.0E",   x: 1155, cut: CUTS.M2, cutLbl: "M2", cutCol: "#15803d", cut2: CUTS.M3, cut2Lbl: "M3 截止", cut2Col: "#64748b" },
+    { key: "S_plan", label: "M0 规划决策", sub: "0.7R + 0.3E", x: 225, cut: CUTS.M0, cutLbl: "M0", cutCol: "#b45309" },
+    { key: "S_exec", label: "M1 复杂执行", sub: "0.3R + 0.7E", x: 690, cut: CUTS.M1, cutLbl: "M1", cutCol: "#1d4ed8" },
+    { key: "E",      label: "M2–M4 规范执行", sub: "1.0E",   x: 1155, cut: CUTS.M2, cutLbl: "M2", cutCol: "#15803d", cut2: CUTS.M3, cut2Lbl: "M3 截止", cut2Col: "#64748b" },
   ];
 
   const vals = [];
@@ -412,7 +437,7 @@ function drawChart(list){
       if(!arr.length) return;
       arr.sort((a, b) => a.y - b.y);
       arr.forEach(p => { p.ly = p.y; });
-      for(let pass = 0; pass < 35; pass++){
+      for(let pass = 0; pass < 80; pass++){
         let moved = false;
         for(let i = 1; i < arr.length; i++){
           const diff = arr[i].ly - arr[i - 1].ly;
@@ -426,31 +451,37 @@ function drawChart(list){
         arr.forEach(p => { p.ly = Math.max(TOP + 6, Math.min(BOT - 4, p.ly)); });
         if(!moved) break;
       }
-      for(let i = 1; i < arr.length; i++){
-        if(arr[i].ly - arr[i - 1].ly < minGap - 2) arr[i].hid = true;
+      let lastShownY = -1e9;
+      for(let i = 0; i < arr.length; i++){
+        if(arr[i].ly - lastShownY < minGap - 2){
+          arr[i].hid = true;
+        } else {
+          arr[i].hid = false;
+          lastShownY = arr[i].ly;
+        }
       }
     }
-    relaxY(rightSide, 15.5);
-    relaxY(leftSide, 15.5);
+    relaxY(rightSide, 14.5);
+    relaxY(leftSide, 14.5);
 
     const drawSide = (arr, dir) => {
       arr.forEach(p => {
         const r = p.r;
-        const col = TCOL[r.tier] || "#475569";
-        const tTag = r.tier === "仅R" ? "t-ro" : `t-${r.tier.toLowerCase()}`;
+        const isNew = Boolean(r.is_new);
+        const col = isNew ? "#dc2626" : (TCOL[r.tier] || "#475569");
+        const tTag = isNew ? "t-new" : (r.tier === "仅R" ? "t-ro" : `t-${r.tier.toLowerCase()}`);
         const cls = ["pt", tTag, p.hid ? "hid" : ""].filter(Boolean).join(" ");
         const g = el("g", { class: cls, "data-key": r.key }, svg);
         const lx = ax.x + dir * 16;
         el("line", { x1: ax.x, y1: p.y, x2: lx - dir * 2, y2: p.ly, class: "ldr", stroke: col }, g);
         el("circle", {
-          cx: ax.x, cy: p.y, r: 4.6,
-          fill: r.avail !== "双池" ? "#fff" : col,
-          stroke: col, "stroke-width": r.avail !== "双池" ? 1.8 : 1,
+          cx: ax.x, cy: p.y, r: isNew ? 5.2 : 4.5,
+          fill: col, stroke: col, "stroke-width": 1,
         }, g);
         const star = r.free_channels ? "★ " : "";
         const shortName = r.name.length > 20 ? r.name.slice(0, 19) + "…" : r.name;
         const label = dir > 0 ? `${star}${shortName} (${p.v.toFixed(2)})` : `(${p.v.toFixed(2)}) ${star}${shortName}`;
-        el("text", { x: lx, y: p.ly + 4, fill: col, "text-anchor": dir > 0 ? "start" : "end" }, g).textContent = label;
+        el("text", { x: lx, y: p.ly + 4, fill: col, "font-weight": isNew ? "700" : "", "text-anchor": dir > 0 ? "start" : "end" }, g).textContent = label;
 
         g.addEventListener("mouseenter", e => highlightModel(r, e));
         g.addEventListener("mousemove", e => moveTip(e));
@@ -474,8 +505,12 @@ function drawChart(list){
     if(coords.length >= 2){
       el("polyline", { points: coords.map(c => `${c.x},${c.y}`).join(" "), class: "link-line" }, linkLayer);
     }
-    tip.innerHTML = `<b>[${r.tier}] ${r.name}</b> <span class="k">[${r.effort_tags} · ${r.avail}]</span><br>
-      <span class="k">M0 规划</span> <b>${r.S_plan===""?"—":Number(r.S_plan).toFixed(3)}</b>　<span class="k">M1 执行</span> <b>${r.S_exec===""?"—":Number(r.S_exec).toFixed(3)}</b><br>
+    const newBadge = r.is_new ? ` <span style="color:#dc2626;font-weight:700">[NEW · ${r.release_date}]</span>` : (r.release_date ? ` <span class="k">(${r.release_date})</span>` : "");
+    const errRStr = r.err_R !== "" && r.err_R !== undefined ? ` ±${Number(r.err_R).toFixed(2)}` : "";
+    const errEStr = r.err_E !== "" && r.err_E !== undefined ? ` ±${Number(r.err_E).toFixed(2)}` : "";
+    tip.innerHTML = `<b>[${r.tier}] ${r.name}</b>${newBadge} <span class="k">[${r.effort_tags} · ${r.avail}]</span><br>
+      <span class="k">M0 规划决策</span> <b>${r.S_plan===""?"—":Number(r.S_plan).toFixed(3)}</b>　<span class="k">M1 复杂执行</span> <b>${r.S_exec===""?"—":Number(r.S_exec).toFixed(3)}</b><br>
+      <span class="k">误差估计</span> R:${errRStr || " —"} / E:${errEStr || " —"}<br>
       <span class="k">R</span> ${r.R===""?"—":Number(r.R).toFixed(3)} (${r.n_R})　<span class="k">E</span> ${r.E===""?"—":Number(r.E).toFixed(3)} (${r.n_E})<br>
       ${r.shrink_note ? `<span class="k">备注</span> ${r.shrink_note}<br>` : ""}
       ${r.free_channels ? `<span class="k">免费</span> ${r.free_channels}<br>` : ""}
@@ -556,6 +591,31 @@ document.querySelectorAll("th[data-k]").forEach(th => th.addEventListener("click
   else { sortKey = k; sortAsc = (k === "rank" || k === "name" || k === "tier"); }
   renderTable(getFiltered());
 }));
+(function renderSources(){
+  const sm = META.source_meta || {};
+  function buildCol(title, wObj, relObj){
+    const items = Object.keys(wObj || {}).sort((a, b) => (wObj[b] || 0) - (wObj[a] || 0));
+    const rowsHtml = items.map(sid => {
+      const m = sm[sid] || { name: sid, url: "" };
+      const w = ((wObj[sid] || 0) * 100).toFixed(1) + "%";
+      const rel = relObj && relObj[sid] ? `Rel ${relObj[sid].reliability}` : "";
+      const n = relObj && relObj[sid] ? `n=${relObj[sid].n_eval}` : "";
+      const link = m.url ? `<a href="${m.url}" target="_blank" rel="noopener">${m.name}</a>` : `<span style="flex:1;font-weight:500">${m.name}</span>`;
+      return `<div class="src-row">${link}<span class="src-meta">${w} · ${rel} · ${n}</span></div>`;
+    }).join("");
+    return `<div class="src-col"><h3><span>${title}</span><span class="src-meta">${items.length} 源</span></h3>${rowsHtml}</div>`;
+  }
+  const elCard = document.getElementById("sources-card");
+  if(elCard){
+    elCard.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:13px">评测数据来源与当前校准权重</b><span class="src-meta">基准：DeepSeek V4.1 Flash 1017 = 1.000 · 更新：${META.generated_at}</span></div>` +
+      `<div class="src-grid">${buildCol("R 推理池", META.w_R, META.rel_R)}${buildCol("E 执行池", META.w_E, META.rel_E)}</div>` +
+      `<div class="src-foot"><span>免费渠道目录上游：</span>` +
+      `<a href="https://github.com/mvalentsev/awesome-free-ai-coding" target="_blank" rel="noopener">awesome-free-ai-coding</a>` +
+      `<a href="https://github.com/open-free-llm-api/awesome-freellm-apis" target="_blank" rel="noopener">awesome-freellm-apis</a>` +
+      `<a href="https://github.com/ClawLabsAI/free-ai-models" target="_blank" rel="noopener">ClawLabsAI/free-ai-models</a>` +
+      `<span>+ 12 家官方公开 /v1/models（NVIDIA · ModelScope · HuggingFace · Chutes · SambaNova · OpenRouter · OpenCode · Kilo · Requesty · Navy · OVH · RouteWay）</span></div>`;
+  }
+})();
 update();
 </script></body></html>
 """

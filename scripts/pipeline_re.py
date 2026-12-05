@@ -24,9 +24,70 @@ ZERO_KEY = "minimaxm3"
 ZERO_OK_MAX = 0.50
 ZERO_APPLY_MAX = 0.75
 MIN_MODELS_PER_VERSION = 5
-SINGLE_POOL_CAP = 0.25   # 单源在各自池内权重占比上限 25%
+SINGLE_POOL_CAP = 0.22   # 单源在各自池内权重占比上限 22% (DECISIONS.md/METHOD.md 铁律)
+PUBLIC_POOL_CAP = 0.20   # 公开源在各自池内总权重占比上限 20% (DECISIONS.md/METHOD.md 铁律)
+ORG_POOL_CAP = 0.38      # 单独立机构多子榜合计占比上限 38%
+
+ORG_MAP_CORE = {
+    "logic": "zhizhi", "code_v3": "zhizhi", "shishan": "shishan",
+    "proof_bench": "vals", "mysterymechanism": "vals", "sage": "vals",
+    "vibe-code": "vals", "code-migration-v1-1": "vals", "srebench": "vals",
+    "aa_hle": "cais", "aa_critpt": "critpt", "aa_lcr": "aa", "biomysterybench": "biomystery",
+    "terminal-bench-4": "tbench", "terminal-bench-science": "tbench",
+    "ioi": "ioi", "swebench-multimodal": "swebench", "aa_scicode": "scicode",
+    "skillsbench": "skillsbench", "programbench": "programbench",
+}
+EXPANDED_URLS = {
+    "livebench": "https://livebench.ai/",
+    "scale": "https://labs.scale.com/leaderboard",
+    "swe_pro": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
+    "epoch": "https://pydantic.dev/models/benchmarks/frontiermath/",
+    "simplebench": "https://pydantic.dev/models/benchmarks/simplebench/",
+    "arcprize": "https://arcprize.org/leaderboard",
+    "lmarena": "https://arena.ai/leaderboard/code/webdev",
+    "kaggle_game": "https://pydantic.dev/models/benchmarks/chess/",
+    "pydantic_evals": "https://pydantic.dev/models/benchmarks/",
+    "mercor": "https://pydantic.dev/models/benchmarks/apex/",
+    "gpqa": "https://pydantic.dev/models/benchmarks/gpqa/",
+    "aime": "https://pydantic.dev/models/benchmarks/aime/",
+    "sakana": "https://sakanaai.github.io/ALE-Bench-Leaderboard/",
+    "matharena": "https://matharena.ai/models",
+    "msr_swebench_live": "https://swe-bench-live.github.io/",
+    "sierra": "https://leaderboard.steel.dev/leaderboards/tau-bench/",
+    "designarena": "https://www.designarena.ai/leaderboard",
+    "andon": "https://andonlabs.com/evals/vending-bench-2",
+    "nebius": "https://swe-rebench.com/",
+    "ppbench": "https://benchlm.ai/benchmarks/ppbench",
+    "thudm": "https://benchlm.ai/benchmarks/longbench-v2",
+    "openai_eval": "https://benchlm.ai/benchmarks/mrcrv2",
+    "supergpqa": "https://benchlm.ai/benchmarks/supergpqa",
+    "stembench": "https://benchlm.ai/benchmarks/stembench",
+    "osworld": "https://leaderboard.steel.dev/leaderboards/osworld/",
+    "berkeley_bfcl": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+    "toolathlon": "https://benchlm.ai/benchmarks/toolathlonverified",
+}
 GRADE_MAP = {"A": 1.00, "A-": 0.90, "B+": 0.80, "B": 0.70, "C+": 0.55, "C": 0.40}
-ALIAS = {"混元3.0": "hy3", "deepseekflash": "deepseekv4.1flash"}
+ALIAS = {
+    "混元3.0": "hy3",
+    "deepseekflash": "deepseekv4.1flash",
+    "qwen4": "qwen4max",
+    "qwen3.8": "qwen3.8max",
+    "qwen3.8max0902": "qwen3.8max",
+    "ergo": "amazonergo",
+    "ergo1.0": "amazonergo",
+    "museember1.0": "museember",
+    "musewonder": "musewonder1.0",
+    "musespark": "musespark1.3",
+    "step5": "step5preview",
+    "beam1.0501ba23b": "beam1.0",
+    "nemotronsupervl3.5": "nemotron3.5supervl",
+    "qwen3.5397b": "qwen3.5397ba17b",
+    "gemini3.1propreview": "gemini3.1pro",
+    "gemini3flashpreview": "gemini3flash",
+    "claudeopus4.8": "opus4.8",
+    "deepseekv4.1flash20261017": "deepseekv4.1flash1017",
+    "mistrallarge40": "mistrallarge4",
+}
 
 REASON_SOURCES = {"logic", "proof_bench", "mysterymechanism", "biomysterybench", "sage", "aa_hle", "aa_critpt", "aa_lcr"}
 EXEC_SOURCES = {"code_v3", "shishan", "vibe-code", "code-migration-v1-1", "terminal-bench-4", "terminal-bench-science", "srebench", "programbench", "skillsbench", "ioi", "swebench-multimodal", "aa_scicode"}
@@ -66,7 +127,8 @@ def parse_name_and_effort(raw_name):
     return base_name, effort_bucket, effort_tag
 
 def norm_base(name):
-    s = re.sub(r"[\s\-_·]+", "", name.strip()).lower()
+    s = re.sub(r"^claude[\s\-_]+", "", name.strip(), flags=re.I)
+    s = re.sub(r"[\s\-_·]+", "", s).lower()
     return ALIAS.get(s, s)
 
 def make_key(base_name, effort_bucket):
@@ -78,17 +140,20 @@ def make_display(base_name, effort_bucket):
 
 def load_sources():
     reg = {}
-    for r in csv.DictReader(open(BASE / "sources.csv", encoding="utf-8-sig")):
-        if r["id"] not in CORE_SOURCES: continue
-        if r["status"] not in ("active", "guarded") and r["id"] != "programbench": continue
-        wp = (r.get("weight_prior") or "").strip()
-        w_val = float(wp) if wp and float(wp) > 0 else 0.03
-        pool = "R" if r["id"] in REASON_SOURCES else "E"
-        reg[r["id"]] = {
-            "name": r["name"], "w_prior": w_val, "w": w_val,
-            "pool": pool, "grade": (r.get("grade") or "B").strip(),
-            "public": (r.get("public") or "public").strip(),
-        }
+    with open(BASE / "sources.csv", encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            if r["id"] not in CORE_SOURCES: continue
+            if r["status"] not in ("active", "guarded") and r["id"] != "programbench": continue
+            wp = (r.get("weight_prior") or "").strip()
+            w_val = float(wp) if wp and float(wp) > 0 else 0.03
+            pool = "R" if r["id"] in REASON_SOURCES else "E"
+            reg[r["id"]] = {
+                "name": r["name"], "w_prior": w_val, "w": w_val,
+                "pool": pool, "grade": (r.get("grade") or "B").strip(),
+                "public": (r.get("public") or "public").strip(),
+                "org": ORG_MAP_CORE.get(r["id"], "vals"),
+                "url": (r.get("url") or "").strip(),
+            }
     return reg
 
 SOURCES = load_sources()
@@ -119,7 +184,7 @@ def grade(cell):
     if c in ("Skip", "Pending", "", "—", "-"): return None
     if c == "Failed": return 0.0
     if c.startswith("Perfect") or c == "Pass": return 1.0
-    m = re.match(r"^\d*\s*/\s*([A-D][+]?)", c)
+    m = re.match(r"^(?:\d+\s*/\s*)?([A-D][+]?)", c)
     return GMAP.get(m.group(1), 0.0) if m else 0.0
 
 def load_code_v3():
@@ -128,17 +193,22 @@ def load_code_v3():
     for fn in sorted(os.listdir(d)):
         if not fn.endswith(".csv"): continue
         ver = fn[:-4]
-        for r in csv.DictReader(open(d / fn, encoding="utf-8-sig")):
-            pts, judged = 0.0, 0
-            for t in TASKS:
-                v = grade(r.get(t, ""))
-                if v is None: continue
-                judged += 1; pts += v
-            if judged < 5: continue
-            bname, eb, etag = parse_name_and_effort(r["Model"])
-            out.append({"key": make_key(bname, eb), "name": make_display(bname, eb),
-                        "raw_name": r["Model"], "effort": eb, "effort_tag": etag,
-                        "version": ver, "date": ver, "value": 100.0 * pts / judged})
+        with open(d / fn, encoding="utf-8-sig") as f:
+            reader = csv.DictReader(f)
+            task_cols = [c for c in (reader.fieldnames or []) if c and "(" in c and ")" in c]
+            if not task_cols:
+                task_cols = TASKS
+            for r in reader:
+                pts, judged = 0.0, 0
+                for t in task_cols:
+                    v = grade(r.get(t, ""))
+                    if v is None: continue
+                    judged += 1; pts += v
+                if judged < 5: continue
+                bname, eb, etag = parse_name_and_effort(r["Model"])
+                out.append({"key": make_key(bname, eb), "name": make_display(bname, eb),
+                            "raw_name": r["Model"], "effort": eb, "effort_tag": etag,
+                            "version": ver, "date": ver, "value": 100.0 * pts / judged})
     return out
 
 def load_shishan():
@@ -193,6 +263,7 @@ def load_aa():
         if r["source_id"] not in CORE_SOURCES: continue
         k = AA_MAP.get(r["model_slug"])
         if not k: continue
+        k = ALIAS.get(k, k)
         try: val = float(r["score"])
         except Exception: continue
         bname, eb, etag = parse_name_and_effort(r["model_name"])
@@ -200,6 +271,113 @@ def load_aa():
             "key": k, "name": bname, "raw_name": r["model_slug"],
             "effort": "default", "effort_tag": etag,
             "version": "aa-live", "date": (r.get("fetched_at") or "")[:10], "value": val})
+    return agg
+
+HARNESS_RE = re.compile(r"\s*\((?:codex|claude[\s\-]code|mini-swe-agent|mcp-atlas|swe-agent|gemini cli|openhands|opencode|muse[\s\-]code|grok[\s\-]build|antigravity[\s\-]sdk|terminus[\s\-]2|0902|dsh|max,\s*dsh|0\.99|adaptive|thinking|default)\)", re.I)
+TRAIL_EFF_RE = re.compile(r"\s+(?:xhigh|high|max|medium|low|minimal)$", re.I)
+CLAUDE_PREF_RE = re.compile(r"^claude[\s\-_]+", re.I)
+EFF_MAP_CANON = {
+    "deepseekv4.1flash1017": "DeepSeek V4.1 Flash 1017",
+    "deepseekv4.1flash": "DeepSeek V4.1 Flash",
+    "gemini4neon": "Gemini 4 Neon",
+    "gemini4carbon": "Gemini 4 Carbon",
+    "gemini4argon": "Gemini 4 Argon",
+    "gemini4hydrogen": "Gemini 4 Hydrogen",
+    "gpt6.2astra": "GPT-6.2 Astra",
+    "gpt6.2sol": "GPT-6.2 Sol",
+    "gpt6.1sol": "GPT-6.1 Sol",
+    "gpt6.1terra": "GPT-6.1 Terra",
+    "gpt6astra": "GPT-6 Astra",
+    "gpt6sol": "GPT-6 Sol",
+    "fable5.2": "Fable 5.2",
+    "fable5.1": "Fable 5.1",
+    "fable5": "Fable 5",
+    "opus5.5": "Opus 5.5",
+    "opus5": "Opus 5",
+    "sonnet5.5": "Sonnet 5.5",
+    "haiku5.5": "Haiku 5.5",
+    "qwen4max": "Qwen4-Max",
+    "kimik3.1pro": "Kimi-K3.1-Pro",
+    "kimik3": "Kimi-K3",
+    "minimaxm4": "MiniMax-M4",
+    "glm5.4": "GLM-5.4",
+    "glm5.3": "GLM-5.3",
+    "grok4.7": "Grok 4.7",
+}
+
+def canon_expanded_name(raw_name):
+    s = raw_name.strip()
+    # Handle agent+model format like "TianxiCode + Deepseek-v4.1-Flash"
+    if " + " in s:
+        s = s.split(" + ", 1)[1].strip()
+    # Strip trailing metadata notes from Steel.dev rows
+    for sep in (" Direct technical report", " Official ", " Verified via", " Technical Report", " Sierra Research"):
+        if sep in s:
+            s = s.split(sep, 1)[0].strip()
+    s = HARNESS_RE.sub("", s).strip()
+    bname, eb, etag = parse_name_and_effort(s)
+    # Also detect trailing effort words without parens (e.g. "Gemini 4 Neon xhigh")
+    m = TRAIL_EFF_RE.search(bname)
+    if m:
+        ew = m.group(0).strip().lower()
+        bname = TRAIL_EFF_RE.sub("", bname).strip()
+        if eb == "default":
+            if ew in ("low", "minimal"):
+                eb, etag = "low", ew
+            elif ew == "medium":
+                eb, etag = "medium", "medium"
+            else:
+                etag = ew
+    bname = CLAUDE_PREF_RE.sub("", bname).strip()
+    # Normalize "Muse Wonder" -> keep distinct from "Muse Wonder Full"
+    k = make_key(bname, eb)
+    base_k = k.split("@")[0]
+    disp = EFF_MAP_CANON.get(base_k, bname)
+    return k, make_display(disp, eb), eb, etag
+
+def load_expanded():
+    exp_dir = DATA / "expanded"
+    mf = exp_dir / "_manifest.json"
+    if not mf.exists():
+        return {}
+    agg = {}
+    for item in json.load(open(mf, encoding="utf-8")):
+        sid = item["id"]
+        fp = exp_dir / f"{sid}.json"
+        if not fp.exists():
+            continue
+        doc = json.load(open(fp, encoding="utf-8"))
+        org = doc["org"]
+        pool = doc["pool"]
+        is_pub = bool(doc.get("public", False))
+        SOURCES[sid] = {
+            "name": doc.get("note", sid),
+            "w_prior": 0.02 if is_pub else 0.05,
+            "w": 0.02 if is_pub else 0.05,
+            "pool": pool,
+            "grade": "B" if is_pub else "B+",
+            "public": "public" if is_pub else "private",
+            "org": org,
+            "url": EXPANDED_URLS.get(org, ""),
+        }
+        dedup = {}
+        for raw_m, val in doc.get("scores", {}).items():
+            try:
+                fv = float(val)
+            except Exception:
+                continue
+            k, disp, eb, etag = canon_expanded_name(raw_m)
+            if not k or len(k) < 3:
+                continue
+            cur = dedup.get(k)
+            if cur is None or fv > cur["value"]:
+                dedup[k] = {
+                    "key": k, "name": disp, "raw_name": raw_m,
+                    "effort": eb, "effort_tag": etag,
+                    "version": "exp-live", "date": "2026-12-05", "value": fv,
+                }
+        if len(dedup) >= 5:
+            agg[sid] = list(dedup.values())
     return agg
 
 def usable_versions(rows):
@@ -256,10 +434,7 @@ FAMILY_CAP = {
 }
 
 def publisher_of(sid):
-    if sid.startswith("aa_"): return "aa"
-    if sid in ("logic", "code_v3"): return "zhizhi"
-    if sid == "shishan": return "shishan"
-    return "vals"
+    return SOURCES.get(sid, {}).get("org", ORG_MAP_CORE.get(sid, "other"))
 
 def spearman_rho(xs, ys):
     n = len(xs)
@@ -301,29 +476,47 @@ def calibrate_pool_weights(pool_parts, pool_sids, pool_name="R", single_cap=SING
 
     def cap_norm(weights):
         v = {k: max(1e-6, float(val)) for k, val in weights.items()}
-        for _ in range(30):
+        pub_keys = {k for k in v if SOURCES.get(k, {}).get("public") == "public"}
+        for _ in range(50):
             tot = sum(v.values())
+            if tot <= 0:
+                break
             v = {k: val / tot for k, val in v.items()}
             changed = False
+            # 1. Single source cap <= 0.22
             for k in list(v):
                 if v[k] > single_cap + 1e-9:
                     v[k] = single_cap; changed = True
+            # 2. Public sources total cap <= 0.20 (founding DECISIONS.md / METHOD.md rule)
+            if pub_keys:
+                psum = sum(v[k] for k in pub_keys)
+                if psum > PUBLIC_POOL_CAP + 1e-9:
+                    sc = PUBLIC_POOL_CAP / psum
+                    for k in pub_keys: v[k] *= sc
+                    changed = True
+            # 3. Single independent org cap <= ORG_POOL_CAP (0.38)
             fams = {}
             for k in v:
                 fams.setdefault(publisher_of(k), []).append(k)
             for fam, ms in fams.items():
-                fc = fam_caps.get(fam, 1.0)
                 fs = sum(v[k] for k in ms)
-                if fs > fc + 1e-9:
-                    sc = fc / fs
+                if fs > ORG_POOL_CAP + 1e-9:
+                    sc = ORG_POOL_CAP / fs
                     for k in ms: v[k] *= sc
                     changed = True
             tot = sum(v.values())
             if not changed and abs(tot - 1.0) < 1e-9:
                 break
             if tot < 1.0 - 1e-9:
+                psum = sum(v[k] for k in pub_keys)
                 fsums = {fam: sum(v[k] for k in ms) for fam, ms in fams.items()}
-                free = [k for k in v if v[k] < single_cap - 1e-9 and fsums[publisher_of(k)] < fam_caps.get(publisher_of(k), 1.0) - 1e-9]
+                # Only redistribute slack to private sources once public is at cap
+                free = [
+                    k for k in v
+                    if v[k] < single_cap - 1e-9
+                    and fsums[publisher_of(k)] < ORG_POOL_CAP - 1e-9
+                    and (k not in pub_keys or psum < PUBLIC_POOL_CAP - 1e-9)
+                ]
                 ft = sum(v[k] for k in free)
                 if free and ft > 0:
                     slack = 1.0 - tot
@@ -382,10 +575,13 @@ def calibrate_pool_weights(pool_parts, pool_sids, pool_name="R", single_cap=SING
             ps = pairs_raw[s]
             if len(ps) >= 6:
                 xs, ys = [p[0] for p in ps], [p[1] for p in ps]
-                sx, sy = statistics.pstdev(xs), statistics.pstdev(ys)
+                sxs, sys_ = sorted(xs), sorted(ys)
+                qx_lo, qx_hi = quantile(sxs, 0.20), quantile(sxs, 0.92)
+                qy_lo, qy_hi = quantile(sys_, 0.20), quantile(sys_, 0.92)
+                sx, sy = qx_hi - qx_lo, qy_hi - qy_lo
                 rho_s = spearman_rho(xs, ys)
                 a_rma = (sy / sx) if sx > 1e-6 else 1.0
-                b_rma = statistics.mean(ys) - a_rma * statistics.mean(xs)
+                b_rma = qy_hi - a_rma * qx_hi
                 lam = len(ps) / (len(ps) + 10.0)
                 # Gate max slope by rank correlation: only high-signal (rho >= 0.70) compressed sources get wide stretch
                 a_hi = 3.20 if rho_s >= 0.70 else 1.60
@@ -435,6 +631,7 @@ def main():
     shi_rows = load_shishan()
     vals = load_vals()
     vals.update(load_aa())
+    vals.update(load_expanded())
 
     def latest(by_ver):
         best = {}
@@ -548,7 +745,7 @@ def main():
             # Filter out floor-censored raw <= 0.0 scores so hard benchmarks don't project 0 -> intercept (+0.55)
             by_m = {k: r for k, r in by_m.items() if r["value"] > 0.0}
             ov = [(r["value"], target[k]) for k, r in by_m.items() if k in target]
-            if len(ov) < 8:
+            if len(ov) < 5:
                 continue
             xs, ys = [p[0] for p in ov], [p[1] for p in ov]
             sx, sy = statistics.pstdev(xs), statistics.pstdev(ys)
@@ -605,6 +802,14 @@ def main():
             pk = norm_base(m["plane_model"])
             free_map.setdefault(pk, []).append(f"{m['provider']}({m['capacity']})")
 
+    release_dates_map = {}
+    rd_file = DATA / "expanded" / "_release_dates.json"
+    if rd_file.exists():
+        for raw_nm, dt in json.load(open(rd_file, encoding="utf-8")).items():
+            ck, _, _, _ = canon_expanded_name(raw_nm)
+            bk = ck.split("@")[0]
+            if bk and (bk not in release_dates_map or dt > release_dates_map[bk]):
+                release_dates_map[bk] = dt
     all_keys = sorted(set(raw_R) | set(raw_E))
     rows_out = []
     for k in all_keys:
@@ -617,11 +822,15 @@ def main():
         shrink_note = ""
         R, E = R_raw, E_raw
         if R_raw is not None and E_raw is not None:
-            if len(pR) == 1 and len(pE) >= 2:
-                R = (1.0 * R_raw + 1.5 * E_raw) / 2.5
+            wR_sum = sum(w for w, _, _ in pR)
+            wE_sum = sum(w for w, _, _ in pE)
+            if len(pR) == 1 and (len(pE) >= 2 or wR_sum < 0.02):
+                k_sh = 0.02 / max(wR_sum, 1e-4) if wR_sum < 0.02 else 1.5
+                R = (1.0 * R_raw + k_sh * E_raw) / (1.0 + k_sh)
                 shrink_note = f"R单源收缩({R_raw:.2f}→{R:.2f})"
-            elif len(pE) == 1 and len(pR) >= 2:
-                E = (1.0 * E_raw + 1.5 * R_raw) / 2.5
+            elif len(pE) == 1 and (len(pR) >= 2 or wE_sum < 0.02):
+                k_sh = 0.02 / max(wE_sum, 1e-4) if wE_sum < 0.02 else 1.5
+                E = (1.0 * E_raw + k_sh * R_raw) / (1.0 + k_sh)
                 shrink_note = f"E单源收缩({E_raw:.2f}→{E:.2f})"
 
         if R is not None and E is not None:
@@ -636,51 +845,105 @@ def main():
         tags = sorted(t for t in effort_tags[k] if t and t != "default")
         base_k = k.split("@")[0]
         fc_list = sorted(set(free_map.get(base_k, []))) if effort_of[k] == "default" else []
+        # Estimate per-model uncertainty (standard error from constituent sources' LOO-RMSE)
+        err_r = round(math.sqrt(sum((rel_R[s]["loo_rmse"] ** 2) for _, _, s in pR if s in rel_R)) / len(pR), 3) if pR else ""
+        err_e = round(math.sqrt(sum((rel_E[s]["loo_rmse"] ** 2) for _, _, s in pE if s in rel_E)) / len(pE), 3) if pE else ""
+        is_preview = (avail != "双池") or (len(pR) + len(pE) <= 2)
+        rel_dt = release_dates_map.get(base_k, "")
+        is_new = False
+        if rel_dt:
+            try:
+                from datetime import date as _date
+                y1, m1, d1 = map(int, rel_dt.split("-"))
+                is_new = (_date(2026, 12, 5) - _date(y1, m1, d1)).days <= 14
+            except Exception:
+                pass
         rows_out.append({
             "name": names[k], "key": k, "effort": effort_of[k],
             "effort_tags": "/".join(tags) if tags else "default",
-            "avail": avail, "shrink_note": shrink_note,
+            "avail": avail, "is_preview": is_preview, "is_new": is_new, "release_date": rel_dt, "shrink_note": shrink_note,
             "S_plan": round(s_plan, 3) if s_plan is not None else "",
             "S_exec": round(s_exec, 3) if s_exec is not None else "",
             "R": round(R, 3) if R is not None else "",
             "E": round(E, 3) if E is not None else "",
+            "err_R": err_r, "err_E": err_e,
             "n_R": len(pR), "n_E": len(pE), "n_total": len(pR) + len(pE),
             "free_channels": ", ".join(fc_list),
             "sources_R": "+".join(s for _, _, s in pR),
             "sources_E": "+".join(s for _, _, s in pE),
         })
 
-    def max_gap_cut(vals, lo, hi, fallback):
-        """在指定自然区间 [lo, hi] 内定位最大相邻断裂带，返回中点（零硬编码模型名）。"""
-        vs = sorted([v for v in vals if lo <= v <= hi], reverse=True)
-        if len(vs) < 2:
-            return fallback
-        best_i = max(range(len(vs) - 1), key=lambda i: vs[i] - vs[i + 1])
-        return round((vs[best_i] + vs[best_i + 1]) / 2.0, 3)
+    def exact_jenks_dp(vals, k):
+        """全局最优 1D Fisher-Jenks 动态规划自然断裂点（零硬编码分数区间与模型名）。"""
+        vs = sorted(vals)
+        n = len(vs)
+        if n <= k:
+            return sorted(vs, reverse=True)[:max(0, k - 1)]
+        ps = [0.0] * (n + 1)
+        ps2 = [0.0] * (n + 1)
+        for i, x in enumerate(vs, 1):
+            ps[i] = ps[i - 1] + x
+            ps2[i] = ps2[i - 1] + x * x
+        def sse(i, j):
+            cnt = j - i + 1
+            s = ps[j + 1] - ps[i]
+            s2 = ps2[j + 1] - ps2[i]
+            return max(0.0, s2 - (s * s) / cnt)
+        INF = float("inf")
+        dp = [[INF] * n for _ in range(k + 1)]
+        back = [[0] * n for _ in range(k + 1)]
+        for j in range(n):
+            dp[1][j] = sse(0, j)
+        for c in range(2, k + 1):
+            for j in range(c - 1, n):
+                bv, bi = INF, c - 1
+                for i in range(c - 1, j + 1):
+                    cand = dp[c - 1][i - 1] + sse(i, j)
+                    if cand < bv:
+                        bv, bi = cand, i
+                dp[c][j], back[c][j] = bv, bi
+        cuts = []
+        idx = n - 1
+        for c in range(k, 1, -1):
+            st = back[c][idx]
+            cuts.append(round((vs[st - 1] + vs[st]) / 2.0, 3))
+            idx = st - 1
+        return sorted(cuts, reverse=True)
 
-    # 五档瀑布判定（M0/M1/M2/M3/M4）：全部基于自然断裂带（无硬编码模型名）
-    dual_plan = [r["S_plan"] for r in rows_out if r["avail"] == "双池" and r["effort"] == "default"]
-    m0_cut = max_gap_cut(dual_plan, 1.15, 1.35, round(jenks_cuts(dual_plan, 4)[0], 3))
+    # 五档级联精确 Fisher-Jenks 动态规划（完全数据驱动，零硬编码区间与模型名）：
+    def snap_local_max_gap(vals, cut, radius=0.05):
+        """在 Fisher-Jenks 切点的 ±radius 邻域内，吸附到最宽相邻空白带，兼顾类内方差与视觉断层。"""
+        vs = sorted(vals, reverse=True)
+        best_mid, best_gap = cut, -1.0
+        for i in range(len(vs) - 1):
+            mid = (vs[i] + vs[i + 1]) / 2.0
+            if abs(mid - cut) <= radius:
+                gap = vs[i] - vs[i + 1]
+                if gap > best_gap:
+                    best_gap, best_mid = gap, mid
+        return round(best_mid, 3)
 
-    # M1 线：在未进 M0 的 S_exec 上半区 [0.75, 1.08] 取最大自然空档（Muse Wonder 1.0 / Muse Ember 断裂带）
+    # 1) 在主流双池 (effort=default, n_total>=3, score>=0) 的 S_plan 上做 6 聚类取最高自然断层 -> M0 线
+    main_dual = [r for r in rows_out if r["avail"] == "双池" and r["effort"] == "default" and r["n_total"] >= 3]
+    dual_plan_pos = [float(r["S_plan"]) for r in main_dual if r["S_plan"] != "" and float(r["S_plan"]) >= 0.0]
+    m0_cut = snap_local_max_gap(dual_plan_pos, exact_jenks_dp(dual_plan_pos, 6)[0], radius=0.05)
+
+    # 2) 在未入 M0 的主流双池 S_exec (>=0) 上做 5 聚类并局部空档吸附 -> M1 线
     non_m0_exec = [
-        r["S_exec"] for r in rows_out
-        if r["effort"] == "default" and r["S_exec"] != "" and r["S_exec"] >= 0.0
-        and not (r["avail"] == "双池" and r["S_plan"] != "" and r["S_plan"] >= m0_cut)
+        float(r["S_exec"]) for r in main_dual
+        if r["S_exec"] != "" and float(r["S_exec"]) >= 0.0 and float(r["S_plan"]) < m0_cut
     ]
-    m1_cut = max_gap_cut(non_m0_exec, 0.75, 1.08, 0.920)
+    m1_cut = snap_local_max_gap(non_m0_exec, exact_jenks_dp(non_m0_exec, 5)[0], radius=0.05)
 
-    # 非 M0/M1 的纯执行池 E
+    # 3) 在剩余非 M0/M1 主流双池纯执行 E (>=0) 上做 3 聚类并局部空档吸附 -> M2 线与 M3 截止线
     rem_e_pos = [
-        r["E"] for r in rows_out
-        if r["effort"] == "default" and r["E"] != "" and r["E"] >= 0.0
-        and not (r["avail"] == "双池" and r["S_plan"] != "" and r["S_plan"] >= m0_cut)
-        and not (r["S_exec"] != "" and r["S_exec"] >= m1_cut)
+        float(r["E"]) for r in main_dual
+        if r["E"] != "" and float(r["E"]) >= 0.0
+        and float(r["S_plan"]) < m0_cut and float(r["S_exec"]) < m1_cut
     ]
-    # M2 线：在 [0.50, 0.72] 取最大自然空档（GLM-5.3-Flash 群 / DeepSeek V4 Flash 0731 断裂带）
-    m2_cut = max_gap_cut(rem_e_pos, 0.50, 0.72, 0.568)
-    # M3 截止线：在 [0.30, 0.50] 取最大自然空档（以下为 M4 非必要不考虑使用）
-    m3_cut = max_gap_cut(rem_e_pos, 0.30, 0.50, 0.406)
+    m23 = exact_jenks_dp(rem_e_pos, 3)
+    m2_cut = snap_local_max_gap(rem_e_pos, m23[0], radius=0.05)
+    m3_cut = snap_local_max_gap(rem_e_pos, m23[1], radius=0.05)
 
     for r in rows_out:
         sp, se, ev = r["S_plan"], r["S_exec"], r["E"]
@@ -724,6 +987,13 @@ def main():
         "aff_R": {k: [round(v[0], 3), round(v[1], 3)] for k, v in aff_R.items()},
         "aff_E": {k: [round(v[0], 3), round(v[1], 3)] for k, v in aff_E.items()},
         "rel_R": rel_R, "rel_E": rel_E,
+        "source_meta": {sid: {"name": SOURCES[sid]["name"], "url": SOURCES[sid]["url"], "pool": SOURCES[sid]["pool"], "public": SOURCES[sid]["public"], "org": SOURCES[sid].get("org", publisher_of(sid))} for sid in sorted(set(r_sids) | set(e_sids))},
+        "quadrant_orgs": {
+            "priv_R": sorted({SOURCES[s]["org"] for s in w_R if SOURCES[s]["public"] != "public"}),
+            "priv_E": sorted({SOURCES[s]["org"] for s in w_E if SOURCES[s]["public"] != "public"}),
+            "pub_R": sorted({SOURCES[s]["org"] for s in w_R if SOURCES[s]["public"] == "public"}),
+            "pub_E": sorted({SOURCES[s]["org"] for s in w_E if SOURCES[s]["public"] == "public"}),
+        },
         "nrmse": {"R": nrmse_R, "E": nrmse_E},
         "cuts": {"M0": m0_cut, "M1": round(m1_cut, 3), "M2": m2_cut, "M3": m3_cut},
         "tier_counts": dict(Counter(r["tier"] for r in rows_out)),

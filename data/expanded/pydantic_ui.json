@@ -1,0 +1,28 @@
+{
+  "id": "pydantic_ui",
+  "org": "pydantic_evals",
+  "pool": "E",
+  "public": false,
+  "note": "Pydantic UI Compose",
+  "scores": {
+    "Gemini 3.8 Flash": 100.0,
+    "d1.2-ultra": 100.0,
+    "Decider V1.2": 100.0,
+    "DeepSeek V4.1 Flash": 97.5,
+    "d1.3-ultra": 97.5,
+    "Decider V1.3": 97.5,
+    "Claude Haiku 5.5": 95.0,
+    "GPT-6 Luna": 95.0,
+    "Gemini Decision 1": 82.5,
+    "d1.2": 82.5,
+    "Clef": 80.0,
+    "Jev 1.13": 75.0,
+    "Jev 1.14": 72.5,
+    "GPT-6 Luna Decisions": 65.0,
+    "Microsoft-Decision-1.1": 62.5,
+    "Clef-flash": 50.0,
+    "Clef Omni": 35.0,
+    "Decider Flash V1.2": 27.5,
+    "Decider Flash V1.3": 27.5
+  }
+}

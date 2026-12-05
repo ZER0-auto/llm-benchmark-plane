@@ -1,0 +1,28 @@
+{
+  "id": "pydantic_decision",
+  "org": "pydantic_evals",
+  "pool": "R",
+  "public": false,
+  "note": "Pydantic AI Decision",
+  "scores": {
+    "Gemini 3.8 Flash": 97.8,
+    "DeepSeek V4.1 Flash": 93.0,
+    "GPT-6 Luna": 92.4,
+    "Claude Haiku 5.5": 92.3,
+    "Decider V1.2": 91.2,
+    "d1.3-ultra": 90.4,
+    "d1.2-ultra": 87.9,
+    "Decider V1.3": 84.9,
+    "Gemini Decision 1": 82.3,
+    "Jev 1.13": 81.9,
+    "Jev 1.14": 80.9,
+    "Clef": 78.6,
+    "Microsoft-Decision-1.1": 77.1,
+    "d1.2": 76.0,
+    "GPT-6 Luna Decisions": 71.3,
+    "Clef-flash": 63.4,
+    "Decider Flash V1.2": 62.1,
+    "Decider Flash V1.3": 61.7,
+    "Clef Omni": 58.4
+  }
+}

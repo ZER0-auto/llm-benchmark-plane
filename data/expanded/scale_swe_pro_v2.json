@@ -1,0 +1,28 @@
+{
+  "id": "scale_swe_pro_v2",
+  "org": "swe_pro",
+  "pool": "E",
+  "public": true,
+  "note": "SWE-Bench Pro V2 Public",
+  "scores": {
+    "Claude Opus 5 (Claude Code) xhigh": 99.4,
+    "Gemini 4 Argon (mini-swe-agent) high": 99.22,
+    "Claude Fable 5.1 (Claude Code) high": 99.1,
+    "Kimi K3 (mini-swe-agent) max": 97.7,
+    "Inkling 2 Small (mini-swe-agent) xhigh": 97.66,
+    "GPT 6 Astra (Codex) high": 96.9,
+    "Muse Wonder 1.0 (mini-swe-agent) xhigh": 96.73,
+    "MiniMax M3.1 Flash (mini-swe-agent) xhigh": 96.57,
+    "GPT 6.1 Sol (mini-swe-agent) xhigh": 96.11,
+    "Claude Sonnet 5.5 (mini-swe-agent) xhigh": 95.79,
+    "GLM 5.3 (mini-swe-agent) max": 95.6,
+    "GPT 5.6 Sol (Codex) xhigh": 95.5,
+    "Muse Spark Open (mini-swe-agent) xhigh": 95.02,
+    "Gemini 3.8 Flash (mini-swe-agent) high": 94.86,
+    "Claude Sonnet 5 (Claude Code) xhigh": 93.15,
+    "GPT 5.6 Terra (Codex) xhigh": 92.37,
+    "Inkling (mini-swe-agent) xhigh": 89.88,
+    "Claude Haiku 5.5 (mini-swe-agent) high": 87.23,
+    "Claude Haiku 4.5 (Claude Code) xhigh": 25.5
+  }
+}

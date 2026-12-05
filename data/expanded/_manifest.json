@@ -1,0 +1,354 @@
+[
+  {
+    "id": "lb2_reasoning",
+    "org": "livebench",
+    "pool": "R",
+    "public": false,
+    "note": "LiveBench 2.0 Reasoning",
+    "count": 45
+  },
+  {
+    "id": "lb2_research",
+    "org": "livebench",
+    "pool": "R",
+    "public": false,
+    "note": "LiveBench 2.0 Research",
+    "count": 45
+  },
+  {
+    "id": "lb2_data_analysis",
+    "org": "livebench",
+    "pool": "R",
+    "public": false,
+    "note": "LiveBench 2.0 Data Analysis",
+    "count": 45
+  },
+  {
+    "id": "lb2_coding",
+    "org": "livebench",
+    "pool": "E",
+    "public": false,
+    "note": "LiveBench 2.0 Coding",
+    "count": 45
+  },
+  {
+    "id": "lb2_agentic",
+    "org": "livebench",
+    "pool": "E",
+    "public": false,
+    "note": "LiveBench 2.0 Agentic",
+    "count": 45
+  },
+  {
+    "id": "lb2_design",
+    "org": "livebench",
+    "pool": "E",
+    "public": false,
+    "note": "LiveBench 2.0 Design",
+    "count": 45
+  },
+  {
+    "id": "scale_hle_diamond",
+    "org": "scale",
+    "pool": "R",
+    "public": false,
+    "note": "Scale HLE Diamond",
+    "count": 36
+  },
+  {
+    "id": "scale_prbench",
+    "org": "scale",
+    "pool": "R",
+    "public": false,
+    "note": "Scale Professional Reasoning",
+    "count": 64
+  },
+  {
+    "id": "scale_rsi_bench",
+    "org": "scale",
+    "pool": "E",
+    "public": false,
+    "note": "Scale RSI Bench",
+    "count": 13
+  },
+  {
+    "id": "scale_cooperation",
+    "org": "scale",
+    "pool": "E",
+    "public": false,
+    "note": "Scale Cooperation Bench",
+    "count": 22
+  },
+  {
+    "id": "scale_mcp_atlas",
+    "org": "scale",
+    "pool": "E",
+    "public": false,
+    "note": "Scale MCP Atlas",
+    "count": 37
+  },
+  {
+    "id": "scale_hil",
+    "org": "scale",
+    "pool": "E",
+    "public": false,
+    "note": "Scale HiL-Bench",
+    "count": 41
+  },
+  {
+    "id": "scale_rli",
+    "org": "scale",
+    "pool": "E",
+    "public": false,
+    "note": "Scale Remote Labor Index",
+    "count": 26
+  },
+  {
+    "id": "scale_swe_pro_v2",
+    "org": "swe_pro",
+    "pool": "E",
+    "public": true,
+    "note": "SWE-Bench Pro V2 Public",
+    "count": 19
+  },
+  {
+    "id": "epoch_frontiermath",
+    "org": "epoch",
+    "pool": "R",
+    "public": false,
+    "note": "Epoch FrontierMath T1-3",
+    "count": 86
+  },
+  {
+    "id": "epoch_frontiermath_t4",
+    "org": "epoch",
+    "pool": "R",
+    "public": false,
+    "note": "Epoch FrontierMath T4",
+    "count": 76
+  },
+  {
+    "id": "simplebench",
+    "org": "simplebench",
+    "pool": "R",
+    "public": false,
+    "note": "SimpleBench Private",
+    "count": 69
+  },
+  {
+    "id": "arc_agi_2",
+    "org": "arcprize",
+    "pool": "R",
+    "public": false,
+    "note": "ARC-AGI-2",
+    "count": 72
+  },
+  {
+    "id": "lmarena_text",
+    "org": "lmarena",
+    "pool": "R",
+    "public": false,
+    "note": "LMArena Text Elo",
+    "count": 118
+  },
+  {
+    "id": "kaggle_chess",
+    "org": "kaggle_game",
+    "pool": "R",
+    "public": false,
+    "note": "Kaggle Chess Puzzles",
+    "count": 84
+  },
+  {
+    "id": "kaggle_mystery",
+    "org": "kaggle_game",
+    "pool": "R",
+    "public": false,
+    "note": "Mystery Game Puzzles",
+    "count": 82
+  },
+  {
+    "id": "pydantic_decision",
+    "org": "pydantic_evals",
+    "pool": "R",
+    "public": false,
+    "note": "Pydantic AI Decision",
+    "count": 19
+  },
+  {
+    "id": "pydantic_research",
+    "org": "pydantic_evals",
+    "pool": "R",
+    "public": false,
+    "note": "Pydantic Research Deck",
+    "count": 44
+  },
+  {
+    "id": "pydantic_sql",
+    "org": "pydantic_evals",
+    "pool": "E",
+    "public": false,
+    "note": "Pydantic SQL Data Analysis",
+    "count": 44
+  },
+  {
+    "id": "pydantic_ui",
+    "org": "pydantic_evals",
+    "pool": "E",
+    "public": false,
+    "note": "Pydantic UI Compose",
+    "count": 19
+  },
+  {
+    "id": "pydantic_browser",
+    "org": "pydantic_evals",
+    "pool": "E",
+    "public": false,
+    "note": "Browser Use Bench",
+    "count": 17
+  },
+  {
+    "id": "gpqa_diamond",
+    "org": "gpqa",
+    "pool": "R",
+    "public": true,
+    "note": "GPQA Diamond",
+    "count": 99
+  },
+  {
+    "id": "aime_pub",
+    "org": "aime",
+    "pool": "R",
+    "public": true,
+    "note": "AIME",
+    "count": 102
+  },
+  {
+    "id": "sakana_ale_bench",
+    "org": "sakana",
+    "pool": "E",
+    "public": true,
+    "note": "Sakana ALE-Bench",
+    "count": 110
+  },
+  {
+    "id": "matharena",
+    "org": "matharena",
+    "pool": "R",
+    "public": false,
+    "note": "ETH MathArena",
+    "count": 123
+  },
+  {
+    "id": "swe_bench_live",
+    "org": "msr_swebench_live",
+    "pool": "E",
+    "public": false,
+    "note": "MSR SWE-bench-Live",
+    "count": 25
+  },
+  {
+    "id": "sierra_tau_bench",
+    "org": "sierra",
+    "pool": "E",
+    "public": true,
+    "note": "Sierra tau-bench",
+    "count": 14
+  },
+  {
+    "id": "designarena_webdev",
+    "org": "designarena",
+    "pool": "E",
+    "public": false,
+    "note": "Design Arena Overall",
+    "count": 53
+  },
+  {
+    "id": "andon_vending2",
+    "org": "andon",
+    "pool": "E",
+    "public": false,
+    "note": "Andon Labs Vending-Bench 2",
+    "count": 70
+  },
+  {
+    "id": "nebius_swe_rebench",
+    "org": "nebius",
+    "pool": "E",
+    "public": false,
+    "note": "Nebius SWE-rebench",
+    "count": 13
+  },
+  {
+    "id": "lmarena_agent",
+    "org": "lmarena",
+    "pool": "E",
+    "public": false,
+    "note": "LMArena Agent",
+    "count": 77
+  },
+  {
+    "id": "ppbench",
+    "org": "ppbench",
+    "pool": "R",
+    "public": true,
+    "note": "Pencil Puzzle Bench",
+    "count": 62
+  },
+  {
+    "id": "thudm_longbench_v2",
+    "org": "thudm",
+    "pool": "R",
+    "public": true,
+    "note": "THUDM LongBench v2",
+    "count": 27
+  },
+  {
+    "id": "openai_mrcr_v2",
+    "org": "openai_eval",
+    "pool": "R",
+    "public": true,
+    "note": "OpenAI MRCR v2",
+    "count": 14
+  },
+  {
+    "id": "supergpqa",
+    "org": "supergpqa",
+    "pool": "R",
+    "public": true,
+    "note": "SuperGPQA",
+    "count": 23
+  },
+  {
+    "id": "stembench",
+    "org": "stembench",
+    "pool": "R",
+    "public": true,
+    "note": "STEMBench",
+    "count": 10
+  },
+  {
+    "id": "hku_osworld",
+    "org": "osworld",
+    "pool": "E",
+    "public": true,
+    "note": "HKU OSWorld Verified",
+    "count": 36
+  },
+  {
+    "id": "berkeley_bfcl_v4",
+    "org": "berkeley_bfcl",
+    "pool": "E",
+    "public": true,
+    "note": "UC Berkeley BFCL v4",
+    "count": 26
+  },
+  {
+    "id": "toolathlon",
+    "org": "toolathlon",
+    "pool": "E",
+    "public": true,
+    "note": "ToolAthlon Verified",
+    "count": 23
+  }
+]

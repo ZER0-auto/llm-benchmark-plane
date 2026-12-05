@@ -1,0 +1,22 @@
+{
+  "id": "scale_rsi_bench",
+  "org": "scale",
+  "pool": "E",
+  "public": false,
+  "note": "Scale RSI Bench",
+  "scores": {
+    "GPT-6.2 Astra (codex) max": 29.7,
+    "Claude Fable 5.2 (claude-code) max": 27.4,
+    "Claude Opus 5.5 (claude-code) max": 26.4,
+    "Claude Sonnet 5.5 (claude-code) max": 26.3,
+    "GPT-6 Astra (codex) max": 24.9,
+    "GPT-6.1 Sol (codex) max": 20.5,
+    "Gemini 4 Carbon (antigravity-sdk) high": 18.1,
+    "Muse Wonder (muse-code) xhigh": 15.7,
+    "GLM-5.3 (terminus-2) max": 9.1,
+    "Kimi K3 (terminus-2) max": 8.4,
+    "Qwen3.8-Max (terminus-2) max": 7.3,
+    "DeepSeek V4.1 Flash (terminus-2) max": 5.3,
+    "Grok 4.7 (grok-build) xhigh": 4.7
+  }
+}

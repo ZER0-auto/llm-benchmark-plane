@@ -1,0 +1,11 @@
+{
+  "id": "openai_graphwalks",
+  "org": "openai_eval",
+  "pool": "R",
+  "public": true,
+  "note": "OpenAI GraphWalks BFS",
+  "scores": {
+    "Gemini 4 Argon": 99.7,
+    "MAI-Thinking-1": 90.0
+  }
+}

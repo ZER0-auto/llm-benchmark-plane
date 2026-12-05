@@ -1,0 +1,26 @@
+{
+  "id": "pydantic_browser",
+  "org": "pydantic_evals",
+  "pool": "E",
+  "public": false,
+  "note": "Browser Use Bench",
+  "scores": {
+    "GPT-6.1 Sol (high)": 81.3,
+    "GPT-6 Sol (high)": 79.4,
+    "GPT-6.1 Terra (high)": 79.0,
+    "GPT-6 Astra (medium)": 77.9,
+    "Kimi K3.1 Pro (high)": 76.7,
+    "Claude Opus 5.5 (high)": 75.0,
+    "DeepSeek V4.1 Flash 1017 (max)": 75.0,
+    "Grok 4.7 (high)": 73.3,
+    "Claude Sonnet 5.5 (high)": 72.7,
+    "Claude Fable 5.1 (high)": 72.0,
+    "DeepSeek V4.1 Flash (max)": 70.9,
+    "GPT-5.6 Luna (xhigh)": 69.6,
+    "Claude Haiku 5.5 (xhigh)": 69.5,
+    "GPT-6 Luna (max)": 69.2,
+    "Claude Opus 5": 66.8,
+    "GLM 5.3 FlashX (max)": 59.7,
+    "MiniMax M3.1 Flash (medium)": 50.6
+  }
+}

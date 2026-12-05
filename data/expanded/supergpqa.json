@@ -1,0 +1,32 @@
+{
+  "id": "supergpqa",
+  "org": "supergpqa",
+  "pool": "R",
+  "public": true,
+  "note": "SuperGPQA",
+  "scores": {
+    "Claude Opus 4.6": 95.0,
+    "Claude Sonnet 4.6": 95.0,
+    "Qwen 3.6 Max (preview)": 73.9,
+    "Qwen3.7 Max": 73.6,
+    "Qwen3.6 Plus": 71.6,
+    "Qwen3.7 Plus": 71.4,
+    "Seed 2.1 Pro": 70.8,
+    "Claude Opus 4.5": 70.6,
+    "Qwen3.5 397B": 70.4,
+    "Kimi K2.5": 69.2,
+    "Seed 2.1 Turbo": 67.4,
+    "Qwen3.5-122B-A10B": 67.1,
+    "GLM-5": 66.8,
+    "Qwen3.6-27B": 66.0,
+    "Qwen3.5-27B": 65.6,
+    "Qwen3.6-35B-A3B": 64.7,
+    "Qwen3.5-35B-A3B": 63.4,
+    "Qwen3 235B 2507": 62.6,
+    "Kimi K2": 57.2,
+    "DeepSeek V4 Pro Base": 53.9,
+    "DeepSeek V4 Flash Base": 46.5,
+    "MiniCPM5-2B": 40.8,
+    "MiniCPM5-1B": 23.14
+  }
+}
