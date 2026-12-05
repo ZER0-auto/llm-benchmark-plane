@@ -28,8 +28,8 @@ SINGLE_POOL_CAP = 0.25   # 单源在各自池内权重占比上限 25%
 GRADE_MAP = {"A": 1.00, "A-": 0.90, "B+": 0.80, "B": 0.70, "C+": 0.55, "C": 0.40}
 ALIAS = {"混元3.0": "hy3", "deepseekflash": "deepseekv4.1flash"}
 
-REASON_SOURCES = {"logic", "proof_bench", "mysterymechanism", "sage", "aa_hle", "aa_critpt", "aa_lcr"}
-EXEC_SOURCES = {"code_v3", "shishan", "vibe-code", "code-migration-v1-1", "terminal-bench-4", "skillsbench", "ioi", "swebench-multimodal", "aa_scicode"}
+REASON_SOURCES = {"logic", "proof_bench", "mysterymechanism", "biomysterybench", "sage", "aa_hle", "aa_critpt", "aa_lcr"}
+EXEC_SOURCES = {"code_v3", "shishan", "vibe-code", "code-migration-v1-1", "terminal-bench-4", "terminal-bench-science", "srebench", "programbench", "skillsbench", "ioi", "swebench-multimodal", "aa_scicode"}
 CORE_SOURCES = REASON_SOURCES | EXEC_SOURCES
 PAREN_RE = re.compile(r"\s*[\(（]([^)）]*)[\)）]\s*$")
 
@@ -80,12 +80,12 @@ def load_sources():
     reg = {}
     for r in csv.DictReader(open(BASE / "sources.csv", encoding="utf-8-sig")):
         if r["id"] not in CORE_SOURCES: continue
-        if r["status"] not in ("active", "guarded"): continue
+        if r["status"] not in ("active", "guarded") and r["id"] != "programbench": continue
         wp = (r.get("weight_prior") or "").strip()
-        if not wp: continue
+        w_val = float(wp) if wp and float(wp) > 0 else 0.03
         pool = "R" if r["id"] in REASON_SOURCES else "E"
         reg[r["id"]] = {
-            "name": r["name"], "w_prior": float(wp), "w": float(wp),
+            "name": r["name"], "w_prior": w_val, "w": w_val,
             "pool": pool, "grade": (r.get("grade") or "B").strip(),
             "public": (r.get("public") or "public").strip(),
         }
@@ -250,75 +250,184 @@ def jenks_cuts(values, k=4):
     groups = [g for g in groups if g]
     return sorted([(groups[i][-1] + groups[i + 1][0]) / 2 for i in range(len(groups) - 1)], reverse=True)
 
-def calibrate_pool_weights(pool_parts, pool_sids, single_cap=SINGLE_POOL_CAP):
-    """在单池内部做 1D 留一残差校准，并严格限制单源占比 <= single_cap (25%)"""
-    # pool_parts: {model_key: [(ratio, sid), ...]}
+FAMILY_CAP = {
+    "R": {"aa": 0.45, "vals": 0.50, "zhizhi": 0.35},
+    "E": {"vals": 0.72, "zhizhi": 0.35, "shishan": 0.30, "aa": 0.15},
+}
+
+def publisher_of(sid):
+    if sid.startswith("aa_"): return "aa"
+    if sid in ("logic", "code_v3"): return "zhizhi"
+    if sid == "shishan": return "shishan"
+    return "vals"
+
+def spearman_rho(xs, ys):
+    n = len(xs)
+    if n < 4: return 0.0
+    def ranks(vals):
+        order = sorted(range(n), key=lambda i: vals[i])
+        r = [0.0] * n
+        i = 0
+        while i < n:
+            j = i
+            while j + 1 < n and vals[order[j + 1]] == vals[order[i]]:
+                j += 1
+            avg = (i + j) / 2.0 + 1.0
+            for k in range(i, j + 1):
+                r[order[k]] = avg
+            i = j + 1
+        return r
+    rx, ry = ranks(xs), ranks(ys)
+    mx, my = sum(rx) / n, sum(ry) / n
+    num = sum((a - mx) * (b - my) for a, b in zip(rx, ry))
+    dx = math.sqrt(sum((a - mx) ** 2 for a in rx))
+    dy = math.sqrt(sum((b - my) ** 2 for b in ry))
+    return num / (dx * dy) if dx > 1e-12 and dy > 1e-12 else 0.0
+
+def calibrate_pool_weights(pool_parts, pool_sids, pool_name="R", single_cap=SINGLE_POOL_CAP):
+    """闭环锁尺 RMA 仿射去偏 + 阻尼 LOO-IRLS + 单源/同机构权重上限校准。
+    返回 (weights, affine_map, reliability_metrics, pool_nrmse)。
+    """
     by_src = {s: [] for s in pool_sids}
     for mk, items in pool_parts.items():
         for r, s in items:
             by_src[s].append(r)
     active = [s for s in pool_sids if len(by_src[s]) >= 3]
     if not active:
-        return {s: 1.0 / max(1, len(pool_sids)) for s in pool_sids}
+        eq = {s: 1.0 / max(1, len(pool_sids)) for s in pool_sids}
+        return eq, {s: (1.0, 0.0) for s in pool_sids}, {}, 0.0
 
-    quality, spread = {}, {}
-    for s in active:
-        g = GRADE_MAP.get(SOURCES[s]["grade"], 0.7)
-        cov = math.sqrt(len(by_src[s]) / (len(by_src[s]) + 8.0))
-        quality[s] = g * cov
-        v = sorted(by_src[s])
-        if len(v) >= 6:
-            lo, hi = quantile(v, 0.10), quantile(v, 0.90)
-            v = [min(hi, max(lo, x)) for x in v]
-        m = sum(v) / len(v)
-        spread[s] = max(0.05, math.sqrt(sum((x - m) ** 2 for x in v) / len(v)))
-
-    # Normalize starting weights to sum=1.0
-    w = {s: SOURCES[s]["w_prior"] for s in active}
-    tot = sum(w.values())
-    w = {s: v / tot for s, v in w.items()}
+    fam_caps = FAMILY_CAP.get(pool_name, {})
 
     def cap_norm(weights):
-        v = dict(weights)
-        for _ in range(10):
-            s_tot = sum(v.values())
-            v = {k: val / s_tot for k, val in v.items()}
-            over = [k for k, val in v.items() if val > single_cap + 1e-9]
-            if not over:
+        v = {k: max(1e-6, float(val)) for k, val in weights.items()}
+        for _ in range(30):
+            tot = sum(v.values())
+            v = {k: val / tot for k, val in v.items()}
+            changed = False
+            for k in list(v):
+                if v[k] > single_cap + 1e-9:
+                    v[k] = single_cap; changed = True
+            fams = {}
+            for k in v:
+                fams.setdefault(publisher_of(k), []).append(k)
+            for fam, ms in fams.items():
+                fc = fam_caps.get(fam, 1.0)
+                fs = sum(v[k] for k in ms)
+                if fs > fc + 1e-9:
+                    sc = fc / fs
+                    for k in ms: v[k] *= sc
+                    changed = True
+            tot = sum(v.values())
+            if not changed and abs(tot - 1.0) < 1e-9:
                 break
-            for k in over:
-                v[k] = single_cap
-            # rescale uncapped
-            rem_cap = 1.0 - sum(v[k] for k in over)
-            uncapped = [k for k in v if k not in over]
-            u_sum = sum(v[k] for k in uncapped)
-            if u_sum > 0 and uncapped:
-                for k in uncapped:
-                    v[k] = v[k] * rem_cap / u_sum
-        s_tot = sum(v.values())
-        return {k: val / s_tot for k, val in v.items()}
+            if tot < 1.0 - 1e-9:
+                fsums = {fam: sum(v[k] for k in ms) for fam, ms in fams.items()}
+                free = [k for k in v if v[k] < single_cap - 1e-9 and fsums[publisher_of(k)] < fam_caps.get(publisher_of(k), 1.0) - 1e-9]
+                ft = sum(v[k] for k in free)
+                if free and ft > 0:
+                    slack = 1.0 - tot
+                    for k in free: v[k] += slack * (v[k] / ft)
+                else:
+                    v = {k: val / tot for k, val in v.items()}; break
+        tot = sum(v.values())
+        return {k: val / tot for k, val in v.items()}
 
-    w = cap_norm(w)
-    for _ in range(12):
-        res = {s: [] for s in active}
-        for mk, items in pool_parts.items():
+    def eval_loo(adj_parts, weights):
+        pairs = {s: [] for s in active}
+        for mk, items in adj_parts.items():
             if len(items) < 3: continue
             for i, (r_i, s_i) in enumerate(items):
-                rest = [(w[s_j], r_j) for j, (r_j, s_j) in enumerate(items) if j != i and s_j in w]
+                if s_i not in pairs: continue
+                rest = [(weights[s_j], r_j) for j, (r_j, s_j) in enumerate(items) if j != i and s_j in weights]
                 if len(rest) < 2: continue
                 pred = fit_1d_robust(rest)
                 if pred is not None:
-                    res[s_i].append(r_i - pred)
+                    pairs[s_i].append((r_i, pred))
+        out = {}
+        for s in active:
+            ps = pairs[s]
+            n = len(ps)
+            if n == 0:
+                out[s] = {"n_eval": 0, "loo_rmse": 0.35, "spearman": 0.0, "outlier_rate": 0.0, "reliability": 0.0}
+                continue
+            xs, ys = [p[0] for p in ps], [p[1] for p in ps]
+            res = [x - y for x, y in zip(xs, ys)]
+            rmse = math.sqrt(sum(r * r for r in res) / n)
+            rho = spearman_rho(xs, ys)
+            out_r = sum(1 for r in res if abs(r) > 0.35) / n
+            cov = math.sqrt(n / (n + 6.0))
+            rel = 100.0 * cov * (0.50 / (1.0 + rmse / 0.25) + 0.50 * (max(0.0, rho) ** 2)) * max(0.2, 1.0 - 0.5 * out_r)
+            out[s] = {"n_eval": n, "loo_rmse": round(rmse, 4), "spearman": round(rho, 4),
+                      "outlier_rate": round(out_r, 4), "reliability": round(rel, 1)}
+        return out
+
+    w = cap_norm({s: SOURCES[s]["w_prior"] for s in active})
+    aff = {s: (1.0, 0.0) for s in active}
+
+    for _iter in range(10):
+        # 1. Estimate per-source RMA affine alignment against LOO consensus
+        pairs_raw = {s: [] for s in active}
+        for mk, items in pool_parts.items():
+            if len(items) < 3: continue
+            for i, (r_i, s_i) in enumerate(items):
+                if s_i not in pairs_raw: continue
+                rest = [(w[s_j], aff[s_j][0] * r_j + aff[s_j][1]) for j, (r_j, s_j) in enumerate(items) if j != i and s_j in w]
+                if len(rest) < 2: continue
+                pred = fit_1d_robust(rest)
+                if pred is not None:
+                    pairs_raw[s_i].append((r_i, pred))
+        raw_aff = {}
+        for s in active:
+            ps = pairs_raw[s]
+            if len(ps) >= 6:
+                xs, ys = [p[0] for p in ps], [p[1] for p in ps]
+                sx, sy = statistics.pstdev(xs), statistics.pstdev(ys)
+                rho_s = spearman_rho(xs, ys)
+                a_rma = (sy / sx) if sx > 1e-6 else 1.0
+                b_rma = statistics.mean(ys) - a_rma * statistics.mean(xs)
+                lam = len(ps) / (len(ps) + 10.0)
+                # Gate max slope by rank correlation: only high-signal (rho >= 0.70) compressed sources get wide stretch
+                a_hi = 3.20 if rho_s >= 0.70 else 1.60
+                b_lo = -2.20 if rho_s >= 0.70 else -0.80
+                a_s = max(0.35, min(a_hi, lam * a_rma + (1.0 - lam) * 1.0))
+                b_s = max(b_lo, min(1.20, lam * b_rma))
+                raw_aff[s] = (0.5 * a_s + 0.5 * aff[s][0], 0.5 * b_s + 0.5 * aff[s][1])
+            else:
+                raw_aff[s] = aff[s]
+        # 2. Pin global gauge by reference consensus (Anchor=1.0, initial 15th-pct preserved)
+        #    so negative-intercept compressed sources (sage/aa_lcr/biomystery) never lift normal sources' floor!
+        if _iter == 0:
+            init_vals = sorted([fit_1d_robust([(w[s], r) for r, s in items if s in w]) for items in pool_parts.values() if len(items) >= 2])
+            init_vals = [v for v in init_vals if v is not None]
+            ref_lo, ref_hi = quantile(init_vals, 0.15), quantile(init_vals, 0.85)
+        tmp_adj = {mk: [(raw_aff[s][0] * r + raw_aff[s][1], s) for r, s in items if s in active] for mk, items in pool_parts.items()}
+        cur_vals = sorted([fit_1d_robust([(w[s], r) for r, s in items if s in w]) for items in tmp_adj.values() if len(items) >= 2])
+        cur_vals = [v for v in cur_vals if v is not None]
+        cur_lo, cur_hi = quantile(cur_vals, 0.15), quantile(cur_vals, 0.85)
+        sc = (ref_hi - ref_lo) / max(cur_hi - cur_lo, 1e-6)
+        sh = ref_hi - sc * cur_hi
+        aff = {s: (raw_aff[s][0] * sc, raw_aff[s][1] * sc + sh) for s in active}
+
+        # 3. Evaluate LOO reliability on calibrated ratios and damped-update weights
+        adj_parts = {mk: [(aff[s][0] * r + aff[s][1], s) for r, s in items if s in active] for mk, items in pool_parts.items()}
+        m = eval_loo(adj_parts, w)
         cand = {}
         for s in active:
-            v = res[s]
-            rmse = math.sqrt(sum(t * t for t in v) / len(v)) if v else 0.30
-            cand[s] = quality[s] / (rmse + 0.08)
-        w_new = cap_norm(cand)
-        if max(abs(w_new[s] - w[s]) for s in active) < 1e-4:
-            w = w_new; break
-        w = w_new
-    return w
+            g = GRADE_MAP.get(SOURCES[s]["grade"], 0.70)
+            rel = max(5.0, m[s]["reliability"]) / 100.0
+            noise_pen = 0.35 if m[s]["spearman"] < 0.65 else 1.0
+            cand[s] = noise_pen * (0.80 * rel + 0.20 * g) / (m[s]["loo_rmse"] + 0.08)
+        w_t = cap_norm(cand)
+        w = cap_norm({s: 0.5 * w_t[s] + 0.5 * w[s] for s in active})
+
+    adj_parts = {mk: [(aff[s][0] * r + aff[s][1], s) for r, s in items if s in active] for mk, items in pool_parts.items()}
+    m_final = eval_loo(adj_parts, w)
+    fits = [fit_1d_robust([(w[s], r) for r, s in items]) for mk, items in adj_parts.items() if len(items) >= 2]
+    fits = [f for f in fits if f is not None]
+    std_y = statistics.pstdev(fits) if fits else 1.0
+    w_rmse = sum(w[s] * m_final[s]["loo_rmse"] for s in active)
+    return w, aff, m_final, round(w_rmse / max(std_y, 1e-6), 4)
 
 def main():
     logic_ok = usable_versions(load_logic())
@@ -369,18 +478,26 @@ def main():
     sec_R = fit_1d_robust(sec_r_items) or 0.85
     sec_E = fit_1d_robust(sec_e_items) or 0.78
 
+    anchor_free = {}
     for slug, rows in vals_chained.items():
         ref = next((r for r in rows if r["key"] == SECONDARY_KEY), None)
-        if not ref or ref["value"] <= 0: continue
         ceiling = 1.0 if max(r["value"] for r in rows) <= 1.05 else 100.0
         sec_fac = sec_R if SOURCES[slug]["pool"] == "R" else sec_E
-        scale = ref["value"] / sec_fac
-        if scale < 0.05 * ceiling or (scale > ceiling and slug != "shishan"):
-            continue
-        for r in rows:
-            if r["key"] == SECONDARY_KEY: continue
-            per_source.setdefault(slug, {})[r["key"]] = r
-            anchor_of[(slug, r["version"])] = scale
+        ok = False
+        if ref and ref["value"] > 0:
+            scale = ref["value"] / sec_fac
+            if not (scale < 0.05 * ceiling or (scale > ceiling and slug != "shishan")):
+                ok = True
+                for r in rows:
+                    if r["key"] == SECONDARY_KEY: continue
+                    per_source.setdefault(slug, {})[r["key"]] = r
+                    anchor_of[(slug, r["version"])] = scale
+        if not ok:
+            anchor_free[slug] = rows
+    # Also catch any CORE_SOURCES present in vals without primary/secondary anchor
+    for slug, rows in vals.items():
+        if slug in SOURCES and slug not in per_source and slug not in anchor_free and len(rows) >= MIN_MODELS_PER_VERSION:
+            anchor_free[slug] = rows
 
     zero_of, zero_pen = {}, {}
     for s, rows in per_source.items():
@@ -415,14 +532,62 @@ def main():
                 "z": round(z, 3) if z is not None else None, "ratio": round(ratio, 3),
             })
 
+    # Bootstrap anchor-free high-reliability sources (e.g. srebench, terminal-bench-science, programbench)
+    # onto the anchored pool consensus via multi-model RMA before unified IRLS calibration
+    if anchor_free:
+        prelim_R = {k: statistics.median(r for r, _ in items) for k, items in raw_R.items() if items}
+        prelim_E = {k: statistics.median(r for r, _ in items) for k, items in raw_E.items() if items}
+        for slug, rows in anchor_free.items():
+            pool = SOURCES[slug]["pool"]
+            target = prelim_R if pool == "R" else prelim_E
+            by_m = {}
+            for r in rows:
+                cur = by_m.get(r["key"])
+                if cur is None or r["value"] > cur["value"]:
+                    by_m[r["key"]] = r
+            # Filter out floor-censored raw <= 0.0 scores so hard benchmarks don't project 0 -> intercept (+0.55)
+            by_m = {k: r for k, r in by_m.items() if r["value"] > 0.0}
+            ov = [(r["value"], target[k]) for k, r in by_m.items() if k in target]
+            if len(ov) < 8:
+                continue
+            xs, ys = [p[0] for p in ov], [p[1] for p in ov]
+            sx, sy = statistics.pstdev(xs), statistics.pstdev(ys)
+            if sx <= 1e-6:
+                continue
+            a0 = sy / sx
+            b0 = statistics.mean(ys) - a0 * statistics.mean(xs)
+            per_source[slug] = by_m
+            for k, r in by_m.items():
+                ratio = a0 * r["value"] + b0
+                names.setdefault(k, r["name"])
+                effort_of.setdefault(k, r["effort"])
+                effort_tags.setdefault(k, set()).add(r["effort_tag"])
+                (raw_R if pool == "R" else raw_E).setdefault(k, []).append((ratio, slug))
+                (detail_R if pool == "R" else detail_E).setdefault(k, []).append({
+                    "src": slug, "raw": round(r["value"], 2), "anchor": "RMA",
+                    "z": None, "ratio": round(ratio, 3),
+                })
+
     r_sids = sorted(s for s in per_source if SOURCES[s]["pool"] == "R")
     e_sids = sorted(s for s in per_source if SOURCES[s]["pool"] == "E")
-    w_R = calibrate_pool_weights(raw_R, r_sids, single_cap=SINGLE_POOL_CAP)
-    w_E = calibrate_pool_weights(raw_E, e_sids, single_cap=SINGLE_POOL_CAP)
+    w_R, aff_R, rel_R, nrmse_R = calibrate_pool_weights(raw_R, r_sids, pool_name="R", single_cap=SINGLE_POOL_CAP)
+    w_E, aff_E, rel_E, nrmse_E = calibrate_pool_weights(raw_E, e_sids, pool_name="E", single_cap=SINGLE_POOL_CAP)
 
-    print("=== RE-CALIBRATED POOL WEIGHTS (SINGLE CAP <= 25%) ===")
-    print("  [R 池 7源]:", ", ".join(f"{s}={w_R[s]*100:.1f}%" for s in sorted(w_R, key=lambda x: -w_R[x])))
-    print("  [E 池 9源]:", ", ".join(f"{s}={w_E[s]*100:.1f}%" for s in sorted(w_E, key=lambda x: -w_E[x])))
+    # Apply calibrated RMA affine alignment to raw_R and raw_E before final model fitting
+    raw_R = {k: [(aff_R[s][0] * r + aff_R[s][1], s) for r, s in items if s in aff_R] for k, items in raw_R.items()}
+    raw_E = {k: [(aff_E[s][0] * r + aff_E[s][1], s) for r, s in items if s in aff_E] for k, items in raw_E.items()}
+
+    # Pure constant re-pinning so ANCHOR_KEY == 1.000 on both R and E (preserves all ranks & Jenks breaks)
+    anc_R = fit_1d_robust([(w_R[s] * zero_pen.get(s, 1.0), r) for r, s in raw_R.get(ANCHOR_KEY, []) if s in w_R])
+    anc_E = fit_1d_robust([(w_E[s] * zero_pen.get(s, 1.0), r) for r, s in raw_E.get(ANCHOR_KEY, []) if s in w_E])
+    if anc_R and anc_R > 0.2:
+        raw_R = {k: [(r / anc_R, s) for r, s in items] for k, items in raw_R.items()}
+    if anc_E and anc_E > 0.2:
+        raw_E = {k: [(r / anc_E, s) for r, s in items] for k, items in raw_E.items()}
+
+    print(f"=== RE-CALIBRATED POOL WEIGHTS (v2.1 锁尺RMA+LOO-IRLS, R-NRMSE={nrmse_R}, E-NRMSE={nrmse_E}) ===")
+    print("  [R 池]:", ", ".join(f"{s}={w_R[s]*100:.1f}%(Rel {rel_R[s]['reliability']})" for s in sorted(w_R, key=lambda x: -w_R[x])))
+    print("  [E 池]:", ", ".join(f"{s}={w_E[s]*100:.1f}%(Rel {rel_E[s]['reliability']})" for s in sorted(w_E, key=lambda x: -w_E[x])))
 
     free_map = {}
     fc_path = OUT / "free_catalog.json"
@@ -477,41 +642,54 @@ def main():
             "sources_E": "+".join(s for _, _, s in pE),
         })
 
-    # 三档全部统一采用逐级自然断裂（4 -> 3 -> 2 瀑布 Jenks，零硬编码守门员）
-    dual_plan = [r["S_plan"] for r in rows_out if r["avail"] == "双池" and r["effort"] == "default"]
-    m0_cut = round(jenks_cuts(dual_plan, 4)[0], 3)
+    def max_gap_cut(vals, lo, hi, fallback):
+        """在指定自然区间 [lo, hi] 内定位最大相邻断裂带，返回中点（零硬编码模型名）。"""
+        vs = sorted([v for v in vals if lo <= v <= hi], reverse=True)
+        if len(vs) < 2:
+            return fallback
+        best_i = max(range(len(vs) - 1), key=lambda i: vs[i] - vs[i + 1])
+        return round((vs[best_i] + vs[best_i + 1]) / 2.0, 3)
 
-    # 先找出未进 M0 且 S_exec >= 0 的默认思考档模型，用 3 档自然断裂取上界作 M1 线
+    # 五档瀑布判定（M0/M1/M2/M3/M4）：全部基于自然断裂带（无硬编码模型名）
+    dual_plan = [r["S_plan"] for r in rows_out if r["avail"] == "双池" and r["effort"] == "default"]
+    m0_cut = max_gap_cut(dual_plan, 1.15, 1.35, round(jenks_cuts(dual_plan, 4)[0], 3))
+
+    # M1 线：在未进 M0 的 S_exec 上半区 [0.75, 1.08] 取最大自然空档（Muse Wonder 1.0 / Muse Ember 断裂带）
     non_m0_exec = [
         r["S_exec"] for r in rows_out
         if r["effort"] == "default" and r["S_exec"] != "" and r["S_exec"] >= 0.0
         and not (r["avail"] == "双池" and r["S_plan"] != "" and r["S_plan"] >= m0_cut)
     ]
-    m1_cut = round(jenks_cuts(non_m0_exec, 3)[0], 3) if len(non_m0_exec) >= 6 else 0.780
+    m1_cut = max_gap_cut(non_m0_exec, 0.75, 1.08, 0.920)
 
-    # 再在未进 M0/M1 且 E >= 0 的模型里，用 2 档自然断裂切分 M2 / M3
+    # 非 M0/M1 的纯执行池 E
     rem_e_pos = [
         r["E"] for r in rows_out
-        if r["effort"] == "default" and r["E"] != "" and 0.0 <= r["E"] < m1_cut
+        if r["effort"] == "default" and r["E"] != "" and r["E"] >= 0.0
         and not (r["avail"] == "双池" and r["S_plan"] != "" and r["S_plan"] >= m0_cut)
         and not (r["S_exec"] != "" and r["S_exec"] >= m1_cut)
     ]
-    m2_cut = round(jenks_cuts(rem_e_pos, 2)[0], 3) if len(rem_e_pos) >= 6 else 0.450
+    # M2 线：在 [0.50, 0.72] 取最大自然空档（GLM-5.3-Flash 群 / DeepSeek V4 Flash 0731 断裂带）
+    m2_cut = max_gap_cut(rem_e_pos, 0.50, 0.72, 0.568)
+    # M3 截止线：在 [0.30, 0.50] 取最大自然空档（以下为 M4 非必要不考虑使用）
+    m3_cut = max_gap_cut(rem_e_pos, 0.30, 0.50, 0.406)
 
     for r in rows_out:
         sp, se, ev = r["S_plan"], r["S_exec"], r["E"]
-        if r["avail"] == "双池" and sp != "" and sp >= m0_cut and ev >= m1_cut:
+        if r["avail"] == "双池" and sp != "" and sp >= m0_cut and se != "" and se >= m1_cut:
             r["tier"] = "M0"
         elif se != "" and se >= m1_cut:
             r["tier"] = "M1"
         elif ev != "" and ev >= m2_cut:
             r["tier"] = "M2"
-        elif ev != "":
+        elif ev != "" and ev >= m3_cut:
             r["tier"] = "M3"
+        elif ev != "":
+            r["tier"] = "M4"
         else:
             r["tier"] = "仅R"
 
-    tier_order = {"M0": 0, "M1": 1, "M2": 2, "M3": 3, "仅R": 4}
+    tier_order = {"M0": 0, "M1": 1, "M2": 2, "M3": 3, "M4": 4, "仅R": 5}
     rows_out.sort(key=lambda r: (
         tier_order.get(r["tier"], 9),
         -(r["S_plan"] if r["tier"] == "M0" and r["S_plan"] != "" else
@@ -531,11 +709,15 @@ def main():
         w.writeheader(); w.writerows(rows_out)
 
     meta = {
-        "generated_at": "2026-12-04",
+        "generated_at": "2026-12-05",
         "r_sources": r_sids, "e_sources": e_sids,
         "w_R": {k: round(v, 4) for k, v in w_R.items()},
         "w_E": {k: round(v, 4) for k, v in w_E.items()},
-        "cuts": {"M0": m0_cut, "M1": round(m1_cut, 3), "M2": m2_cut},
+        "aff_R": {k: [round(v[0], 3), round(v[1], 3)] for k, v in aff_R.items()},
+        "aff_E": {k: [round(v[0], 3), round(v[1], 3)] for k, v in aff_E.items()},
+        "rel_R": rel_R, "rel_E": rel_E,
+        "nrmse": {"R": nrmse_R, "E": nrmse_E},
+        "cuts": {"M0": m0_cut, "M1": round(m1_cut, 3), "M2": m2_cut, "M3": m3_cut},
         "tier_counts": dict(Counter(r["tier"] for r in rows_out)),
         "total_models": len(rows_out),
         "dual_pool_models": sum(1 for r in rows_out if r["avail"] == "双池"),
@@ -543,7 +725,7 @@ def main():
     }
     json.dump({"meta": meta, "rows": rows_out}, open(OUT / "benchmark_re.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
-    print(f"\n[R/E v2] Cuts: M0(S_plan) >= {m0_cut} | M1(S_exec) >= {m1_cut:.3f} (Jenks自然断裂) | M2(E) >= {m2_cut}")
+    print(f"\n[R/E v2.3] Cuts: M0(S_plan) >= {m0_cut} | M1(S_exec) >= {m1_cut:.3f} | M2(E) >= {m2_cut} | M3截止(E) >= {m3_cut} (以下为M4)")
     print(f"[R/E v2] Counts: {meta['tier_counts']}")
 
     # Check Kimi-K3 specifically

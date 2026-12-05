@@ -9,7 +9,7 @@ rows = data["rows"]
 
 HTML = r"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
-<title>LLM 角色视角三轴竖图 + M0–M3 分档（2026-12-04）</title>
+<title>LLM 角色视角三轴竖图 + M0–M4 分档（2026-12-05 · v2.3）</title>
 <style>
 :root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;
 --m0:#b45309;--m1:#2563eb;--m2:#0d9488;--m3:#64748b;--ro:#94a3b8}
@@ -55,14 +55,15 @@ tr.is-low{background:#fffbeb}
 .t-M1{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd}
 .t-M2{background:#ccfbf1;color:#115e59;border:1px solid #5eead4}
 .t-M3{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1}
+.t-M4{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
 .t-RO{background:#f8fafc;color:#64748b;border:1px dashed #cbd5e1}
 .b-eff{background:#e2e8f0;color:#334155}
 .b-low{background:#fef3c7;color:#92400e}
 .b-free{background:#dcfce7;color:#166534;border:1px solid #86efac}
 .b-shr{background:#fee2e2;color:#991b1b}
 </style></head><body><div class="wrap">
-<h1>LLM 角色视角三轴竖图 + M0–M3 分档（2026-12-04）</h1>
-<div class="sub">逐档瀑布判定与三条竖轴一一对应：①轴切 M0（0.7R+0.3E）｜②轴切 M1（0.3R+0.7E）｜③轴切 M2/M3（纯执行 E）；单源极端分已做温和收缩防虚高。</div>
+<h1>LLM 角色视角三轴竖图 + M0–M4 分档（2026-12-05 · v2.3）</h1>
+<div class="sub">逐档瀑布判定与三条竖轴一一对应：①轴切 M0（0.7R+0.3E）｜②轴切 M1（0.3R+0.7E）｜③轴切 M2 / M3 截止线 / M4（纯执行 E）；单源极端分已做温和收缩防虚高。</div>
 <div class="refbar" id="refbar"></div>
 <div class="legend" id="legend"></div>
 <div class="controls">
@@ -110,17 +111,18 @@ tr.is-low{background:#fffbeb}
 const META = __META__;
 const ROWS = __ROWS__;
 const CUTS = META.cuts;
-const TCOL = { M0: "#b45309", M1: "#2563eb", M2: "#0d9488", M3: "#64748b", "仅R": "#94a3b8" };
+const TCOL = { M0: "#b45309", M1: "#2563eb", M2: "#0d9488", M3: "#64748b", M4: "#dc2626", "仅R": "#94a3b8" };
 
 document.getElementById("refbar").innerHTML =
-  `<span>切分线：<b>M0(规划) ≥ ${CUTS.M0}</b> · <b>M1(执行) ≥ ${CUTS.M1}</b> (自然断裂) · <b>M2(纯执行) ≥ ${CUTS.M2}</b></span>`+
-  `<span>分布：M0 <b>${META.tier_counts.M0||0}</b> · M1 <b>${META.tier_counts.M1||0}</b> · M2 <b>${META.tier_counts.M2||0}</b> · M3 <b>${META.tier_counts.M3||0}</b> · 仅R <b>${META.tier_counts["仅R"]||0}</b></span>`;
+  `<span>切分线：<b>M0 ≥ ${CUTS.M0}</b> · <b>M1 ≥ ${CUTS.M1}</b> · <b>M2 ≥ ${CUTS.M2}</b> · <b>M3截止 ≥ ${CUTS.M3}</b></span>`+
+  `<span>分布：M0 <b>${META.tier_counts.M0||0}</b> · M1 <b>${META.tier_counts.M1||0}</b> · M2 <b>${META.tier_counts.M2||0}</b> · M3 <b>${META.tier_counts.M3||0}</b> · M4 <b>${META.tier_counts.M4||0}</b> · 仅R <b>${META.tier_counts["仅R"]||0}</b></span>`;
 
 document.getElementById("legend").innerHTML =
   `<span><i class="dot" style="background:var(--m0)"></i>M0 规划主力</span>`+
   `<span><i class="dot" style="background:var(--m1)"></i>M1 执行主力</span>`+
   `<span><i class="dot" style="background:var(--m2)"></i>M2 细则执行</span>`+
-  `<span><i class="dot" style="background:var(--m3)"></i>M3 底部/弃用</span>`+
+  `<span><i class="dot" style="background:var(--m3)"></i>M3 轻量/兜底</span>`+
+  `<span><i class="dot" style="background:#dc2626"></i>M4 非必要不考虑</span>`+
   `<span>★ = 免费池可用</span>`;
 
 let filter = "dual", query = "", sortKey = "rank", sortAsc = true, pinnedKey = null;
@@ -153,7 +155,7 @@ function drawChart(list){
   const AXES = [
     { key: "S_plan", label: "① M0 规划视角", sub: "0.70 R + 0.30 E", x: 225, cut: CUTS.M0, cutLbl: "M0 线", cutCol: "#b45309" },
     { key: "S_exec", label: "② M1 执行视角", sub: "0.30 R + 0.70 E", x: 690, cut: CUTS.M1, cutLbl: "M1 线", cutCol: "#2563eb" },
-    { key: "E",      label: "③ M2/M3 纯执行视角", sub: "1.00 E",     x: 1155, cut: CUTS.M2, cutLbl: "M2 线", cutCol: "#0d9488" },
+    { key: "E",      label: "③ M2/M3/M4 纯执行视角", sub: "1.00 E",  x: 1155, cut: CUTS.M2, cutLbl: "M2 线", cutCol: "#0d9488", cut2: CUTS.M3, cut2Lbl: "M3 截止线(下为M4)", cut2Col: "#dc2626" },
   ];
 
   const vals = [];
@@ -183,6 +185,11 @@ function drawChart(list){
     const cy = py(ax.cut);
     el("line", { x1: ax.x - 165, y1: cy, x2: ax.x + 165, y2: cy, stroke: ax.cutCol, "stroke-width": 1.6, "stroke-dasharray": "5 3", opacity: 0.85 }, svg);
     el("text", { x: ax.x + 168, y: cy + 4, class: "tick", fill: ax.cutCol, "font-weight": "700" }, svg).textContent = `${ax.cutLbl} ${ax.cut.toFixed(3)}`;
+    if (ax.cut2 !== undefined) {
+      const cy2 = py(ax.cut2);
+      el("line", { x1: ax.x - 165, y1: cy2, x2: ax.x + 165, y2: cy2, stroke: ax.cut2Col, "stroke-width": 1.6, "stroke-dasharray": "5 3", opacity: 0.9 }, svg);
+      el("text", { x: ax.x + 168, y: cy2 + 4, class: "tick", fill: ax.cut2Col, "font-weight": "700" }, svg).textContent = `${ax.cut2Lbl} ${ax.cut2.toFixed(3)}`;
+    }
 
     const pts = [];
     list.forEach(r => {
@@ -291,7 +298,7 @@ function moveTip(e){
 }
 
 function renderTable(list){
-  const tOrd = { M0: 0, M1: 1, M2: 2, M3: 3, "仅R": 4 };
+  const tOrd = { M0: 0, M1: 1, M2: 2, M3: 3, M4: 4, "仅R": 5 };
   const sorted = list.slice().sort((a, b) => {
     let va = a[sortKey], vb = b[sortKey];
     if(sortKey === "tier") return sortAsc ? (tOrd[va]-tOrd[vb]) : (tOrd[vb]-tOrd[va]);
