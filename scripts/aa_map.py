@@ -43,6 +43,15 @@ AA_MAP = {
     "nemotron-3-5-super-vl":    "nemotron3.5supervl",
     "k2-horizon-375b-a23b":     "k2horizon375ba23b",
     "gpt-6-1-terra":            "gpt6.1terra",       # "GPT-6.1 Terra (Max)"，2026-10-28 起出现
+    # 2026-12-04 补全新登榜模型映射
+    "claude-opus-5":            "opus5",
+    "gpt-5-6-sol":              "gpt5.6sol",
+    "gpt-6-sol":                "gpt6sol",
+    "muse-spark-1-3":           "musespark1.3",
+    "inkling-2-small":          "inkling2small",
+    "claude-fable-5":           "fable5",
+    "claude-fable-5-2":         "fable5.2",
+    "claude-opus-4-8":          "claudeopus4.8",
 }
 
 # 刻意不映射的 slug。写出来是为了让 load_aa 的自检能区分"漏了"和"故意不要"：
