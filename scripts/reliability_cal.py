@@ -292,8 +292,8 @@ def main():
                 pool_E.setdefault(mk, []).append((r, s))
 
     # Baseline (current pipeline_re.py weights)
-    w_R_old = pre.calibrate_pool_weights(pool_R, list(pre.REASON_SOURCES))
-    w_E_old = pre.calibrate_pool_weights(pool_E, list(pre.EXEC_SOURCES))
+    w_R_old = pre.calibrate_pool_weights(pool_R, list(pre.REASON_SOURCES))[0]
+    w_E_old = pre.calibrate_pool_weights(pool_E, list(pre.EXEC_SOURCES))[0]
     m_R_old = eval_source_metrics(pool_R, w_R_old, list(w_R_old.keys()))
     m_E_old = eval_source_metrics(pool_E, w_E_old, list(w_E_old.keys()))
 
