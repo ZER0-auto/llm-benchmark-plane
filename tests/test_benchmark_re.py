@@ -153,8 +153,13 @@ class TestBenchmarkRE(unittest.TestCase):
         svg = (OUT / "benchmark_re.svg").read_text(encoding="utf-8")
         self.assertTrue(svg.startswith("<svg ") and svg.endswith("</svg>"))
         self.assertIn("M3 截止", svg)
+        self.assertIn('M4: "#94a3b8"', html)
+        self.assertNotIn('M4: "#dc2626"', html)
+        self.assertTrue((BASE / ".github/workflows/pages.yml").exists())
         readme = (BASE / "README.md").read_text(encoding="utf-8")
         self.assertIn("out/benchmark_re.svg", readme)
+        self.assertIn("https://zer0-auto.github.io/llm-benchmark-plane/", readme)
+        self.assertIn("### M0 / M1 速查表", readme)
 
 
 if __name__ == "__main__":
