@@ -9,93 +9,93 @@
 8,M0,Sonnet 5.5,sonnet5.5,default,max/xhigh,双池,1.291,1.21,1.351,1.149,,8,9,17,,logic+aa_hle+aa_lcr+aa_critpt+proof_bench+mysterymechanism+sage+biomysterybench,vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+ioi+swebench-multimodal+programbench+srebench+terminal-bench-science
 9,M0,Gemini 4 Carbon,gemini4carbon,default,high,双池,1.277,1.256,1.293,1.24,R单源收缩(1.37→1.29),1,2,3,,logic,vibe-code+terminal-bench-4
 10,M0,Gemini 4 Argon,gemini4argon,default,high,双池,1.27,1.187,1.332,1.124,,8,10,18,,logic+aa_hle+aa_lcr+aa_critpt+proof_bench+mysterymechanism+sage+biomysterybench,code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+ioi+swebench-multimodal+programbench+srebench+terminal-bench-science
-11,M1,Gemini 4 Hydrogen,gemini4hydrogen,default,high,双池,1.137,1.131,1.142,1.126,R单源收缩(1.16→1.14),1,3,4,,logic,code_v3+vibe-code+terminal-bench-4
+11,M1,Gemini 4 Hydrogen,gemini4hydrogen,default,high,双池,1.137,1.131,1.142,1.126,R单源收缩(1.16→1.14),1,3,4,google-ai-studio(task),logic,code_v3+vibe-code+terminal-bench-4
 12,M1,GPT-6.1 Terra,gpt6.1terra,default,max,双池,1.078,1.064,1.088,1.053,,3,3,6,,aa_hle+aa_lcr+aa_critpt,vibe-code+terminal-bench-4+aa_scicode
-13,M1,Qwen4-Max,qwen4max,default,xhigh,双池,1.058,1.064,1.054,1.069,R单源收缩(1.03→1.05),1,2,3,,logic,vibe-code+terminal-bench-4
+13,M1,Qwen4-Max,qwen4max,default,xhigh,双池,1.058,1.064,1.054,1.069,R单源收缩(1.03→1.05),1,2,3,chutes(task),logic,vibe-code+terminal-bench-4
 14,M1,GPT-6 Sol,gpt6sol,default,max,双池,1.123,1.056,1.174,1.005,,6,7,13,,aa_hle+aa_lcr+aa_critpt+proof_bench+mysterymechanism+biomysterybench,vibe-code+terminal-bench-4+aa_scicode+ioi+programbench+srebench+terminal-bench-science
-15,M1,Kimi-K3.1-Pro,kimik3.1pro,default,max,双池,1.105,1.045,1.15,1.0,,7,7,14,nvidia(task),logic+aa_hle+aa_lcr+aa_critpt+proof_bench+mysterymechanism+biomysterybench,code_v3+vibe-code+terminal-bench-4+aa_scicode+ioi+srebench+terminal-bench-science
+15,M1,Kimi-K3.1-Pro,kimik3.1pro,default,max,双池,1.105,1.045,1.15,1.0,,7,7,14,"huggingface(burst), llmtr(burst), modelscope(task), nvidia(task), wallaby(burst)",logic+aa_hle+aa_lcr+aa_critpt+proof_bench+mysterymechanism+biomysterybench,code_v3+vibe-code+terminal-bench-4+aa_scicode+ioi+srebench+terminal-bench-science
 16,M1,GPT-5.6 Sol,gpt5.6sol,default,max,双池,1.125,1.034,1.193,0.966,,6,7,13,,aa_hle+aa_lcr+aa_critpt+proof_bench+mysterymechanism+biomysterybench,terminal-bench-4+aa_scicode+ioi+skillsbench+programbench+srebench+terminal-bench-science
 17,M1,Opus 5,opus5,default,max,双池,1.173,1.013,1.293,0.893,,6,8,14,,aa_hle+aa_lcr+aa_critpt+proof_bench+mysterymechanism+biomysterybench,vibe-code+terminal-bench-4+aa_scicode+ioi+skillsbench+programbench+srebench+terminal-bench-science
 18,M1,Fable 5,fable5,default,max,双池,1.182,1.005,1.316,0.871,,4,5,9,,aa_hle+aa_lcr+aa_critpt+proof_bench,vibe-code+terminal-bench-4+aa_scicode+programbench+terminal-bench-science
 19,M1,MiniMax-M4,minimaxm4,default,max,双池,1.006,1.002,1.009,0.999,R单源收缩(1.02→1.01),1,5,6,,logic,vibe-code+code-migration-v1-1+terminal-bench-4+swebench-multimodal+terminal-bench-science
-20,M1,DeepSeek V4.1 Flash 1017,deepseekv4.1flash1017,default,max,双池,1.0,1.0,1.0,1.0,,4,5,9,"navy(burst), ovh(burst)",logic+aa_hle+aa_lcr+aa_critpt,code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode
+20,M1,DeepSeek V4.1 Flash 1017,deepseekv4.1flash1017,default,max,双池,1.0,1.0,1.0,1.0,,4,5,9,"cheapllm-shop(burst), chutes(task), huggingface(burst), modelscope(task), navy(burst), ovh(burst)",logic+aa_hle+aa_lcr+aa_critpt,code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode
 21,M1,Muse Wonder 1.0,musewonder1.0,default,xhigh,双池,1.011,0.962,1.047,0.925,,4,6,10,,logic+proof_bench+mysterymechanism+biomysterybench,vibe-code+code-migration-v1-1+terminal-bench-4+ioi+swebench-multimodal+terminal-bench-science
-22,M2,Hy4,hy4,default,high/high/max,仅执行,,0.889,,0.889,,0,4,4,,,code_v3+vibe-code+terminal-bench-4+shishan
+22,M2,Hy4,hy4,default,high/high/max,仅执行,,0.889,,0.889,,0,4,4,huggingface(burst),,code_v3+vibe-code+terminal-bench-4+shishan
 23,M2,Muse Ember,museember,default,xhigh,双池,0.88,0.879,0.88,0.878,R单源收缩(0.88→0.88),1,2,3,,logic,vibe-code+terminal-bench-4
 24,M2,Amazon Ergo,amazonergo,default,max,双池,0.816,0.834,0.802,0.848,,3,3,6,,logic+mysterymechanism+biomysterybench,vibe-code+terminal-bench-4+terminal-bench-science
 25,M2,Qwen4-Max-Preview,qwen4maxpreview,default,high/max,仅执行,,0.709,,0.709,,0,1,1,,,shishan
 26,M2,GPT-5.6 Terra,gpt5.6terra,default,default,双池,1.024,0.842,1.161,0.705,,2,6,8,,proof_bench+sage,terminal-bench-4+ioi+skillsbench+programbench+srebench+terminal-bench-science
 27,M2,Haiku 5.5,haiku5.5,default,max/xhigh,双池,0.892,0.785,0.973,0.704,,8,9,17,,logic+aa_hle+aa_lcr+aa_critpt+proof_bench+mysterymechanism+sage+biomysterybench,vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+ioi+swebench-multimodal+programbench+srebench+terminal-bench-science
-28,M2,Qwen3.8-Max,qwen3.8max,default,high/max/xhigh,双池,0.822,0.754,0.872,0.703,,4,6,10,,logic+proof_bench+mysterymechanism+sage,terminal-bench-4+ioi+swebench-multimodal+shishan+skillsbench+terminal-bench-science
-29,M2,GLM-5.3,glm5.3,default,high/max/max,双池,0.8,0.743,0.843,0.699,,3,10,13,navy(burst),logic+proof_bench+mysterymechanism,code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+ioi+shishan+skillsbench+programbench+srebench+terminal-bench-science
+28,M2,Qwen3.8-Max,qwen3.8max,default,high/max/xhigh,双池,0.822,0.754,0.872,0.703,,4,6,10,alibaba-model-studio(task),logic+proof_bench+mysterymechanism+sage,terminal-bench-4+ioi+swebench-multimodal+shishan+skillsbench+terminal-bench-science
+29,M2,GLM-5.3,glm5.3,default,high/max/max,双池,0.8,0.743,0.843,0.699,,3,10,13,"aihubmix(burst), alibaba-model-studio(task), chutes(task), fireworks-ai(burst), huggingface(burst), navy(burst), sail-research(burst), sambanova(task), tencent-tokenhub(burst)",logic+proof_bench+mysterymechanism,code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+ioi+shishan+skillsbench+programbench+srebench+terminal-bench-science
 30,M2,Grok 4.7,grok4.7,default,xhigh,双池,0.822,0.748,0.877,0.693,,8,9,17,,logic+aa_hle+aa_lcr+aa_critpt+proof_bench+mysterymechanism+sage+biomysterybench,vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+ioi+swebench-multimodal+programbench+srebench+terminal-bench-science
-31,M2,MiniMax-M3.1-Flash,minimaxm3.1flash,default,max,双池,0.893,0.766,0.987,0.672,,5,3,8,nvidia(task),logic+aa_hle+aa_lcr+aa_critpt+sage,vibe-code+terminal-bench-4+aa_scicode
+31,M2,MiniMax-M3.1-Flash,minimaxm3.1flash,default,max,双池,0.893,0.766,0.987,0.672,,5,3,8,"huggingface(burst), nvidia(task), routeway(task), sambanova(task)",logic+aa_hle+aa_lcr+aa_critpt+sage,vibe-code+terminal-bench-4+aa_scicode
 32,M2,GPT-5.5,gpt5.5,default,default,仅执行,,0.653,,0.653,,0,3,3,,,skillsbench+programbench+srebench
 33,M2,Gemini 3.7 Flash,gemini3.7flash,default,default,双池,0.733,0.687,0.768,0.652,R单源收缩(0.94→0.77),1,5,6,,proof_bench,terminal-bench-4+ioi+skillsbench+srebench+terminal-bench-science
-34,M2,Gemini 3.8 Flash,gemini3.8flash,default,high,双池,0.836,0.728,0.917,0.646,,5,9,14,,logic+proof_bench+mysterymechanism+sage+biomysterybench,vibe-code+code-migration-v1-1+terminal-bench-4+ioi+swebench-multimodal+skillsbench+programbench+srebench+terminal-bench-science
+34,M2,Gemini 3.8 Flash,gemini3.8flash,default,high,双池,0.836,0.728,0.917,0.646,,5,9,14,google-ai-studio(task),logic+proof_bench+mysterymechanism+sage+biomysterybench,vibe-code+code-migration-v1-1+terminal-bench-4+ioi+swebench-multimodal+skillsbench+programbench+srebench+terminal-bench-science
 35,M2,GPT-5.6 Luna,gpt5.6luna,default,default,双池,0.743,0.679,0.791,0.631,,3,4,7,,proof_bench+mysterymechanism+biomysterybench,terminal-bench-4+ioi+skillsbench+srebench
-36,M2,DeepSeek V4.1 Flash,deepseekv4.1flash,default,max,双池,0.727,0.67,0.77,0.627,R单源收缩(0.98→0.77),1,8,9,"navy(burst), opencode(task)",logic,code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+skillsbench+programbench+srebench+terminal-bench-science
-37,M2,DeepSeek V4 Pro 0813,deepseekv4pro0813,default,max,双池,0.774,0.69,0.837,0.627,,2,7,9,navy(burst),logic+proof_bench,vibe-code+code-migration-v1-1+terminal-bench-4+ioi+skillsbench+srebench+terminal-bench-science
-38,M2,Qwen3.7-Plus,qwen3.7plus,default,default,双池,0.677,0.647,0.699,0.624,,1,1,2,,sage,skillsbench
+36,M2,DeepSeek V4.1 Flash,deepseekv4.1flash,default,max,双池,0.727,0.67,0.77,0.627,R单源收缩(0.98→0.77),1,8,9,"alibaba-model-studio(task), amd-token-factory(task), beatapi(burst), fireworks-ai(burst), huggingface(burst), impossibl(burst), modelscope(task), navy(burst), nvidia(task), opencode(task), orcarouter(burst), routeway(task), token-harbor(burst), uncensoredlabs(burst), zro(burst)",logic,code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+skillsbench+programbench+srebench+terminal-bench-science
+37,M2,DeepSeek V4 Pro 0813,deepseekv4pro0813,default,max,双池,0.774,0.69,0.837,0.627,,2,7,9,"chutes(task), huggingface(burst), modelscope(task), navy(burst), sail-research(burst)",logic+proof_bench,vibe-code+code-migration-v1-1+terminal-bench-4+ioi+skillsbench+srebench+terminal-bench-science
+38,M2,Qwen3.7-Plus,qwen3.7plus,default,default,双池,0.677,0.647,0.699,0.624,,1,1,2,alibaba-model-studio(task),sage,skillsbench
 39,M2,Hy4 preview,hy4preview,default,high,双池,0.946,0.761,1.085,0.623,,2,6,8,,proof_bench+biomysterybench,code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+ioi+srebench
 40,M2,Grok 4.6,grok4.6,default,default,双池,0.894,0.738,1.011,0.621,,3,5,8,,proof_bench+mysterymechanism+biomysterybench,terminal-bench-4+ioi+skillsbench+programbench+terminal-bench-science
 41,M2,Claude Opus 4.8,claudeopus4.8,default,max,双池,0.874,0.727,0.984,0.617,,3,5,8,,aa_hle+aa_lcr+aa_critpt,terminal-bench-4+aa_scicode+skillsbench+programbench+terminal-bench-science
-42,M2,GLM-5.3-Flash,glm5.3flash,default,max,双池,0.612,0.614,0.611,0.615,,3,7,10,"navy(burst), nvidia(task)",logic+proof_bench+sage,vibe-code+code-migration-v1-1+terminal-bench-4+ioi+skillsbench+srebench+terminal-bench-science
+42,M2,GLM-5.3-Flash,glm5.3flash,default,max,双池,0.612,0.614,0.611,0.615,,3,7,10,"aihubmix(burst), amd-token-factory(task), beatapi(burst), dahl-inference(burst), fireworks-ai(burst), freeinference(burst), gonka-broker(burst), hpc-ai(burst), huggingface(burst), impossibl(burst), logfare(burst), navy(burst), nvidia(task), orcarouter(burst), routerplex(burst), sail-research(burst)",logic+proof_bench+sage,vibe-code+code-migration-v1-1+terminal-bench-4+ioi+skillsbench+srebench+terminal-bench-science
 43,M2,MiMo-V2.6-Pro,mimov2.6pro,default,high,双池,0.914,0.741,1.043,0.612,,6,10,16,,aa_hle+aa_lcr+aa_critpt+proof_bench+mysterymechanism+sage,code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+ioi+swebench-multimodal+programbench+srebench+terminal-bench-science
 44,M2,GPT-6 Luna,gpt6luna,default,max/xhigh,双池,0.728,0.657,0.78,0.605,,8,9,17,,logic+aa_hle+aa_lcr+aa_critpt+proof_bench+mysterymechanism+sage+biomysterybench,vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+ioi+swebench-multimodal+programbench+srebench+terminal-bench-science
-45,M2,MiMo-V2.6-Flash,mimov2.6flash,default,default,双池,0.852,0.71,0.959,0.604,,4,7,11,"navy(burst), opencode(task)",proof_bench+mysterymechanism+sage+biomysterybench,vibe-code+code-migration-v1-1+terminal-bench-4+ioi+programbench+srebench+terminal-bench-science
-46,M2,Step 5 Preview,step5preview,default,high/max,双池,0.723,0.655,0.774,0.604,,4,8,12,nvidia(task),logic+proof_bench+mysterymechanism+biomysterybench,vibe-code+code-migration-v1-1+terminal-bench-4+ioi+swebench-multimodal+shishan+srebench+terminal-bench-science
-47,M2,Hy4-Flash,hy4flash,default,default,仅执行,,0.6,,0.6,,0,2,2,opencode(task),,vibe-code+terminal-bench-4
-48,M2,Qwen3.8-Max-0902,qwen3.8max0902,default,max,仅执行,,0.595,,0.595,,0,1,1,,,code_v3
-49,M2,Kimi-K3,kimik3,default,max,双池,0.978,0.755,1.145,0.588,,4,8,12,,logic+proof_bench+sage+biomysterybench,code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+ioi+swebench-multimodal+programbench+terminal-bench-science
-50,M2,Inkling 2 Small,inkling2small,default,default,双池,0.846,0.698,0.957,0.587,,5,7,12,nvidia(task),aa_hle+aa_lcr+mysterymechanism+sage+biomysterybench,vibe-code+terminal-bench-4+aa_scicode+swebench-multimodal+programbench+srebench+terminal-bench-science
+45,M2,MiMo-V2.6-Flash,mimov2.6flash,default,default,双池,0.852,0.71,0.959,0.604,,4,7,11,"amd-token-factory(task), navy(burst), opencode(task), token-harbor(burst)",proof_bench+mysterymechanism+sage+biomysterybench,vibe-code+code-migration-v1-1+terminal-bench-4+ioi+programbench+srebench+terminal-bench-science
+46,M2,Step 5 Preview,step5preview,default,high/max,双池,0.723,0.655,0.774,0.604,,4,8,12,"modelscope(task), nvidia(task)",logic+proof_bench+mysterymechanism+biomysterybench,vibe-code+code-migration-v1-1+terminal-bench-4+ioi+swebench-multimodal+shishan+srebench+terminal-bench-science
+47,M2,Hy4-Flash,hy4flash,default,default,仅执行,,0.6,,0.6,,0,2,2,"amd-token-factory(task), beatapi(burst), huggingface(burst), nous-portal(burst), opencode(task)",,vibe-code+terminal-bench-4
+48,M2,Qwen3.8-Max-0902,qwen3.8max0902,default,max,仅执行,,0.595,,0.595,,0,1,1,chutes(task),,code_v3
+49,M2,Kimi-K3,kimik3,default,max,双池,0.978,0.755,1.145,0.588,,4,8,12,"aihubmix(burst), chutes(task), fireworks-ai(burst), huggingface(burst), sail-research(burst), tencent-tokenhub(burst), wallaby(burst)",logic+proof_bench+sage+biomysterybench,code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+ioi+swebench-multimodal+programbench+terminal-bench-science
+50,M2,Inkling 2 Small,inkling2small,default,default,双池,0.846,0.698,0.957,0.587,,5,7,12,"huggingface(burst), nvidia(task), openrouter(burst)",aa_hle+aa_lcr+mysterymechanism+sage+biomysterybench,vibe-code+terminal-bench-4+aa_scicode+swebench-multimodal+programbench+srebench+terminal-bench-science
 51,M2,Muse Spark 1.3,musespark1.3,default,max,双池,0.894,0.708,1.033,0.569,,4,6,10,,aa_hle+aa_lcr+aa_critpt+proof_bench,vibe-code+terminal-bench-4+aa_scicode+ioi+programbench+terminal-bench-science
-52,M3,GLM-5.2,glm5.2,default,default,仅执行,,0.54,,0.54,,0,2,2,navy(burst),,skillsbench+programbench
+52,M3,GLM-5.2,glm5.2,default,default,仅执行,,0.54,,0.54,,0,2,2,"aihubmix(burst), alibaba-model-studio(task), chutes(task), huggingface(burst), modelscope(task), navy(burst), regolo(burst)",,skillsbench+programbench
 53,M3,Sonnet 5,sonnet5,default,default,双池,0.721,0.612,0.802,0.531,R单源收缩(1.21→0.80),1,5,6,,proof_bench,terminal-bench-4+ioi+skillsbench+srebench+terminal-bench-science
-54,M3,DeepSeek V4 Flash 0731,deepseekv4flash0731,default,default,双池,0.775,0.63,0.884,0.521,,2,4,6,navy(burst),proof_bench+biomysterybench,terminal-bench-4+ioi+skillsbench+terminal-bench-science
-55,M3,Mistral Large 4,mistrallarge4,default,high/high/max,双池,0.474,0.495,0.457,0.512,,4,4,8,"navy(burst), nvidia(task)",logic+proof_bench+mysterymechanism+biomysterybench,terminal-bench-4+ioi+swebench-multimodal+shishan
-56,M3,Gemini 3.6 Flash,gemini3.6flash,default,default,双池,0.557,0.529,0.577,0.509,R单源收缩(0.68→0.58),1,2,3,,biomysterybench,ioi+terminal-bench-science
+54,M3,DeepSeek V4 Flash 0731,deepseekv4flash0731,default,default,双池,0.775,0.63,0.884,0.521,,2,4,6,"alibaba-model-studio(task), bazaarlink(burst), chutes(task), dahl-inference(burst), gonka-broker(burst), huggingface(burst), moark(burst), modelscope(task), navy(burst), sail-research(burst)",proof_bench+biomysterybench,terminal-bench-4+ioi+skillsbench+terminal-bench-science
+55,M3,Mistral Large 4,mistrallarge4,default,high/high/max,双池,0.474,0.495,0.457,0.512,,4,4,8,"huggingface(burst), navy(burst), nvidia(task)",logic+proof_bench+mysterymechanism+biomysterybench,terminal-bench-4+ioi+swebench-multimodal+shishan
+56,M3,Gemini 3.6 Flash,gemini3.6flash,default,default,双池,0.557,0.529,0.577,0.509,R单源收缩(0.68→0.58),1,2,3,google-ai-studio(task),biomysterybench,ioi+terminal-bench-science
 57,M3,Gemini 3.1 Pro,gemini3.1pro,default,default,双池,0.635,0.547,0.701,0.481,,4,3,7,,proof_bench+mysterymechanism+sage+biomysterybench,terminal-bench-4+ioi+terminal-bench-science
 58,M3,Gemini 3.5 Flash,gemini3.5flash,default,default,双池,0.501,0.486,0.512,0.475,R单源收缩(0.57→0.51),1,3,4,,proof_bench,terminal-bench-4+skillsbench+terminal-bench-science
-59,M3,DeepSeek V4 Flash,deepseekv4flash,default,high/max,仅执行,,0.463,,0.463,,0,1,1,navy(burst),,shishan
-60,M4,DeepSeek V4 Pro,deepseekv4pro,default,default,双池,0.385,0.391,0.38,0.396,R单源收缩(0.36→0.38),1,2,3,navy(burst),proof_bench,terminal-bench-4+skillsbench
+59,M3,DeepSeek V4 Flash,deepseekv4flash,default,high/max,仅执行,,0.463,,0.463,,0,1,1,"amd-token-factory(task), freeinference(burst), huggingface(burst), navy(burst), orcarouter(burst), routerplex(burst)",,shishan
+60,M4,DeepSeek V4 Pro,deepseekv4pro,default,default,双池,0.385,0.391,0.38,0.396,R单源收缩(0.36→0.38),1,2,3,"alibaba-model-studio(task), huggingface(burst), modelscope(task), navy(burst)",proof_bench,terminal-bench-4+skillsbench
 61,M4,K2 Horizon 375B A23B,k2horizon375ba23b,default,default,双池,0.388,0.39,0.387,0.391,E单源收缩(0.40→0.39),3,1,4,,aa_hle+aa_lcr+aa_critpt,aa_scicode
-62,M4,Qwen3.8-27B,qwen3.827b,default,high/max/xhigh,双池,0.439,0.376,0.486,0.329,,2,3,5,"navy(burst), ovh(burst)",logic+proof_bench,ioi+shishan+skillsbench
+62,M4,Qwen3.8-27B,qwen3.827b,default,high/max/xhigh,双池,0.439,0.376,0.486,0.329,,2,3,5,"alibaba-model-studio(task), amd-token-factory(task), anyapi(burst), chutes(task), cloudflare-workers-ai(burst), hetzner-inference(burst), huggingface(burst), impossibl(burst), infron(burst), llmtr(burst), modelscope(task), navy(burst), ovh(burst), regolo(burst), vlm-run-gateway(burst)",logic+proof_bench,ioi+shishan+skillsbench
 63,M4,Muse Spark 1.2,musespark1.2,default,default,双池,0.659,0.464,0.804,0.318,,2,4,6,,proof_bench+biomysterybench,terminal-bench-4+ioi+skillsbench+programbench
-64,M4,Beam 1.0,beam1.0,default,default,双池,0.468,0.38,0.533,0.315,,6,6,12,,aa_hle+aa_lcr+aa_critpt+proof_bench+mysterymechanism+biomysterybench,vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+ioi+terminal-bench-science
+64,M4,Beam 1.0,beam1.0,default,default,双池,0.468,0.38,0.533,0.315,,6,6,12,huggingface(burst),aa_hle+aa_lcr+aa_critpt+proof_bench+mysterymechanism+biomysterybench,vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+ioi+terminal-bench-science
 65,M4,Inkling Mini 1117,inklingmini1117,default,default,双池,0.393,0.345,0.43,0.308,,4,7,11,,proof_bench+mysterymechanism+sage+biomysterybench,vibe-code+code-migration-v1-1+terminal-bench-4+ioi+swebench-multimodal+skillsbench+programbench
 66,M4,Claude Opus 4.6,claudeopus4.6,default,high/max,仅执行,,0.267,,0.267,,0,1,1,,,shishan
-67,M4,Hy3,hy3,default,high/high/max,双池,0.297,0.269,0.317,0.248,,1,1,2,,logic,shishan
+67,M4,Hy3,hy3,default,high/high/max,双池,0.297,0.269,0.317,0.248,,1,1,2,tencent-tokenhub(burst),logic,shishan
 68,M4,LongCat-2.0,longcat2.0,default,high/max,双池,-0.195,0.058,-0.385,0.248,,1,1,2,,logic,shishan
-69,M4,MiniMax-M3,minimaxm3,default,default,双池,0.254,0.198,0.297,0.156,,3,4,7,navy(burst),logic+proof_bench+sage,code-migration-v1-1+terminal-bench-4+swebench-multimodal+skillsbench
+69,M4,MiniMax-M3,minimaxm3,default,default,双池,0.254,0.198,0.297,0.156,,3,4,7,"aihubmix(burst), fireworks-ai(burst), freeinference(burst), hpc-ai(burst), huggingface(burst), modelscope(task), navy(burst), tencent-tokenhub(burst)",logic+proof_bench+sage,code-migration-v1-1+terminal-bench-4+swebench-multimodal+skillsbench
 70,M4,MiMo-V2.5-Pro,mimov2.5pro,default,default,双池,0.354,0.24,0.44,0.154,,1,1,2,,proof_bench,terminal-bench-4
-71,M4,Inkling Small,inklingsmall,default,default,双池,0.062,0.028,0.088,0.002,R单源收缩(0.22→0.09),1,6,7,,proof_bench,vibe-code+code-migration-v1-1+terminal-bench-4+ioi+skillsbench+programbench
-72,M4,Nemotron 3.5 Super VL,nemotron3.5supervl,default,default,双池,0.328,0.129,0.478,-0.021,,3,4,7,"kilo(task), nvidia(task), opencode(task), openrouter(burst)",aa_hle+aa_lcr+aa_critpt,vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode
-73,M4,Inkling,inkling,default,default,双池,-0.01,-0.042,0.013,-0.066,R单源收缩(0.13→0.01),1,5,6,,proof_bench,vibe-code+code-migration-v1-1+terminal-bench-4+ioi+skillsbench
-74,M4,Ling-3.0-flash,ling3.0flash,default,default,仅执行,,-0.178,,-0.178,,0,1,1,,,skillsbench
+71,M4,Inkling Small,inklingsmall,default,default,双池,0.062,0.028,0.088,0.002,R单源收缩(0.22→0.09),1,6,7,huggingface(burst),proof_bench,vibe-code+code-migration-v1-1+terminal-bench-4+ioi+skillsbench+programbench
+72,M4,Nemotron 3.5 Super VL,nemotron3.5supervl,default,default,双池,0.328,0.129,0.478,-0.021,,3,4,7,"aihubmix(burst), kilo(task), llmtr(burst), nvidia(task), opencode(task), openrouter(burst)",aa_hle+aa_lcr+aa_critpt,vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode
+73,M4,Inkling,inkling,default,default,双池,-0.01,-0.042,0.013,-0.066,R单源收缩(0.13→0.01),1,5,6,huggingface(burst),proof_bench,vibe-code+code-migration-v1-1+terminal-bench-4+ioi+skillsbench
+74,M4,Ling-3.0-flash,ling3.0flash,default,default,仅执行,,-0.178,,-0.178,,0,1,1,huggingface(burst),,skillsbench
 75,仅R,Opus 5.5 [low],opus5.5@low,low,low,仅推理,1.013,,1.013,,,1,0,1,,logic,
-76,仅R,GLM-5.4,glm5.4,default,max,仅推理,1.007,,1.007,,,1,0,1,,logic,
+76,仅R,GLM-5.4,glm5.4,default,max,仅推理,1.007,,1.007,,,1,0,1,aihubmix(burst),logic,
 77,仅R,Seed-2.1-pro 0915,seed2.1pro0915,default,high,仅推理,0.914,,0.914,,,1,0,1,,logic,
 78,仅R,DeepSeek V4.1 Flash 1017 [low],deepseekv4.1flash1017@low,low,low,仅推理,0.838,,0.838,,,1,0,1,,logic,
 79,仅R,Step 5,step5,default,max,仅推理,0.803,,0.803,,,1,0,1,,logic,
-80,仅R,Qwen3.8-Flash,qwen3.8flash,default,xhigh,仅推理,0.717,,0.717,,,1,0,1,,logic,
+80,仅R,Qwen3.8-Flash,qwen3.8flash,default,xhigh,仅推理,0.717,,0.717,,,1,0,1,alibaba-model-studio(task),logic,
 81,仅R,Kimi-K3.1-Pro [low],kimik3.1pro@low,low,low,仅推理,0.661,,0.661,,,1,0,1,,logic,
 82,仅R,GLM-5.4 [low],glm5.4@low,low,low,仅推理,0.628,,0.628,,,1,0,1,,logic,
-83,仅R,ERNIE-5.5-Flash-Preview,ernie5.5flashpreview,default,max,仅推理,0.584,,0.584,,,1,0,1,"kilo(task), openrouter(burst)",logic,
-84,仅R,Ling-3.1-flash,ling3.1flash,default,xhigh,仅推理,0.584,,0.584,,,1,0,1,,logic,
+83,仅R,ERNIE-5.5-Flash-Preview,ernie5.5flashpreview,default,max,仅推理,0.584,,0.584,,,1,0,1,"aihubmix(burst), kilo(task), openrouter(burst)",logic,
+84,仅R,Ling-3.1-flash,ling3.1flash,default,xhigh,仅推理,0.584,,0.584,,,1,0,1,requesty(task),logic,
 85,仅R,Spark X2.6,sparkx2.6,default,default,仅推理,0.583,,0.583,,,1,0,1,,logic,
 86,仅R,GPT-6.2 Sol [low],gpt6.2sol@low,low,low,仅推理,0.511,,0.511,,,1,0,1,,logic,
 87,仅R,Seed-2.0-lite 0428,seed2.0lite0428,default,high,仅推理,0.464,,0.464,,,1,0,1,,logic,
 88,仅R,LongCat-2.5,longcat2.5,default,default,仅推理,0.441,,0.441,,,1,0,1,,logic,
-89,仅R,Gemini 3.5 Flash Lite,gemini3.5flashlite,default,high,仅推理,0.364,,0.364,,,2,0,2,,logic+sage,
+89,仅R,Gemini 3.5 Flash Lite,gemini3.5flashlite,default,high,仅推理,0.364,,0.364,,,2,0,2,google-ai-studio(task),logic+sage,
 90,仅R,GLM-5.3 [low],glm5.3@low,low,low,仅推理,0.341,,0.341,,,1,0,1,,logic,
 91,仅R,openPangu-2.1-Pro,openpangu2.1pro,default,default,仅推理,0.317,,0.317,,,1,0,1,,logic,
-92,仅R,Dots3-Note Preview,dots3notepreview,default,default,仅推理,0.276,,0.276,,,1,0,1,,logic,
+92,仅R,Dots3-Note Preview,dots3notepreview,default,default,仅推理,0.276,,0.276,,,1,0,1,"aihubmix(burst), kilo(task), openrouter(burst)",logic,
 93,仅R,Mistral Medium 3.5,mistralmedium3.5,default,default,仅推理,0.26,,0.26,,,2,0,2,,proof_bench+sage,
 94,仅R,openPangu-2.0-Flash,openpangu2.0flash,default,default,仅推理,0.248,,0.248,,,1,0,1,,logic,
-95,仅R,Nemotron 3.5 Lightning,nemotron3.5lightning,default,default,仅推理,0.133,,0.133,,,1,0,1,"kilo(task), nvidia(task), opencode(task), openrouter(burst), requesty(task)",proof_bench,
+95,仅R,Nemotron 3.5 Lightning,nemotron3.5lightning,default,default,仅推理,0.133,,0.133,,,1,0,1,"aihubmix(burst), bazaarlink(burst), kilo(task), nvidia(task), opencode(task), openrouter(burst), requesty(task), vercel-ai-gateway(burst)",proof_bench,
 96,仅R,Spark X2.5,sparkx2.5,default,default,仅推理,-0.098,,-0.098,,,1,0,1,,logic,
 97,仅R,GPT-5.5 Instant,gpt5.5instant,default,default,仅推理,-0.187,,-0.187,,,1,0,1,,logic,
 98,仅R,openPangu-2.0-Pro,openpangu2.0pro,default,default,仅推理,-0.279,,-0.279,,,1,0,1,,logic,
 99,仅R,ERNIE 5.1,ernie5.1,default,default,仅推理,-0.292,,-0.292,,,1,0,1,,logic,
-100,仅R,Gemini 3.1 Flash Lite,gemini3.1flashlite,default,default,仅推理,-0.332,,-0.332,,,1,0,1,,logic,
+100,仅R,Gemini 3.1 Flash Lite,gemini3.1flashlite,default,default,仅推理,-0.332,,-0.332,,,1,0,1,google-ai-studio(task),logic,

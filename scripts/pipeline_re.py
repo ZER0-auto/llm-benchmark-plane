@@ -590,9 +590,17 @@ def main():
     print("  [E 池]:", ", ".join(f"{s}={w_E[s]*100:.1f}%(Rel {rel_E[s]['reliability']})" for s in sorted(w_E, key=lambda x: -w_E[x])))
 
     free_map = {}
-    fc_path = OUT / "free_catalog.json"
-    if fc_path.exists():
-        fc = json.load(open(fc_path, encoding="utf-8"))
+    fc_v1 = OUT / "free_channels.json"
+    fc_old = OUT / "free_catalog.json"
+    if fc_v1.exists():
+        with open(fc_v1, encoding="utf-8") as f:
+            fc = json.load(f)
+        for m in fc.get("entries", []):
+            pk = m["plane_key"].split("@")[0]
+            free_map.setdefault(pk, []).append(f"{m['provider']}({m['capacity']})")
+    elif fc_old.exists():
+        with open(fc_old, encoding="utf-8") as f:
+            fc = json.load(f)
         for m in fc.get("matched", []):
             pk = norm_base(m["plane_model"])
             free_map.setdefault(pk, []).append(f"{m['provider']}({m['capacity']})")

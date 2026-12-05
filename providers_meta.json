@@ -1,0 +1,211 @@
+{
+  "nvidia": {
+    "display_name": "NVIDIA NIM",
+    "base_url": "https://integrate.api.nvidia.com/v1",
+    "models_url": "https://integrate.api.nvidia.com/v1/models",
+    "api_format": "openai-compat",
+    "auth_type": "free_account",
+    "auth_env_hint": "NVIDIA_API_KEY",
+    "probe_policy": "allow_on_demand",
+    "signup_url": "https://build.nvidia.com/",
+    "quota": {"rpm": 40, "rph": null, "rpd": null, "tpd": null, "note": "40 RPM/key, multi-key stackable, no monthly cap"}
+  },
+  "modelscope": {
+    "display_name": "ModelScope (魔搭)",
+    "base_url": "https://api-inference.modelscope.cn/v1",
+    "models_url": "https://api-inference.modelscope.cn/v1/models",
+    "api_format": "openai-compat",
+    "auth_type": "free_account",
+    "auth_env_hint": "MODELSCOPE_API_KEY",
+    "probe_policy": "skip_credit_burn",
+    "signup_url": "https://modelscope.cn/",
+    "quota": {"rpm": 20, "rph": null, "rpd": 2000, "tpd": null, "note": "2000 RPD free tier; avoid high-frequency probes"}
+  },
+  "huggingface": {
+    "display_name": "HuggingFace Inference Router",
+    "base_url": "https://router.huggingface.co/v1",
+    "models_url": "https://router.huggingface.co/v1/models",
+    "api_format": "openai-compat",
+    "auth_type": "free_account",
+    "auth_env_hint": "HF_TOKEN",
+    "probe_policy": "allow_on_demand",
+    "signup_url": "https://huggingface.co/settings/tokens",
+    "quota": {"rpm": 15, "rph": null, "rpd": null, "tpd": null, "note": "Monthly free inference credits (burst/light task)"}
+  },
+  "chutes": {
+    "display_name": "Chutes AI",
+    "base_url": "https://llm.chutes.ai/v1",
+    "models_url": "https://llm.chutes.ai/v1/models",
+    "api_format": "openai-compat",
+    "auth_type": "free_account",
+    "auth_env_hint": "CHUTES_API_KEY",
+    "probe_policy": "allow_on_demand",
+    "signup_url": "https://chutes.ai/",
+    "quota": {"rpm": 20, "rph": null, "rpd": 200, "tpd": null, "note": "Community decentralized inference, ~200 RPD free"}
+  },
+  "sambanova": {
+    "display_name": "SambaNova Cloud",
+    "base_url": "https://api.sambanova.ai/v1",
+    "models_url": "https://api.sambanova.ai/v1/models",
+    "api_format": "openai-compat",
+    "auth_type": "free_account",
+    "auth_env_hint": "SAMBANOVA_API_KEY",
+    "probe_policy": "allow_on_demand",
+    "signup_url": "https://cloud.sambanova.ai/",
+    "quota": {"rpm": 20, "rph": null, "rpd": 200, "tpd": null, "note": "Ultra-fast RDU inference, free tier RPD/TPM"}
+  },
+  "google-ai-studio": {
+    "display_name": "Google AI Studio (Gemini)",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "models_url": null,
+    "api_format": "openai-compat",
+    "auth_type": "free_account",
+    "auth_env_hint": "GEMINI_API_KEY",
+    "probe_policy": "allow_on_demand",
+    "signup_url": "https://aistudio.google.com/",
+    "quota": {"rpm": 15, "rph": null, "rpd": 1500, "tpd": null, "note": "1M context, 15 RPM / up to 1500 RPD on Flash"}
+  },
+  "alibaba-model-studio": {
+    "display_name": "Alibaba Model Studio (百炼国际)",
+    "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    "models_url": null,
+    "api_format": "openai-compat",
+    "auth_type": "free_account",
+    "auth_env_hint": "DASHSCOPE_API_KEY",
+    "probe_policy": "allow_on_demand",
+    "signup_url": "https://modelstudio.console.alibabacloud.com/",
+    "quota": {"rpm": 20, "rph": null, "rpd": 500, "tpd": null, "note": "1M free tokens per model quota on international DashScope"}
+  },
+  "amd-token-factory": {
+    "display_name": "AMD Token Factory",
+    "base_url": "https://developer.amd.com.cn/radeon/api/v1",
+    "models_url": null,
+    "api_format": "openai-compat",
+    "auth_type": "free_account",
+    "auth_env_hint": "AMD_API_KEY",
+    "probe_policy": "allow_on_demand",
+    "signup_url": "https://developer.amd.com.cn/",
+    "quota": {"rpm": 20, "rph": null, "rpd": 300, "tpd": null, "note": "AMD CN dev portal free inference"}
+  },
+  "opencode": {
+    "display_name": "OpenCode Zen",
+    "base_url": "https://opencode.ai/zen/v1",
+    "models_url": "https://opencode.ai/zen/v1/models",
+    "api_format": "openai-compat",
+    "auth_type": "free_account",
+    "auth_env_hint": "OPENCODE_API_KEY",
+    "probe_policy": "allow_on_demand",
+    "signup_url": "https://opencode.ai/",
+    "quota": {"rpm": 20, "rph": null, "rpd": 800, "tpd": null, "note": "Dynamic daily quota (~800 RPD empirical), IP-bound"}
+  },
+  "kilo": {
+    "display_name": "Kilo Gateway",
+    "base_url": "https://api.kilo.ai/api/openrouter",
+    "models_url": "https://api.kilo.ai/api/openrouter/models",
+    "api_format": "openai-compat",
+    "auth_type": "free_account",
+    "auth_env_hint": "KILO_API_KEY",
+    "probe_policy": "allow_on_demand",
+    "signup_url": "https://kilo.ai/",
+    "quota": {"rpm": null, "rph": 200, "rpd": null, "tpd": null, "note": "200 req/hr/IP, no monthly cap"}
+  },
+  "requesty": {
+    "display_name": "Requesty Router",
+    "base_url": "https://router.requesty.ai/v1",
+    "models_url": "https://router.requesty.ai/v1/models",
+    "api_format": "openai-compat",
+    "auth_type": "free_account",
+    "auth_env_hint": "REQUESTY_API_KEY",
+    "probe_policy": "allow_on_demand",
+    "signup_url": "https://www.requesty.ai/",
+    "quota": {"rpm": null, "rph": null, "rpd": 200, "tpd": null, "note": "200 RPD/key, multi-key stackable"}
+  },
+  "openrouter": {
+    "display_name": "OpenRouter (:free)",
+    "base_url": "https://openrouter.ai/api/v1",
+    "models_url": "https://openrouter.ai/api/v1/models",
+    "api_format": "openai-compat",
+    "auth_type": "free_account",
+    "auth_env_hint": "OPENROUTER_API_KEY",
+    "probe_policy": "allow_on_demand",
+    "signup_url": "https://openrouter.ai/",
+    "quota": {"rpm": 20, "rph": null, "rpd": 50, "tpd": null, "note": "50 RPD free (1000 RPD with $10 lifetime topup); shared across :free models"}
+  },
+  "navy": {
+    "display_name": "Navy API",
+    "base_url": "https://api.navy/v1",
+    "models_url": "https://api.navy/v1/models",
+    "api_format": "openai-compat",
+    "auth_type": "free_account",
+    "auth_env_hint": "NAVY_API_KEY",
+    "probe_policy": "allow_on_demand",
+    "signup_url": "https://api.navy/",
+    "quota": {"rpm": 20, "rph": null, "rpd": null, "tpd": 150000, "note": "150K tokens/day personal pool, Discord required"}
+  },
+  "ovh": {
+    "display_name": "OVH AI Endpoints",
+    "base_url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+    "models_url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models",
+    "api_format": "openai-compat",
+    "auth_type": "keyless",
+    "auth_env_hint": "OVH_API_KEY",
+    "probe_policy": "low_rpm_caution",
+    "signup_url": "https://endpoints.ai.cloud.ovh.net/",
+    "quota": {"rpm": 2, "rph": null, "rpd": null, "tpd": null, "note": "2 RPM/IP keyless, payload <= 2MB"}
+  },
+  "routeway": {
+    "display_name": "RouteWay",
+    "base_url": "https://api.routeway.ai/v1",
+    "models_url": "https://api.routeway.ai/v1/models",
+    "api_format": "openai-compat",
+    "auth_type": "free_account",
+    "auth_env_hint": "ROUTEWAY_API_KEY",
+    "probe_policy": "allow_on_demand",
+    "signup_url": "https://routeway.ai/",
+    "quota": {"rpm": 5, "rph": null, "rpd": 200, "tpd": null, "note": "5 RPM / 200 RPD"}
+  },
+  "siliconflow-cn": {
+    "display_name": "SiliconFlow (硅基流动)",
+    "base_url": "https://api.siliconflow.cn/v1",
+    "models_url": null,
+    "api_format": "openai-compat",
+    "auth_type": "free_account",
+    "auth_env_hint": "SILICONFLOW_API_KEY",
+    "probe_policy": "allow_on_demand",
+    "signup_url": "https://cloud.siliconflow.cn/",
+    "quota": {"rpm": 20, "rph": null, "rpd": 1000, "tpd": null, "note": "CN-direct free open models, ~1000 RPD"}
+  },
+  "zai-glm": {
+    "display_name": "Z.AI / 智谱开放平台",
+    "base_url": "https://api.z.ai/api/paas/v4",
+    "models_url": null,
+    "api_format": "openai-compat",
+    "auth_type": "free_account",
+    "auth_env_hint": "ZHIPU_API_KEY",
+    "probe_policy": "allow_on_demand",
+    "signup_url": "https://open.bigmodel.cn/",
+    "quota": {"rpm": 10, "rph": null, "rpd": null, "tpd": null, "note": "Free Flash models, 200K context, concurrency limit"}
+  },
+  "cloudflare-workers-ai": {
+    "display_name": "Cloudflare Workers AI",
+    "base_url": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1",
+    "models_url": null,
+    "api_format": "openai-compat",
+    "auth_type": "free_account",
+    "auth_env_hint": "CLOUDFLARE_API_TOKEN",
+    "probe_policy": "allow_on_demand",
+    "signup_url": "https://dash.cloudflare.com/",
+    "quota": {"rpm": 20, "rph": null, "rpd": null, "tpd": 300000, "note": "10,000 neurons/day free tier"}
+  },
+  "cohere": {
+    "display_name": "Cohere",
+    "base_url": "https://api.cohere.com/compatibility/v1",
+    "models_url": null,
+    "api_format": "openai-compat",
+    "auth_type": "free_account",
+    "auth_env_hint": "COHERE_API_KEY",
+    "probe_policy": "allow_on_demand",
+    "signup_url": "https://dashboard.cohere.com/",
+    "quota": {"rpm": 20, "rph": null, "rpd": 33, "tpd": null, "note": "1,000 free calls/month (~33 RPD)"}
+  }
+}

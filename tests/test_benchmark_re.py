@@ -144,11 +144,17 @@ class TestBenchmarkRE(unittest.TestCase):
         self.assertGreaterEqual(self.meta["non_default_effort"], 4)
 
     # 9. HTML visualization invariants (M3 cutoff line present, no hover-dimming of other points)
-    def test_09_html_chart_invariants(self):
+    def test_09_html_svg_and_readme_invariants(self):
         html = (OUT / "benchmark_re.html").read_text(encoding="utf-8")
-        self.assertIn("M3 截止线", html)
+        self.assertIn("M3 截止", html)
         self.assertIn("t-M4", html)
         self.assertNotIn("opacity: 0.12", html)
+        self.assertNotIn("逐档瀑布判定", html)
+        svg = (OUT / "benchmark_re.svg").read_text(encoding="utf-8")
+        self.assertTrue(svg.startswith("<svg ") and svg.endswith("</svg>"))
+        self.assertIn("M3 截止", svg)
+        readme = (BASE / "README.md").read_text(encoding="utf-8")
+        self.assertIn("out/benchmark_re.svg", readme)
 
 
 if __name__ == "__main__":
