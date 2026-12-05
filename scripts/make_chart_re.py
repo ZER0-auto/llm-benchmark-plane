@@ -13,6 +13,7 @@ with open(OUT / "benchmark_re.json", encoding="utf-8") as f:
     data = json.load(f)
 meta = data["meta"]
 rows = data["rows"]
+profiles = data.get("profiles") or {meta.get("public_cap_default", "0.2"): {"meta": meta, "rows": rows}}
 
 # 视觉层级配色：
 # - M0 琥珀棕（与下方间距大，保持沉稳）
@@ -223,6 +224,15 @@ h1{font-size:19px;margin:0 0 4px}
 input[type=search]{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12.5px;width:210px;background:#fff;outline:none}
 .btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer;color:var(--ink)}
 .btn.on{background:#0f172a;color:#fff;border-color:#0f172a}
+.ctrl-sep{width:1px;height:20px;background:var(--line);margin:0 2px}
+.ctrl-lbl{font-size:12px;color:var(--mut);font-weight:600;white-space:nowrap}
+.seg{display:inline-flex;background:#f1f5f9;border:1px solid var(--line);border-radius:8px;padding:2px;gap:2px}
+.cap-btn{border:none;background:transparent;border-radius:6px;padding:4px 9px;font-size:12px;cursor:pointer;color:var(--mut);font-weight:500}
+.cap-btn:hover{color:var(--ink)}
+.cap-btn.on{background:#0f172a;color:#fff;font-weight:600}
+.src-tag{display:inline-block;padding:0 5px;border-radius:4px;font-size:10.5px;font-weight:600;margin-right:4px;vertical-align:middle}
+.src-pub{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.src-priv{background:#f8fafc;color:#475569;border:1px solid #cbd5e1}
 .chart-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 16px;margin-bottom:18px;overflow-x:auto}
 svg{width:100%;height:auto;display:block;min-width:1120px}
 .ax-title{font-size:13.5px;font-weight:700}
@@ -233,8 +243,8 @@ svg{width:100%;height:auto;display:block;min-width:1120px}
 .pt.t-m1 text,.pt.t-m2 text{font-weight:600}
 .pt.t-m4{opacity:0.55}
 .pt.hl{opacity:1}
-.pt.hl text{font-weight:700;font-size:12.5px}
-.pt.hl circle{r:6.2;stroke:#0f172a;stroke-width:2}
+.pt.hl text{font-weight:700;font-size:12.5px;paint-order:stroke;stroke:#fef08a;stroke-width:4px;stroke-linejoin:round}
+.pt.hl circle{r:6.0;stroke:#0f172a;stroke-width:1.8}
 .pt.hid text,.pt.hid .ldr{display:none}
 .pt.hid.hl text,.pt.hid.hl .ldr{display:inline}
 .ldr{stroke-width:0.8;opacity:0.42}
@@ -286,6 +296,14 @@ tr.is-m4{color:#94a3b8}
   <button class="btn" data-f="all">全部</button>
   <button class="btn" data-f="free">免费可用</button>
   <button class="btn" data-f="low">低思考</button>
+  <span class="ctrl-sep"></span>
+  <span class="ctrl-lbl">公开榜上限</span>
+  <div class="seg" id="pub-cap-seg">
+    <button class="cap-btn on" data-cap="0.2">0.2 (默认)</button>
+    <button class="cap-btn" data-cap="0.3">0.3</button>
+    <button class="cap-btn" data-cap="0.4">0.4</button>
+    <button class="cap-btn" data-cap="0.5">0.5</button>
+  </div>
   <span class="sub" style="margin:0 0 0 auto" id="cnt"></span>
 </div>
 
@@ -323,16 +341,25 @@ tr.is-m4{color:#94a3b8}
 
 <script>
 const META = __META__;
-const ROWS = __ROWS__;
-const CUTS = META.cuts;
+const PROFILES = __PROFILES__;
 const TCOL = { M0: "#b45309", M1: "#1d4ed8", M2: "#15803d", M3: "#475569", M4: "#94a3b8", "仅R": "#cbd5e1" };
+let activeCap = META.public_cap_default || "0.2";
 
-document.getElementById("subline").textContent =
-  `基准 DeepSeek V4.1 Flash 1017 = 1.000 · R ${META.r_sources.length} 源 / E ${META.e_sources.length} 源 · 更新 ${META.generated_at} · 悬停或点击高亮三轴连线`;
+function curProfile(){
+  return PROFILES[activeCap] || Object.values(PROFILES)[0];
+}
 
-document.getElementById("refbar").innerHTML =
-  `<span>分档线：<b>M0 ≥ ${CUTS.M0}</b> · <b>M1 ≥ ${CUTS.M1}</b> · <b>M2 ≥ ${CUTS.M2}</b> · <b>M3 截止 ≥ ${CUTS.M3}</b></span>`+
-  `<span>数量：M0 <b>${META.tier_counts.M0||0}</b> · M1 <b>${META.tier_counts.M1||0}</b> · M2 <b>${META.tier_counts.M2||0}</b> · M3 <b>${META.tier_counts.M3||0}</b> · M4 <b>${META.tier_counts.M4||0}</b> · 仅R <b>${META.tier_counts["仅R"]||0}</b></span>`;
+function updateMetaUI(){
+  const pm = curProfile().meta;
+  const cuts = pm.cuts;
+  const pw = pm.public_weight || { R: 0.2, E: 0.2 };
+  const capPct = Math.round((pm.public_cap || Number(activeCap)) * 100);
+  document.getElementById("subline").textContent =
+    `基准 DeepSeek V4.1 Flash 1017 = 1.000 · R ${META.r_sources.length} 源 / E ${META.e_sources.length} 源 · 公开上限 ${capPct}%（实得 R ${(pw.R*100).toFixed(1)}% / E ${(pw.E*100).toFixed(1)}%）· NRMSE R ${pm.nrmse.R} / E ${pm.nrmse.E} · 更新 ${META.generated_at}`;
+  document.getElementById("refbar").innerHTML =
+    `<span>分档线：<b>M0 ≥ ${cuts.M0}</b> · <b>M1 ≥ ${cuts.M1}</b> · <b>M2 ≥ ${cuts.M2}</b> · <b>M3 截止 ≥ ${cuts.M3}</b></span>`+
+    `<span>数量：M0 <b>${pm.tier_counts.M0||0}</b> · M1 <b>${pm.tier_counts.M1||0}</b> · M2 <b>${pm.tier_counts.M2||0}</b> · M3 <b>${pm.tier_counts.M3||0}</b> · M4 <b>${pm.tier_counts.M4||0}</b> · 仅R <b>${pm.tier_counts["仅R"]||0}</b></span>`;
+}
 
 document.getElementById("legend").innerHTML =
   `<span><i class="dot" style="background:var(--m0)"></i>M0 规划决策</span>`+
@@ -355,12 +382,12 @@ function el(n, a={}, p){
 }
 
 function getFiltered(){
-  return ROWS.filter(r => {
+  return curProfile().rows.filter(r => {
     if(filter === "dual" && r.avail !== "双池" && !(r.is_preview && r.effort === "default" && ((r.E !== "" && Number(r.E) >= 0.85) || (r.R !== "" && Number(r.R) >= 0.95)))) return false;
     if(filter === "low" && r.effort === "default") return false;
     if(filter === "free" && !r.free_channels) return false;
     if(query){
-      const hay = (r.name + " " + r.key + " " + r.tier + " " + r.free_channels + " " + r.effort_tags).toLowerCase();
+      const hay = (r.name + " " + r.key + " " + (r.vendor || "") + " " + r.tier + " " + r.free_channels + " " + r.effort_tags).toLowerCase();
       if(!hay.includes(query)) return false;
     }
     return true;
@@ -380,6 +407,7 @@ function drawChart(list){
   const BOT = H - 40;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.style.height = H + "px";
+  const CUTS = curProfile().meta.cuts;
   const AXES = [
     { key: "S_plan", label: "M0 规划决策", sub: "0.7R + 0.3E", x: 225, cut: CUTS.M0, cutLbl: "M0", cutCol: "#b45309" },
     { key: "S_exec", label: "M1 复杂执行", sub: "0.3R + 0.7E", x: 690, cut: CUTS.M1, cutLbl: "M1", cutCol: "#1d4ed8" },
@@ -471,7 +499,7 @@ function drawChart(list){
         const col = isNew ? "#dc2626" : (TCOL[r.tier] || "#475569");
         const tTag = isNew ? "t-new" : (r.tier === "仅R" ? "t-ro" : `t-${r.tier.toLowerCase()}`);
         const cls = ["pt", tTag, p.hid ? "hid" : ""].filter(Boolean).join(" ");
-        const g = el("g", { class: cls, "data-key": r.key }, svg);
+        const g = el("g", { class: cls, "data-key": r.key, "data-vendor": r.vendor || "" }, svg);
         const lx = ax.x + dir * 16;
         el("line", { x1: ax.x, y1: p.y, x2: lx - dir * 2, y2: p.ly, class: "ldr", stroke: col }, g);
         el("circle", {
@@ -497,8 +525,10 @@ function drawChart(list){
   });
 
   function highlightModel(r, e){
+    const targetVendor = (r.vendor && r.vendor !== "Other") ? r.vendor : "";
     svg.querySelectorAll(".pt").forEach(el => {
-      el.classList.toggle("hl", el.dataset.key === r.key);
+      const isHl = el.dataset.key === r.key || Boolean(targetVendor && el.dataset.vendor === targetVendor);
+      el.classList.toggle("hl", isHl);
     });
     linkLayer.innerHTML = "";
     const coords = (posByModel[r.key] || []).sort((a, b) => a.x - b.x);
@@ -508,7 +538,7 @@ function drawChart(list){
     const newBadge = r.is_new ? ` <span style="color:#dc2626;font-weight:700">[NEW · ${r.release_date}]</span>` : (r.release_date ? ` <span class="k">(${r.release_date})</span>` : "");
     const errRStr = r.err_R !== "" && r.err_R !== undefined ? ` ±${Number(r.err_R).toFixed(2)}` : "";
     const errEStr = r.err_E !== "" && r.err_E !== undefined ? ` ±${Number(r.err_E).toFixed(2)}` : "";
-    tip.innerHTML = `<b>[${r.tier}] ${r.name}</b>${newBadge} <span class="k">[${r.effort_tags} · ${r.avail}]</span><br>
+    tip.innerHTML = `<b>[${r.tier}] ${r.name}</b>${newBadge} <span class="k">[${r.vendor || "Other"} · ${r.effort_tags} · ${r.avail}]</span><br>
       <span class="k">M0 规划决策</span> <b>${r.S_plan===""?"—":Number(r.S_plan).toFixed(3)}</b>　<span class="k">M1 复杂执行</span> <b>${r.S_exec===""?"—":Number(r.S_exec).toFixed(3)}</b><br>
       <span class="k">误差估计</span> R:${errRStr || " —"} / E:${errEStr || " —"}<br>
       <span class="k">R</span> ${r.R===""?"—":Number(r.R).toFixed(3)} (${r.n_R})　<span class="k">E</span> ${r.E===""?"—":Number(r.E).toFixed(3)} (${r.n_E})<br>
@@ -571,16 +601,26 @@ function renderTable(list){
 }
 
 function update(){
+  updateMetaUI();
+  renderSources();
+  const allRows = curProfile().rows;
   const list = getFiltered();
-  document.getElementById("cnt").textContent = `${list.length} / ${ROWS.length}`;
+  document.getElementById("cnt").textContent = `${list.length} / ${allRows.length}`;
   drawChart(list);
   renderTable(list);
 }
 
-document.querySelectorAll(".btn").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".btn").forEach(x => x.classList.remove("on"));
+document.querySelectorAll(".btn[data-f]").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".btn[data-f]").forEach(x => x.classList.remove("on"));
   b.classList.add("on");
   filter = b.dataset.f;
+  pinnedKey = null;
+  update();
+}));
+document.querySelectorAll(".cap-btn[data-cap]").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".cap-btn[data-cap]").forEach(x => x.classList.remove("on"));
+  b.classList.add("on");
+  activeCap = b.dataset.cap;
   pinnedKey = null;
   update();
 }));
@@ -591,36 +631,44 @@ document.querySelectorAll("th[data-k]").forEach(th => th.addEventListener("click
   else { sortKey = k; sortAsc = (k === "rank" || k === "name" || k === "tier"); }
   renderTable(getFiltered());
 }));
-(function renderSources(){
+function renderSources(){
   const sm = META.source_meta || {};
-  function buildCol(title, wObj, relObj){
+  const pm = curProfile().meta;
+  const pw = pm.public_weight || { R: 0.2, E: 0.2 };
+  const capPct = Math.round((pm.public_cap || Number(activeCap)) * 100);
+  function buildCol(title, wObj, relObj, pubShare){
     const items = Object.keys(wObj || {}).sort((a, b) => (wObj[b] || 0) - (wObj[a] || 0));
     const rowsHtml = items.map(sid => {
-      const m = sm[sid] || { name: sid, url: "" };
+      const m = sm[sid] || { name: sid, url: "", public: "private" };
+      const isPub = m.public === "public";
+      const tag = `<span class="src-tag ${isPub ? "src-pub" : "src-priv"}">${isPub ? "公开" : "私有"}</span>`;
       const w = ((wObj[sid] || 0) * 100).toFixed(1) + "%";
       const rel = relObj && relObj[sid] ? `Rel ${relObj[sid].reliability}` : "";
       const n = relObj && relObj[sid] ? `n=${relObj[sid].n_eval}` : "";
-      const link = m.url ? `<a href="${m.url}" target="_blank" rel="noopener">${m.name}</a>` : `<span style="flex:1;font-weight:500">${m.name}</span>`;
+      const link = m.url ? `<a href="${m.url}" target="_blank" rel="noopener">${tag}${m.name}</a>` : `<span style="flex:1;font-weight:500">${tag}${m.name}</span>`;
       return `<div class="src-row">${link}<span class="src-meta">${w} · ${rel} · ${n}</span></div>`;
     }).join("");
-    return `<div class="src-col"><h3><span>${title}</span><span class="src-meta">${items.length} 源</span></h3>${rowsHtml}</div>`;
+    return `<div class="src-col"><h3><span>${title}</span><span class="src-meta">${items.length} 源 · 公开 ${(pubShare*100).toFixed(1)}%</span></h3>${rowsHtml}</div>`;
   }
   const elCard = document.getElementById("sources-card");
   if(elCard){
-    elCard.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:13px">评测数据来源与当前校准权重</b><span class="src-meta">基准：DeepSeek V4.1 Flash 1017 = 1.000 · 更新：${META.generated_at}</span></div>` +
-      `<div class="src-grid">${buildCol("R 推理池", META.w_R, META.rel_R)}${buildCol("E 执行池", META.w_E, META.rel_E)}</div>` +
+    elCard.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:13px">评测数据来源与当前校准权重（公开上限 ${capPct}%）</b><span class="src-meta">基准：DeepSeek V4.1 Flash 1017 = 1.000 · 更新：${META.generated_at}</span></div>` +
+      `<div class="src-grid">${buildCol("R 推理池", pm.w_R, pm.rel_R, pw.R)}${buildCol("E 执行池", pm.w_E, pm.rel_E, pw.E)}</div>` +
       `<div class="src-foot"><span>免费渠道目录上游：</span>` +
       `<a href="https://github.com/mvalentsev/awesome-free-ai-coding" target="_blank" rel="noopener">awesome-free-ai-coding</a>` +
       `<a href="https://github.com/open-free-llm-api/awesome-freellm-apis" target="_blank" rel="noopener">awesome-freellm-apis</a>` +
       `<a href="https://github.com/ClawLabsAI/free-ai-models" target="_blank" rel="noopener">ClawLabsAI/free-ai-models</a>` +
       `<span>+ 12 家官方公开 /v1/models（NVIDIA · ModelScope · HuggingFace · Chutes · SambaNova · OpenRouter · OpenCode · Kilo · Requesty · Navy · OVH · RouteWay）</span></div>`;
   }
-})();
+}
 update();
 </script></body></html>
 """
 
-html_str = HTML.replace("__META__", json.dumps(meta, ensure_ascii=False)).replace("__ROWS__", json.dumps(rows, ensure_ascii=False))
+html_str = (
+    HTML.replace("__META__", json.dumps(meta, ensure_ascii=False, separators=(",", ":")))
+    .replace("__PROFILES__", json.dumps(profiles, ensure_ascii=False, separators=(",", ":")))
+)
 out_html = OUT / "benchmark_re.html"
 out_html.write_text(html_str, encoding="utf-8")
 

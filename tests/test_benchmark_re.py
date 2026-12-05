@@ -249,5 +249,93 @@ class TestBenchmarkRE(unittest.TestCase):
         self.assertIn("def exact_jenks_dp", src, "Tiering must use exact Fisher-Jenks DP algorithm")
         self.assertNotIn("max_gap_cut(dual_plan, 1.15", src, "Hardcoded score window still present in tiering!")
 
+    def test_19_multi_public_cap_profiles_and_ui(self):
+        expected_caps = ["0.2", "0.3", "0.4", "0.5"]
+        self.assertEqual(self.meta.get("public_cap_default"), "0.2")
+        self.assertEqual(self.meta.get("public_cap_options"), expected_caps)
+        profiles = self.data.get("profiles", {})
+        for cap_str in expected_caps:
+            self.assertIn(cap_str, profiles, f"Missing profile {cap_str} in benchmark_re.json")
+            prof = profiles[cap_str]
+            pmeta, prows = prof["meta"], prof["rows"]
+            cap_val = float(cap_str)
+            smeta = self.meta.get("source_meta", {})
+            # Anchor pinned to 1.000
+            by_k = {r["key"]: r for r in prows}
+            anc = by_k["deepseekv4.1flash1017"]
+            for field in ("R", "E", "S_plan", "S_exec"):
+                self.assertAlmostEqual(float(anc[field]), 1.000, delta=0.005,
+                                       msg=f"[{cap_str}] Anchor {field} drifted: {anc[field]}")
+            # Weight caps enforced for this profile
+            for pool, wk in (("R", "w_R"), ("E", "w_E")):
+                ws = pmeta[wk]
+                self.assertAlmostEqual(sum(ws.values()), 1.0, delta=0.005)
+                pub_sum = sum(w for s, w in ws.items() if smeta.get(s, {}).get("public") == "public")
+                self.assertLessEqual(pub_sum, cap_val + 0.005,
+                                     f"[{cap_str}][{pool}] public sum {pub_sum:.4f} exceeds {cap_val}")
+                for s, w in ws.items():
+                    self.assertLessEqual(w, 0.225, f"[{cap_str}][{pool}] {s} exceeds 22% cap: {w}")
+            # Strictly ordered cuts & visual-vs-label consistency
+            c = pmeta["cuts"]
+            self.assertGreater(c["M0"], c["M1"])
+            self.assertGreater(c["M1"], c["M2"])
+            self.assertGreater(c["M2"], c["M3"])
+            self.assertGreater(c["M3"], 0.0)
+            for r in prows:
+                sp, se, ev, t = r["S_plan"], r["S_exec"], r["E"], r["tier"]
+                if r["avail"] == "双池" and sp != "" and sp >= c["M0"] and se != "" and se >= c["M1"]:
+                    self.assertEqual(t, "M0", f"[{cap_str}] {r['name']} visual/label mismatch")
+                elif se != "" and se >= c["M1"]:
+                    self.assertIn(t, ("M0", "M1"), f"[{cap_str}] {r['name']} visual/label mismatch")
+                elif ev != "":
+                    if ev >= c["M2"]:
+                        self.assertEqual(t, "M2")
+                    elif ev >= c["M3"]:
+                        self.assertEqual(t, "M3")
+                    else:
+                        self.assertEqual(t, "M4")
+                else:
+                    self.assertEqual(t, "仅R")
+
+        # Relaxing cap must genuinely increase public share from 0.2 to 0.5
+        smeta = self.meta.get("source_meta", {})
+        for wk in ("w_R", "w_E"):
+            p02 = sum(w for s, w in profiles["0.2"]["meta"][wk].items() if smeta.get(s, {}).get("public") == "public")
+            p05 = sum(w for s, w in profiles["0.5"]["meta"][wk].items() if smeta.get(s, {}).get("public") == "public")
+            self.assertGreater(p05, p02 + 0.05, f"{wk} public share did not increase from 0.2 ({p02}) to 0.5 ({p05})")
+
+        # HTML UI must include all 4 switcher controls and dynamic profile switching
+        html = (OUT / "benchmark_re.html").read_text(encoding="utf-8")
+        for cap_str in expected_caps:
+            self.assertIn(f'data-cap="{cap_str}"', html, f"Missing cap button {cap_str} in HTML")
+        self.assertIn("PROFILES", html)
+
+    def test_20_vendor_field_and_same_vendor_peer_highlight(self):
+        # Every row must have a non-empty vendor classification
+        for r in self.rows:
+            self.assertTrue(r.get("vendor"), f"Missing vendor for {r['key']} ({r['name']})")
+        # Spot-check major vendor groupings
+        expected_groups = [
+            ("Google", ["gemini4neon", "gemini4carbon", "gemini4argon", "gemma431b"]),
+            ("OpenAI", ["gpt6.2astra", "gpt6astra", "gpt6.2sol", "o3pro"]),
+            ("Anthropic", ["opus5.5", "sonnet5.5", "haiku5.5", "opus4.8"]),
+            ("DeepSeek", ["deepseekv4.1flash1017", "deepseekv4pro0813", "r10528"]),
+            ("Alibaba (Qwen)", ["qwen4max", "qwen3.8max", "qwen435ba3b"]),
+            ("Fable", ["fable5.2", "fable5.1", "fable5"]),
+            ("Zhipu (GLM)", ["glm5.4", "glm5.3"]),
+            ("Moonshot (Kimi)", ["kimik3.1pro", "kimik3"]),
+        ]
+        for vendor, keys in expected_groups:
+            for k in keys:
+                if k in self.by_key:
+                    self.assertEqual(self.by_key[k]["vendor"], vendor,
+                                     f"{k} expected vendor={vendor}, got {self.by_key[k].get('vendor')}")
+        # HTML must use one unified .pt.hl style for both hovered model and same-vendor peers (no split hl-peer)
+        html = (OUT / "benchmark_re.html").read_text(encoding="utf-8")
+        self.assertIn("data-vendor", html)
+        self.assertNotIn("hl-peer", html, "Hovered model and same-vendor peers must share unified .pt.hl code path")
+        self.assertIn("paint-order:stroke;stroke:#fef08a", html)
+        self.assertIn("el.dataset.vendor === targetVendor", html)
+
 if __name__ == "__main__":
     unittest.main()

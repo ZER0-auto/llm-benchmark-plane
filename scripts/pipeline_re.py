@@ -26,6 +26,7 @@ ZERO_APPLY_MAX = 0.75
 MIN_MODELS_PER_VERSION = 5
 SINGLE_POOL_CAP = 0.22   # 单源在各自池内权重占比上限 22% (DECISIONS.md/METHOD.md 铁律)
 PUBLIC_POOL_CAP = 0.20   # 公开源在各自池内总权重占比上限 20% (DECISIONS.md/METHOD.md 铁律)
+PUBLIC_CAP_OPTIONS = (0.2, 0.3, 0.4, 0.5)  # 页面可切换公开榜总权重上限档位（默认 0.2）
 ORG_POOL_CAP = 0.38      # 单独立机构多子榜合计占比上限 38%
 
 ORG_MAP_CORE = {
@@ -47,7 +48,6 @@ EXPANDED_URLS = {
     "lmarena": "https://arena.ai/leaderboard/code/webdev",
     "kaggle_game": "https://pydantic.dev/models/benchmarks/chess/",
     "pydantic_evals": "https://pydantic.dev/models/benchmarks/",
-    "mercor": "https://pydantic.dev/models/benchmarks/apex/",
     "gpqa": "https://pydantic.dev/models/benchmarks/gpqa/",
     "aime": "https://pydantic.dev/models/benchmarks/aime/",
     "sakana": "https://sakanaai.github.io/ALE-Bench-Leaderboard/",
@@ -134,6 +134,68 @@ def norm_base(name):
 def make_key(base_name, effort_bucket):
     k = norm_base(base_name)
     return k if effort_bucket == "default" else f"{k}@{effort_bucket}"
+
+
+VENDOR_RULES = [
+    (re.compile(r"^(?:gemini|gemma)"), "Google"),
+    (re.compile(r"^(?:gpt|chatgpt|o1(?:@|$)|o3|o4)"), "OpenAI"),
+    (re.compile(r"^(?:opus|sonnet|haiku|claude|3\.5sonnet|3\.7sonnet)"), "Anthropic"),
+    (re.compile(r"^(?:deepseek|r10528)"), "DeepSeek"),
+    (re.compile(r"^(?:qwen|qwq)"), "Alibaba (Qwen)"),
+    (re.compile(r"^fable"), "Fable"),
+    (re.compile(r"^mythos"), "Mythos"),
+    (re.compile(r"^glm"), "Zhipu (GLM)"),
+    (re.compile(r"^kimi"), "Moonshot (Kimi)"),
+    (re.compile(r"^minimax"), "MiniMax"),
+    (re.compile(r"^grok"), "xAI"),
+    (re.compile(r"^muse"), "Muse"),
+    (re.compile(r"^step"), "StepFun"),
+    (re.compile(r"^(?:hy3|hy4|hunyuan)"), "Tencent (Hunyuan)"),
+    (re.compile(r"^(?:amazon|ergo|nova)"), "Amazon"),
+    (re.compile(r"(?:nemotron|^nvidia)"), "NVIDIA"),
+    (re.compile(r"^(?:mistral|codestral|devstral|magistral)"), "Mistral"),
+    (re.compile(r"^mimo"), "Xiaomi (MiMo)"),
+    (re.compile(r"^(?:seed|doubao)"), "ByteDance (Seed)"),
+    (re.compile(r"^ernie"), "Baidu (ERNIE)"),
+    (re.compile(r"^longcat"), "Meituan (LongCat)"),
+    (re.compile(r"^llama"), "Meta"),
+    (re.compile(r"^inkling"), "Inkling"),
+    (re.compile(r"^holo"), "Holo"),
+    (re.compile(r"^ornith"), "Ornith"),
+    (re.compile(r"^manus"), "Manus"),
+    (re.compile(r"^spark"), "iFlytek (Spark)"),
+    (re.compile(r"^beam"), "Beam"),
+    (re.compile(r"^sakana"), "Sakana"),
+    (re.compile(r"^(?:openpangu|pangu)"), "Huawei (Pangu)"),
+    (re.compile(r"^ling"), "Ant (Ling)"),
+    (re.compile(r"^granite"), "IBM (Granite)"),
+    (re.compile(r"^minicpm"), "ModelBest (MiniCPM)"),
+    (re.compile(r"^solar"), "Upstage (Solar)"),
+    (re.compile(r"^falcon"), "TII (Falcon)"),
+    (re.compile(r"^microsoft"), "Microsoft"),
+    (re.compile(r"^composer"), "Cursor"),
+    (re.compile(r"^clef"), "Clef"),
+    (re.compile(r"^decider"), "Decider"),
+    (re.compile(r"^jev"), "Jev"),
+    (re.compile(r"^mercury"), "Inception (Mercury)"),
+    (re.compile(r"^uimate"), "UI-Mate"),
+    (re.compile(r"^k2"), "K2"),
+    (re.compile(r"^agentsa1"), "Agents-A1"),
+    (re.compile(r"^d1\."), "d1"),
+    (re.compile(r"^swe"), "SWE"),
+    (re.compile(r"^dots"), "Dots"),
+    (re.compile(r"^laguna"), "Laguna"),
+    (re.compile(r"^llada"), "LLaDA"),
+    (re.compile(r"^pokee"), "Pokee"),
+    (re.compile(r"^qed"), "QED"),
+]
+
+def infer_vendor(key, name=""):
+    base = (key or "").split("@")[0].lower()
+    for rx, vendor in VENDOR_RULES:
+        if rx.search(base):
+            return vendor
+    return "Other"
 
 def make_display(base_name, effort_bucket):
     return base_name if effort_bucket == "default" else f"{base_name} [{effort_bucket}]"
@@ -459,7 +521,7 @@ def spearman_rho(xs, ys):
     dy = math.sqrt(sum((b - my) ** 2 for b in ry))
     return num / (dx * dy) if dx > 1e-12 and dy > 1e-12 else 0.0
 
-def calibrate_pool_weights(pool_parts, pool_sids, pool_name="R", single_cap=SINGLE_POOL_CAP):
+def calibrate_pool_weights(pool_parts, pool_sids, pool_name="R", single_cap=SINGLE_POOL_CAP, public_cap=PUBLIC_POOL_CAP):
     """闭环锁尺 RMA 仿射去偏 + 阻尼 LOO-IRLS + 单源/同机构权重上限校准。
     返回 (weights, affine_map, reliability_metrics, pool_nrmse)。
     """
@@ -490,8 +552,8 @@ def calibrate_pool_weights(pool_parts, pool_sids, pool_name="R", single_cap=SING
             # 2. Public sources total cap <= 0.20 (founding DECISIONS.md / METHOD.md rule)
             if pub_keys:
                 psum = sum(v[k] for k in pub_keys)
-                if psum > PUBLIC_POOL_CAP + 1e-9:
-                    sc = PUBLIC_POOL_CAP / psum
+                if psum > public_cap + 1e-9:
+                    sc = public_cap / psum
                     for k in pub_keys: v[k] *= sc
                     changed = True
             # 3. Single independent org cap <= ORG_POOL_CAP (0.38)
@@ -515,7 +577,7 @@ def calibrate_pool_weights(pool_parts, pool_sids, pool_name="R", single_cap=SING
                     k for k in v
                     if v[k] < single_cap - 1e-9
                     and fsums[publisher_of(k)] < ORG_POOL_CAP - 1e-9
-                    and (k not in pub_keys or psum < PUBLIC_POOL_CAP - 1e-9)
+                    and (k not in pub_keys or psum < public_cap - 1e-9)
                 ]
                 ft = sum(v[k] for k in free)
                 if free and ft > 0:
@@ -767,24 +829,6 @@ def main():
 
     r_sids = sorted(s for s in per_source if SOURCES[s]["pool"] == "R")
     e_sids = sorted(s for s in per_source if SOURCES[s]["pool"] == "E")
-    w_R, aff_R, rel_R, nrmse_R = calibrate_pool_weights(raw_R, r_sids, pool_name="R", single_cap=SINGLE_POOL_CAP)
-    w_E, aff_E, rel_E, nrmse_E = calibrate_pool_weights(raw_E, e_sids, pool_name="E", single_cap=SINGLE_POOL_CAP)
-
-    # Apply calibrated RMA affine alignment to raw_R and raw_E before final model fitting
-    raw_R = {k: [(aff_R[s][0] * r + aff_R[s][1], s) for r, s in items if s in aff_R] for k, items in raw_R.items()}
-    raw_E = {k: [(aff_E[s][0] * r + aff_E[s][1], s) for r, s in items if s in aff_E] for k, items in raw_E.items()}
-
-    # Pure constant re-pinning so ANCHOR_KEY == 1.000 on both R and E (preserves all ranks & Jenks breaks)
-    anc_R = fit_1d_robust([(w_R[s] * zero_pen.get(s, 1.0), r) for r, s in raw_R.get(ANCHOR_KEY, []) if s in w_R])
-    anc_E = fit_1d_robust([(w_E[s] * zero_pen.get(s, 1.0), r) for r, s in raw_E.get(ANCHOR_KEY, []) if s in w_E])
-    if anc_R and anc_R > 0.2:
-        raw_R = {k: [(r / anc_R, s) for r, s in items] for k, items in raw_R.items()}
-    if anc_E and anc_E > 0.2:
-        raw_E = {k: [(r / anc_E, s) for r, s in items] for k, items in raw_E.items()}
-
-    print(f"=== RE-CALIBRATED POOL WEIGHTS (v2.1 锁尺RMA+LOO-IRLS, R-NRMSE={nrmse_R}, E-NRMSE={nrmse_E}) ===")
-    print("  [R 池]:", ", ".join(f"{s}={w_R[s]*100:.1f}%(Rel {rel_R[s]['reliability']})" for s in sorted(w_R, key=lambda x: -w_R[x])))
-    print("  [E 池]:", ", ".join(f"{s}={w_E[s]*100:.1f}%(Rel {rel_E[s]['reliability']})" for s in sorted(w_E, key=lambda x: -w_E[x])))
 
     free_map = {}
     fc_v1 = OUT / "free_channels.json"
@@ -810,68 +854,6 @@ def main():
             bk = ck.split("@")[0]
             if bk and (bk not in release_dates_map or dt > release_dates_map[bk]):
                 release_dates_map[bk] = dt
-    all_keys = sorted(set(raw_R) | set(raw_E))
-    rows_out = []
-    for k in all_keys:
-        pR = [(w_R[s] * zero_pen.get(s, 1.0), r, s) for r, s in raw_R.get(k, []) if s in w_R]
-        pE = [(w_E[s] * zero_pen.get(s, 1.0), r, s) for r, s in raw_E.get(k, []) if s in w_E]
-        R_raw = fit_1d_robust([(w, r) for w, r, _ in pR]) if pR else None
-        E_raw = fit_1d_robust([(w, r) for w, r, _ in pE]) if pE else None
-        if R_raw is None and E_raw is None: continue
-
-        shrink_note = ""
-        R, E = R_raw, E_raw
-        if R_raw is not None and E_raw is not None:
-            wR_sum = sum(w for w, _, _ in pR)
-            wE_sum = sum(w for w, _, _ in pE)
-            if len(pR) == 1 and (len(pE) >= 2 or wR_sum < 0.02):
-                k_sh = 0.02 / max(wR_sum, 1e-4) if wR_sum < 0.02 else 1.5
-                R = (1.0 * R_raw + k_sh * E_raw) / (1.0 + k_sh)
-                shrink_note = f"R单源收缩({R_raw:.2f}→{R:.2f})"
-            elif len(pE) == 1 and (len(pR) >= 2 or wE_sum < 0.02):
-                k_sh = 0.02 / max(wE_sum, 1e-4) if wE_sum < 0.02 else 1.5
-                E = (1.0 * E_raw + k_sh * R_raw) / (1.0 + k_sh)
-                shrink_note = f"E单源收缩({E_raw:.2f}→{E:.2f})"
-
-        if R is not None and E is not None:
-            s_plan = 0.70 * R + 0.30 * E
-            s_exec = 0.30 * R + 0.70 * E
-            avail = "双池"
-        elif R is not None:
-            s_plan, s_exec, avail = R, None, "仅推理"
-        else:
-            s_plan, s_exec, avail = None, E, "仅执行"
-
-        tags = sorted(t for t in effort_tags[k] if t and t != "default")
-        base_k = k.split("@")[0]
-        fc_list = sorted(set(free_map.get(base_k, []))) if effort_of[k] == "default" else []
-        # Estimate per-model uncertainty (standard error from constituent sources' LOO-RMSE)
-        err_r = round(math.sqrt(sum((rel_R[s]["loo_rmse"] ** 2) for _, _, s in pR if s in rel_R)) / len(pR), 3) if pR else ""
-        err_e = round(math.sqrt(sum((rel_E[s]["loo_rmse"] ** 2) for _, _, s in pE if s in rel_E)) / len(pE), 3) if pE else ""
-        is_preview = (avail != "双池") or (len(pR) + len(pE) <= 2)
-        rel_dt = release_dates_map.get(base_k, "")
-        is_new = False
-        if rel_dt:
-            try:
-                from datetime import date as _date
-                y1, m1, d1 = map(int, rel_dt.split("-"))
-                is_new = (_date(2026, 12, 5) - _date(y1, m1, d1)).days <= 14
-            except Exception:
-                pass
-        rows_out.append({
-            "name": names[k], "key": k, "effort": effort_of[k],
-            "effort_tags": "/".join(tags) if tags else "default",
-            "avail": avail, "is_preview": is_preview, "is_new": is_new, "release_date": rel_dt, "shrink_note": shrink_note,
-            "S_plan": round(s_plan, 3) if s_plan is not None else "",
-            "S_exec": round(s_exec, 3) if s_exec is not None else "",
-            "R": round(R, 3) if R is not None else "",
-            "E": round(E, 3) if E is not None else "",
-            "err_R": err_r, "err_E": err_e,
-            "n_R": len(pR), "n_E": len(pE), "n_total": len(pR) + len(pE),
-            "free_channels": ", ".join(fc_list),
-            "sources_R": "+".join(s for _, _, s in pR),
-            "sources_E": "+".join(s for _, _, s in pE),
-        })
 
     def exact_jenks_dp(vals, k):
         """全局最优 1D Fisher-Jenks 动态规划自然断裂点（零硬编码分数区间与模型名）。"""
@@ -910,7 +892,6 @@ def main():
             idx = st - 1
         return sorted(cuts, reverse=True)
 
-    # 五档级联精确 Fisher-Jenks 动态规划（完全数据驱动，零硬编码区间与模型名）：
     def snap_local_max_gap(vals, cut, radius=0.05):
         """在 Fisher-Jenks 切点的 ±radius 邻域内，吸附到最宽相邻空白带，兼顾类内方差与视觉断层。"""
         vs = sorted(vals, reverse=True)
@@ -923,53 +904,181 @@ def main():
                     best_gap, best_mid = gap, mid
         return round(best_mid, 3)
 
-    # 1) 在主流双池 (effort=default, n_total>=3, score>=0) 的 S_plan 上做 6 聚类取最高自然断层 -> M0 线
-    main_dual = [r for r in rows_out if r["avail"] == "双池" and r["effort"] == "default" and r["n_total"] >= 3]
-    dual_plan_pos = [float(r["S_plan"]) for r in main_dual if r["S_plan"] != "" and float(r["S_plan"]) >= 0.0]
-    m0_cut = snap_local_max_gap(dual_plan_pos, exact_jenks_dp(dual_plan_pos, 6)[0], radius=0.05)
+    raw_R_base = {k: list(v) for k, v in raw_R.items()}
+    raw_E_base = {k: list(v) for k, v in raw_E.items()}
+    all_keys = sorted(set(raw_R_base) | set(raw_E_base))
 
-    # 2) 在未入 M0 的主流双池 S_exec (>=0) 上做 5 聚类并局部空档吸附 -> M1 线
-    non_m0_exec = [
-        float(r["S_exec"]) for r in main_dual
-        if r["S_exec"] != "" and float(r["S_exec"]) >= 0.0 and float(r["S_plan"]) < m0_cut
-    ]
-    m1_cut = snap_local_max_gap(non_m0_exec, exact_jenks_dp(non_m0_exec, 5)[0], radius=0.05)
+    def build_profile(pub_cap):
+        w_R, aff_R, rel_R, nrmse_R = calibrate_pool_weights(
+            raw_R_base, r_sids, pool_name="R", single_cap=SINGLE_POOL_CAP, public_cap=pub_cap
+        )
+        w_E, aff_E, rel_E, nrmse_E = calibrate_pool_weights(
+            raw_E_base, e_sids, pool_name="E", single_cap=SINGLE_POOL_CAP, public_cap=pub_cap
+        )
 
-    # 3) 在剩余非 M0/M1 主流双池纯执行 E (>=0) 上做 3 聚类并局部空档吸附 -> M2 线与 M3 截止线
-    rem_e_pos = [
-        float(r["E"]) for r in main_dual
-        if r["E"] != "" and float(r["E"]) >= 0.0
-        and float(r["S_plan"]) < m0_cut and float(r["S_exec"]) < m1_cut
-    ]
-    m23 = exact_jenks_dp(rem_e_pos, 3)
-    m2_cut = snap_local_max_gap(rem_e_pos, m23[0], radius=0.05)
-    m3_cut = snap_local_max_gap(rem_e_pos, m23[1], radius=0.05)
+        # Apply calibrated RMA affine alignment before final model fitting
+        cal_R = {k: [(aff_R[s][0] * r + aff_R[s][1], s) for r, s in items if s in aff_R] for k, items in raw_R_base.items()}
+        cal_E = {k: [(aff_E[s][0] * r + aff_E[s][1], s) for r, s in items if s in aff_E] for k, items in raw_E_base.items()}
 
-    for r in rows_out:
-        sp, se, ev = r["S_plan"], r["S_exec"], r["E"]
-        if r["avail"] == "双池" and sp != "" and sp >= m0_cut and se != "" and se >= m1_cut:
-            r["tier"] = "M0"
-        elif se != "" and se >= m1_cut:
-            r["tier"] = "M1"
-        elif ev != "" and ev >= m2_cut:
-            r["tier"] = "M2"
-        elif ev != "" and ev >= m3_cut:
-            r["tier"] = "M3"
-        elif ev != "":
-            r["tier"] = "M4"
-        else:
-            r["tier"] = "仅R"
+        # Pure constant re-pinning so ANCHOR_KEY == 1.000 on both R and E (preserves all ranks & Jenks breaks)
+        anc_R = fit_1d_robust([(w_R[s] * zero_pen.get(s, 1.0), r) for r, s in cal_R.get(ANCHOR_KEY, []) if s in w_R])
+        anc_E = fit_1d_robust([(w_E[s] * zero_pen.get(s, 1.0), r) for r, s in cal_E.get(ANCHOR_KEY, []) if s in w_E])
+        if anc_R and anc_R > 0.2:
+            cal_R = {k: [(r / anc_R, s) for r, s in items] for k, items in cal_R.items()}
+        if anc_E and anc_E > 0.2:
+            cal_E = {k: [(r / anc_E, s) for r, s in items] for k, items in cal_E.items()}
 
-    tier_order = {"M0": 0, "M1": 1, "M2": 2, "M3": 3, "M4": 4, "仅R": 5}
-    rows_out.sort(key=lambda r: (
-        tier_order.get(r["tier"], 9),
-        -(r["S_plan"] if r["tier"] == "M0" and r["S_plan"] != "" else
-          r["S_exec"] if r["tier"] == "M1" and r["S_exec"] != "" else
-          r["E"] if r["E"] != "" else
-          r["R"] if r["R"] != "" else -999),
-    ))
-    for i, r in enumerate(rows_out, 1):
-        r["rank"] = i
+        p_rows = []
+        for k in all_keys:
+            pR = [(w_R[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_R.get(k, []) if s in w_R]
+            pE = [(w_E[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_E.get(k, []) if s in w_E]
+            R_raw = fit_1d_robust([(w, r) for w, r, _ in pR]) if pR else None
+            E_raw = fit_1d_robust([(w, r) for w, r, _ in pE]) if pE else None
+            if R_raw is None and E_raw is None:
+                continue
+
+            shrink_note = ""
+            R, E = R_raw, E_raw
+            if R_raw is not None and E_raw is not None:
+                wR_sum = sum(w for w, _, _ in pR)
+                wE_sum = sum(w for w, _, _ in pE)
+                if len(pR) == 1 and (len(pE) >= 2 or wR_sum < 0.02):
+                    k_sh = 0.02 / max(wR_sum, 1e-4) if wR_sum < 0.02 else 1.5
+                    R = (1.0 * R_raw + k_sh * E_raw) / (1.0 + k_sh)
+                    shrink_note = f"R单源收缩({R_raw:.2f}→{R:.2f})"
+                elif len(pE) == 1 and (len(pR) >= 2 or wE_sum < 0.02):
+                    k_sh = 0.02 / max(wE_sum, 1e-4) if wE_sum < 0.02 else 1.5
+                    E = (1.0 * E_raw + k_sh * R_raw) / (1.0 + k_sh)
+                    shrink_note = f"E单源收缩({E_raw:.2f}→{E:.2f})"
+
+            if R is not None and E is not None:
+                s_plan = 0.70 * R + 0.30 * E
+                s_exec = 0.30 * R + 0.70 * E
+                avail = "双池"
+            elif R is not None:
+                s_plan, s_exec, avail = R, None, "仅推理"
+            else:
+                s_plan, s_exec, avail = None, E, "仅执行"
+
+            tags = sorted(t for t in effort_tags[k] if t and t != "default")
+            base_k = k.split("@")[0]
+            fc_list = sorted(set(free_map.get(base_k, []))) if effort_of[k] == "default" else []
+            err_r = round(math.sqrt(sum((rel_R[s]["loo_rmse"] ** 2) for _, _, s in pR if s in rel_R)) / len(pR), 3) if pR else ""
+            err_e = round(math.sqrt(sum((rel_E[s]["loo_rmse"] ** 2) for _, _, s in pE if s in rel_E)) / len(pE), 3) if pE else ""
+            is_preview = (avail != "双池") or (len(pR) + len(pE) <= 2)
+            rel_dt = release_dates_map.get(base_k, "")
+            is_new = False
+            if rel_dt:
+                try:
+                    from datetime import date as _date
+                    y1, m1, d1 = map(int, rel_dt.split("-"))
+                    is_new = (_date(2026, 12, 5) - _date(y1, m1, d1)).days <= 14
+                except Exception:
+                    pass
+            p_rows.append({
+                "name": names[k], "key": k, "vendor": infer_vendor(k, names[k]), "effort": effort_of[k],
+                "effort_tags": "/".join(tags) if tags else "default",
+                "avail": avail, "is_preview": is_preview, "is_new": is_new, "release_date": rel_dt, "shrink_note": shrink_note,
+                "S_plan": round(s_plan, 3) if s_plan is not None else "",
+                "S_exec": round(s_exec, 3) if s_exec is not None else "",
+                "R": round(R, 3) if R is not None else "",
+                "E": round(E, 3) if E is not None else "",
+                "err_R": err_r, "err_E": err_e,
+                "n_R": len(pR), "n_E": len(pE), "n_total": len(pR) + len(pE),
+                "free_channels": ", ".join(fc_list),
+                "sources_R": "+".join(s for _, _, s in pR),
+                "sources_E": "+".join(s for _, _, s in pE),
+            })
+
+        # 五档级联精确 Fisher-Jenks 动态规划（完全数据驱动，零硬编码区间与模型名）
+        main_dual = [r for r in p_rows if r["avail"] == "双池" and r["effort"] == "default" and r["n_total"] >= 3]
+        dual_plan_pos = [float(r["S_plan"]) for r in main_dual if r["S_plan"] != "" and float(r["S_plan"]) >= 0.0]
+        m0_cut = snap_local_max_gap(dual_plan_pos, exact_jenks_dp(dual_plan_pos, 6)[0], radius=0.05)
+
+        non_m0_exec = [
+            float(r["S_exec"]) for r in main_dual
+            if r["S_exec"] != "" and float(r["S_exec"]) >= 0.0 and float(r["S_plan"]) < m0_cut
+        ]
+        m1_cut = snap_local_max_gap(non_m0_exec, exact_jenks_dp(non_m0_exec, 5)[0], radius=0.05)
+
+        rem_e_pos = [
+            float(r["E"]) for r in main_dual
+            if r["E"] != "" and float(r["E"]) >= 0.0
+            and float(r["S_plan"]) < m0_cut and float(r["S_exec"]) < m1_cut
+        ]
+        m23 = exact_jenks_dp(rem_e_pos, 3)
+        m2_cut = snap_local_max_gap(rem_e_pos, m23[0], radius=0.05)
+        m3_cut = snap_local_max_gap(rem_e_pos, m23[1], radius=0.05)
+
+        for r in p_rows:
+            sp, se, ev = r["S_plan"], r["S_exec"], r["E"]
+            if r["avail"] == "双池" and sp != "" and sp >= m0_cut and se != "" and se >= m1_cut:
+                r["tier"] = "M0"
+            elif se != "" and se >= m1_cut:
+                r["tier"] = "M1"
+            elif ev != "" and ev >= m2_cut:
+                r["tier"] = "M2"
+            elif ev != "" and ev >= m3_cut:
+                r["tier"] = "M3"
+            elif ev != "":
+                r["tier"] = "M4"
+            else:
+                r["tier"] = "仅R"
+
+        tier_order = {"M0": 0, "M1": 1, "M2": 2, "M3": 3, "M4": 4, "仅R": 5}
+        p_rows.sort(key=lambda r: (
+            tier_order.get(r["tier"], 9),
+            -(r["S_plan"] if r["tier"] == "M0" and r["S_plan"] != "" else
+              r["S_exec"] if r["tier"] == "M1" and r["S_exec"] != "" else
+              r["E"] if r["E"] != "" else
+              r["R"] if r["R"] != "" else -999),
+        ))
+        for i, r in enumerate(p_rows, 1):
+            r["rank"] = i
+
+        pub_sum_R = round(sum(v for s, v in w_R.items() if SOURCES[s]["public"] == "public"), 4)
+        pub_sum_E = round(sum(v for s, v in w_E.items() if SOURCES[s]["public"] == "public"), 4)
+        p_meta = {
+            "public_cap": pub_cap,
+            "public_weight": {"R": pub_sum_R, "E": pub_sum_E},
+            "w_R": {k: round(v, 4) for k, v in w_R.items()},
+            "w_E": {k: round(v, 4) for k, v in w_E.items()},
+            "aff_R": {k: [round(v[0], 3), round(v[1], 3)] for k, v in aff_R.items()},
+            "aff_E": {k: [round(v[0], 3), round(v[1], 3)] for k, v in aff_E.items()},
+            "rel_R": rel_R, "rel_E": rel_E,
+            "nrmse": {"R": nrmse_R, "E": nrmse_E},
+            "cuts": {"M0": m0_cut, "M1": round(m1_cut, 3), "M2": m2_cut, "M3": m3_cut},
+            "tier_counts": dict(Counter(r["tier"] for r in p_rows)),
+            "total_models": len(p_rows),
+            "dual_pool_models": sum(1 for r in p_rows if r["avail"] == "双池"),
+            "non_default_effort": sum(1 for r in p_rows if r["effort"] != "default"),
+        }
+        return p_meta, p_rows, w_R, w_E, rel_R, rel_E
+
+    profiles = {}
+    default_key = f"{PUBLIC_POOL_CAP:.1f}"
+    default_wR = default_wE = default_relR = default_relE = None
+    for cap in PUBLIC_CAP_OPTIONS:
+        cap_key = f"{cap:.1f}"
+        pm, pr, wR_c, wE_c, relR_c, relE_c = build_profile(cap)
+        profiles[cap_key] = {"meta": pm, "rows": pr}
+        if cap_key == default_key:
+            default_wR, default_wE, default_relR, default_relE = wR_c, wE_c, relR_c, relE_c
+        m0_top = [r["name"] for r in pr if r["tier"] == "M0"][:5]
+        print(
+            f"[Profile pub_cap={cap_key}] pub_sum R={pm['public_weight']['R']*100:.1f}%/E={pm['public_weight']['E']*100:.1f}% | "
+            f"NRMSE R={pm['nrmse']['R']}/E={pm['nrmse']['E']} | "
+            f"Cuts M0>={pm['cuts']['M0']} M1>={pm['cuts']['M1']} M2>={pm['cuts']['M2']} M3>={pm['cuts']['M3']} | "
+            f"Counts {pm['tier_counts']} | M0 top5: {m0_top}"
+        )
+
+    rows_out = profiles[default_key]["rows"]
+    def_meta = profiles[default_key]["meta"]
+    w_R, w_E, rel_R, rel_E = default_wR, default_wE, default_relR, default_relE
+
+    print(f"\n=== RE-CALIBRATED POOL WEIGHTS (default pub_cap={default_key}, R-NRMSE={def_meta['nrmse']['R']}, E-NRMSE={def_meta['nrmse']['E']}) ===")
+    print("  [R 池]:", ", ".join(f"{s}={w_R[s]*100:.1f}%(Rel {rel_R[s]['reliability']})" for s in sorted(w_R, key=lambda x: -w_R[x])))
+    print("  [E 池]:", ", ".join(f"{s}={w_E[s]*100:.1f}%(Rel {rel_E[s]['reliability']})" for s in sorted(w_E, key=lambda x: -w_E[x])))
 
     fields = ["rank", "tier", "name", "key", "effort", "effort_tags", "avail",
               "S_plan", "S_exec", "R", "E", "shrink_note", "n_R", "n_E", "n_total",
@@ -981,12 +1090,9 @@ def main():
 
     meta = {
         "generated_at": "2026-12-05",
+        "public_cap_default": default_key,
+        "public_cap_options": [f"{c:.1f}" for c in PUBLIC_CAP_OPTIONS],
         "r_sources": r_sids, "e_sources": e_sids,
-        "w_R": {k: round(v, 4) for k, v in w_R.items()},
-        "w_E": {k: round(v, 4) for k, v in w_E.items()},
-        "aff_R": {k: [round(v[0], 3), round(v[1], 3)] for k, v in aff_R.items()},
-        "aff_E": {k: [round(v[0], 3), round(v[1], 3)] for k, v in aff_E.items()},
-        "rel_R": rel_R, "rel_E": rel_E,
         "source_meta": {sid: {"name": SOURCES[sid]["name"], "url": SOURCES[sid]["url"], "pool": SOURCES[sid]["pool"], "public": SOURCES[sid]["public"], "org": SOURCES[sid].get("org", publisher_of(sid))} for sid in sorted(set(r_sids) | set(e_sids))},
         "quadrant_orgs": {
             "priv_R": sorted({SOURCES[s]["org"] for s in w_R if SOURCES[s]["public"] != "public"}),
@@ -994,19 +1100,10 @@ def main():
             "pub_R": sorted({SOURCES[s]["org"] for s in w_R if SOURCES[s]["public"] == "public"}),
             "pub_E": sorted({SOURCES[s]["org"] for s in w_E if SOURCES[s]["public"] == "public"}),
         },
-        "nrmse": {"R": nrmse_R, "E": nrmse_E},
-        "cuts": {"M0": m0_cut, "M1": round(m1_cut, 3), "M2": m2_cut, "M3": m3_cut},
-        "tier_counts": dict(Counter(r["tier"] for r in rows_out)),
-        "total_models": len(rows_out),
-        "dual_pool_models": sum(1 for r in rows_out if r["avail"] == "双池"),
-        "non_default_effort": sum(1 for r in rows_out if r["effort"] != "default"),
+        **def_meta,
     }
-    json.dump({"meta": meta, "rows": rows_out}, open(OUT / "benchmark_re.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    json.dump({"meta": meta, "rows": rows_out, "profiles": profiles}, open(OUT / "benchmark_re.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
-    print(f"\n[R/E v2.3] Cuts: M0(S_plan) >= {m0_cut} | M1(S_exec) >= {m1_cut:.3f} | M2(E) >= {m2_cut} | M3截止(E) >= {m3_cut} (以下为M4)")
-    print(f"[R/E v2] Counts: {meta['tier_counts']}")
-
-    # Check Kimi-K3 specifically
     kk = next((r for r in rows_out if r["key"] == "kimik3"), None)
     if kk:
         print(f"\n[CHECK Kimi-K3] tier={kk['tier']} | M0={kk['S_plan']} M1={kk['S_exec']} | R={kk['R']}({kk['n_R']}) E={kk['E']}({kk['n_E']})")
