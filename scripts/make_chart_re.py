@@ -32,7 +32,7 @@ TCOL = {
 def build_static_svg(meta_obj, row_list):
     """生成适配 GitHub README (~830px 栏宽) 的清晰静态三轴矢量图 out/benchmark_re.svg。"""
     cuts = meta_obj["cuts"]
-    dual = [r for r in row_list if r["effort"] == "default" and (r["avail"] == "双池" or (r.get("is_preview") and r["effort"] == "default" and r["tier"] in ("M0", "M1", "仅R") and (r.get("E") or r.get("R") or 0) >= 0.90))]
+    dual = [r for r in row_list if r["effort"] == "default" and (r["avail"] == "双池" or r.get("is_new") or (r["avail"] == "仅执行" and r["tier"] != "M4"))]
     # 1120px 宽、动态高度画布：按三轴最大点数自适应，在 GitHub ~830px 栏宽下仍清晰可读
     max_pts = max(
         sum(1 for r in dual if r.get("S_plan") not in ("", None) and float(r["S_plan"]) >= 0),
@@ -51,7 +51,7 @@ def build_static_svg(meta_obj, row_list):
          "cut": cuts["M1"], "cutLbl": "M1", "cutCol": "#1d4ed8"},
         {"key": "E", "label": "M2–M4 规范执行", "sub": "1.0E", "x": 915,
          "cut": cuts["M2"], "cutLbl": "M2", "cutCol": "#15803d",
-         "cut2": cuts["M3"], "cut2Lbl": "M3 截止", "cut2Col": "#64748b"},
+         "cut2": cuts["M3"], "cut2Lbl": "M3", "cut2Col": "#64748b"},
     ]
     vals = []
     for r in dual:
@@ -228,7 +228,10 @@ HTML = r"""<!DOCTYPE html>
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:13.5px/1.5 -apple-system,"Segoe UI","Noto Sans SC",system-ui,sans-serif}
 .wrap{max-width:1440px;margin:0 auto;padding:20px 20px 60px}
-h1{font-size:19px;margin:0 0 4px}
+.hdr-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+h1{font-size:19px;margin:0}
+.gh-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--mut);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:7px;padding:2px 9px;line-height:1.5}
+.gh-link:hover{color:var(--ink);border-color:#94a3b8;background:#f8fafc}
 .sub{color:var(--mut);font-size:12.5px;margin-bottom:10px}
 .refbar{display:flex;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;margin-bottom:10px;font-size:12px}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-bottom:10px}
@@ -299,7 +302,7 @@ tr.is-m4{color:#94a3b8}
 .src-foot a{color:#475569;text-decoration:none;background:#f8fafc;border:1px solid var(--line);border-radius:6px;padding:2px 7px}
 .src-foot a:hover{border-color:#94a3b8;color:#0f172a}
 </style></head><body><div class="wrap">
-<h1>LLM 能力分档</h1>
+<div class="hdr-row"><h1>LLM 能力分档</h1><a class="gh-link" href="https://github.com/ZER0-auto/llm-benchmark-plane" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a></div>
 <div class="sub" id="subline"></div>
 <div class="refbar" id="refbar"></div>
 <div class="legend" id="legend"></div>
@@ -370,7 +373,7 @@ function updateMetaUI(){
   document.getElementById("subline").textContent =
     `基准 DeepSeek V4.1 Flash 1017 = 1.000 · R ${META.r_sources.length} 源 / E ${META.e_sources.length} 源 · 公开上限 ${capPct}%（实得 R ${(pw.R*100).toFixed(1)}% / E ${(pw.E*100).toFixed(1)}%）· NRMSE R ${pm.nrmse.R} / E ${pm.nrmse.E} · 更新 ${META.generated_at}`;
   document.getElementById("refbar").innerHTML =
-    `<span>分档线：<b>M0 ≥ ${cuts.M0}</b> · <b>M1 ≥ ${cuts.M1}</b> · <b>M2 ≥ ${cuts.M2}</b> · <b>M3 截止 ≥ ${cuts.M3}</b></span>`+
+    `<span>分档线：<b>M0 ≥ ${cuts.M0}</b> · <b>M1 ≥ ${cuts.M1}</b> · <b>M2 ≥ ${cuts.M2}</b> · <b>M3 ≥ ${cuts.M3}</b></span>`+
     `<span>数量：M0 <b>${pm.tier_counts.M0||0}</b> · M1 <b>${pm.tier_counts.M1||0}</b> · M2 <b>${pm.tier_counts.M2||0}</b> · M3 <b>${pm.tier_counts.M3||0}</b> · M4 <b>${pm.tier_counts.M4||0}</b> · 仅R <b>${pm.tier_counts["仅R"]||0}</b></span>`;
 }
 
@@ -397,7 +400,7 @@ function el(n, a={}, p){
 function getFiltered(){
   return curProfile().rows.filter(r => {
     if(filter === "dual" && r.effort !== "default") return false;
-    if(filter === "dual" && r.avail !== "双池" && !(r.is_preview && r.effort === "default" && ((r.E !== "" && Number(r.E) >= 0.85) || (r.R !== "" && Number(r.R) >= 0.95)))) return false;
+    if(filter === "dual" && r.avail !== "双池" && !r.is_new && !(r.avail === "仅执行" && r.tier !== "M4")) return false;
     if(filter === "low" && r.effort === "default") return false;
     if(filter === "free" && !r.free_channels) return false;
     if(query){
@@ -425,7 +428,7 @@ function drawChart(list){
   const AXES = [
     { key: "S_plan", label: "M0 规划决策", sub: "0.7R + 0.3E", x: 225, cut: CUTS.M0, cutLbl: "M0", cutCol: "#b45309" },
     { key: "S_exec", label: "M1 复杂执行", sub: "0.3R + 0.7E", x: 690, cut: CUTS.M1, cutLbl: "M1", cutCol: "#1d4ed8" },
-    { key: "E",      label: "M2–M4 规范执行", sub: "1.0E",   x: 1155, cut: CUTS.M2, cutLbl: "M2", cutCol: "#15803d", cut2: CUTS.M3, cut2Lbl: "M3 截止", cut2Col: "#64748b" },
+    { key: "E",      label: "M2–M4 规范执行", sub: "1.0E",   x: 1155, cut: CUTS.M2, cutLbl: "M2", cutCol: "#15803d", cut2: CUTS.M3, cut2Lbl: "M3", cut2Col: "#64748b" },
   ];
 
   const vals = [];

@@ -150,13 +150,15 @@ class TestBenchmarkRE(unittest.TestCase):
     # 9. HTML visualization invariants (M3 cutoff line present, no hover-dimming of other points)
     def test_09_html_svg_and_readme_invariants(self):
         html = (OUT / "benchmark_re.html").read_text(encoding="utf-8")
-        self.assertIn("M3 截止", html)
+        self.assertNotIn("M3 截止", html)
+        self.assertIn('cut2Lbl: "M3"', html)
         self.assertIn("t-M4", html)
         self.assertNotIn("opacity: 0.12", html)
         self.assertNotIn("逐档瀑布判定", html)
         svg = (OUT / "benchmark_re.svg").read_text(encoding="utf-8")
         self.assertTrue(svg.startswith("<svg ") and svg.endswith("</svg>"))
-        self.assertIn("M3 截止", svg)
+        self.assertNotIn("M3 截止", svg)
+        self.assertIn(">M3 ", svg)
         self.assertIn('M4: "#94a3b8"', html)
         self.assertNotIn('M4: "#dc2626"', html)
         self.assertTrue((BASE / ".github/workflows/pages.yml").exists())
@@ -385,6 +387,35 @@ class TestBenchmarkRE(unittest.TestCase):
         # LongCat-2.0: 1v1 logic(R) vs shishan(E) extreme split (|R-E|=0.911) must shrink into M4
         lc = self.by_key["longcat2.0"]
         self.assertEqual(lc["tier"], "M4", f"LongCat-2.0 tier drift: {lc['tier']} (E={lc['E']})")
+        # v3.6: Qwen3.8-Flash split rows merged into Qwen3.8-Flash-Next (dual-pool M2)
+        self.assertNotIn("qwen3.8flash", self.by_key)
+        qfn = self.by_key["qwen3.8flashnext"]
+        self.assertEqual(qfn["avail"], "双池")
+        self.assertEqual(qfn["tier"], "M2")
+        self.assertGreater(float(qfn["E"]), float(self.by_key["qwen3.827b"]["E"]))
+
+    def test_23_dedup_cleanup_and_zero_magic_dual_filter(self):
+        # v3.6: 17 confirmed split aliases merged, τ-bench tail notes stripped, zero magic single-pool thresholds
+        for dup in (
+            "gemini3prodeepmind", "gemini3flashdeepmind", "nvidianemotron3super",
+            "nvidianemotron3.5supervl120ba12b", "nemotron3ultra550ba55b",
+            "nemotron3.5bolte4bbf16", "qwen3.827bnvfp4closedbook", "beam1.0501ba23bfp8",
+            "beam1.0501ba23bnvfp4", "gemma431bit", "qwen3.635b", "opus4.5thinking",
+            "sonnet4.5thinking", "grok4.20reasoning", "qwen3.5plus", "gemini2.5pro0605",
+        ):
+            self.assertNotIn(dup, self.by_key, f"Duplicate/dirty model key not merged: {dup}")
+        for r in self.rows:
+            self.assertNotIn("τ-bench", r["name"],
+                             f"External leaderboard tail note leaked into model name: {r['name']}")
+        self.assertEqual(self.by_key["nemotron3super"]["avail"], "双池")
+        chart_src = (SCRIPTS / "make_chart_re.py").read_text(encoding="utf-8")
+        for magic in ('">= 0.85"', '">= 0.95"', '">= 0.90"'):
+            self.assertNotIn(magic, chart_src, f"Magic single-pool threshold still present: {magic}")
+        html = (OUT / "benchmark_re.html").read_text(encoding="utf-8")
+        self.assertIn('r.avail === "仅执行" && r.tier !== "M4"', html)
+        self.assertIn('<div class="hdr-row"><h1>LLM 能力分档</h1>', html)
+        self.assertIn('href="https://github.com/ZER0-auto/llm-benchmark-plane"', html)
+        self.assertNotIn("M3 截止", html)
 
 if __name__ == "__main__":
     unittest.main()

@@ -87,6 +87,24 @@ ALIAS = {
     "claudeopus4.8": "opus4.8",
     "deepseekv4.1flash20261017": "deepseekv4.1flash1017",
     "mistrallarge40": "mistrallarge4",
+    # v3.6: 17 条确认拆裂映射（厂商前缀 / 量化后缀 / 思考档 / 日期后缀）
+    "qwen3.8flash": "qwen3.8flashnext",
+    "gemini3prodeepmind": "gemini3pro",
+    "gemini3flashdeepmind": "gemini3flash",
+    "nvidianemotron3super": "nemotron3super",
+    "nvidianemotron3.5supervl120ba12b": "nemotron3.5supervl",
+    "nemotron3ultra550ba55b": "nemotron3ultra",
+    "nemotron3.5bolte4bbf16": "nemotron3.5bolte4b",
+    "qwen3.827bnvfp4closedbook": "qwen3.827b",
+    "beam1.0501ba23bfp8": "beam1.0",
+    "beam1.0501ba23bnvfp4": "beam1.0",
+    "gemma431bit": "gemma431b",
+    "qwen3.635b": "qwen3.635ba3b",
+    "opus4.5thinking": "opus4.5",
+    "sonnet4.5thinking": "sonnet4.5",
+    "grok4.20reasoning": "grok4.20",
+    "qwen3.5plus": "qwen3.5plus20260420",
+    "gemini2.5pro0605": "gemini2.5pro",
 }
 
 REASON_SOURCES = {"logic", "proof_bench", "mysterymechanism", "biomysterybench", "sage", "aa_hle", "aa_critpt", "aa_lcr"}
@@ -365,6 +383,7 @@ EFF_MAP_CANON = {
     "glm5.4": "GLM-5.4",
     "glm5.3": "GLM-5.3",
     "grok4.7": "Grok 4.7",
+    "qwen3.8flashnext": "Qwen3.8-Flash-Next",
 }
 
 def canon_expanded_name(raw_name):
@@ -373,7 +392,7 @@ def canon_expanded_name(raw_name):
     if " + " in s:
         s = s.split(" + ", 1)[1].strip()
     # Strip trailing metadata notes from Steel.dev rows
-    for sep in (" Direct technical report", " Official ", " Verified via", " Technical Report", " Sierra Research"):
+    for sep in (" Direct technical report", " Official ", " Verified via", " Technical Report", " Sierra Research", " τ-bench"):
         if sep in s:
             s = s.split(sep, 1)[0].strip()
     s = HARNESS_RE.sub("", s).strip()
@@ -1165,6 +1184,44 @@ def main():
         print(f"  [{r['tier']:2s}] {r['name']:24s} | R={r['R']:>6.3f}({r['n_R']}) vs E={r['E']:>6.3f}({r['n_E']}) | Δ(R-E)={gap:+.3f}")
         print(f"       R: {r_det}")
         print(f"       E: {e_det}")
+
+    # === AUTOMATIC DUPLICATE-SPLIT AUDIT (audit hint only, never auto-merge) ===
+    print("\n=== AUTOMATIC DUPLICATE-SPLIT AUDIT (default effort, audit only) ===")
+    AUDIT_VENDOR_RE = re.compile(
+        r"^(?:nvidia|deepmind|google|meta|microsoft|alibaba|anthropic|openai|claude)+"
+        r"|(?:nvidia|deepmind|google|meta|microsoft|alibaba|anthropic|openai|claude)+$"
+    )
+    AUDIT_TAIL_RE = re.compile(
+        r"(?:nvidia|deepmind|google|meta|microsoft|alibaba|anthropic|openai|claude"
+        r"|nvfp4|fp8|fp4|bf16|int8|int4|awq|gguf|closedbook|openbook"
+        r"|thinking|reasoning|preview|it|(?:19|20)\d{6}|\d{4})$"
+    )
+
+    def split_skeleton(key):
+        s = AUDIT_VENDOR_RE.sub("", key.split("@")[0])
+        for _ in range(6):
+            t = AUDIT_TAIL_RE.sub("", s)
+            if t == s:
+                break
+            s = t
+        return s
+
+    def_rows = [r for r in rows_out if r["effort"] == "default"]
+    suspects = []
+    for i, a in enumerate(def_rows):
+        for b in def_rows[i + 1:]:
+            reasons = []
+            if {a["avail"], b["avail"]} == {"仅推理", "仅执行"} and (
+                a["name"] == b["name"] or a["name"].startswith(b["name"]) or b["name"].startswith(a["name"])
+            ):
+                reasons.append("互补单池同名/前缀包含")
+            if split_skeleton(a["key"]) == split_skeleton(b["key"]):
+                reasons.append("去厂商/量化/日期后缀同骨架")
+            if reasons:
+                suspects.append((a, b, reasons))
+    for a, b, reasons in suspects:
+        print(f"  [{'/'.join(reasons)}] {a['key']} ({a['avail']}/{a['tier']}) <-> {b['key']} ({b['avail']}/{b['tier']})")
+    print(f"  共 {len(suspects)} 组疑似拆裂候选（仅审计提示，未自动合并）")
 
 if __name__ == "__main__":
     main()
