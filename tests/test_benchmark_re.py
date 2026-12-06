@@ -409,7 +409,7 @@ class TestBenchmarkRE(unittest.TestCase):
                              f"External leaderboard tail note leaked into model name: {r['name']}")
         self.assertEqual(self.by_key["nemotron3super"]["avail"], "双池")
         chart_src = (SCRIPTS / "make_chart_re.py").read_text(encoding="utf-8")
-        for magic in ('">= 0.85"', '">= 0.95"', '">= 0.90"'):
+        for magic in (">= 0.85", ">= 0.95", ">= 0.90"):
             self.assertNotIn(magic, chart_src, f"Magic single-pool threshold still present: {magic}")
         html = (OUT / "benchmark_re.html").read_text(encoding="utf-8")
         self.assertIn('r.avail === "仅执行" && r.tier !== "M4"', html)
