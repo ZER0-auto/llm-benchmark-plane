@@ -337,5 +337,40 @@ class TestBenchmarkRE(unittest.TestCase):
         self.assertIn("paint-order:stroke;stroke:#fef08a", html)
         self.assertIn("el.dataset.vendor === targetVendor", html)
 
+    def test_21_effort_monotonicity_and_default_view_clean(self):
+        # Sparse effort variants (<=2 sources) must never overtake their multi-source (>=3) default-effort main version
+        profiles = self.data.get("profiles", {})
+        for cap_str, prof in profiles.items():
+            by_key = {r["key"]: r for r in prof["rows"]}
+            for r in prof["rows"]:
+                if r["effort"] == "default" or "@" not in r["key"]:
+                    continue
+                base = by_key.get(r["key"].split("@")[0])
+                if not base:
+                    continue
+                if r["n_R"] <= 2 and base["n_R"] >= 3 and r["R"] != "" and base["R"] != "":
+                    self.assertLessEqual(float(r["R"]), float(base["R"]),
+                                         f"[{cap_str}] {r['key']} sparse R={r['R']} overtakes {base['key']} R={base['R']}")
+                if r["n_E"] <= 2 and base["n_E"] >= 3 and r["E"] != "" and base["E"] != "":
+                    self.assertLessEqual(float(r["E"]), float(base["E"]),
+                                         f"[{cap_str}] {r['key']} sparse E={r['E']} overtakes {base['key']} E={base['E']}")
+        # The anchor case that motivated v3.4: gpt6astra@medium must not beat gpt6astra on any metric
+        for cap_str, prof in profiles.items():
+            by_key = {r["key"]: r for r in prof["rows"]}
+            v, b = by_key.get("gpt6astra@medium"), by_key.get("gpt6astra")
+            self.assertIsNotNone(v, "gpt6astra@medium missing from profile rows")
+            self.assertIsNotNone(b, "gpt6astra missing from profile rows")
+            for f in ("S_plan", "S_exec", "R", "E"):
+                if v[f] != "" and b[f] != "":
+                    self.assertLessEqual(float(v[f]), float(b[f]),
+                                         f"[{cap_str}] gpt6astra@medium {f}={v[f]} beats gpt6astra {f}={b[f]}")
+        # Default main view and static SVG must be default-effort only
+        html = (OUT / "benchmark_re.html").read_text(encoding="utf-8")
+        self.assertIn('if(filter === "dual" && r.effort !== "default") return false;', html,
+                      "Missing default-effort guard in getFiltered dual filter")
+        svg = (OUT / "benchmark_re.svg").read_text(encoding="utf-8")
+        self.assertNotIn("GPT-6 Astra [m", svg,
+                         "Effort variant leaked into static SVG (should be default-effort only)")
+
 if __name__ == "__main__":
     unittest.main()

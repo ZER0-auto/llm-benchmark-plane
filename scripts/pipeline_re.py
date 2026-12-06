@@ -990,6 +990,35 @@ def main():
                 "sources_E": "+".join(s for _, _, s in pE),
             })
 
+        # 同模型低样本思考档单调性约束：低样本(<=2源)变体不得反超多源(>=3源)满血主版
+        for r in p_rows:
+            if r["effort"] == "default" or "@" not in r["key"]:
+                continue
+            base = next((b for b in p_rows if b["key"] == r["key"].split("@")[0]), None)
+            if not base:
+                continue
+            clamped = []
+            if r["n_R"] <= 2 and base["n_R"] >= 3 and r["R"] != "" and base["R"] != "" and r["R"] > base["R"]:
+                r["R"] = base["R"]
+                clamped.append(f"R→{base['R']:.3f}")
+            if r["n_E"] <= 2 and base["n_E"] >= 3 and r["E"] != "" and base["E"] != "" and r["E"] > base["E"]:
+                r["E"] = base["E"]
+                clamped.append(f"E→{base['E']:.3f}")
+            if clamped:
+                if r["R"] != "" and r["E"] != "":
+                    r["S_plan"] = round(0.70 * r["R"] + 0.30 * r["E"], 3)
+                    r["S_exec"] = round(0.30 * r["R"] + 0.70 * r["E"], 3)
+                elif r["R"] != "":
+                    r["S_plan"], r["S_exec"] = r["R"], ""
+                else:
+                    r["S_plan"], r["S_exec"] = "", r["E"]
+                # 主版 S_plan / S_exec 做 min() 钳制，防 0.001 舍入越界
+                if base["S_plan"] != "" and r["S_plan"] != "" and r["S_plan"] > base["S_plan"]:
+                    r["S_plan"] = base["S_plan"]
+                if base["S_exec"] != "" and r["S_exec"] != "" and r["S_exec"] > base["S_exec"]:
+                    r["S_exec"] = base["S_exec"]
+                r["shrink_note"] = (r["shrink_note"] + "; " if r["shrink_note"] else "") + "思考档约束(" + ",".join(clamped) + ")"
+
         # 五档级联精确 Fisher-Jenks 动态规划（完全数据驱动，零硬编码区间与模型名）
         main_dual = [r for r in p_rows if r["avail"] == "双池" and r["effort"] == "default" and r["n_total"] >= 3]
         dual_plan_pos = [float(r["S_plan"]) for r in main_dual if r["S_plan"] != "" and float(r["S_plan"]) >= 0.0]
@@ -1032,6 +1061,7 @@ def main():
               r["S_exec"] if r["tier"] == "M1" and r["S_exec"] != "" else
               r["E"] if r["E"] != "" else
               r["R"] if r["R"] != "" else -999),
+            0 if r["effort"] == "default" else 1,
         ))
         for i, r in enumerate(p_rows, 1):
             r["rank"] = i

@@ -1318,8 +1318,8 @@
       "M0": 9,
       "M1": 21,
       "M2": 56,
-      "M3": 46,
-      "M4": 67,
+      "M3": 45,
+      "M4": 68,
       "仅R": 151
     },
     "total_models": 350,
@@ -1406,32 +1406,6 @@
       "rank": 3
     },
     {
-      "name": "GPT-6 Astra [medium]",
-      "key": "gpt6astra@medium",
-      "vendor": "OpenAI",
-      "effort": "medium",
-      "effort_tags": "medium",
-      "avail": "双池",
-      "is_preview": true,
-      "is_new": false,
-      "release_date": "2026-09-04",
-      "shrink_note": "E单源收缩(0.83→1.37)",
-      "S_plan": 1.51,
-      "S_exec": 1.428,
-      "R": 1.572,
-      "E": 1.366,
-      "err_R": 0.167,
-      "err_E": 0.313,
-      "n_R": 1,
-      "n_E": 1,
-      "n_total": 2,
-      "free_channels": "",
-      "sources_R": "epoch_frontiermath_t4",
-      "sources_E": "pydantic_browser",
-      "tier": "M0",
-      "rank": 4
-    },
-    {
       "name": "GPT-6 Astra",
       "key": "gpt6astra",
       "vendor": "OpenAI",
@@ -1454,6 +1428,32 @@
       "free_channels": "",
       "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text",
       "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+scale_rli+pydantic_sql+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
+      "tier": "M0",
+      "rank": 4
+    },
+    {
+      "name": "GPT-6 Astra [medium]",
+      "key": "gpt6astra@medium",
+      "vendor": "OpenAI",
+      "effort": "medium",
+      "effort_tags": "medium",
+      "avail": "双池",
+      "is_preview": true,
+      "is_new": false,
+      "release_date": "2026-09-04",
+      "shrink_note": "E单源收缩(0.83→1.37); 思考档约束(R→1.541,E→1.360)",
+      "S_plan": 1.486,
+      "S_exec": 1.414,
+      "R": 1.541,
+      "E": 1.36,
+      "err_R": 0.167,
+      "err_E": 0.313,
+      "n_R": 1,
+      "n_E": 1,
+      "n_total": 2,
+      "free_channels": "",
+      "sources_R": "epoch_frontiermath_t4",
+      "sources_E": "pydantic_browser",
       "tier": "M0",
       "rank": 5
     },
@@ -2524,32 +2524,6 @@
       "rank": 46
     },
     {
-      "name": "GPT-5.6 Sol [medium]",
-      "key": "gpt5.6sol@medium",
-      "vendor": "OpenAI",
-      "effort": "medium",
-      "effort_tags": "medium",
-      "avail": "仅执行",
-      "is_preview": true,
-      "is_new": false,
-      "release_date": "2026-07-09",
-      "shrink_note": "",
-      "S_plan": "",
-      "S_exec": 0.752,
-      "R": "",
-      "E": 0.752,
-      "err_R": "",
-      "err_E": 0.222,
-      "n_R": 0,
-      "n_E": 1,
-      "n_total": 1,
-      "free_channels": "",
-      "sources_R": "",
-      "sources_E": "designarena_webdev",
-      "tier": "M2",
-      "rank": 47
-    },
-    {
       "name": "GPT-5.6 Terra",
       "key": "gpt5.6terra",
       "vendor": "OpenAI",
@@ -2572,6 +2546,32 @@
       "free_channels": "",
       "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+simplebench+pydantic_research+lmarena_text",
       "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
+      "tier": "M2",
+      "rank": 47
+    },
+    {
+      "name": "GPT-5.6 Sol [medium]",
+      "key": "gpt5.6sol@medium",
+      "vendor": "OpenAI",
+      "effort": "medium",
+      "effort_tags": "medium",
+      "avail": "仅执行",
+      "is_preview": true,
+      "is_new": false,
+      "release_date": "2026-07-09",
+      "shrink_note": "",
+      "S_plan": "",
+      "S_exec": 0.752,
+      "R": "",
+      "E": 0.752,
+      "err_R": "",
+      "err_E": 0.222,
+      "n_R": 0,
+      "n_E": 1,
+      "n_total": 1,
+      "free_channels": "",
+      "sources_R": "",
+      "sources_E": "designarena_webdev",
       "tier": "M2",
       "rank": 48
     },
@@ -2992,32 +2992,6 @@
       "rank": 64
     },
     {
-      "name": "Gemini 4 Carbon [medium]",
-      "key": "gemini4carbon@medium",
-      "vendor": "Google",
-      "effort": "medium",
-      "effort_tags": "medium",
-      "avail": "双池",
-      "is_preview": true,
-      "is_new": false,
-      "release_date": "2026-11-10",
-      "shrink_note": "",
-      "S_plan": 1.209,
-      "S_exec": 0.906,
-      "R": 1.436,
-      "E": 0.679,
-      "err_R": 0.23,
-      "err_E": 0.311,
-      "n_R": 1,
-      "n_E": 1,
-      "n_total": 2,
-      "free_channels": "",
-      "sources_R": "arc_agi_2",
-      "sources_E": "scale_hil",
-      "tier": "M2",
-      "rank": 65
-    },
-    {
       "name": "GPT-5.6 Luna",
       "key": "gpt5.6luna",
       "vendor": "OpenAI",
@@ -3040,6 +3014,32 @@
       "free_channels": "",
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+biomysterybench+simplebench+pydantic_research+lmarena_text",
       "sources_E": "terminal-bench-4+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+srebench+andon_vending2",
+      "tier": "M2",
+      "rank": 65
+    },
+    {
+      "name": "Gemini 4 Carbon [medium]",
+      "key": "gemini4carbon@medium",
+      "vendor": "Google",
+      "effort": "medium",
+      "effort_tags": "medium",
+      "avail": "双池",
+      "is_preview": true,
+      "is_new": false,
+      "release_date": "2026-11-10",
+      "shrink_note": "",
+      "S_plan": 1.209,
+      "S_exec": 0.906,
+      "R": 1.436,
+      "E": 0.679,
+      "err_R": 0.23,
+      "err_E": 0.311,
+      "n_R": 1,
+      "n_E": 1,
+      "n_total": 2,
+      "free_channels": "",
+      "sources_R": "arc_agi_2",
+      "sources_E": "scale_hil",
       "tier": "M2",
       "rank": 66
     },
@@ -3590,32 +3590,6 @@
       "rank": 87
     },
     {
-      "name": "Sonnet 4.6 [medium]",
-      "key": "sonnet4.6@medium",
-      "vendor": "Anthropic",
-      "effort": "medium",
-      "effort_tags": "medium",
-      "avail": "仅执行",
-      "is_preview": true,
-      "is_new": false,
-      "release_date": "2026-02-17",
-      "shrink_note": "",
-      "S_plan": "",
-      "S_exec": 0.518,
-      "R": "",
-      "E": 0.518,
-      "err_R": "",
-      "err_E": 0.29,
-      "n_R": 0,
-      "n_E": 1,
-      "n_total": 1,
-      "free_channels": "",
-      "sources_R": "",
-      "sources_E": "sakana_ale_bench",
-      "tier": "M3",
-      "rank": 88
-    },
-    {
       "name": "Gemini 3.1 Pro",
       "key": "gemini3.1pro",
       "vendor": "Google",
@@ -3639,7 +3613,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+biomysterybench+scale_prbench+simplebench+lmarena_text+ppbench",
       "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+scale_hil+terminal-bench-science+scale_mcp_atlas+designarena_webdev+andon_vending2",
       "tier": "M3",
-      "rank": 89
+      "rank": 88
     },
     {
       "name": "DeepSeek V4 Pro",
@@ -3665,7 +3639,7 @@
       "sources_R": "matharena+proof_bench+scale_hle_diamond+ppbench",
       "sources_E": "terminal-bench-4+lmarena_agent+scale_hil+skillsbench+andon_vending2+toolathlon",
       "tier": "M3",
-      "rank": 90
+      "rank": 89
     },
     {
       "name": "Opus 4.6",
@@ -3691,7 +3665,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+simplebench+lmarena_text+ppbench+supergpqa",
       "sources_E": "sakana_ale_bench+scale_hil+scale_rli+shishan+scale_mcp_atlas+designarena_webdev+andon_vending2+nebius_swe_rebench+hku_osworld",
       "tier": "M3",
-      "rank": 91
+      "rank": 90
     },
     {
       "name": "Qwen3.7 Plus",
@@ -3717,7 +3691,7 @@
       "sources_R": "epoch_frontiermath+kaggle_mystery+gpqa_diamond+aime_pub+sage+lmarena_text+ppbench+openai_mrcr_v2+supergpqa",
       "sources_E": "lmarena_agent+skillsbench+hku_osworld",
       "tier": "M3",
-      "rank": 92
+      "rank": 91
     },
     {
       "name": "Spark X2.6",
@@ -3743,7 +3717,7 @@
       "sources_R": "logic",
       "sources_E": "lmarena_agent",
       "tier": "M3",
-      "rank": 93
+      "rank": 92
     },
     {
       "name": "Qwen3.7",
@@ -3769,7 +3743,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+simplebench+ppbench+openai_mrcr_v2+supergpqa",
       "sources_E": "sakana_ale_bench+designarena_webdev",
       "tier": "M3",
-      "rank": 94
+      "rank": 93
     },
     {
       "name": "GPT-5.4",
@@ -3795,7 +3769,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+lmarena_text+ppbench",
       "sources_E": "sakana_ale_bench+lmarena_agent+scale_hil+scale_mcp_atlas+andon_vending2+hku_osworld",
       "tier": "M3",
-      "rank": 95
+      "rank": 94
     },
     {
       "name": "Beam 1.0",
@@ -3821,7 +3795,7 @@
       "sources_R": "aa_hle+aa_lcr+aa_critpt+arc_agi_2+proof_bench+mysterymechanism+biomysterybench+scale_prbench+lmarena_text+thudm_longbench_v2",
       "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+sakana_ale_bench+lmarena_agent+ioi+terminal-bench-science",
       "tier": "M3",
-      "rank": 96
+      "rank": 95
     },
     {
       "name": "Inkling Mini 1117",
@@ -3847,7 +3821,7 @@
       "sources_R": "proof_bench+mysterymechanism+sage+biomysterybench",
       "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+ioi+swebench-multimodal+skillsbench+programbench",
       "tier": "M3",
-      "rank": 97
+      "rank": 96
     },
     {
       "name": "Hy3",
@@ -3873,7 +3847,7 @@
       "sources_R": "logic+lmarena_text",
       "sources_E": "lmarena_agent+shishan",
       "tier": "M3",
-      "rank": 98
+      "rank": 97
     },
     {
       "name": "GLM 5.3 FlashX",
@@ -3899,7 +3873,7 @@
       "sources_R": "",
       "sources_E": "pydantic_browser",
       "tier": "M3",
-      "rank": 99
+      "rank": 98
     },
     {
       "name": "GLM 5.1",
@@ -3925,7 +3899,7 @@
       "sources_R": "epoch_frontiermath+kaggle_chess+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text",
       "sources_E": "sakana_ale_bench+scale_mcp_atlas+designarena_webdev+andon_vending2+nebius_swe_rebench",
       "tier": "M3",
-      "rank": 100
+      "rank": 99
     },
     {
       "name": "Kimi K2.6",
@@ -3951,7 +3925,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+pydantic_research+lmarena_text+ppbench",
       "sources_E": "sakana_ale_bench+scale_hil+pydantic_sql+designarena_webdev+andon_vending2+hku_osworld",
       "tier": "M3",
-      "rank": 101
+      "rank": 100
     },
     {
       "name": "Sonnet 4.6",
@@ -3977,7 +3951,7 @@
       "sources_R": "arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+lmarena_text+ppbench+supergpqa",
       "sources_E": "scale_mcp_atlas+andon_vending2+nebius_swe_rebench+hku_osworld",
       "tier": "M3",
-      "rank": 102
+      "rank": 101
     },
     {
       "name": "Step 3.5 Flash",
@@ -4002,6 +3976,32 @@
       "free_channels": "modelscope(task)",
       "sources_R": "matharena",
       "sources_E": "sierra_tau_bench",
+      "tier": "M3",
+      "rank": 102
+    },
+    {
+      "name": "Sonnet 4.6 [medium]",
+      "key": "sonnet4.6@medium",
+      "vendor": "Anthropic",
+      "effort": "medium",
+      "effort_tags": "medium",
+      "avail": "仅执行",
+      "is_preview": true,
+      "is_new": false,
+      "release_date": "2026-02-17",
+      "shrink_note": "思考档约束(E→0.410)",
+      "S_plan": "",
+      "S_exec": 0.41,
+      "R": "",
+      "E": 0.41,
+      "err_R": "",
+      "err_E": 0.29,
+      "n_R": 0,
+      "n_E": 1,
+      "n_total": 1,
+      "free_channels": "",
+      "sources_R": "",
+      "sources_E": "sakana_ale_bench",
       "tier": "M3",
       "rank": 103
     },
@@ -4552,32 +4552,6 @@
       "rank": 124
     },
     {
-      "name": "GPT 5.2 [medium]",
-      "key": "gpt5.2@medium",
-      "vendor": "OpenAI",
-      "effort": "medium",
-      "effort_tags": "medium",
-      "avail": "仅执行",
-      "is_preview": true,
-      "is_new": false,
-      "release_date": "2025-12-11",
-      "shrink_note": "",
-      "S_plan": "",
-      "S_exec": 0.274,
-      "R": "",
-      "E": 0.274,
-      "err_R": "",
-      "err_E": 0.307,
-      "n_R": 0,
-      "n_E": 1,
-      "n_total": 1,
-      "free_channels": "",
-      "sources_R": "",
-      "sources_E": "scale_rli",
-      "tier": "M3",
-      "rank": 125
-    },
-    {
       "name": "Grok 4.20",
       "key": "grok4.20",
       "vendor": "xAI",
@@ -4601,7 +4575,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+ppbench",
       "sources_E": "sakana_ale_bench+scale_hil+andon_vending2",
       "tier": "M3",
-      "rank": 126
+      "rank": 125
     },
     {
       "name": "Manus 1.0",
@@ -4627,7 +4601,7 @@
       "sources_R": "",
       "sources_E": "scale_rli",
       "tier": "M3",
-      "rank": 127
+      "rank": 126
     },
     {
       "name": "Manus 1.5",
@@ -4653,7 +4627,7 @@
       "sources_R": "",
       "sources_E": "scale_rli",
       "tier": "M3",
-      "rank": 128
+      "rank": 127
     },
     {
       "name": "Qwen3.5 Plus 2026-04-20",
@@ -4679,7 +4653,7 @@
       "sources_R": "kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+pydantic_research",
       "sources_E": "sakana_ale_bench+pydantic_sql",
       "tier": "M3",
-      "rank": 129
+      "rank": 128
     },
     {
       "name": "Qwen3.6 Plus",
@@ -4705,7 +4679,7 @@
       "sources_R": "epoch_frontiermath+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+lmarena_text+ppbench+thudm_longbench_v2+supergpqa",
       "sources_E": "sakana_ale_bench+andon_vending2",
       "tier": "M3",
-      "rank": 130
+      "rank": 129
     },
     {
       "name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B",
@@ -4731,7 +4705,7 @@
       "sources_R": "",
       "sources_E": "lmarena_agent",
       "tier": "M3",
-      "rank": 131
+      "rank": 130
     },
     {
       "name": "MiniMax M3.1 Flash [medium]",
@@ -4757,7 +4731,7 @@
       "sources_R": "",
       "sources_E": "pydantic_browser",
       "tier": "M3",
-      "rank": 132
+      "rank": 131
     },
     {
       "name": "UI-Mate-9B",
@@ -4783,7 +4757,7 @@
       "sources_R": "",
       "sources_E": "hku_osworld",
       "tier": "M4",
-      "rank": 133
+      "rank": 132
     },
     {
       "name": "Step 3.7 Flash",
@@ -4809,7 +4783,7 @@
       "sources_R": "matharena",
       "sources_E": "sakana_ale_bench",
       "tier": "M4",
-      "rank": 134
+      "rank": 133
     },
     {
       "name": "GPT-5.3-Codex",
@@ -4835,7 +4809,7 @@
       "sources_R": "",
       "sources_E": "sakana_ale_bench+scale_hil+andon_vending2+nebius_swe_rebench+hku_osworld",
       "tier": "M4",
-      "rank": 135
+      "rank": 134
     },
     {
       "name": "nemotron-super-vl-3.5-nvfp4",
@@ -4861,7 +4835,7 @@
       "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
       "sources_E": "lb2_coding+lb2_agentic+lb2_design",
       "tier": "M4",
-      "rank": 136
+      "rank": 135
     },
     {
       "name": "GPT-5.2",
@@ -4887,7 +4861,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text+ppbench",
       "sources_E": "sakana_ale_bench+scale_rli+scale_mcp_atlas+sierra_tau_bench+andon_vending2+hku_osworld",
       "tier": "M4",
-      "rank": 137
+      "rank": 136
     },
     {
       "name": "Qwen3.5-122B-A10B",
@@ -4912,6 +4886,32 @@
       "free_channels": "alibaba-model-studio(task), modelscope(task)",
       "sources_R": "kaggle_mystery+lmarena_text+thudm_longbench_v2+supergpqa",
       "sources_E": "hku_osworld",
+      "tier": "M4",
+      "rank": 137
+    },
+    {
+      "name": "GPT 5.2 [medium]",
+      "key": "gpt5.2@medium",
+      "vendor": "OpenAI",
+      "effort": "medium",
+      "effort_tags": "medium",
+      "avail": "仅执行",
+      "is_preview": true,
+      "is_new": false,
+      "release_date": "2025-12-11",
+      "shrink_note": "思考档约束(E→0.204)",
+      "S_plan": "",
+      "S_exec": 0.204,
+      "R": "",
+      "E": 0.204,
+      "err_R": "",
+      "err_E": 0.307,
+      "n_R": 0,
+      "n_E": 1,
+      "n_total": 1,
+      "free_channels": "",
+      "sources_R": "",
+      "sources_E": "scale_rli",
       "tier": "M4",
       "rank": 138
     },
@@ -6814,32 +6814,6 @@
       "rank": 211
     },
     {
-      "name": "Gemini 3.6 Flash [low]",
-      "key": "gemini3.6flash@low",
-      "vendor": "Google",
-      "effort": "low",
-      "effort_tags": "low",
-      "avail": "仅推理",
-      "is_preview": true,
-      "is_new": false,
-      "release_date": "2026-07-21",
-      "shrink_note": "",
-      "S_plan": 0.901,
-      "S_exec": "",
-      "R": 0.901,
-      "E": "",
-      "err_R": 0.243,
-      "err_E": "",
-      "n_R": 1,
-      "n_E": 0,
-      "n_total": 1,
-      "free_channels": "",
-      "sources_R": "kaggle_chess",
-      "sources_E": "",
-      "tier": "仅R",
-      "rank": 212
-    },
-    {
       "name": "Decider V1.3",
       "key": "deciderv1.3",
       "vendor": "Decider",
@@ -6863,7 +6837,7 @@
       "sources_R": "pydantic_decision",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 213
+      "rank": 212
     },
     {
       "name": "DeepSeek V4.1 Flash 1017 [low]",
@@ -6889,7 +6863,7 @@
       "sources_R": "logic",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 214
+      "rank": 213
     },
     {
       "name": "Beam 1.0 501B-A23B FP8",
@@ -6915,7 +6889,7 @@
       "sources_R": "thudm_longbench_v2",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 215
+      "rank": 214
     },
     {
       "name": "Gemini Decision 1",
@@ -6941,7 +6915,7 @@
       "sources_R": "pydantic_decision",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 216
+      "rank": 215
     },
     {
       "name": "Jev 1.13",
@@ -6967,7 +6941,7 @@
       "sources_R": "pydantic_decision",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 217
+      "rank": 216
     },
     {
       "name": "Jev 1.14",
@@ -6993,7 +6967,7 @@
       "sources_R": "pydantic_decision",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 218
+      "rank": 217
     },
     {
       "name": "Beam 1.0 501B-A23B NVFP4",
@@ -7019,7 +6993,7 @@
       "sources_R": "thudm_longbench_v2",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 219
+      "rank": 218
     },
     {
       "name": "Qwen3.8-27B NVFP4 · Closed-book",
@@ -7045,7 +7019,7 @@
       "sources_R": "stembench",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 220
+      "rank": 219
     },
     {
       "name": "Clef",
@@ -7071,7 +7045,7 @@
       "sources_R": "pydantic_decision",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 221
+      "rank": 220
     },
     {
       "name": "Microsoft-Decision-1.1",
@@ -7097,7 +7071,7 @@
       "sources_R": "pydantic_decision",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 222
+      "rank": 221
     },
     {
       "name": "Sakana Fugu",
@@ -7123,7 +7097,7 @@
       "sources_R": "openai_mrcr_v2",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 223
+      "rank": 222
     },
     {
       "name": "d1.2",
@@ -7149,7 +7123,7 @@
       "sources_R": "pydantic_decision",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 224
+      "rank": 223
     },
     {
       "name": "Qwen3.8-Flash",
@@ -7175,7 +7149,7 @@
       "sources_R": "logic",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 225
+      "rank": 224
     },
     {
       "name": "opus-4-6-1m",
@@ -7201,7 +7175,7 @@
       "sources_R": "ppbench",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 226
+      "rank": 225
     },
     {
       "name": "GPT-6 Luna Decisions",
@@ -7225,6 +7199,32 @@
       "n_total": 1,
       "free_channels": "",
       "sources_R": "pydantic_decision",
+      "sources_E": "",
+      "tier": "仅R",
+      "rank": 226
+    },
+    {
+      "name": "Gemini 3.6 Flash [low]",
+      "key": "gemini3.6flash@low",
+      "vendor": "Google",
+      "effort": "low",
+      "effort_tags": "low",
+      "avail": "仅推理",
+      "is_preview": true,
+      "is_new": false,
+      "release_date": "2026-07-21",
+      "shrink_note": "思考档约束(R→0.688)",
+      "S_plan": 0.672,
+      "S_exec": "",
+      "R": 0.688,
+      "E": "",
+      "err_R": 0.243,
+      "err_E": "",
+      "n_R": 1,
+      "n_E": 0,
+      "n_total": 1,
+      "free_channels": "",
+      "sources_R": "kaggle_chess",
       "sources_E": "",
       "tier": "仅R",
       "rank": 227
@@ -7516,32 +7516,6 @@
       "rank": 238
     },
     {
-      "name": "Nemotron 3.5 Super VL [medium]",
-      "key": "nemotron3.5supervl@medium",
-      "vendor": "NVIDIA",
-      "effort": "medium",
-      "effort_tags": "medium",
-      "avail": "仅推理",
-      "is_preview": true,
-      "is_new": false,
-      "release_date": "",
-      "shrink_note": "",
-      "S_plan": 0.482,
-      "S_exec": "",
-      "R": 0.482,
-      "E": "",
-      "err_R": 0.224,
-      "err_E": "",
-      "n_R": 1,
-      "n_E": 0,
-      "n_total": 1,
-      "free_channels": "",
-      "sources_R": "scale_hle_diamond",
-      "sources_E": "",
-      "tier": "仅R",
-      "rank": 239
-    },
-    {
       "name": "Mercury 3",
       "key": "mercury3",
       "vendor": "Inception (Mercury)",
@@ -7565,7 +7539,7 @@
       "sources_R": "openai_mrcr_v2",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 240
+      "rank": 239
     },
     {
       "name": "Seed-2.0-lite 0428",
@@ -7589,6 +7563,32 @@
       "n_total": 1,
       "free_channels": "",
       "sources_R": "logic",
+      "sources_E": "",
+      "tier": "仅R",
+      "rank": 240
+    },
+    {
+      "name": "Nemotron 3.5 Super VL [medium]",
+      "key": "nemotron3.5supervl@medium",
+      "vendor": "NVIDIA",
+      "effort": "medium",
+      "effort_tags": "medium",
+      "avail": "仅推理",
+      "is_preview": true,
+      "is_new": false,
+      "release_date": "",
+      "shrink_note": "思考档约束(R→0.420)",
+      "S_plan": 0.395,
+      "S_exec": "",
+      "R": 0.42,
+      "E": "",
+      "err_R": 0.224,
+      "err_E": "",
+      "n_R": 1,
+      "n_E": 0,
+      "n_total": 1,
+      "free_channels": "",
+      "sources_R": "scale_hle_diamond",
       "sources_E": "",
       "tier": "仅R",
       "rank": 241
@@ -7672,27 +7672,27 @@
       "rank": 244
     },
     {
-      "name": "Gemini 3.5 Flash Lite [low]",
-      "key": "gemini3.5flashlite@low",
-      "vendor": "Google",
-      "effort": "low",
-      "effort_tags": "low",
+      "name": "Seed 2.1 Pro",
+      "key": "seed2.1pro",
+      "vendor": "ByteDance (Seed)",
+      "effort": "default",
+      "effort_tags": "default",
       "avail": "仅推理",
       "is_preview": true,
       "is_new": false,
       "release_date": "",
       "shrink_note": "",
-      "S_plan": 0.405,
+      "S_plan": 0.403,
       "S_exec": "",
-      "R": 0.405,
+      "R": 0.403,
       "E": "",
-      "err_R": 0.177,
+      "err_R": 0.117,
       "err_E": "",
-      "n_R": 2,
+      "n_R": 1,
       "n_E": 0,
-      "n_total": 2,
+      "n_total": 1,
       "free_channels": "",
-      "sources_R": "kaggle_chess+kaggle_mystery",
+      "sources_R": "supergpqa",
       "sources_E": "",
       "tier": "仅R",
       "rank": 245
@@ -7724,32 +7724,6 @@
       "rank": 246
     },
     {
-      "name": "Seed 2.1 Pro",
-      "key": "seed2.1pro",
-      "vendor": "ByteDance (Seed)",
-      "effort": "default",
-      "effort_tags": "default",
-      "avail": "仅推理",
-      "is_preview": true,
-      "is_new": false,
-      "release_date": "",
-      "shrink_note": "",
-      "S_plan": 0.403,
-      "S_exec": "",
-      "R": 0.403,
-      "E": "",
-      "err_R": 0.117,
-      "err_E": "",
-      "n_R": 1,
-      "n_E": 0,
-      "n_total": 1,
-      "free_channels": "",
-      "sources_R": "supergpqa",
-      "sources_E": "",
-      "tier": "仅R",
-      "rank": 247
-    },
-    {
       "name": "Qwen3 VL 235B A22B Instruct",
       "key": "qwen3vl235ba22binstruct",
       "vendor": "Alibaba (Qwen)",
@@ -7773,7 +7747,7 @@
       "sources_R": "lmarena_text",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 248
+      "rank": 247
     },
     {
       "name": "MiniMax M1 80k",
@@ -7799,7 +7773,7 @@
       "sources_R": "thudm_longbench_v2",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 249
+      "rank": 248
     },
     {
       "name": "Opus 4.5 Thinking",
@@ -7825,7 +7799,7 @@
       "sources_R": "ppbench",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 250
+      "rank": 249
     },
     {
       "name": "Sonnet 4.6 [low]",
@@ -7851,7 +7825,7 @@
       "sources_R": "kaggle_mystery",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 251
+      "rank": 250
     },
     {
       "name": "Seed 2.1 Turbo",
@@ -7877,7 +7851,7 @@
       "sources_R": "supergpqa",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 252
+      "rank": 251
     },
     {
       "name": "Qwen3 Next 80B A3B Instruct",
@@ -7903,7 +7877,7 @@
       "sources_R": "lmarena_text",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 253
+      "rank": 252
     },
     {
       "name": "DeepSeek-v3.2-Speciale",
@@ -7929,7 +7903,7 @@
       "sources_R": "matharena+ppbench",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 254
+      "rank": 253
     },
     {
       "name": "Nemotron 3.5 Lightning",
@@ -7955,7 +7929,7 @@
       "sources_R": "proof_bench",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 255
+      "rank": 254
     },
     {
       "name": "Gemini 3.1 Pro Preview [low]",
@@ -7981,7 +7955,7 @@
       "sources_R": "matharena",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 256
+      "rank": 255
     },
     {
       "name": "nemotron-3-ultra-550b-a55b",
@@ -8007,7 +7981,7 @@
       "sources_R": "ppbench",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 257
+      "rank": 256
     },
     {
       "name": "GPT-5.5 [low]",
@@ -8033,7 +8007,7 @@
       "sources_R": "gpqa_diamond+aime_pub",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 258
+      "rank": 257
     },
     {
       "name": "GLM-5.3 [low]",
@@ -8059,7 +8033,7 @@
       "sources_R": "logic",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 259
+      "rank": 258
     },
     {
       "name": "NVIDIA-Nemotron-3-Super",
@@ -8085,7 +8059,7 @@
       "sources_R": "matharena",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 260
+      "rank": 259
     },
     {
       "name": "Sonnet 4.5 Thinking",
@@ -8111,7 +8085,7 @@
       "sources_R": "ppbench",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 261
+      "rank": 260
     },
     {
       "name": "o4-mini",
@@ -8137,7 +8111,7 @@
       "sources_R": "matharena+scale_prbench",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 262
+      "rank": 261
     },
     {
       "name": "DeepSeek-v3.2-Exp",
@@ -8163,7 +8137,7 @@
       "sources_R": "matharena+lmarena_text",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 263
+      "rank": 262
     },
     {
       "name": "MiMo-V2-Pro",
@@ -8189,7 +8163,7 @@
       "sources_R": "ppbench",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 264
+      "rank": 263
     },
     {
       "name": "Grok 4",
@@ -8215,7 +8189,7 @@
       "sources_R": "matharena",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 265
+      "rank": 264
     },
     {
       "name": "openPangu-2.1-Pro",
@@ -8241,7 +8215,7 @@
       "sources_R": "logic",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 266
+      "rank": 265
     },
     {
       "name": "gemma-4-31b-it",
@@ -8267,7 +8241,7 @@
       "sources_R": "ppbench",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 267
+      "rank": 266
     },
     {
       "name": "Grok Code Fast 1",
@@ -8293,7 +8267,7 @@
       "sources_R": "ppbench",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 268
+      "rank": 267
     },
     {
       "name": "minimax-m2.1",
@@ -8319,7 +8293,7 @@
       "sources_R": "ppbench",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 269
+      "rank": 268
     },
     {
       "name": "qwen3-next-80b-a3b-thinking",
@@ -8345,7 +8319,7 @@
       "sources_R": "ppbench",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 270
+      "rank": 269
     },
     {
       "name": "qwen3-vl-235b-a22b-thinking",
@@ -8371,7 +8345,7 @@
       "sources_R": "ppbench",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 271
+      "rank": 270
     },
     {
       "name": "Grok 4 Fast R",
@@ -8397,7 +8371,7 @@
       "sources_R": "matharena",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 272
+      "rank": 271
     },
     {
       "name": "Agents-A1",
@@ -8423,7 +8397,7 @@
       "sources_R": "thudm_longbench_v2",
       "sources_E": "",
       "tier": "仅R",
-      "rank": 273
+      "rank": 272
     },
     {
       "name": "Qwen3.6-35B",
@@ -8447,6 +8421,32 @@
       "n_total": 1,
       "free_channels": "freeinference(burst)",
       "sources_R": "matharena",
+      "sources_E": "",
+      "tier": "仅R",
+      "rank": 273
+    },
+    {
+      "name": "Gemini 3.5 Flash Lite [low]",
+      "key": "gemini3.5flashlite@low",
+      "vendor": "Google",
+      "effort": "low",
+      "effort_tags": "low",
+      "avail": "仅推理",
+      "is_preview": true,
+      "is_new": false,
+      "release_date": "",
+      "shrink_note": "思考档约束(R→0.265)",
+      "S_plan": 0.265,
+      "S_exec": "",
+      "R": 0.265,
+      "E": "",
+      "err_R": 0.177,
+      "err_E": "",
+      "n_R": 2,
+      "n_E": 0,
+      "n_total": 2,
+      "free_channels": "",
+      "sources_R": "kaggle_chess+kaggle_mystery",
       "sources_E": "",
       "tier": "仅R",
       "rank": 274
@@ -11194,8 +11194,8 @@
           "M0": 9,
           "M1": 21,
           "M2": 56,
-          "M3": 46,
-          "M4": 67,
+          "M3": 45,
+          "M4": 68,
           "仅R": 151
         },
         "total_models": 350,
@@ -11282,32 +11282,6 @@
           "rank": 3
         },
         {
-          "name": "GPT-6 Astra [medium]",
-          "key": "gpt6astra@medium",
-          "vendor": "OpenAI",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "双池",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2026-09-04",
-          "shrink_note": "E单源收缩(0.83→1.37)",
-          "S_plan": 1.51,
-          "S_exec": 1.428,
-          "R": 1.572,
-          "E": 1.366,
-          "err_R": 0.167,
-          "err_E": 0.313,
-          "n_R": 1,
-          "n_E": 1,
-          "n_total": 2,
-          "free_channels": "",
-          "sources_R": "epoch_frontiermath_t4",
-          "sources_E": "pydantic_browser",
-          "tier": "M0",
-          "rank": 4
-        },
-        {
           "name": "GPT-6 Astra",
           "key": "gpt6astra",
           "vendor": "OpenAI",
@@ -11330,6 +11304,32 @@
           "free_channels": "",
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+scale_rli+pydantic_sql+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
+          "tier": "M0",
+          "rank": 4
+        },
+        {
+          "name": "GPT-6 Astra [medium]",
+          "key": "gpt6astra@medium",
+          "vendor": "OpenAI",
+          "effort": "medium",
+          "effort_tags": "medium",
+          "avail": "双池",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2026-09-04",
+          "shrink_note": "E单源收缩(0.83→1.37); 思考档约束(R→1.541,E→1.360)",
+          "S_plan": 1.486,
+          "S_exec": 1.414,
+          "R": 1.541,
+          "E": 1.36,
+          "err_R": 0.167,
+          "err_E": 0.313,
+          "n_R": 1,
+          "n_E": 1,
+          "n_total": 2,
+          "free_channels": "",
+          "sources_R": "epoch_frontiermath_t4",
+          "sources_E": "pydantic_browser",
           "tier": "M0",
           "rank": 5
         },
@@ -12400,32 +12400,6 @@
           "rank": 46
         },
         {
-          "name": "GPT-5.6 Sol [medium]",
-          "key": "gpt5.6sol@medium",
-          "vendor": "OpenAI",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "仅执行",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2026-07-09",
-          "shrink_note": "",
-          "S_plan": "",
-          "S_exec": 0.752,
-          "R": "",
-          "E": 0.752,
-          "err_R": "",
-          "err_E": 0.222,
-          "n_R": 0,
-          "n_E": 1,
-          "n_total": 1,
-          "free_channels": "",
-          "sources_R": "",
-          "sources_E": "designarena_webdev",
-          "tier": "M2",
-          "rank": 47
-        },
-        {
           "name": "GPT-5.6 Terra",
           "key": "gpt5.6terra",
           "vendor": "OpenAI",
@@ -12448,6 +12422,32 @@
           "free_channels": "",
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
+          "tier": "M2",
+          "rank": 47
+        },
+        {
+          "name": "GPT-5.6 Sol [medium]",
+          "key": "gpt5.6sol@medium",
+          "vendor": "OpenAI",
+          "effort": "medium",
+          "effort_tags": "medium",
+          "avail": "仅执行",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2026-07-09",
+          "shrink_note": "",
+          "S_plan": "",
+          "S_exec": 0.752,
+          "R": "",
+          "E": 0.752,
+          "err_R": "",
+          "err_E": 0.222,
+          "n_R": 0,
+          "n_E": 1,
+          "n_total": 1,
+          "free_channels": "",
+          "sources_R": "",
+          "sources_E": "designarena_webdev",
           "tier": "M2",
           "rank": 48
         },
@@ -12868,32 +12868,6 @@
           "rank": 64
         },
         {
-          "name": "Gemini 4 Carbon [medium]",
-          "key": "gemini4carbon@medium",
-          "vendor": "Google",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "双池",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2026-11-10",
-          "shrink_note": "",
-          "S_plan": 1.209,
-          "S_exec": 0.906,
-          "R": 1.436,
-          "E": 0.679,
-          "err_R": 0.23,
-          "err_E": 0.311,
-          "n_R": 1,
-          "n_E": 1,
-          "n_total": 2,
-          "free_channels": "",
-          "sources_R": "arc_agi_2",
-          "sources_E": "scale_hil",
-          "tier": "M2",
-          "rank": 65
-        },
-        {
           "name": "GPT-5.6 Luna",
           "key": "gpt5.6luna",
           "vendor": "OpenAI",
@@ -12916,6 +12890,32 @@
           "free_channels": "",
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+biomysterybench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+srebench+andon_vending2",
+          "tier": "M2",
+          "rank": 65
+        },
+        {
+          "name": "Gemini 4 Carbon [medium]",
+          "key": "gemini4carbon@medium",
+          "vendor": "Google",
+          "effort": "medium",
+          "effort_tags": "medium",
+          "avail": "双池",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2026-11-10",
+          "shrink_note": "",
+          "S_plan": 1.209,
+          "S_exec": 0.906,
+          "R": 1.436,
+          "E": 0.679,
+          "err_R": 0.23,
+          "err_E": 0.311,
+          "n_R": 1,
+          "n_E": 1,
+          "n_total": 2,
+          "free_channels": "",
+          "sources_R": "arc_agi_2",
+          "sources_E": "scale_hil",
           "tier": "M2",
           "rank": 66
         },
@@ -13466,32 +13466,6 @@
           "rank": 87
         },
         {
-          "name": "Sonnet 4.6 [medium]",
-          "key": "sonnet4.6@medium",
-          "vendor": "Anthropic",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "仅执行",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2026-02-17",
-          "shrink_note": "",
-          "S_plan": "",
-          "S_exec": 0.518,
-          "R": "",
-          "E": 0.518,
-          "err_R": "",
-          "err_E": 0.29,
-          "n_R": 0,
-          "n_E": 1,
-          "n_total": 1,
-          "free_channels": "",
-          "sources_R": "",
-          "sources_E": "sakana_ale_bench",
-          "tier": "M3",
-          "rank": 88
-        },
-        {
           "name": "Gemini 3.1 Pro",
           "key": "gemini3.1pro",
           "vendor": "Google",
@@ -13515,7 +13489,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+biomysterybench+scale_prbench+simplebench+lmarena_text+ppbench",
           "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+scale_hil+terminal-bench-science+scale_mcp_atlas+designarena_webdev+andon_vending2",
           "tier": "M3",
-          "rank": 89
+          "rank": 88
         },
         {
           "name": "DeepSeek V4 Pro",
@@ -13541,7 +13515,7 @@
           "sources_R": "matharena+proof_bench+scale_hle_diamond+ppbench",
           "sources_E": "terminal-bench-4+lmarena_agent+scale_hil+skillsbench+andon_vending2+toolathlon",
           "tier": "M3",
-          "rank": 90
+          "rank": 89
         },
         {
           "name": "Opus 4.6",
@@ -13567,7 +13541,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+simplebench+lmarena_text+ppbench+supergpqa",
           "sources_E": "sakana_ale_bench+scale_hil+scale_rli+shishan+scale_mcp_atlas+designarena_webdev+andon_vending2+nebius_swe_rebench+hku_osworld",
           "tier": "M3",
-          "rank": 91
+          "rank": 90
         },
         {
           "name": "Qwen3.7 Plus",
@@ -13593,7 +13567,7 @@
           "sources_R": "epoch_frontiermath+kaggle_mystery+gpqa_diamond+aime_pub+sage+lmarena_text+ppbench+openai_mrcr_v2+supergpqa",
           "sources_E": "lmarena_agent+skillsbench+hku_osworld",
           "tier": "M3",
-          "rank": 92
+          "rank": 91
         },
         {
           "name": "Spark X2.6",
@@ -13619,7 +13593,7 @@
           "sources_R": "logic",
           "sources_E": "lmarena_agent",
           "tier": "M3",
-          "rank": 93
+          "rank": 92
         },
         {
           "name": "Qwen3.7",
@@ -13645,7 +13619,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+simplebench+ppbench+openai_mrcr_v2+supergpqa",
           "sources_E": "sakana_ale_bench+designarena_webdev",
           "tier": "M3",
-          "rank": 94
+          "rank": 93
         },
         {
           "name": "GPT-5.4",
@@ -13671,7 +13645,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+lmarena_text+ppbench",
           "sources_E": "sakana_ale_bench+lmarena_agent+scale_hil+scale_mcp_atlas+andon_vending2+hku_osworld",
           "tier": "M3",
-          "rank": 95
+          "rank": 94
         },
         {
           "name": "Beam 1.0",
@@ -13697,7 +13671,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+arc_agi_2+proof_bench+mysterymechanism+biomysterybench+scale_prbench+lmarena_text+thudm_longbench_v2",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+sakana_ale_bench+lmarena_agent+ioi+terminal-bench-science",
           "tier": "M3",
-          "rank": 96
+          "rank": 95
         },
         {
           "name": "Inkling Mini 1117",
@@ -13723,7 +13697,7 @@
           "sources_R": "proof_bench+mysterymechanism+sage+biomysterybench",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+ioi+swebench-multimodal+skillsbench+programbench",
           "tier": "M3",
-          "rank": 97
+          "rank": 96
         },
         {
           "name": "Hy3",
@@ -13749,7 +13723,7 @@
           "sources_R": "logic+lmarena_text",
           "sources_E": "lmarena_agent+shishan",
           "tier": "M3",
-          "rank": 98
+          "rank": 97
         },
         {
           "name": "GLM 5.3 FlashX",
@@ -13775,7 +13749,7 @@
           "sources_R": "",
           "sources_E": "pydantic_browser",
           "tier": "M3",
-          "rank": 99
+          "rank": 98
         },
         {
           "name": "GLM 5.1",
@@ -13801,7 +13775,7 @@
           "sources_R": "epoch_frontiermath+kaggle_chess+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text",
           "sources_E": "sakana_ale_bench+scale_mcp_atlas+designarena_webdev+andon_vending2+nebius_swe_rebench",
           "tier": "M3",
-          "rank": 100
+          "rank": 99
         },
         {
           "name": "Kimi K2.6",
@@ -13827,7 +13801,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+pydantic_research+lmarena_text+ppbench",
           "sources_E": "sakana_ale_bench+scale_hil+pydantic_sql+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M3",
-          "rank": 101
+          "rank": 100
         },
         {
           "name": "Sonnet 4.6",
@@ -13853,7 +13827,7 @@
           "sources_R": "arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+lmarena_text+ppbench+supergpqa",
           "sources_E": "scale_mcp_atlas+andon_vending2+nebius_swe_rebench+hku_osworld",
           "tier": "M3",
-          "rank": 102
+          "rank": 101
         },
         {
           "name": "Step 3.5 Flash",
@@ -13878,6 +13852,32 @@
           "free_channels": "modelscope(task)",
           "sources_R": "matharena",
           "sources_E": "sierra_tau_bench",
+          "tier": "M3",
+          "rank": 102
+        },
+        {
+          "name": "Sonnet 4.6 [medium]",
+          "key": "sonnet4.6@medium",
+          "vendor": "Anthropic",
+          "effort": "medium",
+          "effort_tags": "medium",
+          "avail": "仅执行",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2026-02-17",
+          "shrink_note": "思考档约束(E→0.410)",
+          "S_plan": "",
+          "S_exec": 0.41,
+          "R": "",
+          "E": 0.41,
+          "err_R": "",
+          "err_E": 0.29,
+          "n_R": 0,
+          "n_E": 1,
+          "n_total": 1,
+          "free_channels": "",
+          "sources_R": "",
+          "sources_E": "sakana_ale_bench",
           "tier": "M3",
           "rank": 103
         },
@@ -14428,32 +14428,6 @@
           "rank": 124
         },
         {
-          "name": "GPT 5.2 [medium]",
-          "key": "gpt5.2@medium",
-          "vendor": "OpenAI",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "仅执行",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2025-12-11",
-          "shrink_note": "",
-          "S_plan": "",
-          "S_exec": 0.274,
-          "R": "",
-          "E": 0.274,
-          "err_R": "",
-          "err_E": 0.307,
-          "n_R": 0,
-          "n_E": 1,
-          "n_total": 1,
-          "free_channels": "",
-          "sources_R": "",
-          "sources_E": "scale_rli",
-          "tier": "M3",
-          "rank": 125
-        },
-        {
           "name": "Grok 4.20",
           "key": "grok4.20",
           "vendor": "xAI",
@@ -14477,7 +14451,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+ppbench",
           "sources_E": "sakana_ale_bench+scale_hil+andon_vending2",
           "tier": "M3",
-          "rank": 126
+          "rank": 125
         },
         {
           "name": "Manus 1.0",
@@ -14503,7 +14477,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M3",
-          "rank": 127
+          "rank": 126
         },
         {
           "name": "Manus 1.5",
@@ -14529,7 +14503,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M3",
-          "rank": 128
+          "rank": 127
         },
         {
           "name": "Qwen3.5 Plus 2026-04-20",
@@ -14555,7 +14529,7 @@
           "sources_R": "kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+pydantic_research",
           "sources_E": "sakana_ale_bench+pydantic_sql",
           "tier": "M3",
-          "rank": 129
+          "rank": 128
         },
         {
           "name": "Qwen3.6 Plus",
@@ -14581,7 +14555,7 @@
           "sources_R": "epoch_frontiermath+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+lmarena_text+ppbench+thudm_longbench_v2+supergpqa",
           "sources_E": "sakana_ale_bench+andon_vending2",
           "tier": "M3",
-          "rank": 130
+          "rank": 129
         },
         {
           "name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B",
@@ -14607,7 +14581,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent",
           "tier": "M3",
-          "rank": 131
+          "rank": 130
         },
         {
           "name": "MiniMax M3.1 Flash [medium]",
@@ -14633,7 +14607,7 @@
           "sources_R": "",
           "sources_E": "pydantic_browser",
           "tier": "M3",
-          "rank": 132
+          "rank": 131
         },
         {
           "name": "UI-Mate-9B",
@@ -14659,7 +14633,7 @@
           "sources_R": "",
           "sources_E": "hku_osworld",
           "tier": "M4",
-          "rank": 133
+          "rank": 132
         },
         {
           "name": "Step 3.7 Flash",
@@ -14685,7 +14659,7 @@
           "sources_R": "matharena",
           "sources_E": "sakana_ale_bench",
           "tier": "M4",
-          "rank": 134
+          "rank": 133
         },
         {
           "name": "GPT-5.3-Codex",
@@ -14711,7 +14685,7 @@
           "sources_R": "",
           "sources_E": "sakana_ale_bench+scale_hil+andon_vending2+nebius_swe_rebench+hku_osworld",
           "tier": "M4",
-          "rank": 135
+          "rank": 134
         },
         {
           "name": "nemotron-super-vl-3.5-nvfp4",
@@ -14737,7 +14711,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
           "sources_E": "lb2_coding+lb2_agentic+lb2_design",
           "tier": "M4",
-          "rank": 136
+          "rank": 135
         },
         {
           "name": "GPT-5.2",
@@ -14763,7 +14737,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text+ppbench",
           "sources_E": "sakana_ale_bench+scale_rli+scale_mcp_atlas+sierra_tau_bench+andon_vending2+hku_osworld",
           "tier": "M4",
-          "rank": 137
+          "rank": 136
         },
         {
           "name": "Qwen3.5-122B-A10B",
@@ -14788,6 +14762,32 @@
           "free_channels": "alibaba-model-studio(task), modelscope(task)",
           "sources_R": "kaggle_mystery+lmarena_text+thudm_longbench_v2+supergpqa",
           "sources_E": "hku_osworld",
+          "tier": "M4",
+          "rank": 137
+        },
+        {
+          "name": "GPT 5.2 [medium]",
+          "key": "gpt5.2@medium",
+          "vendor": "OpenAI",
+          "effort": "medium",
+          "effort_tags": "medium",
+          "avail": "仅执行",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2025-12-11",
+          "shrink_note": "思考档约束(E→0.204)",
+          "S_plan": "",
+          "S_exec": 0.204,
+          "R": "",
+          "E": 0.204,
+          "err_R": "",
+          "err_E": 0.307,
+          "n_R": 0,
+          "n_E": 1,
+          "n_total": 1,
+          "free_channels": "",
+          "sources_R": "",
+          "sources_E": "scale_rli",
           "tier": "M4",
           "rank": 138
         },
@@ -16690,32 +16690,6 @@
           "rank": 211
         },
         {
-          "name": "Gemini 3.6 Flash [low]",
-          "key": "gemini3.6flash@low",
-          "vendor": "Google",
-          "effort": "low",
-          "effort_tags": "low",
-          "avail": "仅推理",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2026-07-21",
-          "shrink_note": "",
-          "S_plan": 0.901,
-          "S_exec": "",
-          "R": 0.901,
-          "E": "",
-          "err_R": 0.243,
-          "err_E": "",
-          "n_R": 1,
-          "n_E": 0,
-          "n_total": 1,
-          "free_channels": "",
-          "sources_R": "kaggle_chess",
-          "sources_E": "",
-          "tier": "仅R",
-          "rank": 212
-        },
-        {
           "name": "Decider V1.3",
           "key": "deciderv1.3",
           "vendor": "Decider",
@@ -16739,7 +16713,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 213
+          "rank": 212
         },
         {
           "name": "DeepSeek V4.1 Flash 1017 [low]",
@@ -16765,7 +16739,7 @@
           "sources_R": "logic",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 214
+          "rank": 213
         },
         {
           "name": "Beam 1.0 501B-A23B FP8",
@@ -16791,7 +16765,7 @@
           "sources_R": "thudm_longbench_v2",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 215
+          "rank": 214
         },
         {
           "name": "Gemini Decision 1",
@@ -16817,7 +16791,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 216
+          "rank": 215
         },
         {
           "name": "Jev 1.13",
@@ -16843,7 +16817,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 217
+          "rank": 216
         },
         {
           "name": "Jev 1.14",
@@ -16869,7 +16843,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 218
+          "rank": 217
         },
         {
           "name": "Beam 1.0 501B-A23B NVFP4",
@@ -16895,7 +16869,7 @@
           "sources_R": "thudm_longbench_v2",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 219
+          "rank": 218
         },
         {
           "name": "Qwen3.8-27B NVFP4 · Closed-book",
@@ -16921,7 +16895,7 @@
           "sources_R": "stembench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 220
+          "rank": 219
         },
         {
           "name": "Clef",
@@ -16947,7 +16921,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 221
+          "rank": 220
         },
         {
           "name": "Microsoft-Decision-1.1",
@@ -16973,7 +16947,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 222
+          "rank": 221
         },
         {
           "name": "Sakana Fugu",
@@ -16999,7 +16973,7 @@
           "sources_R": "openai_mrcr_v2",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 223
+          "rank": 222
         },
         {
           "name": "d1.2",
@@ -17025,7 +16999,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 224
+          "rank": 223
         },
         {
           "name": "Qwen3.8-Flash",
@@ -17051,7 +17025,7 @@
           "sources_R": "logic",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 225
+          "rank": 224
         },
         {
           "name": "opus-4-6-1m",
@@ -17077,7 +17051,7 @@
           "sources_R": "ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 226
+          "rank": 225
         },
         {
           "name": "GPT-6 Luna Decisions",
@@ -17101,6 +17075,32 @@
           "n_total": 1,
           "free_channels": "",
           "sources_R": "pydantic_decision",
+          "sources_E": "",
+          "tier": "仅R",
+          "rank": 226
+        },
+        {
+          "name": "Gemini 3.6 Flash [low]",
+          "key": "gemini3.6flash@low",
+          "vendor": "Google",
+          "effort": "low",
+          "effort_tags": "low",
+          "avail": "仅推理",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2026-07-21",
+          "shrink_note": "思考档约束(R→0.688)",
+          "S_plan": 0.672,
+          "S_exec": "",
+          "R": 0.688,
+          "E": "",
+          "err_R": 0.243,
+          "err_E": "",
+          "n_R": 1,
+          "n_E": 0,
+          "n_total": 1,
+          "free_channels": "",
+          "sources_R": "kaggle_chess",
           "sources_E": "",
           "tier": "仅R",
           "rank": 227
@@ -17392,32 +17392,6 @@
           "rank": 238
         },
         {
-          "name": "Nemotron 3.5 Super VL [medium]",
-          "key": "nemotron3.5supervl@medium",
-          "vendor": "NVIDIA",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "仅推理",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "",
-          "shrink_note": "",
-          "S_plan": 0.482,
-          "S_exec": "",
-          "R": 0.482,
-          "E": "",
-          "err_R": 0.224,
-          "err_E": "",
-          "n_R": 1,
-          "n_E": 0,
-          "n_total": 1,
-          "free_channels": "",
-          "sources_R": "scale_hle_diamond",
-          "sources_E": "",
-          "tier": "仅R",
-          "rank": 239
-        },
-        {
           "name": "Mercury 3",
           "key": "mercury3",
           "vendor": "Inception (Mercury)",
@@ -17441,7 +17415,7 @@
           "sources_R": "openai_mrcr_v2",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 240
+          "rank": 239
         },
         {
           "name": "Seed-2.0-lite 0428",
@@ -17465,6 +17439,32 @@
           "n_total": 1,
           "free_channels": "",
           "sources_R": "logic",
+          "sources_E": "",
+          "tier": "仅R",
+          "rank": 240
+        },
+        {
+          "name": "Nemotron 3.5 Super VL [medium]",
+          "key": "nemotron3.5supervl@medium",
+          "vendor": "NVIDIA",
+          "effort": "medium",
+          "effort_tags": "medium",
+          "avail": "仅推理",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "",
+          "shrink_note": "思考档约束(R→0.420)",
+          "S_plan": 0.395,
+          "S_exec": "",
+          "R": 0.42,
+          "E": "",
+          "err_R": 0.224,
+          "err_E": "",
+          "n_R": 1,
+          "n_E": 0,
+          "n_total": 1,
+          "free_channels": "",
+          "sources_R": "scale_hle_diamond",
           "sources_E": "",
           "tier": "仅R",
           "rank": 241
@@ -17548,27 +17548,27 @@
           "rank": 244
         },
         {
-          "name": "Gemini 3.5 Flash Lite [low]",
-          "key": "gemini3.5flashlite@low",
-          "vendor": "Google",
-          "effort": "low",
-          "effort_tags": "low",
+          "name": "Seed 2.1 Pro",
+          "key": "seed2.1pro",
+          "vendor": "ByteDance (Seed)",
+          "effort": "default",
+          "effort_tags": "default",
           "avail": "仅推理",
           "is_preview": true,
           "is_new": false,
           "release_date": "",
           "shrink_note": "",
-          "S_plan": 0.405,
+          "S_plan": 0.403,
           "S_exec": "",
-          "R": 0.405,
+          "R": 0.403,
           "E": "",
-          "err_R": 0.177,
+          "err_R": 0.117,
           "err_E": "",
-          "n_R": 2,
+          "n_R": 1,
           "n_E": 0,
-          "n_total": 2,
+          "n_total": 1,
           "free_channels": "",
-          "sources_R": "kaggle_chess+kaggle_mystery",
+          "sources_R": "supergpqa",
           "sources_E": "",
           "tier": "仅R",
           "rank": 245
@@ -17600,32 +17600,6 @@
           "rank": 246
         },
         {
-          "name": "Seed 2.1 Pro",
-          "key": "seed2.1pro",
-          "vendor": "ByteDance (Seed)",
-          "effort": "default",
-          "effort_tags": "default",
-          "avail": "仅推理",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "",
-          "shrink_note": "",
-          "S_plan": 0.403,
-          "S_exec": "",
-          "R": 0.403,
-          "E": "",
-          "err_R": 0.117,
-          "err_E": "",
-          "n_R": 1,
-          "n_E": 0,
-          "n_total": 1,
-          "free_channels": "",
-          "sources_R": "supergpqa",
-          "sources_E": "",
-          "tier": "仅R",
-          "rank": 247
-        },
-        {
           "name": "Qwen3 VL 235B A22B Instruct",
           "key": "qwen3vl235ba22binstruct",
           "vendor": "Alibaba (Qwen)",
@@ -17649,7 +17623,7 @@
           "sources_R": "lmarena_text",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 248
+          "rank": 247
         },
         {
           "name": "MiniMax M1 80k",
@@ -17675,7 +17649,7 @@
           "sources_R": "thudm_longbench_v2",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 249
+          "rank": 248
         },
         {
           "name": "Opus 4.5 Thinking",
@@ -17701,7 +17675,7 @@
           "sources_R": "ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 250
+          "rank": 249
         },
         {
           "name": "Sonnet 4.6 [low]",
@@ -17727,7 +17701,7 @@
           "sources_R": "kaggle_mystery",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 251
+          "rank": 250
         },
         {
           "name": "Seed 2.1 Turbo",
@@ -17753,7 +17727,7 @@
           "sources_R": "supergpqa",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 252
+          "rank": 251
         },
         {
           "name": "Qwen3 Next 80B A3B Instruct",
@@ -17779,7 +17753,7 @@
           "sources_R": "lmarena_text",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 253
+          "rank": 252
         },
         {
           "name": "DeepSeek-v3.2-Speciale",
@@ -17805,7 +17779,7 @@
           "sources_R": "matharena+ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 254
+          "rank": 253
         },
         {
           "name": "Nemotron 3.5 Lightning",
@@ -17831,7 +17805,7 @@
           "sources_R": "proof_bench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 255
+          "rank": 254
         },
         {
           "name": "Gemini 3.1 Pro Preview [low]",
@@ -17857,7 +17831,7 @@
           "sources_R": "matharena",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 256
+          "rank": 255
         },
         {
           "name": "nemotron-3-ultra-550b-a55b",
@@ -17883,7 +17857,7 @@
           "sources_R": "ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 257
+          "rank": 256
         },
         {
           "name": "GPT-5.5 [low]",
@@ -17909,7 +17883,7 @@
           "sources_R": "gpqa_diamond+aime_pub",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 258
+          "rank": 257
         },
         {
           "name": "GLM-5.3 [low]",
@@ -17935,7 +17909,7 @@
           "sources_R": "logic",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 259
+          "rank": 258
         },
         {
           "name": "NVIDIA-Nemotron-3-Super",
@@ -17961,7 +17935,7 @@
           "sources_R": "matharena",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 260
+          "rank": 259
         },
         {
           "name": "Sonnet 4.5 Thinking",
@@ -17987,7 +17961,7 @@
           "sources_R": "ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 261
+          "rank": 260
         },
         {
           "name": "o4-mini",
@@ -18013,7 +17987,7 @@
           "sources_R": "matharena+scale_prbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 262
+          "rank": 261
         },
         {
           "name": "DeepSeek-v3.2-Exp",
@@ -18039,7 +18013,7 @@
           "sources_R": "matharena+lmarena_text",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 263
+          "rank": 262
         },
         {
           "name": "MiMo-V2-Pro",
@@ -18065,7 +18039,7 @@
           "sources_R": "ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 264
+          "rank": 263
         },
         {
           "name": "Grok 4",
@@ -18091,7 +18065,7 @@
           "sources_R": "matharena",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 265
+          "rank": 264
         },
         {
           "name": "openPangu-2.1-Pro",
@@ -18117,7 +18091,7 @@
           "sources_R": "logic",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 266
+          "rank": 265
         },
         {
           "name": "gemma-4-31b-it",
@@ -18143,7 +18117,7 @@
           "sources_R": "ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 267
+          "rank": 266
         },
         {
           "name": "Grok Code Fast 1",
@@ -18169,7 +18143,7 @@
           "sources_R": "ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 268
+          "rank": 267
         },
         {
           "name": "minimax-m2.1",
@@ -18195,7 +18169,7 @@
           "sources_R": "ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 269
+          "rank": 268
         },
         {
           "name": "qwen3-next-80b-a3b-thinking",
@@ -18221,7 +18195,7 @@
           "sources_R": "ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 270
+          "rank": 269
         },
         {
           "name": "qwen3-vl-235b-a22b-thinking",
@@ -18247,7 +18221,7 @@
           "sources_R": "ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 271
+          "rank": 270
         },
         {
           "name": "Grok 4 Fast R",
@@ -18273,7 +18247,7 @@
           "sources_R": "matharena",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 272
+          "rank": 271
         },
         {
           "name": "Agents-A1",
@@ -18299,7 +18273,7 @@
           "sources_R": "thudm_longbench_v2",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 273
+          "rank": 272
         },
         {
           "name": "Qwen3.6-35B",
@@ -18323,6 +18297,32 @@
           "n_total": 1,
           "free_channels": "freeinference(burst)",
           "sources_R": "matharena",
+          "sources_E": "",
+          "tier": "仅R",
+          "rank": 273
+        },
+        {
+          "name": "Gemini 3.5 Flash Lite [low]",
+          "key": "gemini3.5flashlite@low",
+          "vendor": "Google",
+          "effort": "low",
+          "effort_tags": "low",
+          "avail": "仅推理",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "",
+          "shrink_note": "思考档约束(R→0.265)",
+          "S_plan": 0.265,
+          "S_exec": "",
+          "R": 0.265,
+          "E": "",
+          "err_R": 0.177,
+          "err_E": "",
+          "n_R": 2,
+          "n_E": 0,
+          "n_total": 2,
+          "free_channels": "",
+          "sources_R": "kaggle_chess+kaggle_mystery",
           "sources_E": "",
           "tier": "仅R",
           "rank": 274
@@ -21070,8 +21070,8 @@
           "M0": 9,
           "M1": 21,
           "M2": 49,
-          "M3": 48,
-          "M4": 72,
+          "M3": 47,
+          "M4": 73,
           "仅R": 151
         },
         "total_models": 350,
@@ -21158,32 +21158,6 @@
           "rank": 3
         },
         {
-          "name": "GPT-6 Astra [medium]",
-          "key": "gpt6astra@medium",
-          "vendor": "OpenAI",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "双池",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2026-09-04",
-          "shrink_note": "E单源收缩(0.86→1.39)",
-          "S_plan": 1.514,
-          "S_exec": 1.44,
-          "R": 1.569,
-          "E": 1.385,
-          "err_R": 0.165,
-          "err_E": 0.302,
-          "n_R": 1,
-          "n_E": 1,
-          "n_total": 2,
-          "free_channels": "",
-          "sources_R": "epoch_frontiermath_t4",
-          "sources_E": "pydantic_browser",
-          "tier": "M0",
-          "rank": 4
-        },
-        {
           "name": "Gemini 4 Carbon",
           "key": "gemini4carbon",
           "vendor": "Google",
@@ -21207,7 +21181,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+scale_rsi_bench+scale_rli+pydantic_sql+scale_cooperation+designarena_webdev+andon_vending2",
           "tier": "M0",
-          "rank": 5
+          "rank": 4
         },
         {
           "name": "GPT-6 Astra",
@@ -21232,6 +21206,32 @@
           "free_channels": "",
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+scale_rli+pydantic_sql+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
+          "tier": "M0",
+          "rank": 5
+        },
+        {
+          "name": "GPT-6 Astra [medium]",
+          "key": "gpt6astra@medium",
+          "vendor": "OpenAI",
+          "effort": "medium",
+          "effort_tags": "medium",
+          "avail": "双池",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2026-09-04",
+          "shrink_note": "E单源收缩(0.86→1.39); 思考档约束(R→1.509)",
+          "S_plan": 1.472,
+          "S_exec": 1.422,
+          "R": 1.509,
+          "E": 1.385,
+          "err_R": 0.165,
+          "err_E": 0.302,
+          "n_R": 1,
+          "n_E": 1,
+          "n_total": 2,
+          "free_channels": "",
+          "sources_R": "epoch_frontiermath_t4",
+          "sources_E": "pydantic_browser",
           "tier": "M0",
           "rank": 6
         },
@@ -23368,32 +23368,6 @@
           "rank": 88
         },
         {
-          "name": "Sonnet 4.6 [medium]",
-          "key": "sonnet4.6@medium",
-          "vendor": "Anthropic",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "仅执行",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2026-02-17",
-          "shrink_note": "",
-          "S_plan": "",
-          "S_exec": 0.524,
-          "R": "",
-          "E": 0.524,
-          "err_R": "",
-          "err_E": 0.288,
-          "n_R": 0,
-          "n_E": 1,
-          "n_total": 1,
-          "free_channels": "",
-          "sources_R": "",
-          "sources_E": "sakana_ale_bench",
-          "tier": "M3",
-          "rank": 89
-        },
-        {
           "name": "DeepSeek V4 Pro",
           "key": "deepseekv4pro",
           "vendor": "DeepSeek",
@@ -23417,7 +23391,7 @@
           "sources_R": "matharena+proof_bench+scale_hle_diamond+ppbench",
           "sources_E": "terminal-bench-4+lmarena_agent+scale_hil+skillsbench+andon_vending2+toolathlon",
           "tier": "M3",
-          "rank": 90
+          "rank": 89
         },
         {
           "name": "Qwen3.7 Plus",
@@ -23443,7 +23417,7 @@
           "sources_R": "epoch_frontiermath+kaggle_mystery+gpqa_diamond+aime_pub+sage+lmarena_text+ppbench+openai_mrcr_v2+supergpqa",
           "sources_E": "lmarena_agent+skillsbench+hku_osworld",
           "tier": "M3",
-          "rank": 91
+          "rank": 90
         },
         {
           "name": "Spark X2.6",
@@ -23469,7 +23443,7 @@
           "sources_R": "logic",
           "sources_E": "lmarena_agent",
           "tier": "M3",
-          "rank": 92
+          "rank": 91
         },
         {
           "name": "Opus 4.6",
@@ -23495,7 +23469,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+simplebench+lmarena_text+ppbench+supergpqa",
           "sources_E": "sakana_ale_bench+scale_hil+scale_rli+shishan+scale_mcp_atlas+designarena_webdev+andon_vending2+nebius_swe_rebench+hku_osworld",
           "tier": "M3",
-          "rank": 93
+          "rank": 92
         },
         {
           "name": "GPT-5.4",
@@ -23521,7 +23495,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+lmarena_text+ppbench",
           "sources_E": "sakana_ale_bench+lmarena_agent+scale_hil+scale_mcp_atlas+andon_vending2+hku_osworld",
           "tier": "M3",
-          "rank": 94
+          "rank": 93
         },
         {
           "name": "Beam 1.0",
@@ -23547,7 +23521,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+arc_agi_2+proof_bench+mysterymechanism+biomysterybench+scale_prbench+lmarena_text+thudm_longbench_v2",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+sakana_ale_bench+lmarena_agent+ioi+terminal-bench-science",
           "tier": "M3",
-          "rank": 95
+          "rank": 94
         },
         {
           "name": "Qwen3.7",
@@ -23573,7 +23547,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+simplebench+ppbench+openai_mrcr_v2+supergpqa",
           "sources_E": "sakana_ale_bench+designarena_webdev",
           "tier": "M3",
-          "rank": 96
+          "rank": 95
         },
         {
           "name": "Inkling Mini 1117",
@@ -23599,7 +23573,7 @@
           "sources_R": "proof_bench+mysterymechanism+sage+biomysterybench",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+ioi+swebench-multimodal+skillsbench+programbench",
           "tier": "M3",
-          "rank": 97
+          "rank": 96
         },
         {
           "name": "Sonnet 4.6",
@@ -23624,6 +23598,32 @@
           "free_channels": "",
           "sources_R": "arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+lmarena_text+ppbench+supergpqa",
           "sources_E": "scale_mcp_atlas+andon_vending2+nebius_swe_rebench+hku_osworld",
+          "tier": "M3",
+          "rank": 97
+        },
+        {
+          "name": "Sonnet 4.6 [medium]",
+          "key": "sonnet4.6@medium",
+          "vendor": "Anthropic",
+          "effort": "medium",
+          "effort_tags": "medium",
+          "avail": "仅执行",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2026-02-17",
+          "shrink_note": "思考档约束(E→0.448)",
+          "S_plan": "",
+          "S_exec": 0.448,
+          "R": "",
+          "E": 0.448,
+          "err_R": "",
+          "err_E": 0.288,
+          "n_R": 0,
+          "n_E": 1,
+          "n_total": 1,
+          "free_channels": "",
+          "sources_R": "",
+          "sources_E": "sakana_ale_bench",
           "tier": "M3",
           "rank": 98
         },
@@ -24304,32 +24304,6 @@
           "rank": 124
         },
         {
-          "name": "GPT 5.2 [medium]",
-          "key": "gpt5.2@medium",
-          "vendor": "OpenAI",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "仅执行",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2025-12-11",
-          "shrink_note": "",
-          "S_plan": "",
-          "S_exec": 0.267,
-          "R": "",
-          "E": 0.267,
-          "err_R": "",
-          "err_E": 0.312,
-          "n_R": 0,
-          "n_E": 1,
-          "n_total": 1,
-          "free_channels": "",
-          "sources_R": "",
-          "sources_E": "scale_rli",
-          "tier": "M3",
-          "rank": 125
-        },
-        {
           "name": "Manus 1.0",
           "key": "manus1.0",
           "vendor": "Manus",
@@ -24353,7 +24327,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M3",
-          "rank": 126
+          "rank": 125
         },
         {
           "name": "Manus 1.5",
@@ -24379,7 +24353,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M3",
-          "rank": 127
+          "rank": 126
         },
         {
           "name": "GLM 5V Turbo",
@@ -24405,7 +24379,7 @@
           "sources_R": "",
           "sources_E": "designarena_webdev",
           "tier": "M4",
-          "rank": 128
+          "rank": 127
         },
         {
           "name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B",
@@ -24431,7 +24405,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent",
           "tier": "M4",
-          "rank": 129
+          "rank": 128
         },
         {
           "name": "MiniMax M3.1 Flash [medium]",
@@ -24457,7 +24431,7 @@
           "sources_R": "",
           "sources_E": "pydantic_browser",
           "tier": "M4",
-          "rank": 130
+          "rank": 129
         },
         {
           "name": "GPT-5.4 Mini",
@@ -24483,7 +24457,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+lmarena_text",
           "sources_E": "sakana_ale_bench+scale_mcp_atlas+hku_osworld",
           "tier": "M4",
-          "rank": 131
+          "rank": 130
         },
         {
           "name": "DeepSeek V4 Flash 0423",
@@ -24509,7 +24483,7 @@
           "sources_R": "simplebench+pydantic_research+lmarena_text",
           "sources_E": "sakana_ale_bench+pydantic_sql",
           "tier": "M4",
-          "rank": 132
+          "rank": 131
         },
         {
           "name": "Qwen3.6 Plus",
@@ -24535,7 +24509,7 @@
           "sources_R": "epoch_frontiermath+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+lmarena_text+ppbench+thudm_longbench_v2+supergpqa",
           "sources_E": "sakana_ale_bench+andon_vending2",
           "tier": "M4",
-          "rank": 133
+          "rank": 132
         },
         {
           "name": "UI-Mate-9B",
@@ -24561,7 +24535,7 @@
           "sources_R": "",
           "sources_E": "hku_osworld",
           "tier": "M4",
-          "rank": 134
+          "rank": 133
         },
         {
           "name": "nemotron-super-vl-3.5-nvfp4",
@@ -24587,7 +24561,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
           "sources_E": "lb2_coding+lb2_agentic+lb2_design",
           "tier": "M4",
-          "rank": 135
+          "rank": 134
         },
         {
           "name": "Qwen3.5 Plus 2026-04-20",
@@ -24613,7 +24587,7 @@
           "sources_R": "kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+pydantic_research",
           "sources_E": "sakana_ale_bench+pydantic_sql",
           "tier": "M4",
-          "rank": 136
+          "rank": 135
         },
         {
           "name": "ChatGPT agent",
@@ -24639,7 +24613,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M4",
-          "rank": 137
+          "rank": 136
         },
         {
           "name": "Qwen3.5-122B-A10B",
@@ -24665,7 +24639,7 @@
           "sources_R": "kaggle_mystery+lmarena_text+thudm_longbench_v2+supergpqa",
           "sources_E": "hku_osworld",
           "tier": "M4",
-          "rank": 138
+          "rank": 137
         },
         {
           "name": "GPT-5.2",
@@ -24690,6 +24664,32 @@
           "free_channels": "",
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text+ppbench",
           "sources_E": "sakana_ale_bench+scale_rli+scale_mcp_atlas+sierra_tau_bench+andon_vending2+hku_osworld",
+          "tier": "M4",
+          "rank": 138
+        },
+        {
+          "name": "GPT 5.2 [medium]",
+          "key": "gpt5.2@medium",
+          "vendor": "OpenAI",
+          "effort": "medium",
+          "effort_tags": "medium",
+          "avail": "仅执行",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2025-12-11",
+          "shrink_note": "思考档约束(E→0.184)",
+          "S_plan": "",
+          "S_exec": 0.184,
+          "R": "",
+          "E": 0.184,
+          "err_R": "",
+          "err_E": 0.312,
+          "n_R": 0,
+          "n_E": 1,
+          "n_total": 1,
+          "free_channels": "",
+          "sources_R": "",
+          "sources_E": "scale_rli",
           "tier": "M4",
           "rank": 139
         },
@@ -26566,32 +26566,6 @@
           "rank": 211
         },
         {
-          "name": "Gemini 3.6 Flash [low]",
-          "key": "gemini3.6flash@low",
-          "vendor": "Google",
-          "effort": "low",
-          "effort_tags": "low",
-          "avail": "仅推理",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2026-07-21",
-          "shrink_note": "",
-          "S_plan": 0.908,
-          "S_exec": "",
-          "R": 0.908,
-          "E": "",
-          "err_R": 0.235,
-          "err_E": "",
-          "n_R": 1,
-          "n_E": 0,
-          "n_total": 1,
-          "free_channels": "",
-          "sources_R": "kaggle_chess",
-          "sources_E": "",
-          "tier": "仅R",
-          "rank": 212
-        },
-        {
           "name": "Decider V1.3",
           "key": "deciderv1.3",
           "vendor": "Decider",
@@ -26615,7 +26589,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 213
+          "rank": 212
         },
         {
           "name": "DeepSeek V4.1 Flash 1017 [low]",
@@ -26641,7 +26615,7 @@
           "sources_R": "logic",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 214
+          "rank": 213
         },
         {
           "name": "Beam 1.0 501B-A23B FP8",
@@ -26667,7 +26641,7 @@
           "sources_R": "thudm_longbench_v2",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 215
+          "rank": 214
         },
         {
           "name": "Gemini Decision 1",
@@ -26693,7 +26667,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 216
+          "rank": 215
         },
         {
           "name": "Jev 1.13",
@@ -26719,7 +26693,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 217
+          "rank": 216
         },
         {
           "name": "Beam 1.0 501B-A23B NVFP4",
@@ -26745,7 +26719,7 @@
           "sources_R": "thudm_longbench_v2",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 218
+          "rank": 217
         },
         {
           "name": "Jev 1.14",
@@ -26771,7 +26745,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 219
+          "rank": 218
         },
         {
           "name": "Clef",
@@ -26797,7 +26771,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 220
+          "rank": 219
         },
         {
           "name": "Microsoft-Decision-1.1",
@@ -26823,7 +26797,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 221
+          "rank": 220
         },
         {
           "name": "Sakana Fugu",
@@ -26849,7 +26823,7 @@
           "sources_R": "openai_mrcr_v2",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 222
+          "rank": 221
         },
         {
           "name": "d1.2",
@@ -26875,7 +26849,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 223
+          "rank": 222
         },
         {
           "name": "Qwen3.8-Flash",
@@ -26901,7 +26875,7 @@
           "sources_R": "logic",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 224
+          "rank": 223
         },
         {
           "name": "opus-4-6-1m",
@@ -26927,7 +26901,7 @@
           "sources_R": "ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 225
+          "rank": 224
         },
         {
           "name": "Qwen3.8-27B NVFP4 · Closed-book",
@@ -26951,6 +26925,32 @@
           "n_total": 1,
           "free_channels": "",
           "sources_R": "stembench",
+          "sources_E": "",
+          "tier": "仅R",
+          "rank": 225
+        },
+        {
+          "name": "Gemini 3.6 Flash [low]",
+          "key": "gemini3.6flash@low",
+          "vendor": "Google",
+          "effort": "low",
+          "effort_tags": "low",
+          "avail": "仅推理",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2026-07-21",
+          "shrink_note": "思考档约束(R→0.701)",
+          "S_plan": 0.68,
+          "S_exec": "",
+          "R": 0.701,
+          "E": "",
+          "err_R": 0.235,
+          "err_E": "",
+          "n_R": 1,
+          "n_E": 0,
+          "n_total": 1,
+          "free_channels": "",
+          "sources_R": "kaggle_chess",
           "sources_E": "",
           "tier": "仅R",
           "rank": 226
@@ -27268,32 +27268,6 @@
           "rank": 238
         },
         {
-          "name": "Nemotron 3.5 Super VL [medium]",
-          "key": "nemotron3.5supervl@medium",
-          "vendor": "NVIDIA",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "仅推理",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "",
-          "shrink_note": "",
-          "S_plan": 0.497,
-          "S_exec": "",
-          "R": 0.497,
-          "E": "",
-          "err_R": 0.227,
-          "err_E": "",
-          "n_R": 1,
-          "n_E": 0,
-          "n_total": 1,
-          "free_channels": "",
-          "sources_R": "scale_hle_diamond",
-          "sources_E": "",
-          "tier": "仅R",
-          "rank": 239
-        },
-        {
           "name": "Seed-2.0-lite 0428",
           "key": "seed2.0lite0428",
           "vendor": "ByteDance (Seed)",
@@ -27317,7 +27291,7 @@
           "sources_R": "logic",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 240
+          "rank": 239
         },
         {
           "name": "Mercury 3",
@@ -27343,7 +27317,7 @@
           "sources_R": "openai_mrcr_v2",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 241
+          "rank": 240
         },
         {
           "name": "LongCat-2.5",
@@ -27369,33 +27343,33 @@
           "sources_R": "logic",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 242
+          "rank": 241
         },
         {
-          "name": "Gemini 3.5 Flash Lite [low]",
-          "key": "gemini3.5flashlite@low",
-          "vendor": "Google",
-          "effort": "low",
-          "effort_tags": "low",
+          "name": "Nemotron 3.5 Super VL [medium]",
+          "key": "nemotron3.5supervl@medium",
+          "vendor": "NVIDIA",
+          "effort": "medium",
+          "effort_tags": "medium",
           "avail": "仅推理",
           "is_preview": true,
           "is_new": false,
           "release_date": "",
-          "shrink_note": "",
-          "S_plan": 0.42,
+          "shrink_note": "思考档约束(R→0.429)",
+          "S_plan": 0.404,
           "S_exec": "",
-          "R": 0.42,
+          "R": 0.429,
           "E": "",
-          "err_R": 0.172,
+          "err_R": 0.227,
           "err_E": "",
-          "n_R": 2,
+          "n_R": 1,
           "n_E": 0,
-          "n_total": 2,
+          "n_total": 1,
           "free_channels": "",
-          "sources_R": "kaggle_chess+kaggle_mystery",
+          "sources_R": "scale_hle_diamond",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 243
+          "rank": 242
         },
         {
           "name": "GLM 5.2 [low]",
@@ -27421,7 +27395,7 @@
           "sources_R": "kaggle_mystery",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 244
+          "rank": 243
         },
         {
           "name": "GPT-5.1 [low]",
@@ -27447,7 +27421,7 @@
           "sources_R": "kaggle_mystery",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 245
+          "rank": 244
         },
         {
           "name": "Mistral [medium]",
@@ -27473,7 +27447,7 @@
           "sources_R": "scale_prbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 246
+          "rank": 245
         },
         {
           "name": "Seed 2.1 Pro",
@@ -27499,7 +27473,7 @@
           "sources_R": "supergpqa",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 247
+          "rank": 246
         },
         {
           "name": "Qwen3 VL 235B A22B Instruct",
@@ -27525,7 +27499,7 @@
           "sources_R": "lmarena_text",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 248
+          "rank": 247
         },
         {
           "name": "MiniMax M1 80k",
@@ -27551,7 +27525,7 @@
           "sources_R": "thudm_longbench_v2",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 249
+          "rank": 248
         },
         {
           "name": "Sonnet 4.6 [low]",
@@ -27577,7 +27551,7 @@
           "sources_R": "kaggle_mystery",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 250
+          "rank": 249
         },
         {
           "name": "Opus 4.5 Thinking",
@@ -27603,7 +27577,7 @@
           "sources_R": "ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 251
+          "rank": 250
         },
         {
           "name": "Qwen3 Next 80B A3B Instruct",
@@ -27629,7 +27603,7 @@
           "sources_R": "lmarena_text",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 252
+          "rank": 251
         },
         {
           "name": "Seed 2.1 Turbo",
@@ -27655,7 +27629,7 @@
           "sources_R": "supergpqa",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 253
+          "rank": 252
         },
         {
           "name": "DeepSeek-v3.2-Speciale",
@@ -27681,7 +27655,7 @@
           "sources_R": "matharena+ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 254
+          "rank": 253
         },
         {
           "name": "Gemini 3.1 Pro Preview [low]",
@@ -27707,7 +27681,7 @@
           "sources_R": "matharena",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 255
+          "rank": 254
         },
         {
           "name": "GLM-5.3 [low]",
@@ -27733,7 +27707,7 @@
           "sources_R": "logic",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 256
+          "rank": 255
         },
         {
           "name": "GPT-5.5 [low]",
@@ -27759,7 +27733,7 @@
           "sources_R": "gpqa_diamond+aime_pub",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 257
+          "rank": 256
         },
         {
           "name": "Nemotron 3.5 Lightning",
@@ -27785,7 +27759,7 @@
           "sources_R": "proof_bench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 258
+          "rank": 257
         },
         {
           "name": "nemotron-3-ultra-550b-a55b",
@@ -27811,7 +27785,7 @@
           "sources_R": "ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 259
+          "rank": 258
         },
         {
           "name": "NVIDIA-Nemotron-3-Super",
@@ -27837,7 +27811,7 @@
           "sources_R": "matharena",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 260
+          "rank": 259
         },
         {
           "name": "Sonnet 4.5 Thinking",
@@ -27863,7 +27837,7 @@
           "sources_R": "ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 261
+          "rank": 260
         },
         {
           "name": "openPangu-2.1-Pro",
@@ -27889,7 +27863,7 @@
           "sources_R": "logic",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 262
+          "rank": 261
         },
         {
           "name": "Qwen3.6 27B",
@@ -27915,7 +27889,7 @@
           "sources_R": "epoch_frontiermath+kaggle_mystery+gpqa_diamond+aime_pub+supergpqa",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 263
+          "rank": 262
         },
         {
           "name": "o4-mini",
@@ -27941,7 +27915,7 @@
           "sources_R": "matharena+scale_prbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 264
+          "rank": 263
         },
         {
           "name": "DeepSeek-v3.2-Exp",
@@ -27967,7 +27941,7 @@
           "sources_R": "matharena+lmarena_text",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 265
+          "rank": 264
         },
         {
           "name": "MiMo-V2-Pro",
@@ -27991,6 +27965,32 @@
           "n_total": 1,
           "free_channels": "",
           "sources_R": "ppbench",
+          "sources_E": "",
+          "tier": "仅R",
+          "rank": 265
+        },
+        {
+          "name": "Gemini 3.5 Flash Lite [low]",
+          "key": "gemini3.5flashlite@low",
+          "vendor": "Google",
+          "effort": "low",
+          "effort_tags": "low",
+          "avail": "仅推理",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "",
+          "shrink_note": "思考档约束(R→0.283)",
+          "S_plan": 0.283,
+          "S_exec": "",
+          "R": 0.283,
+          "E": "",
+          "err_R": 0.172,
+          "err_E": "",
+          "n_R": 2,
+          "n_E": 0,
+          "n_total": 2,
+          "free_channels": "",
+          "sources_R": "kaggle_chess+kaggle_mystery",
           "sources_E": "",
           "tier": "仅R",
           "rank": 266
@@ -28490,32 +28490,6 @@
           "rank": 285
         },
         {
-          "name": "GPT-5 Nano [medium]",
-          "key": "gpt5nano@medium",
-          "vendor": "OpenAI",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "仅推理",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2025-08-07",
-          "shrink_note": "",
-          "S_plan": 0.227,
-          "S_exec": "",
-          "R": 0.227,
-          "E": "",
-          "err_R": 0.252,
-          "err_E": "",
-          "n_R": 1,
-          "n_E": 0,
-          "n_total": 1,
-          "free_channels": "",
-          "sources_R": "kaggle_mystery",
-          "sources_E": "",
-          "tier": "仅R",
-          "rank": 286
-        },
-        {
           "name": "openPangu-2.0-Flash",
           "key": "openpangu2.0flash",
           "vendor": "Huawei (Pangu)",
@@ -28537,6 +28511,32 @@
           "n_total": 1,
           "free_channels": "",
           "sources_R": "logic",
+          "sources_E": "",
+          "tier": "仅R",
+          "rank": 286
+        },
+        {
+          "name": "GPT-5 Nano [medium]",
+          "key": "gpt5nano@medium",
+          "vendor": "OpenAI",
+          "effort": "medium",
+          "effort_tags": "medium",
+          "avail": "仅推理",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2025-08-07",
+          "shrink_note": "",
+          "S_plan": 0.227,
+          "S_exec": "",
+          "R": 0.227,
+          "E": "",
+          "err_R": 0.252,
+          "err_E": "",
+          "n_R": 1,
+          "n_E": 0,
+          "n_total": 1,
+          "free_channels": "",
+          "sources_R": "kaggle_mystery",
           "sources_E": "",
           "tier": "仅R",
           "rank": 287
@@ -30946,8 +30946,8 @@
           "M0": 9,
           "M1": 21,
           "M2": 49,
-          "M3": 52,
-          "M4": 68,
+          "M3": 51,
+          "M4": 69,
           "仅R": 151
         },
         "total_models": 350,
@@ -31034,32 +31034,6 @@
           "rank": 3
         },
         {
-          "name": "GPT-6 Astra [medium]",
-          "key": "gpt6astra@medium",
-          "vendor": "OpenAI",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "双池",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2026-09-04",
-          "shrink_note": "E单源收缩(0.87→1.39)",
-          "S_plan": 1.509,
-          "S_exec": 1.439,
-          "R": 1.561,
-          "E": 1.387,
-          "err_R": 0.168,
-          "err_E": 0.3,
-          "n_R": 1,
-          "n_E": 1,
-          "n_total": 2,
-          "free_channels": "",
-          "sources_R": "epoch_frontiermath_t4",
-          "sources_E": "pydantic_browser",
-          "tier": "M0",
-          "rank": 4
-        },
-        {
           "name": "Gemini 4 Carbon",
           "key": "gemini4carbon",
           "vendor": "Google",
@@ -31083,7 +31057,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+scale_rsi_bench+scale_rli+pydantic_sql+scale_cooperation+designarena_webdev+andon_vending2",
           "tier": "M0",
-          "rank": 5
+          "rank": 4
         },
         {
           "name": "GPT-6 Astra",
@@ -31108,6 +31082,32 @@
           "free_channels": "",
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+scale_rli+pydantic_sql+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
+          "tier": "M0",
+          "rank": 5
+        },
+        {
+          "name": "GPT-6 Astra [medium]",
+          "key": "gpt6astra@medium",
+          "vendor": "OpenAI",
+          "effort": "medium",
+          "effort_tags": "medium",
+          "avail": "双池",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2026-09-04",
+          "shrink_note": "E单源收缩(0.87→1.39); 思考档约束(R→1.485)",
+          "S_plan": 1.456,
+          "S_exec": 1.416,
+          "R": 1.485,
+          "E": 1.387,
+          "err_R": 0.168,
+          "err_E": 0.3,
+          "n_R": 1,
+          "n_E": 1,
+          "n_total": 2,
+          "free_channels": "",
+          "sources_R": "epoch_frontiermath_t4",
+          "sources_E": "pydantic_browser",
           "tier": "M0",
           "rank": 6
         },
@@ -33244,32 +33244,6 @@
           "rank": 88
         },
         {
-          "name": "Sonnet 4.6 [medium]",
-          "key": "sonnet4.6@medium",
-          "vendor": "Anthropic",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "仅执行",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2026-02-17",
-          "shrink_note": "",
-          "S_plan": "",
-          "S_exec": 0.529,
-          "R": "",
-          "E": 0.529,
-          "err_R": "",
-          "err_E": 0.283,
-          "n_R": 0,
-          "n_E": 1,
-          "n_total": 1,
-          "free_channels": "",
-          "sources_R": "",
-          "sources_E": "sakana_ale_bench",
-          "tier": "M3",
-          "rank": 89
-        },
-        {
           "name": "DeepSeek V4 Pro 0423",
           "key": "deepseekv4pro0423",
           "vendor": "DeepSeek",
@@ -33293,7 +33267,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+pydantic_research+lmarena_text",
           "sources_E": "sakana_ale_bench+pydantic_sql",
           "tier": "M3",
-          "rank": 90
+          "rank": 89
         },
         {
           "name": "Spark X2.6",
@@ -33319,7 +33293,7 @@
           "sources_R": "logic",
           "sources_E": "lmarena_agent",
           "tier": "M3",
-          "rank": 91
+          "rank": 90
         },
         {
           "name": "GPT-5.4",
@@ -33345,7 +33319,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+lmarena_text+ppbench",
           "sources_E": "sakana_ale_bench+lmarena_agent+scale_hil+scale_mcp_atlas+andon_vending2+hku_osworld",
           "tier": "M3",
-          "rank": 92
+          "rank": 91
         },
         {
           "name": "Qwen3.7 Plus",
@@ -33371,7 +33345,7 @@
           "sources_R": "epoch_frontiermath+kaggle_mystery+gpqa_diamond+aime_pub+sage+lmarena_text+ppbench+openai_mrcr_v2+supergpqa",
           "sources_E": "lmarena_agent+skillsbench+hku_osworld",
           "tier": "M3",
-          "rank": 93
+          "rank": 92
         },
         {
           "name": "Opus 4.6",
@@ -33397,7 +33371,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+simplebench+lmarena_text+ppbench+supergpqa",
           "sources_E": "sakana_ale_bench+scale_hil+scale_rli+shishan+scale_mcp_atlas+designarena_webdev+andon_vending2+nebius_swe_rebench+hku_osworld",
           "tier": "M3",
-          "rank": 94
+          "rank": 93
         },
         {
           "name": "Beam 1.0",
@@ -33423,7 +33397,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+arc_agi_2+proof_bench+mysterymechanism+biomysterybench+scale_prbench+lmarena_text+thudm_longbench_v2",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+sakana_ale_bench+lmarena_agent+ioi+terminal-bench-science",
           "tier": "M3",
-          "rank": 95
+          "rank": 94
         },
         {
           "name": "Inkling Mini 1117",
@@ -33449,7 +33423,7 @@
           "sources_R": "proof_bench+mysterymechanism+sage+biomysterybench",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+ioi+swebench-multimodal+skillsbench+programbench",
           "tier": "M3",
-          "rank": 96
+          "rank": 95
         },
         {
           "name": "Qwen3.7",
@@ -33475,7 +33449,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+simplebench+ppbench+openai_mrcr_v2+supergpqa",
           "sources_E": "sakana_ale_bench+designarena_webdev",
           "tier": "M3",
-          "rank": 97
+          "rank": 96
         },
         {
           "name": "GLM 5.3 FlashX",
@@ -33501,7 +33475,7 @@
           "sources_R": "",
           "sources_E": "pydantic_browser",
           "tier": "M3",
-          "rank": 98
+          "rank": 97
         },
         {
           "name": "Hy3",
@@ -33527,7 +33501,7 @@
           "sources_R": "logic+lmarena_text",
           "sources_E": "lmarena_agent+shishan",
           "tier": "M3",
-          "rank": 99
+          "rank": 98
         },
         {
           "name": "Sonnet 4.6",
@@ -33552,6 +33526,32 @@
           "free_channels": "",
           "sources_R": "arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+lmarena_text+ppbench+supergpqa",
           "sources_E": "scale_mcp_atlas+andon_vending2+nebius_swe_rebench+hku_osworld",
+          "tier": "M3",
+          "rank": 99
+        },
+        {
+          "name": "Sonnet 4.6 [medium]",
+          "key": "sonnet4.6@medium",
+          "vendor": "Anthropic",
+          "effort": "medium",
+          "effort_tags": "medium",
+          "avail": "仅执行",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2026-02-17",
+          "shrink_note": "思考档约束(E→0.445)",
+          "S_plan": "",
+          "S_exec": 0.445,
+          "R": "",
+          "E": 0.445,
+          "err_R": "",
+          "err_E": 0.283,
+          "n_R": 0,
+          "n_E": 1,
+          "n_total": 1,
+          "free_channels": "",
+          "sources_R": "",
+          "sources_E": "sakana_ale_bench",
           "tier": "M3",
           "rank": 100
         },
@@ -34180,32 +34180,6 @@
           "rank": 124
         },
         {
-          "name": "GPT 5.2 [medium]",
-          "key": "gpt5.2@medium",
-          "vendor": "OpenAI",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "仅执行",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2025-12-11",
-          "shrink_note": "",
-          "S_plan": "",
-          "S_exec": 0.268,
-          "R": "",
-          "E": 0.268,
-          "err_R": "",
-          "err_E": 0.308,
-          "n_R": 0,
-          "n_E": 1,
-          "n_total": 1,
-          "free_channels": "",
-          "sources_R": "",
-          "sources_E": "scale_rli",
-          "tier": "M3",
-          "rank": 125
-        },
-        {
           "name": "Manus 1.0",
           "key": "manus1.0",
           "vendor": "Manus",
@@ -34229,7 +34203,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M3",
-          "rank": 126
+          "rank": 125
         },
         {
           "name": "Manus 1.5",
@@ -34255,7 +34229,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M3",
-          "rank": 127
+          "rank": 126
         },
         {
           "name": "GPT-5.4 Mini",
@@ -34281,7 +34255,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+lmarena_text",
           "sources_E": "sakana_ale_bench+scale_mcp_atlas+hku_osworld",
           "tier": "M3",
-          "rank": 128
+          "rank": 127
         },
         {
           "name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B",
@@ -34307,7 +34281,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent",
           "tier": "M3",
-          "rank": 129
+          "rank": 128
         },
         {
           "name": "MiniMax M3.1 Flash [medium]",
@@ -34333,7 +34307,7 @@
           "sources_R": "",
           "sources_E": "pydantic_browser",
           "tier": "M3",
-          "rank": 130
+          "rank": 129
         },
         {
           "name": "GLM 5V Turbo",
@@ -34359,7 +34333,7 @@
           "sources_R": "",
           "sources_E": "designarena_webdev",
           "tier": "M3",
-          "rank": 131
+          "rank": 130
         },
         {
           "name": "UI-Mate-9B",
@@ -34385,7 +34359,7 @@
           "sources_R": "",
           "sources_E": "hku_osworld",
           "tier": "M4",
-          "rank": 132
+          "rank": 131
         },
         {
           "name": "Qwen3.6 Plus",
@@ -34411,7 +34385,7 @@
           "sources_R": "epoch_frontiermath+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+lmarena_text+ppbench+thudm_longbench_v2+supergpqa",
           "sources_E": "sakana_ale_bench+andon_vending2",
           "tier": "M4",
-          "rank": 133
+          "rank": 132
         },
         {
           "name": "DeepSeek V4 Flash 0423",
@@ -34437,7 +34411,7 @@
           "sources_R": "simplebench+pydantic_research+lmarena_text",
           "sources_E": "sakana_ale_bench+pydantic_sql",
           "tier": "M4",
-          "rank": 134
+          "rank": 133
         },
         {
           "name": "nemotron-super-vl-3.5-nvfp4",
@@ -34463,7 +34437,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
           "sources_E": "lb2_coding+lb2_agentic+lb2_design",
           "tier": "M4",
-          "rank": 135
+          "rank": 134
         },
         {
           "name": "ChatGPT agent",
@@ -34489,7 +34463,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M4",
-          "rank": 136
+          "rank": 135
         },
         {
           "name": "Gemini 3 Flash Preview",
@@ -34515,7 +34489,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+matharena+simplebench+ppbench",
           "sources_E": "sakana_ale_bench+scale_mcp_atlas+designarena_webdev+andon_vending2",
           "tier": "M4",
-          "rank": 137
+          "rank": 136
         },
         {
           "name": "Qwen3.5-122B-A10B",
@@ -34541,7 +34515,7 @@
           "sources_R": "kaggle_mystery+lmarena_text+thudm_longbench_v2+supergpqa",
           "sources_E": "hku_osworld",
           "tier": "M4",
-          "rank": 138
+          "rank": 137
         },
         {
           "name": "GPT-5.2",
@@ -34567,7 +34541,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text+ppbench",
           "sources_E": "sakana_ale_bench+scale_rli+scale_mcp_atlas+sierra_tau_bench+andon_vending2+hku_osworld",
           "tier": "M4",
-          "rank": 139
+          "rank": 138
         },
         {
           "name": "Qwen3.5 Plus 2026-04-20",
@@ -34592,6 +34566,32 @@
           "free_channels": "",
           "sources_R": "kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+pydantic_research",
           "sources_E": "sakana_ale_bench+pydantic_sql",
+          "tier": "M4",
+          "rank": 139
+        },
+        {
+          "name": "GPT 5.2 [medium]",
+          "key": "gpt5.2@medium",
+          "vendor": "OpenAI",
+          "effort": "medium",
+          "effort_tags": "medium",
+          "avail": "仅执行",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2025-12-11",
+          "shrink_note": "思考档约束(E→0.175)",
+          "S_plan": "",
+          "S_exec": 0.175,
+          "R": "",
+          "E": 0.175,
+          "err_R": "",
+          "err_E": 0.308,
+          "n_R": 0,
+          "n_E": 1,
+          "n_total": 1,
+          "free_channels": "",
+          "sources_R": "",
+          "sources_E": "scale_rli",
           "tier": "M4",
           "rank": 140
         },
@@ -36416,32 +36416,6 @@
           "rank": 210
         },
         {
-          "name": "Gemini 3.6 Flash [low]",
-          "key": "gemini3.6flash@low",
-          "vendor": "Google",
-          "effort": "low",
-          "effort_tags": "low",
-          "avail": "仅推理",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2026-07-21",
-          "shrink_note": "",
-          "S_plan": 0.912,
-          "S_exec": "",
-          "R": 0.912,
-          "E": "",
-          "err_R": 0.234,
-          "err_E": "",
-          "n_R": 1,
-          "n_E": 0,
-          "n_total": 1,
-          "free_channels": "",
-          "sources_R": "kaggle_chess",
-          "sources_E": "",
-          "tier": "仅R",
-          "rank": 211
-        },
-        {
           "name": "GPT-5.2 Pro",
           "key": "gpt5.2pro",
           "vendor": "OpenAI",
@@ -36465,7 +36439,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+scale_prbench+simplebench+ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 212
+          "rank": 211
         },
         {
           "name": "Decider V1.3",
@@ -36491,7 +36465,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 213
+          "rank": 212
         },
         {
           "name": "DeepSeek V4.1 Flash 1017 [low]",
@@ -36517,7 +36491,7 @@
           "sources_R": "logic",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 214
+          "rank": 213
         },
         {
           "name": "Beam 1.0 501B-A23B FP8",
@@ -36543,7 +36517,7 @@
           "sources_R": "thudm_longbench_v2",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 215
+          "rank": 214
         },
         {
           "name": "Gemini Decision 1",
@@ -36569,7 +36543,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 216
+          "rank": 215
         },
         {
           "name": "Jev 1.13",
@@ -36595,7 +36569,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 217
+          "rank": 216
         },
         {
           "name": "Beam 1.0 501B-A23B NVFP4",
@@ -36621,7 +36595,7 @@
           "sources_R": "thudm_longbench_v2",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 218
+          "rank": 217
         },
         {
           "name": "Jev 1.14",
@@ -36647,7 +36621,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 219
+          "rank": 218
         },
         {
           "name": "Clef",
@@ -36673,7 +36647,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 220
+          "rank": 219
         },
         {
           "name": "Sakana Fugu",
@@ -36699,7 +36673,7 @@
           "sources_R": "openai_mrcr_v2",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 221
+          "rank": 220
         },
         {
           "name": "Microsoft-Decision-1.1",
@@ -36725,7 +36699,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 222
+          "rank": 221
         },
         {
           "name": "Qwen3.8-Flash",
@@ -36751,7 +36725,7 @@
           "sources_R": "logic",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 223
+          "rank": 222
         },
         {
           "name": "d1.2",
@@ -36777,7 +36751,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 224
+          "rank": 223
         },
         {
           "name": "opus-4-6-1m",
@@ -36801,6 +36775,32 @@
           "n_total": 1,
           "free_channels": "",
           "sources_R": "ppbench",
+          "sources_E": "",
+          "tier": "仅R",
+          "rank": 224
+        },
+        {
+          "name": "Gemini 3.6 Flash [low]",
+          "key": "gemini3.6flash@low",
+          "vendor": "Google",
+          "effort": "low",
+          "effort_tags": "low",
+          "avail": "仅推理",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2026-07-21",
+          "shrink_note": "思考档约束(R→0.711)",
+          "S_plan": 0.688,
+          "S_exec": "",
+          "R": 0.711,
+          "E": "",
+          "err_R": 0.234,
+          "err_E": "",
+          "n_R": 1,
+          "n_E": 0,
+          "n_total": 1,
+          "free_channels": "",
+          "sources_R": "kaggle_chess",
           "sources_E": "",
           "tier": "仅R",
           "rank": 225
@@ -36971,10 +36971,10 @@
           "is_preview": true,
           "is_new": false,
           "release_date": "2025-12-17",
-          "shrink_note": "",
-          "S_plan": 0.569,
+          "shrink_note": "思考档约束(R→0.565)",
+          "S_plan": 0.453,
           "S_exec": "",
-          "R": 0.569,
+          "R": 0.565,
           "E": "",
           "err_R": 0.247,
           "err_E": "",
@@ -37118,32 +37118,6 @@
           "rank": 237
         },
         {
-          "name": "Nemotron 3.5 Super VL [medium]",
-          "key": "nemotron3.5supervl@medium",
-          "vendor": "NVIDIA",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "仅推理",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "",
-          "shrink_note": "",
-          "S_plan": 0.506,
-          "S_exec": "",
-          "R": 0.506,
-          "E": "",
-          "err_R": 0.236,
-          "err_E": "",
-          "n_R": 1,
-          "n_E": 0,
-          "n_total": 1,
-          "free_channels": "",
-          "sources_R": "scale_hle_diamond",
-          "sources_E": "",
-          "tier": "仅R",
-          "rank": 238
-        },
-        {
           "name": "Clef Omni",
           "key": "clefomni",
           "vendor": "Clef",
@@ -37167,7 +37141,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 239
+          "rank": 238
         },
         {
           "name": "Seed-2.0-lite 0428",
@@ -37193,7 +37167,7 @@
           "sources_R": "logic",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 240
+          "rank": 239
         },
         {
           "name": "Mercury 3",
@@ -37219,7 +37193,7 @@
           "sources_R": "openai_mrcr_v2",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 241
+          "rank": 240
         },
         {
           "name": "LongCat-2.5",
@@ -37245,7 +37219,7 @@
           "sources_R": "logic",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 242
+          "rank": 241
         },
         {
           "name": "GLM 5.2 [low]",
@@ -37271,7 +37245,7 @@
           "sources_R": "kaggle_mystery",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 243
+          "rank": 242
         },
         {
           "name": "GPT-5.1 [low]",
@@ -37297,33 +37271,33 @@
           "sources_R": "kaggle_mystery",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 244
+          "rank": 243
         },
         {
-          "name": "Gemini 3.5 Flash Lite [low]",
-          "key": "gemini3.5flashlite@low",
-          "vendor": "Google",
-          "effort": "low",
-          "effort_tags": "low",
+          "name": "Nemotron 3.5 Super VL [medium]",
+          "key": "nemotron3.5supervl@medium",
+          "vendor": "NVIDIA",
+          "effort": "medium",
+          "effort_tags": "medium",
           "avail": "仅推理",
           "is_preview": true,
           "is_new": false,
           "release_date": "",
-          "shrink_note": "",
-          "S_plan": 0.437,
+          "shrink_note": "思考档约束(R→0.432)",
+          "S_plan": 0.405,
           "S_exec": "",
-          "R": 0.437,
+          "R": 0.432,
           "E": "",
-          "err_R": 0.17,
+          "err_R": 0.236,
           "err_E": "",
-          "n_R": 2,
+          "n_R": 1,
           "n_E": 0,
-          "n_total": 2,
+          "n_total": 1,
           "free_channels": "",
-          "sources_R": "kaggle_chess+kaggle_mystery",
+          "sources_R": "scale_hle_diamond",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 245
+          "rank": 244
         },
         {
           "name": "Seed 2.1 Pro",
@@ -37349,7 +37323,7 @@
           "sources_R": "supergpqa",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 246
+          "rank": 245
         },
         {
           "name": "Mistral [medium]",
@@ -37375,7 +37349,7 @@
           "sources_R": "scale_prbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 247
+          "rank": 246
         },
         {
           "name": "Sonnet 4.6 [low]",
@@ -37401,7 +37375,7 @@
           "sources_R": "kaggle_mystery",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 248
+          "rank": 247
         },
         {
           "name": "Qwen3 VL 235B A22B Instruct",
@@ -37427,7 +37401,7 @@
           "sources_R": "lmarena_text",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 249
+          "rank": 248
         },
         {
           "name": "MiniMax M1 80k",
@@ -37453,7 +37427,7 @@
           "sources_R": "thudm_longbench_v2",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 250
+          "rank": 249
         },
         {
           "name": "Opus 4.5 Thinking",
@@ -37479,7 +37453,7 @@
           "sources_R": "ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 251
+          "rank": 250
         },
         {
           "name": "GLM-5.3 [low]",
@@ -37505,7 +37479,7 @@
           "sources_R": "logic",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 252
+          "rank": 251
         },
         {
           "name": "Qwen3 Next 80B A3B Instruct",
@@ -37531,7 +37505,7 @@
           "sources_R": "lmarena_text",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 253
+          "rank": 252
         },
         {
           "name": "Seed 2.1 Turbo",
@@ -37557,7 +37531,7 @@
           "sources_R": "supergpqa",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 254
+          "rank": 253
         },
         {
           "name": "openPangu-2.1-Pro",
@@ -37583,7 +37557,7 @@
           "sources_R": "logic",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 255
+          "rank": 254
         },
         {
           "name": "Nemotron 3.5 Lightning",
@@ -37609,7 +37583,7 @@
           "sources_R": "proof_bench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 256
+          "rank": 255
         },
         {
           "name": "GPT-5.5 [low]",
@@ -37635,7 +37609,7 @@
           "sources_R": "gpqa_diamond+aime_pub",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 257
+          "rank": 256
         },
         {
           "name": "Gemini 3.1 Pro Preview [low]",
@@ -37661,7 +37635,7 @@
           "sources_R": "matharena",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 258
+          "rank": 257
         },
         {
           "name": "DeepSeek-v3.2-Speciale",
@@ -37687,7 +37661,7 @@
           "sources_R": "matharena+ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 259
+          "rank": 258
         },
         {
           "name": "nemotron-3-ultra-550b-a55b",
@@ -37713,7 +37687,7 @@
           "sources_R": "ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 260
+          "rank": 259
         },
         {
           "name": "Qwen3.6 27B",
@@ -37739,7 +37713,7 @@
           "sources_R": "epoch_frontiermath+kaggle_mystery+gpqa_diamond+aime_pub+supergpqa",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 261
+          "rank": 260
         },
         {
           "name": "Sonnet 4.5 Thinking",
@@ -37765,7 +37739,7 @@
           "sources_R": "ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 262
+          "rank": 261
         },
         {
           "name": "NVIDIA-Nemotron-3-Super",
@@ -37789,6 +37763,32 @@
           "n_total": 1,
           "free_channels": "huggingface(burst)",
           "sources_R": "matharena",
+          "sources_E": "",
+          "tier": "仅R",
+          "rank": 262
+        },
+        {
+          "name": "Gemini 3.5 Flash Lite [low]",
+          "key": "gemini3.5flashlite@low",
+          "vendor": "Google",
+          "effort": "low",
+          "effort_tags": "low",
+          "avail": "仅推理",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "",
+          "shrink_note": "思考档约束(R→0.290)",
+          "S_plan": 0.29,
+          "S_exec": "",
+          "R": 0.29,
+          "E": "",
+          "err_R": 0.17,
+          "err_E": "",
+          "n_R": 2,
+          "n_E": 0,
+          "n_total": 2,
+          "free_channels": "",
+          "sources_R": "kaggle_chess+kaggle_mystery",
           "sources_E": "",
           "tier": "仅R",
           "rank": 263
@@ -38184,32 +38184,6 @@
           "rank": 278
         },
         {
-          "name": "GPT-5 Nano [medium]",
-          "key": "gpt5nano@medium",
-          "vendor": "OpenAI",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "仅推理",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2025-08-07",
-          "shrink_note": "",
-          "S_plan": 0.251,
-          "S_exec": "",
-          "R": 0.251,
-          "E": "",
-          "err_R": 0.247,
-          "err_E": "",
-          "n_R": 1,
-          "n_E": 0,
-          "n_total": 1,
-          "free_channels": "",
-          "sources_R": "kaggle_mystery",
-          "sources_E": "",
-          "tier": "仅R",
-          "rank": 279
-        },
-        {
           "name": "openPangu-2.0-Flash",
           "key": "openpangu2.0flash",
           "vendor": "Huawei (Pangu)",
@@ -38233,7 +38207,7 @@
           "sources_R": "logic",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 280
+          "rank": 279
         },
         {
           "name": "Qwen3 235B 2507",
@@ -38259,7 +38233,7 @@
           "sources_R": "supergpqa",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 281
+          "rank": 280
         },
         {
           "name": "Qwen3-VL-235B Instruct",
@@ -38285,7 +38259,7 @@
           "sources_R": "matharena",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 282
+          "rank": 281
         },
         {
           "name": "Falcon-H1R-7B",
@@ -38311,7 +38285,7 @@
           "sources_R": "matharena",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 283
+          "rank": 282
         },
         {
           "name": "Qwen3 235B A22B Instruct 2507",
@@ -38337,7 +38311,7 @@
           "sources_R": "arc_agi_2+scale_prbench+lmarena_text",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 284
+          "rank": 283
         },
         {
           "name": "GPT-4.1",
@@ -38361,6 +38335,32 @@
           "n_total": 1,
           "free_channels": "",
           "sources_R": "scale_prbench",
+          "sources_E": "",
+          "tier": "仅R",
+          "rank": 284
+        },
+        {
+          "name": "GPT-5 Nano [medium]",
+          "key": "gpt5nano@medium",
+          "vendor": "OpenAI",
+          "effort": "medium",
+          "effort_tags": "medium",
+          "avail": "仅推理",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2025-08-07",
+          "shrink_note": "思考档约束(R→0.229)",
+          "S_plan": 0.211,
+          "S_exec": "",
+          "R": 0.229,
+          "E": "",
+          "err_R": 0.247,
+          "err_E": "",
+          "n_R": 1,
+          "n_E": 0,
+          "n_total": 1,
+          "free_channels": "",
+          "sources_R": "kaggle_mystery",
           "sources_E": "",
           "tier": "仅R",
           "rank": 285
@@ -40822,8 +40822,8 @@
           "M0": 9,
           "M1": 21,
           "M2": 49,
-          "M3": 52,
-          "M4": 68,
+          "M3": 51,
+          "M4": 69,
           "仅R": 151
         },
         "total_models": 350,
@@ -40910,32 +40910,6 @@
           "rank": 3
         },
         {
-          "name": "GPT-6 Astra [medium]",
-          "key": "gpt6astra@medium",
-          "vendor": "OpenAI",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "双池",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2026-09-04",
-          "shrink_note": "E单源收缩(0.87→1.38)",
-          "S_plan": 1.503,
-          "S_exec": 1.434,
-          "R": 1.555,
-          "E": 1.382,
-          "err_R": 0.167,
-          "err_E": 0.3,
-          "n_R": 1,
-          "n_E": 1,
-          "n_total": 2,
-          "free_channels": "",
-          "sources_R": "epoch_frontiermath_t4",
-          "sources_E": "pydantic_browser",
-          "tier": "M0",
-          "rank": 4
-        },
-        {
           "name": "Gemini 4 Carbon",
           "key": "gemini4carbon",
           "vendor": "Google",
@@ -40959,7 +40933,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+scale_rsi_bench+scale_rli+pydantic_sql+scale_cooperation+designarena_webdev+andon_vending2",
           "tier": "M0",
-          "rank": 5
+          "rank": 4
         },
         {
           "name": "GPT-6 Astra",
@@ -40984,6 +40958,32 @@
           "free_channels": "",
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+scale_rli+pydantic_sql+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
+          "tier": "M0",
+          "rank": 5
+        },
+        {
+          "name": "GPT-6 Astra [medium]",
+          "key": "gpt6astra@medium",
+          "vendor": "OpenAI",
+          "effort": "medium",
+          "effort_tags": "medium",
+          "avail": "双池",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2026-09-04",
+          "shrink_note": "E单源收缩(0.87→1.38); 思考档约束(R→1.478)",
+          "S_plan": 1.449,
+          "S_exec": 1.411,
+          "R": 1.478,
+          "E": 1.382,
+          "err_R": 0.167,
+          "err_E": 0.3,
+          "n_R": 1,
+          "n_E": 1,
+          "n_total": 2,
+          "free_channels": "",
+          "sources_R": "epoch_frontiermath_t4",
+          "sources_E": "pydantic_browser",
           "tier": "M0",
           "rank": 6
         },
@@ -43120,32 +43120,6 @@
           "rank": 88
         },
         {
-          "name": "Sonnet 4.6 [medium]",
-          "key": "sonnet4.6@medium",
-          "vendor": "Anthropic",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "仅执行",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2026-02-17",
-          "shrink_note": "",
-          "S_plan": "",
-          "S_exec": 0.529,
-          "R": "",
-          "E": 0.529,
-          "err_R": "",
-          "err_E": 0.283,
-          "n_R": 0,
-          "n_E": 1,
-          "n_total": 1,
-          "free_channels": "",
-          "sources_R": "",
-          "sources_E": "sakana_ale_bench",
-          "tier": "M3",
-          "rank": 89
-        },
-        {
           "name": "DeepSeek V4 Pro 0423",
           "key": "deepseekv4pro0423",
           "vendor": "DeepSeek",
@@ -43169,7 +43143,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+pydantic_research+lmarena_text",
           "sources_E": "sakana_ale_bench+pydantic_sql",
           "tier": "M3",
-          "rank": 90
+          "rank": 89
         },
         {
           "name": "Spark X2.6",
@@ -43195,7 +43169,7 @@
           "sources_R": "logic",
           "sources_E": "lmarena_agent",
           "tier": "M3",
-          "rank": 91
+          "rank": 90
         },
         {
           "name": "GPT-5.4",
@@ -43221,7 +43195,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+lmarena_text+ppbench",
           "sources_E": "sakana_ale_bench+lmarena_agent+scale_hil+scale_mcp_atlas+andon_vending2+hku_osworld",
           "tier": "M3",
-          "rank": 92
+          "rank": 91
         },
         {
           "name": "Qwen3.7 Plus",
@@ -43247,7 +43221,7 @@
           "sources_R": "epoch_frontiermath+kaggle_mystery+gpqa_diamond+aime_pub+sage+lmarena_text+ppbench+openai_mrcr_v2+supergpqa",
           "sources_E": "lmarena_agent+skillsbench+hku_osworld",
           "tier": "M3",
-          "rank": 93
+          "rank": 92
         },
         {
           "name": "Opus 4.6",
@@ -43273,7 +43247,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+simplebench+lmarena_text+ppbench+supergpqa",
           "sources_E": "sakana_ale_bench+scale_hil+scale_rli+shishan+scale_mcp_atlas+designarena_webdev+andon_vending2+nebius_swe_rebench+hku_osworld",
           "tier": "M3",
-          "rank": 94
+          "rank": 93
         },
         {
           "name": "Beam 1.0",
@@ -43299,7 +43273,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+arc_agi_2+proof_bench+mysterymechanism+biomysterybench+scale_prbench+lmarena_text+thudm_longbench_v2",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+sakana_ale_bench+lmarena_agent+ioi+terminal-bench-science",
           "tier": "M3",
-          "rank": 95
+          "rank": 94
         },
         {
           "name": "Inkling Mini 1117",
@@ -43325,7 +43299,7 @@
           "sources_R": "proof_bench+mysterymechanism+sage+biomysterybench",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+ioi+swebench-multimodal+skillsbench+programbench",
           "tier": "M3",
-          "rank": 96
+          "rank": 95
         },
         {
           "name": "Qwen3.7",
@@ -43351,7 +43325,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+simplebench+ppbench+openai_mrcr_v2+supergpqa",
           "sources_E": "sakana_ale_bench+designarena_webdev",
           "tier": "M3",
-          "rank": 97
+          "rank": 96
         },
         {
           "name": "GLM 5.3 FlashX",
@@ -43377,7 +43351,7 @@
           "sources_R": "",
           "sources_E": "pydantic_browser",
           "tier": "M3",
-          "rank": 98
+          "rank": 97
         },
         {
           "name": "Hy3",
@@ -43403,7 +43377,7 @@
           "sources_R": "logic+lmarena_text",
           "sources_E": "lmarena_agent+shishan",
           "tier": "M3",
-          "rank": 99
+          "rank": 98
         },
         {
           "name": "Sonnet 4.6",
@@ -43428,6 +43402,32 @@
           "free_channels": "",
           "sources_R": "arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+lmarena_text+ppbench+supergpqa",
           "sources_E": "scale_mcp_atlas+andon_vending2+nebius_swe_rebench+hku_osworld",
+          "tier": "M3",
+          "rank": 99
+        },
+        {
+          "name": "Sonnet 4.6 [medium]",
+          "key": "sonnet4.6@medium",
+          "vendor": "Anthropic",
+          "effort": "medium",
+          "effort_tags": "medium",
+          "avail": "仅执行",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2026-02-17",
+          "shrink_note": "思考档约束(E→0.445)",
+          "S_plan": "",
+          "S_exec": 0.445,
+          "R": "",
+          "E": 0.445,
+          "err_R": "",
+          "err_E": 0.283,
+          "n_R": 0,
+          "n_E": 1,
+          "n_total": 1,
+          "free_channels": "",
+          "sources_R": "",
+          "sources_E": "sakana_ale_bench",
           "tier": "M3",
           "rank": 100
         },
@@ -44056,32 +44056,6 @@
           "rank": 124
         },
         {
-          "name": "GPT 5.2 [medium]",
-          "key": "gpt5.2@medium",
-          "vendor": "OpenAI",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "仅执行",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2025-12-11",
-          "shrink_note": "",
-          "S_plan": "",
-          "S_exec": 0.268,
-          "R": "",
-          "E": 0.268,
-          "err_R": "",
-          "err_E": 0.308,
-          "n_R": 0,
-          "n_E": 1,
-          "n_total": 1,
-          "free_channels": "",
-          "sources_R": "",
-          "sources_E": "scale_rli",
-          "tier": "M3",
-          "rank": 125
-        },
-        {
           "name": "Manus 1.0",
           "key": "manus1.0",
           "vendor": "Manus",
@@ -44105,7 +44079,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M3",
-          "rank": 126
+          "rank": 125
         },
         {
           "name": "Manus 1.5",
@@ -44131,7 +44105,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M3",
-          "rank": 127
+          "rank": 126
         },
         {
           "name": "GPT-5.4 Mini",
@@ -44157,7 +44131,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+lmarena_text",
           "sources_E": "sakana_ale_bench+scale_mcp_atlas+hku_osworld",
           "tier": "M3",
-          "rank": 128
+          "rank": 127
         },
         {
           "name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B",
@@ -44183,7 +44157,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent",
           "tier": "M3",
-          "rank": 129
+          "rank": 128
         },
         {
           "name": "MiniMax M3.1 Flash [medium]",
@@ -44209,7 +44183,7 @@
           "sources_R": "",
           "sources_E": "pydantic_browser",
           "tier": "M3",
-          "rank": 130
+          "rank": 129
         },
         {
           "name": "GLM 5V Turbo",
@@ -44235,7 +44209,7 @@
           "sources_R": "",
           "sources_E": "designarena_webdev",
           "tier": "M3",
-          "rank": 131
+          "rank": 130
         },
         {
           "name": "UI-Mate-9B",
@@ -44261,7 +44235,7 @@
           "sources_R": "",
           "sources_E": "hku_osworld",
           "tier": "M4",
-          "rank": 132
+          "rank": 131
         },
         {
           "name": "Qwen3.6 Plus",
@@ -44287,7 +44261,7 @@
           "sources_R": "epoch_frontiermath+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+lmarena_text+ppbench+thudm_longbench_v2+supergpqa",
           "sources_E": "sakana_ale_bench+andon_vending2",
           "tier": "M4",
-          "rank": 133
+          "rank": 132
         },
         {
           "name": "DeepSeek V4 Flash 0423",
@@ -44313,7 +44287,7 @@
           "sources_R": "simplebench+pydantic_research+lmarena_text",
           "sources_E": "sakana_ale_bench+pydantic_sql",
           "tier": "M4",
-          "rank": 134
+          "rank": 133
         },
         {
           "name": "nemotron-super-vl-3.5-nvfp4",
@@ -44339,7 +44313,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
           "sources_E": "lb2_coding+lb2_agentic+lb2_design",
           "tier": "M4",
-          "rank": 135
+          "rank": 134
         },
         {
           "name": "ChatGPT agent",
@@ -44365,7 +44339,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M4",
-          "rank": 136
+          "rank": 135
         },
         {
           "name": "Gemini 3 Flash Preview",
@@ -44391,7 +44365,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+matharena+simplebench+ppbench",
           "sources_E": "sakana_ale_bench+scale_mcp_atlas+designarena_webdev+andon_vending2",
           "tier": "M4",
-          "rank": 137
+          "rank": 136
         },
         {
           "name": "Qwen3.5-122B-A10B",
@@ -44417,7 +44391,7 @@
           "sources_R": "kaggle_mystery+lmarena_text+thudm_longbench_v2+supergpqa",
           "sources_E": "hku_osworld",
           "tier": "M4",
-          "rank": 138
+          "rank": 137
         },
         {
           "name": "GPT-5.2",
@@ -44443,7 +44417,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text+ppbench",
           "sources_E": "sakana_ale_bench+scale_rli+scale_mcp_atlas+sierra_tau_bench+andon_vending2+hku_osworld",
           "tier": "M4",
-          "rank": 139
+          "rank": 138
         },
         {
           "name": "Qwen3.5 Plus 2026-04-20",
@@ -44468,6 +44442,32 @@
           "free_channels": "",
           "sources_R": "kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+pydantic_research",
           "sources_E": "sakana_ale_bench+pydantic_sql",
+          "tier": "M4",
+          "rank": 139
+        },
+        {
+          "name": "GPT 5.2 [medium]",
+          "key": "gpt5.2@medium",
+          "vendor": "OpenAI",
+          "effort": "medium",
+          "effort_tags": "medium",
+          "avail": "仅执行",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2025-12-11",
+          "shrink_note": "思考档约束(E→0.175)",
+          "S_plan": "",
+          "S_exec": 0.175,
+          "R": "",
+          "E": 0.175,
+          "err_R": "",
+          "err_E": 0.308,
+          "n_R": 0,
+          "n_E": 1,
+          "n_total": 1,
+          "free_channels": "",
+          "sources_R": "",
+          "sources_E": "scale_rli",
           "tier": "M4",
           "rank": 140
         },
@@ -46292,32 +46292,6 @@
           "rank": 210
         },
         {
-          "name": "Gemini 3.6 Flash [low]",
-          "key": "gemini3.6flash@low",
-          "vendor": "Google",
-          "effort": "low",
-          "effort_tags": "low",
-          "avail": "仅推理",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2026-07-21",
-          "shrink_note": "",
-          "S_plan": 0.91,
-          "S_exec": "",
-          "R": 0.91,
-          "E": "",
-          "err_R": 0.233,
-          "err_E": "",
-          "n_R": 1,
-          "n_E": 0,
-          "n_total": 1,
-          "free_channels": "",
-          "sources_R": "kaggle_chess",
-          "sources_E": "",
-          "tier": "仅R",
-          "rank": 211
-        },
-        {
           "name": "GPT-5.2 Pro",
           "key": "gpt5.2pro",
           "vendor": "OpenAI",
@@ -46341,7 +46315,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+scale_prbench+simplebench+ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 212
+          "rank": 211
         },
         {
           "name": "Decider V1.3",
@@ -46367,7 +46341,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 213
+          "rank": 212
         },
         {
           "name": "DeepSeek V4.1 Flash 1017 [low]",
@@ -46393,7 +46367,7 @@
           "sources_R": "logic",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 214
+          "rank": 213
         },
         {
           "name": "Beam 1.0 501B-A23B FP8",
@@ -46419,7 +46393,7 @@
           "sources_R": "thudm_longbench_v2",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 215
+          "rank": 214
         },
         {
           "name": "Gemini Decision 1",
@@ -46445,7 +46419,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 216
+          "rank": 215
         },
         {
           "name": "Jev 1.13",
@@ -46471,7 +46445,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 217
+          "rank": 216
         },
         {
           "name": "Beam 1.0 501B-A23B NVFP4",
@@ -46497,7 +46471,7 @@
           "sources_R": "thudm_longbench_v2",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 218
+          "rank": 217
         },
         {
           "name": "Jev 1.14",
@@ -46523,7 +46497,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 219
+          "rank": 218
         },
         {
           "name": "Clef",
@@ -46549,7 +46523,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 220
+          "rank": 219
         },
         {
           "name": "Sakana Fugu",
@@ -46575,7 +46549,7 @@
           "sources_R": "openai_mrcr_v2",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 221
+          "rank": 220
         },
         {
           "name": "Microsoft-Decision-1.1",
@@ -46601,7 +46575,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 222
+          "rank": 221
         },
         {
           "name": "Qwen3.8-Flash",
@@ -46627,7 +46601,7 @@
           "sources_R": "logic",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 223
+          "rank": 222
         },
         {
           "name": "d1.2",
@@ -46653,7 +46627,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 224
+          "rank": 223
         },
         {
           "name": "opus-4-6-1m",
@@ -46677,6 +46651,32 @@
           "n_total": 1,
           "free_channels": "",
           "sources_R": "ppbench",
+          "sources_E": "",
+          "tier": "仅R",
+          "rank": 224
+        },
+        {
+          "name": "Gemini 3.6 Flash [low]",
+          "key": "gemini3.6flash@low",
+          "vendor": "Google",
+          "effort": "low",
+          "effort_tags": "low",
+          "avail": "仅推理",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2026-07-21",
+          "shrink_note": "思考档约束(R→0.711)",
+          "S_plan": 0.688,
+          "S_exec": "",
+          "R": 0.711,
+          "E": "",
+          "err_R": 0.233,
+          "err_E": "",
+          "n_R": 1,
+          "n_E": 0,
+          "n_total": 1,
+          "free_channels": "",
+          "sources_R": "kaggle_chess",
           "sources_E": "",
           "tier": "仅R",
           "rank": 225
@@ -46994,32 +46994,6 @@
           "rank": 237
         },
         {
-          "name": "Nemotron 3.5 Super VL [medium]",
-          "key": "nemotron3.5supervl@medium",
-          "vendor": "NVIDIA",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "仅推理",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "",
-          "shrink_note": "",
-          "S_plan": 0.51,
-          "S_exec": "",
-          "R": 0.51,
-          "E": "",
-          "err_R": 0.238,
-          "err_E": "",
-          "n_R": 1,
-          "n_E": 0,
-          "n_total": 1,
-          "free_channels": "",
-          "sources_R": "scale_hle_diamond",
-          "sources_E": "",
-          "tier": "仅R",
-          "rank": 238
-        },
-        {
           "name": "Seed-2.0-lite 0428",
           "key": "seed2.0lite0428",
           "vendor": "ByteDance (Seed)",
@@ -47043,7 +47017,7 @@
           "sources_R": "logic",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 239
+          "rank": 238
         },
         {
           "name": "Clef Omni",
@@ -47069,7 +47043,7 @@
           "sources_R": "pydantic_decision",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 240
+          "rank": 239
         },
         {
           "name": "LongCat-2.5",
@@ -47095,7 +47069,7 @@
           "sources_R": "logic",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 241
+          "rank": 240
         },
         {
           "name": "Mercury 3",
@@ -47121,33 +47095,33 @@
           "sources_R": "openai_mrcr_v2",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 242
+          "rank": 241
         },
         {
-          "name": "Gemini 3.5 Flash Lite [low]",
-          "key": "gemini3.5flashlite@low",
-          "vendor": "Google",
-          "effort": "low",
-          "effort_tags": "low",
+          "name": "Nemotron 3.5 Super VL [medium]",
+          "key": "nemotron3.5supervl@medium",
+          "vendor": "NVIDIA",
+          "effort": "medium",
+          "effort_tags": "medium",
           "avail": "仅推理",
           "is_preview": true,
           "is_new": false,
           "release_date": "",
-          "shrink_note": "",
-          "S_plan": 0.434,
+          "shrink_note": "思考档约束(R→0.437)",
+          "S_plan": 0.408,
           "S_exec": "",
-          "R": 0.434,
+          "R": 0.437,
           "E": "",
-          "err_R": 0.171,
+          "err_R": 0.238,
           "err_E": "",
-          "n_R": 2,
+          "n_R": 1,
           "n_E": 0,
-          "n_total": 2,
+          "n_total": 1,
           "free_channels": "",
-          "sources_R": "kaggle_chess+kaggle_mystery",
+          "sources_R": "scale_hle_diamond",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 243
+          "rank": 242
         },
         {
           "name": "GLM 5.2 [low]",
@@ -47173,7 +47147,7 @@
           "sources_R": "kaggle_mystery",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 244
+          "rank": 243
         },
         {
           "name": "GPT-5.1 [low]",
@@ -47199,7 +47173,7 @@
           "sources_R": "kaggle_mystery",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 245
+          "rank": 244
         },
         {
           "name": "Seed 2.1 Pro",
@@ -47225,7 +47199,7 @@
           "sources_R": "supergpqa",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 246
+          "rank": 245
         },
         {
           "name": "Mistral [medium]",
@@ -47251,7 +47225,7 @@
           "sources_R": "scale_prbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 247
+          "rank": 246
         },
         {
           "name": "Qwen3 VL 235B A22B Instruct",
@@ -47277,7 +47251,7 @@
           "sources_R": "lmarena_text",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 248
+          "rank": 247
         },
         {
           "name": "Sonnet 4.6 [low]",
@@ -47303,7 +47277,7 @@
           "sources_R": "kaggle_mystery",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 249
+          "rank": 248
         },
         {
           "name": "MiniMax M1 80k",
@@ -47329,7 +47303,7 @@
           "sources_R": "thudm_longbench_v2",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 250
+          "rank": 249
         },
         {
           "name": "GLM-5.3 [low]",
@@ -47355,7 +47329,7 @@
           "sources_R": "logic",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 251
+          "rank": 250
         },
         {
           "name": "Opus 4.5 Thinking",
@@ -47381,7 +47355,7 @@
           "sources_R": "ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 252
+          "rank": 251
         },
         {
           "name": "Qwen3 Next 80B A3B Instruct",
@@ -47407,7 +47381,7 @@
           "sources_R": "lmarena_text",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 253
+          "rank": 252
         },
         {
           "name": "Seed 2.1 Turbo",
@@ -47433,7 +47407,7 @@
           "sources_R": "supergpqa",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 254
+          "rank": 253
         },
         {
           "name": "openPangu-2.1-Pro",
@@ -47459,7 +47433,7 @@
           "sources_R": "logic",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 255
+          "rank": 254
         },
         {
           "name": "Nemotron 3.5 Lightning",
@@ -47485,7 +47459,7 @@
           "sources_R": "proof_bench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 256
+          "rank": 255
         },
         {
           "name": "GPT-5.5 [low]",
@@ -47511,7 +47485,7 @@
           "sources_R": "gpqa_diamond+aime_pub",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 257
+          "rank": 256
         },
         {
           "name": "Gemini 3.1 Pro Preview [low]",
@@ -47537,7 +47511,7 @@
           "sources_R": "matharena",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 258
+          "rank": 257
         },
         {
           "name": "DeepSeek-v3.2-Speciale",
@@ -47563,7 +47537,7 @@
           "sources_R": "matharena+ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 259
+          "rank": 258
         },
         {
           "name": "nemotron-3-ultra-550b-a55b",
@@ -47589,7 +47563,7 @@
           "sources_R": "ppbench",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 260
+          "rank": 259
         },
         {
           "name": "Qwen3.6 27B",
@@ -47615,7 +47589,7 @@
           "sources_R": "epoch_frontiermath+kaggle_mystery+gpqa_diamond+aime_pub+supergpqa",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 261
+          "rank": 260
         },
         {
           "name": "Sonnet 4.5 Thinking",
@@ -47639,6 +47613,32 @@
           "n_total": 1,
           "free_channels": "",
           "sources_R": "ppbench",
+          "sources_E": "",
+          "tier": "仅R",
+          "rank": 261
+        },
+        {
+          "name": "Gemini 3.5 Flash Lite [low]",
+          "key": "gemini3.5flashlite@low",
+          "vendor": "Google",
+          "effort": "low",
+          "effort_tags": "low",
+          "avail": "仅推理",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "",
+          "shrink_note": "思考档约束(R→0.294)",
+          "S_plan": 0.294,
+          "S_exec": "",
+          "R": 0.294,
+          "E": "",
+          "err_R": 0.171,
+          "err_E": "",
+          "n_R": 2,
+          "n_E": 0,
+          "n_total": 2,
+          "free_channels": "",
+          "sources_R": "kaggle_chess+kaggle_mystery",
           "sources_E": "",
           "tier": "仅R",
           "rank": 262
@@ -47930,32 +47930,6 @@
           "rank": 273
         },
         {
-          "name": "GPT-5 Mini [low]",
-          "key": "gpt5mini@low",
-          "vendor": "OpenAI",
-          "effort": "low",
-          "effort_tags": "low",
-          "avail": "仅推理",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2025-08-07",
-          "shrink_note": "",
-          "S_plan": 0.263,
-          "S_exec": "",
-          "R": 0.263,
-          "E": "",
-          "err_R": 0.25,
-          "err_E": "",
-          "n_R": 1,
-          "n_E": 0,
-          "n_total": 1,
-          "free_channels": "",
-          "sources_R": "kaggle_mystery",
-          "sources_E": "",
-          "tier": "仅R",
-          "rank": 274
-        },
-        {
           "name": "Grok 4 Fast R",
           "key": "grok4fastr",
           "vendor": "xAI",
@@ -47977,6 +47951,32 @@
           "n_total": 1,
           "free_channels": "",
           "sources_R": "matharena",
+          "sources_E": "",
+          "tier": "仅R",
+          "rank": 274
+        },
+        {
+          "name": "GPT-5 Mini [low]",
+          "key": "gpt5mini@low",
+          "vendor": "OpenAI",
+          "effort": "low",
+          "effort_tags": "low",
+          "avail": "仅推理",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2025-08-07",
+          "shrink_note": "",
+          "S_plan": 0.263,
+          "S_exec": "",
+          "R": 0.263,
+          "E": "",
+          "err_R": 0.25,
+          "err_E": "",
+          "n_R": 1,
+          "n_E": 0,
+          "n_total": 1,
+          "free_channels": "",
+          "sources_R": "kaggle_mystery",
           "sources_E": "",
           "tier": "仅R",
           "rank": 275
@@ -48112,32 +48112,6 @@
           "rank": 280
         },
         {
-          "name": "GPT-5 Nano [medium]",
-          "key": "gpt5nano@medium",
-          "vendor": "OpenAI",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "仅推理",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2025-08-07",
-          "shrink_note": "",
-          "S_plan": 0.245,
-          "S_exec": "",
-          "R": 0.245,
-          "E": "",
-          "err_R": 0.25,
-          "err_E": "",
-          "n_R": 1,
-          "n_E": 0,
-          "n_total": 1,
-          "free_channels": "",
-          "sources_R": "kaggle_mystery",
-          "sources_E": "",
-          "tier": "仅R",
-          "rank": 281
-        },
-        {
           "name": "Qwen3-VL-235B Instruct",
           "key": "qwen3vl235binstruct",
           "vendor": "Alibaba (Qwen)",
@@ -48161,7 +48135,7 @@
           "sources_R": "matharena",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 282
+          "rank": 281
         },
         {
           "name": "Falcon-H1R-7B",
@@ -48187,7 +48161,7 @@
           "sources_R": "matharena",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 283
+          "rank": 282
         },
         {
           "name": "Qwen3 235B A22B Instruct 2507",
@@ -48213,7 +48187,7 @@
           "sources_R": "arc_agi_2+scale_prbench+lmarena_text",
           "sources_E": "",
           "tier": "仅R",
-          "rank": 284
+          "rank": 283
         },
         {
           "name": "GPT-4.1",
@@ -48237,6 +48211,32 @@
           "n_total": 1,
           "free_channels": "",
           "sources_R": "scale_prbench",
+          "sources_E": "",
+          "tier": "仅R",
+          "rank": 284
+        },
+        {
+          "name": "GPT-5 Nano [medium]",
+          "key": "gpt5nano@medium",
+          "vendor": "OpenAI",
+          "effort": "medium",
+          "effort_tags": "medium",
+          "avail": "仅推理",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2025-08-07",
+          "shrink_note": "思考档约束(R→0.231)",
+          "S_plan": 0.212,
+          "S_exec": "",
+          "R": 0.231,
+          "E": "",
+          "err_R": 0.25,
+          "err_E": "",
+          "n_R": 1,
+          "n_E": 0,
+          "n_total": 1,
+          "free_channels": "",
+          "sources_R": "kaggle_mystery",
           "sources_E": "",
           "tier": "仅R",
           "rank": 285

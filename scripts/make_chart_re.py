@@ -32,7 +32,7 @@ TCOL = {
 def build_static_svg(meta_obj, row_list):
     """生成适配 GitHub README (~830px 栏宽) 的清晰静态三轴矢量图 out/benchmark_re.svg。"""
     cuts = meta_obj["cuts"]
-    dual = [r for r in row_list if r["avail"] == "双池" or (r.get("is_preview") and r["effort"] == "default" and r["tier"] in ("M0", "M1", "仅R") and (r.get("E") or r.get("R") or 0) >= 0.90)]
+    dual = [r for r in row_list if r["effort"] == "default" and (r["avail"] == "双池" or (r.get("is_preview") and r["effort"] == "default" and r["tier"] in ("M0", "M1", "仅R") and (r.get("E") or r.get("R") or 0) >= 0.90))]
     # 1120px 宽、动态高度画布：按三轴最大点数自适应，在 GitHub ~830px 栏宽下仍清晰可读
     max_pts = max(
         sum(1 for r in dual if r.get("S_plan") not in ("", None) and float(r["S_plan"]) >= 0),
@@ -396,6 +396,7 @@ function el(n, a={}, p){
 
 function getFiltered(){
   return curProfile().rows.filter(r => {
+    if(filter === "dual" && r.effort !== "default") return false;
     if(filter === "dual" && r.avail !== "双池" && !(r.is_preview && r.effort === "default" && ((r.E !== "" && Number(r.E) >= 0.85) || (r.R !== "" && Number(r.R) >= 0.95)))) return false;
     if(filter === "low" && r.effort === "default") return false;
     if(filter === "free" && !r.free_channels) return false;

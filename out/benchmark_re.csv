@@ -2,8 +2,8 @@
 1,M0,Fable 5.2,fable5.2,default,high/max/xhigh,双池,1.572,1.512,1.616,1.468,,22,18,40,,aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text,vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+swebench-multimodal+scale_rsi_bench+scale_rli+pydantic_sql+programbench+terminal-bench-science+scale_cooperation+designarena_webdev+andon_vending2
 2,M0,Gemini 4 Neon,gemini4neon,default,high/xhigh,双池,1.559,1.493,1.609,1.444,,15,10,25,,lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text,code_v3+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+scale_rli+pydantic_sql+scale_cooperation+andon_vending2
 3,M0,GPT-6.2 Astra,gpt6.2astra,default,high/max/xhigh,双池,1.551,1.492,1.596,1.447,,18,13,31,,lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text,code_v3+vibe-code+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+scale_rsi_bench+pydantic_sql+terminal-bench-science+scale_cooperation+designarena_webdev
-4,M0,GPT-6 Astra [medium],gpt6astra@medium,medium,medium,双池,1.51,1.428,1.572,1.366,E单源收缩(0.83→1.37),1,1,2,,epoch_frontiermath_t4,pydantic_browser
-5,M0,GPT-6 Astra,gpt6astra,default,high/max/xhigh,双池,1.486,1.414,1.541,1.36,,23,22,45,,logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text,code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+scale_rli+pydantic_sql+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2
+4,M0,GPT-6 Astra,gpt6astra,default,high/max/xhigh,双池,1.486,1.414,1.541,1.36,,23,22,45,,logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text,code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+scale_rli+pydantic_sql+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2
+5,M0,GPT-6 Astra [medium],gpt6astra@medium,medium,medium,双池,1.486,1.414,1.541,1.36,"E单源收缩(0.83→1.37); 思考档约束(R→1.541,E→1.360)",1,1,2,,epoch_frontiermath_t4,pydantic_browser
 6,M0,Gemini 4 Carbon,gemini4carbon,default,high,双池,1.485,1.407,1.544,1.348,,16,13,29,,logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text,vibe-code+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+scale_rsi_bench+scale_rli+pydantic_sql+scale_cooperation+designarena_webdev+andon_vending2
 7,M0,GPT-6.2 Sol,gpt6.2sol,default,high/max/xhigh,双池,1.421,1.344,1.479,1.285,,19,10,29,,logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text,vibe-code+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+pydantic_sql+terminal-bench-science+scale_cooperation
 8,M0,Opus 5.5,opus5.5,default,high/max/xhigh,双池,1.412,1.342,1.464,1.289,,25,25,50,,logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text,code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+scale_rli+pydantic_sql+programbench+srebench+terminal-bench-science+scale_cooperation+scale_mcp_atlas+designarena_webdev+andon_vending2+toolathlon
@@ -45,8 +45,8 @@
 44,M2,Qwen4-Max-Preview,qwen4maxpreview,default,high/max,仅执行,,0.762,,0.762,,0,1,1,,,shishan
 45,M2,MiMo-V2.6-Pro,mimov2.6pro,default,high,双池,0.924,0.83,0.994,0.759,,12,18,30,,aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+stembench+proof_bench+mysterymechanism+sage+pydantic_research+lmarena_text,code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+hku_osworld+toolathlon
 46,M2,DeepSeek V4 Pro 0813,deepseekv4pro0813,default,max,双池,0.863,0.801,0.91,0.755,,9,8,17,"chutes(task), huggingface(burst), modelscope(task), navy(burst), sail-research(burst)",logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench,vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+ioi+skillsbench+srebench+terminal-bench-science
-47,M2,GPT-5.6 Sol [medium],gpt5.6sol@medium,medium,medium,仅执行,,0.752,,0.752,,0,1,1,,,designarena_webdev
-48,M2,GPT-5.6 Terra,gpt5.6terra,default,max/xhigh,双池,1.015,0.865,1.127,0.752,,15,15,30,,lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+simplebench+pydantic_research+lmarena_text,terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2
+47,M2,GPT-5.6 Terra,gpt5.6terra,default,max/xhigh,双池,1.015,0.865,1.127,0.752,,15,15,30,,lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+simplebench+pydantic_research+lmarena_text,terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2
+48,M2,GPT-5.6 Sol [medium],gpt5.6sol@medium,medium,medium,仅执行,,0.752,,0.752,,0,1,1,,,designarena_webdev
 49,M2,GPT-6 Luna,gpt6luna,default,max/xhigh,双池,0.802,0.771,0.826,0.747,,22,17,39,,logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+sage+biomysterybench+scale_prbench+pydantic_decision+pydantic_research+lmarena_text,vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+designarena_webdev
 50,M2,DeepSeek V4.1 Flash,deepseekv4.1flash,default,max,双池,0.874,0.798,0.931,0.741,,10,10,20,"alibaba-model-studio(task), amd-token-factory(task), beatapi(burst), fireworks-ai(burst), huggingface(burst), impossibl(burst), modelscope(task), navy(burst), nvidia(task), opencode(task), orcarouter(burst), routeway(task), token-harbor(burst), uncensoredlabs(burst), zro(burst)",logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+lmarena_text,code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+pydantic_browser+sakana_ale_bench+skillsbench+programbench+srebench+terminal-bench-science
 51,M2,Inkling 2 Small,inkling2small,default,high/xhigh,双池,0.901,0.808,0.972,0.737,,14,13,27,"huggingface(burst), nvidia(task), openrouter(burst)",aa_hle+aa_lcr+lb2_reasoning+lb2_research+lb2_data_analysis+arc_agi_2+matharena+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+lmarena_text+thudm_longbench_v2,vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+swebench-multimodal+programbench+srebench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2
@@ -63,8 +63,8 @@
 62,M2,Gemini 3.8 Flash,gemini3.8flash,default,high,双池,0.897,0.777,0.988,0.686,,22,20,42,google-ai-studio(task),logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_decision+pydantic_research+lmarena_text,vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_hil+scale_rli+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2
 63,M2,Sonnet 5,sonnet5,default,high/max/xhigh,双池,0.799,0.733,0.848,0.684,,10,12,22,,epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+simplebench+pydantic_research+lmarena_text,terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2+hku_osworld
 64,M2,Step 5,step5preview,default,high/max/max,双池,0.761,0.716,0.795,0.682,,8,14,22,"modelscope(task), nvidia(task)",logic+lb2_reasoning+lb2_research+lb2_data_analysis+proof_bench+mysterymechanism+biomysterybench+lmarena_text,code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+ioi+swebench-multimodal+shishan+srebench+terminal-bench-science+toolathlon
-65,M2,Gemini 4 Carbon [medium],gemini4carbon@medium,medium,medium,双池,1.209,0.906,1.436,0.679,,1,1,2,,arc_agi_2,scale_hil
-66,M2,GPT-5.6 Luna,gpt5.6luna,default,max/xhigh,双池,0.846,0.751,0.918,0.679,,13,9,22,,epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+biomysterybench+simplebench+pydantic_research+lmarena_text,terminal-bench-4+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+srebench+andon_vending2
+65,M2,GPT-5.6 Luna,gpt5.6luna,default,max/xhigh,双池,0.846,0.751,0.918,0.679,,13,9,22,,epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+biomysterybench+simplebench+pydantic_research+lmarena_text,terminal-bench-4+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+srebench+andon_vending2
+66,M2,Gemini 4 Carbon [medium],gemini4carbon@medium,medium,medium,双池,1.209,0.906,1.436,0.679,,1,1,2,,arc_agi_2,scale_hil
 67,M2,Opus 4.7,opus4.7,default,high/max/xhigh,双池,0.769,0.706,0.816,0.658,,11,5,16,,epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text+ppbench,sakana_ale_bench+scale_hil+scale_mcp_atlas+andon_vending2+hku_osworld
 68,M2,Qwen3.8-Flash-Next,qwen3.8flashnext,default,default,仅执行,,0.65,,0.65,,0,2,2,"amd-token-factory(task), huggingface(burst), modelscope(task)",,lmarena_agent+toolathlon
 69,M2,Muse Spark 1.1,musespark1.1,default,xhigh,双池,0.719,0.677,0.75,0.645,,4,5,9,,kaggle_chess+matharena+scale_prbench+lmarena_text,lmarena_agent+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld
@@ -86,22 +86,22 @@
 85,M2,muse-spark-open,musesparkopen,default,high/xhigh,双池,0.628,0.583,0.662,0.55,,7,8,15,huggingface(burst),lb2_reasoning+lb2_research+lb2_data_analysis+matharena+scale_hle_diamond+scale_prbench+pydantic_research,lb2_coding+lb2_agentic+lb2_design+scale_hil+pydantic_sql+scale_swe_pro_v2+designarena_webdev+toolathlon
 86,M2,Ornith-1.5-397B,ornith1.5397b,default,default,仅执行,,0.536,,0.536,,0,1,1,,,toolathlon
 87,M3,Qwen3.7-Max,qwen3.7max,default,default,仅执行,,0.52,,0.52,,0,1,1,alibaba-model-studio(task),,lmarena_agent
-88,M3,Sonnet 4.6 [medium],sonnet4.6@medium,medium,medium,仅执行,,0.518,,0.518,,0,1,1,,,sakana_ale_bench
-89,M3,Gemini 3.1 Pro,gemini3.1pro,default,high,双池,0.708,0.598,0.791,0.515,,16,9,25,,epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+biomysterybench+scale_prbench+simplebench+lmarena_text+ppbench,terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+scale_hil+terminal-bench-science+scale_mcp_atlas+designarena_webdev+andon_vending2
-90,M3,DeepSeek V4 Pro,deepseekv4pro,default,high/max,双池,0.52,0.514,0.525,0.509,,4,6,10,"alibaba-model-studio(task), huggingface(burst), modelscope(task), navy(burst)",matharena+proof_bench+scale_hle_diamond+ppbench,terminal-bench-4+lmarena_agent+scale_hil+skillsbench+andon_vending2+toolathlon
-91,M3,Opus 4.6,opus4.6,default,cowork/high/high/max/max,双池,0.65,0.565,0.714,0.501,,13,9,22,,epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+simplebench+lmarena_text+ppbench+supergpqa,sakana_ale_bench+scale_hil+scale_rli+shishan+scale_mcp_atlas+designarena_webdev+andon_vending2+nebius_swe_rebench+hku_osworld
-92,M3,Qwen3.7 Plus,qwen3.7plus,default,none,双池,0.441,0.474,0.416,0.499,,9,3,12,alibaba-model-studio(task),epoch_frontiermath+kaggle_mystery+gpqa_diamond+aime_pub+sage+lmarena_text+ppbench+openai_mrcr_v2+supergpqa,lmarena_agent+skillsbench+hku_osworld
-93,M3,Spark X2.6,sparkx2.6,default,default,双池,0.548,0.509,0.578,0.48,E单源收缩(0.38→0.48),1,1,2,,logic,lmarena_agent
-94,M3,Qwen3.7,qwen3.7,default,max,双池,0.657,0.552,0.736,0.473,,10,2,12,,epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+simplebench+ppbench+openai_mrcr_v2+supergpqa,sakana_ale_bench+designarena_webdev
-95,M3,GPT-5.4,gpt5.4,default,high/xhigh,双池,0.827,0.622,0.98,0.469,,11,6,17,,epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+lmarena_text+ppbench,sakana_ale_bench+lmarena_agent+scale_hil+scale_mcp_atlas+andon_vending2+hku_osworld
-96,M3,Beam 1.0,beam1.0,default,max/xhigh,双池,0.544,0.5,0.576,0.467,,10,8,18,huggingface(burst),aa_hle+aa_lcr+aa_critpt+arc_agi_2+proof_bench+mysterymechanism+biomysterybench+scale_prbench+lmarena_text+thudm_longbench_v2,vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+sakana_ale_bench+lmarena_agent+ioi+terminal-bench-science
-97,M3,Inkling Mini 1117,inklingmini1117,default,default,双池,0.596,0.521,0.652,0.465,,4,7,11,,proof_bench+mysterymechanism+sage+biomysterybench,vibe-code+code-migration-v1-1+terminal-bench-4+ioi+swebench-multimodal+skillsbench+programbench
-98,M3,Hy3,hy3,default,high/high/max,双池,0.349,0.401,0.31,0.44,,2,2,4,tencent-tokenhub(burst),logic+lmarena_text,lmarena_agent+shishan
-99,M3,GLM 5.3 FlashX,glm5.3flashx,default,max,仅执行,,0.438,,0.438,,0,1,1,,,pydantic_browser
-100,M3,GLM 5.1,glm5.1,default,default,双池,0.41,0.423,0.4,0.433,,7,5,12,"aihubmix(burst), alibaba-model-studio(task), chutes(task), navy(burst)",epoch_frontiermath+kaggle_chess+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text,sakana_ale_bench+scale_mcp_atlas+designarena_webdev+andon_vending2+nebius_swe_rebench
-101,M3,Kimi K2.6,kimik2.6,default,high,双池,0.511,0.467,0.544,0.433,,10,6,16,"chutes(task), huggingface(burst), navy(burst)",epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+pydantic_research+lmarena_text+ppbench,sakana_ale_bench+scale_hil+pydantic_sql+designarena_webdev+andon_vending2+hku_osworld
-102,M3,Sonnet 4.6,sonnet4.6,default,high/max,双池,0.634,0.506,0.73,0.41,,7,4,11,,arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+lmarena_text+ppbench+supergpqa,scale_mcp_atlas+andon_vending2+nebius_swe_rebench+hku_osworld
-103,M3,Step 3.5 Flash,step3.5flash,default,default,双池,0.368,0.392,0.351,0.41,E单源收缩(1.41→0.41),1,1,2,modelscope(task),matharena,sierra_tau_bench
+88,M3,Gemini 3.1 Pro,gemini3.1pro,default,high,双池,0.708,0.598,0.791,0.515,,16,9,25,,epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+biomysterybench+scale_prbench+simplebench+lmarena_text+ppbench,terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+scale_hil+terminal-bench-science+scale_mcp_atlas+designarena_webdev+andon_vending2
+89,M3,DeepSeek V4 Pro,deepseekv4pro,default,high/max,双池,0.52,0.514,0.525,0.509,,4,6,10,"alibaba-model-studio(task), huggingface(burst), modelscope(task), navy(burst)",matharena+proof_bench+scale_hle_diamond+ppbench,terminal-bench-4+lmarena_agent+scale_hil+skillsbench+andon_vending2+toolathlon
+90,M3,Opus 4.6,opus4.6,default,cowork/high/high/max/max,双池,0.65,0.565,0.714,0.501,,13,9,22,,epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+simplebench+lmarena_text+ppbench+supergpqa,sakana_ale_bench+scale_hil+scale_rli+shishan+scale_mcp_atlas+designarena_webdev+andon_vending2+nebius_swe_rebench+hku_osworld
+91,M3,Qwen3.7 Plus,qwen3.7plus,default,none,双池,0.441,0.474,0.416,0.499,,9,3,12,alibaba-model-studio(task),epoch_frontiermath+kaggle_mystery+gpqa_diamond+aime_pub+sage+lmarena_text+ppbench+openai_mrcr_v2+supergpqa,lmarena_agent+skillsbench+hku_osworld
+92,M3,Spark X2.6,sparkx2.6,default,default,双池,0.548,0.509,0.578,0.48,E单源收缩(0.38→0.48),1,1,2,,logic,lmarena_agent
+93,M3,Qwen3.7,qwen3.7,default,max,双池,0.657,0.552,0.736,0.473,,10,2,12,,epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+simplebench+ppbench+openai_mrcr_v2+supergpqa,sakana_ale_bench+designarena_webdev
+94,M3,GPT-5.4,gpt5.4,default,high/xhigh,双池,0.827,0.622,0.98,0.469,,11,6,17,,epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+lmarena_text+ppbench,sakana_ale_bench+lmarena_agent+scale_hil+scale_mcp_atlas+andon_vending2+hku_osworld
+95,M3,Beam 1.0,beam1.0,default,max/xhigh,双池,0.544,0.5,0.576,0.467,,10,8,18,huggingface(burst),aa_hle+aa_lcr+aa_critpt+arc_agi_2+proof_bench+mysterymechanism+biomysterybench+scale_prbench+lmarena_text+thudm_longbench_v2,vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+sakana_ale_bench+lmarena_agent+ioi+terminal-bench-science
+96,M3,Inkling Mini 1117,inklingmini1117,default,default,双池,0.596,0.521,0.652,0.465,,4,7,11,,proof_bench+mysterymechanism+sage+biomysterybench,vibe-code+code-migration-v1-1+terminal-bench-4+ioi+swebench-multimodal+skillsbench+programbench
+97,M3,Hy3,hy3,default,high/high/max,双池,0.349,0.401,0.31,0.44,,2,2,4,tencent-tokenhub(burst),logic+lmarena_text,lmarena_agent+shishan
+98,M3,GLM 5.3 FlashX,glm5.3flashx,default,max,仅执行,,0.438,,0.438,,0,1,1,,,pydantic_browser
+99,M3,GLM 5.1,glm5.1,default,default,双池,0.41,0.423,0.4,0.433,,7,5,12,"aihubmix(burst), alibaba-model-studio(task), chutes(task), navy(burst)",epoch_frontiermath+kaggle_chess+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text,sakana_ale_bench+scale_mcp_atlas+designarena_webdev+andon_vending2+nebius_swe_rebench
+100,M3,Kimi K2.6,kimik2.6,default,high,双池,0.511,0.467,0.544,0.433,,10,6,16,"chutes(task), huggingface(burst), navy(burst)",epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+pydantic_research+lmarena_text+ppbench,sakana_ale_bench+scale_hil+pydantic_sql+designarena_webdev+andon_vending2+hku_osworld
+101,M3,Sonnet 4.6,sonnet4.6,default,high/max,双池,0.634,0.506,0.73,0.41,,7,4,11,,arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+lmarena_text+ppbench+supergpqa,scale_mcp_atlas+andon_vending2+nebius_swe_rebench+hku_osworld
+102,M3,Step 3.5 Flash,step3.5flash,default,default,双池,0.368,0.392,0.351,0.41,E单源收缩(1.41→0.41),1,1,2,modelscope(task),matharena,sierra_tau_bench
+103,M3,Sonnet 4.6 [medium],sonnet4.6@medium,medium,medium,仅执行,,0.41,,0.41,思考档约束(E→0.410),0,1,1,,,sakana_ale_bench
 104,M3,LongCat-2.0,longcat2.0,default,high/max,双池,-0.235,0.129,-0.508,0.403,,1,1,2,,logic,shishan
 105,M3,Mistral Medium 3.5,mistralmedium3.5,default,default,双池,0.425,0.411,0.436,0.4,E单源收缩(0.36→0.40),3,1,4,,proof_bench+sage+lmarena_text,lmarena_agent
 106,M3,MiniMax-M3,minimaxm3,default,none,双池,0.332,0.368,0.306,0.394,,11,11,22,"aihubmix(burst), fireworks-ai(burst), freeinference(burst), hpc-ai(burst), huggingface(burst), modelscope(task), navy(burst), tencent-tokenhub(burst)",logic+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+simplebench+pydantic_research+lmarena_text+ppbench,code-migration-v1-1+terminal-bench-4+sakana_ale_bench+lmarena_agent+swebench-multimodal+scale_hil+pydantic_sql+skillsbench+designarena_webdev+andon_vending2+hku_osworld
@@ -123,20 +123,20 @@
 122,M3,Inkling,inkling,default,xhigh,双池,0.387,0.327,0.432,0.282,,13,12,25,huggingface(burst),lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+proof_bench+scale_hle_diamond+simplebench+lmarena_text,vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+skillsbench+scale_mcp_atlas+scale_swe_pro_v2
 123,M3,GPT-5,gpt5,default,high,双池,0.459,0.357,0.535,0.281,,12,2,14,,epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+simplebench+lmarena_text+ppbench,sakana_ale_bench+scale_rli
 124,M3,GLM 5V Turbo,glm5vturbo,default,default,仅执行,,0.276,,0.276,,0,1,1,,,designarena_webdev
-125,M3,GPT 5.2 [medium],gpt5.2@medium,medium,medium,仅执行,,0.274,,0.274,,0,1,1,,,scale_rli
-126,M3,Grok 4.20,grok4.20,default,default,双池,0.483,0.363,0.572,0.274,,7,3,10,,epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+ppbench,sakana_ale_bench+scale_hil+andon_vending2
-127,M3,Manus 1.0,manus1.0,default,manus,仅执行,,0.274,,0.274,,0,1,1,,,scale_rli
-128,M3,Manus 1.5,manus1.5,default,manus,仅执行,,0.274,,0.274,,0,1,1,,,scale_rli
-129,M3,Qwen3.5 Plus 2026-04-20,qwen3.5plus20260420,default,none,双池,0.238,0.258,0.223,0.273,,5,2,7,,kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+pydantic_research,sakana_ale_bench+pydantic_sql
-130,M3,Qwen3.6 Plus,qwen3.6plus,default,none,双池,0.325,0.291,0.351,0.266,,9,2,11,alibaba-model-studio(task),epoch_frontiermath+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+lmarena_text+ppbench+thudm_longbench_v2+supergpqa,sakana_ale_bench+andon_vending2
-131,M3,NVIDIA-Nemotron-3.5-Super-VL-120B-A12B,nvidianemotron3.5supervl120ba12b,default,nvfp4,仅执行,,0.255,,0.255,,0,1,1,huggingface(burst),,lmarena_agent
-132,M3,MiniMax M3.1 Flash [medium],minimaxm3.1flash@medium,medium,medium,仅执行,,0.24,,0.24,,0,1,1,,,pydantic_browser
-133,M4,UI-Mate-9B,uimate9b,default,default,仅执行,,0.233,,0.233,,0,1,1,,,hku_osworld
-134,M4,Step 3.7 Flash,step3.7flash,default,high,双池,0.319,0.268,0.358,0.229,E单源收缩(0.07→0.23),1,1,2,"modelscope(task), nous-portal(burst)",matharena,sakana_ale_bench
-135,M4,GPT-5.3-Codex,gpt5.3codex,default,xhigh,仅执行,,0.22,,0.22,,0,5,5,,,sakana_ale_bench+scale_hil+andon_vending2+nebius_swe_rebench+hku_osworld
-136,M4,nemotron-super-vl-3.5-nvfp4,nemotronsupervl3.5nvfp4,default,default,双池,0.348,0.268,0.408,0.208,,3,3,6,,lb2_reasoning+lb2_research+lb2_data_analysis,lb2_coding+lb2_agentic+lb2_design
-137,M4,GPT-5.2,gpt5.2,default,high/xhigh,双池,0.608,0.378,0.781,0.204,,11,6,17,,epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text+ppbench,sakana_ale_bench+scale_rli+scale_mcp_atlas+sierra_tau_bench+andon_vending2+hku_osworld
-138,M4,Qwen3.5-122B-A10B,qwen3.5122ba10b,default,none,双池,0.306,0.248,0.35,0.204,E单源收缩(-0.02→0.20),4,1,5,"alibaba-model-studio(task), modelscope(task)",kaggle_mystery+lmarena_text+thudm_longbench_v2+supergpqa,hku_osworld
+125,M3,Grok 4.20,grok4.20,default,default,双池,0.483,0.363,0.572,0.274,,7,3,10,,epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+ppbench,sakana_ale_bench+scale_hil+andon_vending2
+126,M3,Manus 1.0,manus1.0,default,manus,仅执行,,0.274,,0.274,,0,1,1,,,scale_rli
+127,M3,Manus 1.5,manus1.5,default,manus,仅执行,,0.274,,0.274,,0,1,1,,,scale_rli
+128,M3,Qwen3.5 Plus 2026-04-20,qwen3.5plus20260420,default,none,双池,0.238,0.258,0.223,0.273,,5,2,7,,kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+pydantic_research,sakana_ale_bench+pydantic_sql
+129,M3,Qwen3.6 Plus,qwen3.6plus,default,none,双池,0.325,0.291,0.351,0.266,,9,2,11,alibaba-model-studio(task),epoch_frontiermath+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+lmarena_text+ppbench+thudm_longbench_v2+supergpqa,sakana_ale_bench+andon_vending2
+130,M3,NVIDIA-Nemotron-3.5-Super-VL-120B-A12B,nvidianemotron3.5supervl120ba12b,default,nvfp4,仅执行,,0.255,,0.255,,0,1,1,huggingface(burst),,lmarena_agent
+131,M3,MiniMax M3.1 Flash [medium],minimaxm3.1flash@medium,medium,medium,仅执行,,0.24,,0.24,,0,1,1,,,pydantic_browser
+132,M4,UI-Mate-9B,uimate9b,default,default,仅执行,,0.233,,0.233,,0,1,1,,,hku_osworld
+133,M4,Step 3.7 Flash,step3.7flash,default,high,双池,0.319,0.268,0.358,0.229,E单源收缩(0.07→0.23),1,1,2,"modelscope(task), nous-portal(burst)",matharena,sakana_ale_bench
+134,M4,GPT-5.3-Codex,gpt5.3codex,default,xhigh,仅执行,,0.22,,0.22,,0,5,5,,,sakana_ale_bench+scale_hil+andon_vending2+nebius_swe_rebench+hku_osworld
+135,M4,nemotron-super-vl-3.5-nvfp4,nemotronsupervl3.5nvfp4,default,default,双池,0.348,0.268,0.408,0.208,,3,3,6,,lb2_reasoning+lb2_research+lb2_data_analysis,lb2_coding+lb2_agentic+lb2_design
+136,M4,GPT-5.2,gpt5.2,default,high/xhigh,双池,0.608,0.378,0.781,0.204,,11,6,17,,epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text+ppbench,sakana_ale_bench+scale_rli+scale_mcp_atlas+sierra_tau_bench+andon_vending2+hku_osworld
+137,M4,Qwen3.5-122B-A10B,qwen3.5122ba10b,default,none,双池,0.306,0.248,0.35,0.204,E单源收缩(-0.02→0.20),4,1,5,"alibaba-model-studio(task), modelscope(task)",kaggle_mystery+lmarena_text+thudm_longbench_v2+supergpqa,hku_osworld
+138,M4,GPT 5.2 [medium],gpt5.2@medium,medium,medium,仅执行,,0.204,,0.204,思考档约束(E→0.204),0,1,1,,,scale_rli
 139,M4,ChatGPT agent,chatgptagent,default,chatgpt,仅执行,,0.2,,0.2,,0,1,1,,,scale_rli
 140,M4,GPT-5.4 Mini,gpt5.4mini,default,high/none/xhigh,双池,0.361,0.256,0.44,0.177,,8,3,11,,epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+lmarena_text,sakana_ale_bench+scale_mcp_atlas+hku_osworld
 141,M4,Gemini 2.5 Pro 06-05,gemini2.5pro0605,default,default,仅执行,,0.175,,0.175,,0,1,1,,,scale_rli
@@ -210,22 +210,22 @@
 209,仅R,GPT-5.2 Pro,gpt5.2pro,default,high/xhigh,仅推理,0.95,,0.95,,,7,0,7,,epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+scale_prbench+simplebench+ppbench,
 210,仅R,Seed-2.1-pro 0915,seed2.1pro0915,default,high,仅推理,0.949,,0.949,,,1,0,1,,logic,
 211,仅R,d1.2-ultra,d1.2ultra,default,default,仅推理,0.917,,0.917,,,1,0,1,,pydantic_decision,
-212,仅R,Gemini 3.6 Flash [low],gemini3.6flash@low,low,low,仅推理,0.901,,0.901,,,1,0,1,,kaggle_chess,
-213,仅R,Decider V1.3,deciderv1.3,default,default,仅推理,0.877,,0.877,,,1,0,1,,pydantic_decision,
-214,仅R,DeepSeek V4.1 Flash 1017 [low],deepseekv4.1flash1017@low,low,low,仅推理,0.864,,0.864,,,1,0,1,,logic,
-215,仅R,Beam 1.0 501B-A23B FP8,beam1.0501ba23bfp8,default,default,仅推理,0.853,,0.853,,,1,0,1,,thudm_longbench_v2,
-216,仅R,Gemini Decision 1,geminidecision1,default,default,仅推理,0.842,,0.842,,,1,0,1,,pydantic_decision,
-217,仅R,Jev 1.13,jev1.13,default,default,仅推理,0.836,,0.836,,,1,0,1,opencode(task),pydantic_decision,
-218,仅R,Jev 1.14,jev1.14,default,default,仅推理,0.823,,0.823,,,1,0,1,,pydantic_decision,
-219,仅R,Beam 1.0 501B-A23B NVFP4,beam1.0501ba23bnvfp4,default,default,仅推理,0.822,,0.822,,,1,0,1,,thudm_longbench_v2,
-220,仅R,Qwen3.8-27B NVFP4 · Closed-book,qwen3.827bnvfp4closedbook,default,default,仅推理,0.793,,0.793,,,1,0,1,,stembench,
-221,仅R,Clef,clef,default,default,仅推理,0.792,,0.792,,,1,0,1,,pydantic_decision,
-222,仅R,Microsoft-Decision-1.1,microsoftdecision1.1,default,default,仅推理,0.772,,0.772,,,1,0,1,,pydantic_decision,
-223,仅R,Sakana Fugu,sakanafugu,default,default,仅推理,0.761,,0.761,,,1,0,1,,openai_mrcr_v2,
-224,仅R,d1.2,d1.2,default,default,仅推理,0.757,,0.757,,,1,0,1,,pydantic_decision,
-225,仅R,Qwen3.8-Flash,qwen3.8flash,default,xhigh,仅推理,0.728,,0.728,,,1,0,1,alibaba-model-studio(task),logic,
-226,仅R,opus-4-6-1m,opus461m,default,default,仅推理,0.715,,0.715,,,1,0,1,,ppbench,
-227,仅R,GPT-6 Luna Decisions,gpt6lunadecisions,default,default,仅推理,0.693,,0.693,,,1,0,1,,pydantic_decision,
+212,仅R,Decider V1.3,deciderv1.3,default,default,仅推理,0.877,,0.877,,,1,0,1,,pydantic_decision,
+213,仅R,DeepSeek V4.1 Flash 1017 [low],deepseekv4.1flash1017@low,low,low,仅推理,0.864,,0.864,,,1,0,1,,logic,
+214,仅R,Beam 1.0 501B-A23B FP8,beam1.0501ba23bfp8,default,default,仅推理,0.853,,0.853,,,1,0,1,,thudm_longbench_v2,
+215,仅R,Gemini Decision 1,geminidecision1,default,default,仅推理,0.842,,0.842,,,1,0,1,,pydantic_decision,
+216,仅R,Jev 1.13,jev1.13,default,default,仅推理,0.836,,0.836,,,1,0,1,opencode(task),pydantic_decision,
+217,仅R,Jev 1.14,jev1.14,default,default,仅推理,0.823,,0.823,,,1,0,1,,pydantic_decision,
+218,仅R,Beam 1.0 501B-A23B NVFP4,beam1.0501ba23bnvfp4,default,default,仅推理,0.822,,0.822,,,1,0,1,,thudm_longbench_v2,
+219,仅R,Qwen3.8-27B NVFP4 · Closed-book,qwen3.827bnvfp4closedbook,default,default,仅推理,0.793,,0.793,,,1,0,1,,stembench,
+220,仅R,Clef,clef,default,default,仅推理,0.792,,0.792,,,1,0,1,,pydantic_decision,
+221,仅R,Microsoft-Decision-1.1,microsoftdecision1.1,default,default,仅推理,0.772,,0.772,,,1,0,1,,pydantic_decision,
+222,仅R,Sakana Fugu,sakanafugu,default,default,仅推理,0.761,,0.761,,,1,0,1,,openai_mrcr_v2,
+223,仅R,d1.2,d1.2,default,default,仅推理,0.757,,0.757,,,1,0,1,,pydantic_decision,
+224,仅R,Qwen3.8-Flash,qwen3.8flash,default,xhigh,仅推理,0.728,,0.728,,,1,0,1,alibaba-model-studio(task),logic,
+225,仅R,opus-4-6-1m,opus461m,default,default,仅推理,0.715,,0.715,,,1,0,1,,ppbench,
+226,仅R,GPT-6 Luna Decisions,gpt6lunadecisions,default,default,仅推理,0.693,,0.693,,,1,0,1,,pydantic_decision,
+227,仅R,Gemini 3.6 Flash [low],gemini3.6flash@low,low,low,仅推理,0.672,,0.688,,思考档约束(R→0.688),1,0,1,,kaggle_chess,
 228,仅R,Kimi-K3.1-Pro [low],kimik3.1pro@low,low,low,仅推理,0.666,,0.666,,,1,0,1,,logic,
 229,仅R,GPT-5 Pro,gpt5pro,default,high,仅推理,0.648,,0.648,,,6,0,6,,epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+scale_prbench+simplebench,
 230,仅R,GLM-5.4 [low],glm5.4@low,low,low,仅推理,0.629,,0.629,,,1,0,1,,logic,
@@ -237,42 +237,42 @@
 236,仅R,Gemini 3 Flash Preview [low],gemini3flash@low,low,low,仅推理,0.546,,0.546,,,1,0,1,,kaggle_mystery,
 237,仅R,Clef Omni,clefomni,default,default,仅推理,0.52,,0.52,,,1,0,1,,pydantic_decision,
 238,仅R,GPT-6.2 Sol [low],gpt6.2sol@low,low,low,仅推理,0.498,,0.498,,,1,0,1,,logic,
-239,仅R,Nemotron 3.5 Super VL [medium],nemotron3.5supervl@medium,medium,medium,仅推理,0.482,,0.482,,,1,0,1,,scale_hle_diamond,
-240,仅R,Mercury 3,mercury3,default,default,仅推理,0.454,,0.454,,,1,0,1,inception-labs(burst),openai_mrcr_v2,
-241,仅R,Seed-2.0-lite 0428,seed2.0lite0428,default,high,仅推理,0.445,,0.445,,,1,0,1,,logic,
+239,仅R,Mercury 3,mercury3,default,default,仅推理,0.454,,0.454,,,1,0,1,inception-labs(burst),openai_mrcr_v2,
+240,仅R,Seed-2.0-lite 0428,seed2.0lite0428,default,high,仅推理,0.445,,0.445,,,1,0,1,,logic,
+241,仅R,Nemotron 3.5 Super VL [medium],nemotron3.5supervl@medium,medium,medium,仅推理,0.395,,0.42,,思考档约束(R→0.420),1,0,1,,scale_hle_diamond,
 242,仅R,LongCat-2.5,longcat2.5,default,default,仅推理,0.419,,0.419,,,1,0,1,,logic,
 243,仅R,GLM 5.2 [low],glm5.2@low,low,low,仅推理,0.408,,0.408,,,1,0,1,,kaggle_mystery,
 244,仅R,GPT-5.1 [low],gpt5.1@low,low,low,仅推理,0.408,,0.408,,,1,0,1,,kaggle_mystery,
-245,仅R,Gemini 3.5 Flash Lite [low],gemini3.5flashlite@low,low,low,仅推理,0.405,,0.405,,,2,0,2,,kaggle_chess+kaggle_mystery,
+245,仅R,Seed 2.1 Pro,seed2.1pro,default,default,仅推理,0.403,,0.403,,,1,0,1,,supergpqa,
 246,仅R,Mistral [medium],mistral@medium,medium,medium,仅推理,0.403,,0.403,,,1,0,1,,scale_prbench,
-247,仅R,Seed 2.1 Pro,seed2.1pro,default,default,仅推理,0.403,,0.403,,,1,0,1,,supergpqa,
-248,仅R,Qwen3 VL 235B A22B Instruct,qwen3vl235ba22binstruct,default,default,仅推理,0.375,,0.375,,,1,0,1,huggingface(burst),lmarena_text,
-249,仅R,MiniMax M1 80k,minimaxm180k,default,default,仅推理,0.371,,0.371,,,1,0,1,modelscope(task),thudm_longbench_v2,
-250,仅R,Opus 4.5 Thinking,opus4.5thinking,default,default,仅推理,0.355,,0.355,,,1,0,1,,ppbench,
-251,仅R,Sonnet 4.6 [low],sonnet4.6@low,low,low,仅推理,0.349,,0.349,,,1,0,1,,kaggle_mystery,
-252,仅R,Seed 2.1 Turbo,seed2.1turbo,default,default,仅推理,0.341,,0.341,,,1,0,1,,supergpqa,
-253,仅R,Qwen3 Next 80B A3B Instruct,qwen3next80ba3binstruct,default,default,仅推理,0.34,,0.34,,,1,0,1,huggingface(burst),lmarena_text,
-254,仅R,DeepSeek-v3.2-Speciale,deepseekv3.2speciale,default,default,仅推理,0.337,,0.337,,,2,0,2,,matharena+ppbench,
-255,仅R,Nemotron 3.5 Lightning,nemotron3.5lightning,default,default,仅推理,0.334,,0.334,,,1,0,1,"aihubmix(burst), bazaarlink(burst), kilo(task), nvidia(task), opencode(task), openrouter(burst), requesty(task), vercel-ai-gateway(burst)",proof_bench,
-256,仅R,Gemini 3.1 Pro Preview [low],gemini3.1pro@low,low,low,仅推理,0.33,,0.33,,,1,0,1,,matharena,
-257,仅R,nemotron-3-ultra-550b-a55b,nemotron3ultra550ba55b,default,default,仅推理,0.315,,0.315,,,1,0,1,"aihubmix(burst), kilo(task), llmtr(burst), nvidia(task), openrouter(burst), requesty(task)",ppbench,
-258,仅R,GPT-5.5 [low],gpt5.5@low,low,low,仅推理,0.309,,0.309,,,2,0,2,,gpqa_diamond+aime_pub,
-259,仅R,GLM-5.3 [low],glm5.3@low,low,low,仅推理,0.307,,0.307,,,1,0,1,,logic,
-260,仅R,NVIDIA-Nemotron-3-Super,nvidianemotron3super,default,default,仅推理,0.306,,0.306,,,1,0,1,huggingface(burst),matharena,
-261,仅R,Sonnet 4.5 Thinking,sonnet4.5thinking,default,default,仅推理,0.303,,0.303,,,1,0,1,,ppbench,
-262,仅R,o4-mini,o4mini,default,high,仅推理,0.29,,0.29,,,2,0,2,,matharena+scale_prbench,
-263,仅R,DeepSeek-v3.2-Exp,deepseekv3.2exp,default,think,仅推理,0.287,,0.287,,,2,0,2,,matharena+lmarena_text,
-264,仅R,MiMo-V2-Pro,mimov2pro,default,default,仅推理,0.287,,0.287,,,1,0,1,,ppbench,
-265,仅R,Grok 4,grok4,default,default,仅推理,0.283,,0.283,,,1,0,1,,matharena,
-266,仅R,openPangu-2.1-Pro,openpangu2.1pro,default,default,仅推理,0.28,,0.28,,,1,0,1,,logic,
-267,仅R,gemma-4-31b-it,gemma431bit,default,default,仅推理,0.279,,0.279,,,1,0,1,"aihubmix(burst), amd-token-factory(task), crowllm(burst), google-ai-studio(task), huggingface(burst), navy(burst), nvidia(task), openrouter(burst), requesty(task), sambanova(task)",ppbench,
-268,仅R,Grok Code Fast 1,grokcodefast1,default,default,仅推理,0.279,,0.279,,,1,0,1,,ppbench,
-269,仅R,minimax-m2.1,minimaxm2.1,default,default,仅推理,0.279,,0.279,,,1,0,1,aihubmix(burst),ppbench,
-270,仅R,qwen3-next-80b-a3b-thinking,qwen3next80ba3bthinking,default,default,仅推理,0.279,,0.279,,,1,0,1,,ppbench,
-271,仅R,qwen3-vl-235b-a22b-thinking,qwen3vl235ba22bthinking,default,default,仅推理,0.279,,0.279,,,1,0,1,,ppbench,
-272,仅R,Grok 4 Fast R,grok4fastr,default,default,仅推理,0.276,,0.276,,,1,0,1,,matharena,
-273,仅R,Agents-A1,agentsa1,default,default,仅推理,0.269,,0.269,,,1,0,1,aihubmix(burst),thudm_longbench_v2,
-274,仅R,Qwen3.6-35B,qwen3.635b,default,default,仅推理,0.266,,0.266,,,1,0,1,freeinference(burst),matharena,
+247,仅R,Qwen3 VL 235B A22B Instruct,qwen3vl235ba22binstruct,default,default,仅推理,0.375,,0.375,,,1,0,1,huggingface(burst),lmarena_text,
+248,仅R,MiniMax M1 80k,minimaxm180k,default,default,仅推理,0.371,,0.371,,,1,0,1,modelscope(task),thudm_longbench_v2,
+249,仅R,Opus 4.5 Thinking,opus4.5thinking,default,default,仅推理,0.355,,0.355,,,1,0,1,,ppbench,
+250,仅R,Sonnet 4.6 [low],sonnet4.6@low,low,low,仅推理,0.349,,0.349,,,1,0,1,,kaggle_mystery,
+251,仅R,Seed 2.1 Turbo,seed2.1turbo,default,default,仅推理,0.341,,0.341,,,1,0,1,,supergpqa,
+252,仅R,Qwen3 Next 80B A3B Instruct,qwen3next80ba3binstruct,default,default,仅推理,0.34,,0.34,,,1,0,1,huggingface(burst),lmarena_text,
+253,仅R,DeepSeek-v3.2-Speciale,deepseekv3.2speciale,default,default,仅推理,0.337,,0.337,,,2,0,2,,matharena+ppbench,
+254,仅R,Nemotron 3.5 Lightning,nemotron3.5lightning,default,default,仅推理,0.334,,0.334,,,1,0,1,"aihubmix(burst), bazaarlink(burst), kilo(task), nvidia(task), opencode(task), openrouter(burst), requesty(task), vercel-ai-gateway(burst)",proof_bench,
+255,仅R,Gemini 3.1 Pro Preview [low],gemini3.1pro@low,low,low,仅推理,0.33,,0.33,,,1,0,1,,matharena,
+256,仅R,nemotron-3-ultra-550b-a55b,nemotron3ultra550ba55b,default,default,仅推理,0.315,,0.315,,,1,0,1,"aihubmix(burst), kilo(task), llmtr(burst), nvidia(task), openrouter(burst), requesty(task)",ppbench,
+257,仅R,GPT-5.5 [low],gpt5.5@low,low,low,仅推理,0.309,,0.309,,,2,0,2,,gpqa_diamond+aime_pub,
+258,仅R,GLM-5.3 [low],glm5.3@low,low,low,仅推理,0.307,,0.307,,,1,0,1,,logic,
+259,仅R,NVIDIA-Nemotron-3-Super,nvidianemotron3super,default,default,仅推理,0.306,,0.306,,,1,0,1,huggingface(burst),matharena,
+260,仅R,Sonnet 4.5 Thinking,sonnet4.5thinking,default,default,仅推理,0.303,,0.303,,,1,0,1,,ppbench,
+261,仅R,o4-mini,o4mini,default,high,仅推理,0.29,,0.29,,,2,0,2,,matharena+scale_prbench,
+262,仅R,DeepSeek-v3.2-Exp,deepseekv3.2exp,default,think,仅推理,0.287,,0.287,,,2,0,2,,matharena+lmarena_text,
+263,仅R,MiMo-V2-Pro,mimov2pro,default,default,仅推理,0.287,,0.287,,,1,0,1,,ppbench,
+264,仅R,Grok 4,grok4,default,default,仅推理,0.283,,0.283,,,1,0,1,,matharena,
+265,仅R,openPangu-2.1-Pro,openpangu2.1pro,default,default,仅推理,0.28,,0.28,,,1,0,1,,logic,
+266,仅R,gemma-4-31b-it,gemma431bit,default,default,仅推理,0.279,,0.279,,,1,0,1,"aihubmix(burst), amd-token-factory(task), crowllm(burst), google-ai-studio(task), huggingface(burst), navy(burst), nvidia(task), openrouter(burst), requesty(task), sambanova(task)",ppbench,
+267,仅R,Grok Code Fast 1,grokcodefast1,default,default,仅推理,0.279,,0.279,,,1,0,1,,ppbench,
+268,仅R,minimax-m2.1,minimaxm2.1,default,default,仅推理,0.279,,0.279,,,1,0,1,aihubmix(burst),ppbench,
+269,仅R,qwen3-next-80b-a3b-thinking,qwen3next80ba3bthinking,default,default,仅推理,0.279,,0.279,,,1,0,1,,ppbench,
+270,仅R,qwen3-vl-235b-a22b-thinking,qwen3vl235ba22bthinking,default,default,仅推理,0.279,,0.279,,,1,0,1,,ppbench,
+271,仅R,Grok 4 Fast R,grok4fastr,default,default,仅推理,0.276,,0.276,,,1,0,1,,matharena,
+272,仅R,Agents-A1,agentsa1,default,default,仅推理,0.269,,0.269,,,1,0,1,aihubmix(burst),thudm_longbench_v2,
+273,仅R,Qwen3.6-35B,qwen3.635b,default,default,仅推理,0.266,,0.266,,,1,0,1,freeinference(burst),matharena,
+274,仅R,Gemini 3.5 Flash Lite [low],gemini3.5flashlite@low,low,low,仅推理,0.265,,0.265,,思考档约束(R→0.265),2,0,2,,kaggle_chess+kaggle_mystery,
 275,仅R,Qwen3.6 27B,qwen3.627b,default,none,仅推理,0.264,,0.264,,,5,0,5,"alibaba-model-studio(task), chutes(task), huggingface(burst), navy(burst), ovh(burst)",epoch_frontiermath+kaggle_mystery+gpqa_diamond+aime_pub+supergpqa,
 276,仅R,Qwen3 235B 2507,qwen3235b2507,default,default,仅推理,0.254,,0.254,,,1,0,1,,supergpqa,
 277,仅R,Qwen3-VL-235B Instruct,qwen3vl235binstruct,default,default,仅推理,0.253,,0.253,,,1,0,1,,matharena,
