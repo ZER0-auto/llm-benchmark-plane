@@ -33,14 +33,23 @@ def build_static_svg(meta_obj, row_list):
     """生成适配 GitHub README (~830px 栏宽) 的清晰静态三轴矢量图 out/benchmark_re.svg。"""
     cuts = meta_obj["cuts"]
     dual = [r for r in row_list if r["avail"] == "双池" or (r.get("is_preview") and r["effort"] == "default" and r["tier"] in ("M0", "M1", "仅R") and (r.get("E") or r.get("R") or 0) >= 0.90)]
-    # 980px 画布在 GitHub 830px 栏宽下缩放约 0.85x，12.5px 字号实显 ~10.6px，清晰可读
-    W, H, TOP, BOT = 980, 1180, 88, 1135
+    # 1120px 宽、动态高度画布：按三轴最大点数自适应，在 GitHub ~830px 栏宽下仍清晰可读
+    max_pts = max(
+        sum(1 for r in dual if r.get("S_plan") not in ("", None) and float(r["S_plan"]) >= 0),
+        sum(1 for r in dual if r.get("S_exec") not in ("", None) and float(r["S_exec"]) >= 0),
+        sum(1 for r in dual if r.get("E") not in ("", None) and float(r["E"]) >= 0),
+        40,
+    )
+    W = 1120
+    TOP = 88
+    H = max(1450, min(2800, int((max_pts / 2) * 16.5) + 170))
+    BOT = H - 40
     axes = [
-        {"key": "S_plan", "label": "M0 规划决策", "sub": "0.7R + 0.3E", "x": 185,
+        {"key": "S_plan", "label": "M0 规划决策", "sub": "0.7R + 0.3E", "x": 205,
          "cut": cuts["M0"], "cutLbl": "M0", "cutCol": "#b45309"},
-        {"key": "S_exec", "label": "M1 复杂执行", "sub": "0.3R + 0.7E", "x": 495,
+        {"key": "S_exec", "label": "M1 复杂执行", "sub": "0.3R + 0.7E", "x": 560,
          "cut": cuts["M1"], "cutLbl": "M1", "cutCol": "#1d4ed8"},
-        {"key": "E", "label": "M2–M4 规范执行", "sub": "1.0E", "x": 805,
+        {"key": "E", "label": "M2–M4 规范执行", "sub": "1.0E", "x": 915,
          "cut": cuts["M2"], "cutLbl": "M2", "cutCol": "#15803d",
          "cut2": cuts["M3"], "cut2Lbl": "M3 截止", "cut2Col": "#64748b"},
     ]
@@ -56,13 +65,13 @@ def build_static_svg(meta_obj, row_list):
     def py(v):
         return BOT - ((v - ymin) / (ymax - ymin)) * (BOT - TOP)
 
-    def relax_y(arr, min_gap=16.5):
+    def relax_y(arr, min_gap=14.5):
         if not arr:
             return
         arr.sort(key=lambda p: p["y"])
         for p in arr:
             p["ly"] = p["y"]
-        for _ in range(35):
+        for _ in range(80):
             moved = False
             for i in range(1, len(arr)):
                 diff = arr[i]["ly"] - arr[i - 1]["ly"]
@@ -75,9 +84,13 @@ def build_static_svg(meta_obj, row_list):
                 p["ly"] = max(TOP + 6, min(BOT - 4, p["ly"]))
             if not moved:
                 break
-        for i in range(1, len(arr)):
-            if arr[i]["ly"] - arr[i - 1]["ly"] < min_gap - 2:
-                arr[i]["hid"] = True
+        last_shown_y = -1e9
+        for p in arr:
+            if p["ly"] - last_shown_y < min_gap - 2.0:
+                p["hid"] = True
+            else:
+                p["hid"] = False
+                last_shown_y = p["ly"]
 
     esc = html_lib.escape
     parts = [
