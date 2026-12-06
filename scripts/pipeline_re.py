@@ -950,6 +950,17 @@ def main():
                     k_sh = 0.02 / max(wE_sum, 1e-4) if wE_sum < 0.02 else 1.5
                     E = (1.0 * E_raw + k_sh * R_raw) / (1.0 + k_sh)
                     shrink_note = f"E单源收缩({E_raw:.2f}→{E:.2f})"
+                elif len(pR) > 1 and wR_sum < 0.10 and wE_sum >= 3.0 * wR_sum and len(pE) >= 5 and R_raw > E_raw + 0.15:
+                    R = (wR_sum * R_raw + 0.10 * E_raw) / (wR_sum + 0.10)
+                    shrink_note = f"R低覆盖收缩({R_raw:.2f}→{R:.2f})"
+                elif len(pE) > 1 and wE_sum < 0.10 and wR_sum >= 3.0 * wE_sum and len(pR) >= 5 and E_raw > R_raw + 0.15:
+                    E = (wE_sum * E_raw + 0.10 * R_raw) / (wE_sum + 0.10)
+                    shrink_note = f"E低覆盖收缩({E_raw:.2f}→{E:.2f})"
+                elif len(pR) == 1 and len(pE) == 1 and abs(R_raw - E_raw) >= 0.60:
+                    mid = (wR_sum * R_raw + wE_sum * E_raw) / max(wR_sum + wE_sum, 1e-6)
+                    R = 0.5 * R_raw + 0.5 * mid
+                    E = 0.5 * E_raw + 0.5 * mid
+                    shrink_note = f"1v1撕裂收缩(R {R_raw:.2f}→{R:.2f}, E {E_raw:.2f}→{E:.2f})"
 
             if R is not None and E is not None:
                 s_plan = 0.70 * R + 0.30 * E

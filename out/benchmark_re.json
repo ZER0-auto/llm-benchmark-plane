@@ -1316,10 +1316,10 @@
     },
     "tier_counts": {
       "M0": 9,
-      "M1": 21,
-      "M2": 56,
+      "M1": 22,
+      "M2": 54,
       "M3": 45,
-      "M4": 68,
+      "M4": 69,
       "仅R": 151
     },
     "total_models": 350,
@@ -1848,6 +1848,32 @@
       "rank": 20
     },
     {
+      "name": "Gemini 4 Carbon [medium]",
+      "key": "gemini4carbon@medium",
+      "vendor": "Google",
+      "effort": "medium",
+      "effort_tags": "medium",
+      "avail": "双池",
+      "is_preview": true,
+      "is_new": false,
+      "release_date": "2026-11-10",
+      "shrink_note": "1v1撕裂收缩(R 1.44→1.32, E 0.68→0.94)",
+      "S_plan": 1.209,
+      "S_exec": 1.058,
+      "R": 1.322,
+      "E": 0.944,
+      "err_R": 0.23,
+      "err_E": 0.311,
+      "n_R": 1,
+      "n_E": 1,
+      "n_total": 2,
+      "free_channels": "",
+      "sources_R": "arc_agi_2",
+      "sources_E": "scale_hil",
+      "tier": "M1",
+      "rank": 21
+    },
+    {
       "name": "Fable 5",
       "key": "fable5",
       "vendor": "Fable",
@@ -1871,7 +1897,7 @@
       "sources_R": "aa_hle+aa_lcr+aa_critpt+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+scale_prbench+simplebench+lmarena_text+ppbench",
       "sources_E": "vibe-code+terminal-bench-4+aa_scicode+sakana_ale_bench+lmarena_agent+scale_hil+scale_rli+programbench+terminal-bench-science+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
       "tier": "M1",
-      "rank": 21
+      "rank": 22
     },
     {
       "name": "Muse Wonder 1.0",
@@ -1897,7 +1923,7 @@
       "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_mystery+aime_pub+matharena+stembench+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text",
       "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+pydantic_sql+terminal-bench-science+scale_cooperation+scale_swe_pro_v2+designarena_webdev+andon_vending2",
       "tier": "M1",
-      "rank": 22
+      "rank": 23
     },
     {
       "name": "Kimi-K3.1-Pro",
@@ -1923,7 +1949,7 @@
       "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text",
       "sources_E": "code_v3+vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+scale_hil+pydantic_sql+srebench+terminal-bench-science+scale_cooperation+designarena_webdev",
       "tier": "M1",
-      "rank": 23
+      "rank": 24
     },
     {
       "name": "DeepSeek V4.1 Flash 1017",
@@ -1949,7 +1975,7 @@
       "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench",
       "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent",
       "tier": "M1",
-      "rank": 24
+      "rank": 25
     },
     {
       "name": "GPT-6.1 Sol [medium]",
@@ -1975,7 +2001,7 @@
       "sources_R": "",
       "sources_E": "lmarena_agent+scale_hil",
       "tier": "M1",
-      "rank": 25
+      "rank": 26
     },
     {
       "name": "GPT-6.1 Terra [medium]",
@@ -2001,7 +2027,7 @@
       "sources_R": "",
       "sources_E": "lmarena_agent+scale_hil",
       "tier": "M1",
-      "rank": 26
+      "rank": 27
     },
     {
       "name": "Qwen4-Max",
@@ -2027,7 +2053,7 @@
       "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena",
       "sources_E": "code_v3+vibe-code+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent",
       "tier": "M1",
-      "rank": 27
+      "rank": 28
     },
     {
       "name": "Muse Ember",
@@ -2053,7 +2079,7 @@
       "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+aime_pub+scale_hle_diamond+scale_prbench+simplebench",
       "sources_E": "vibe-code+terminal-bench-4+lmarena_agent+scale_hil",
       "tier": "M1",
-      "rank": 28
+      "rank": 29
     },
     {
       "name": "Amazon Ergo",
@@ -2079,7 +2105,7 @@
       "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+mysterymechanism+biomysterybench",
       "sources_E": "vibe-code+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+terminal-bench-science+scale_cooperation",
       "tier": "M1",
-      "rank": 29
+      "rank": 30
     },
     {
       "name": "Hy4",
@@ -2105,7 +2131,7 @@
       "sources_R": "",
       "sources_E": "code_v3+vibe-code+terminal-bench-4+lmarena_agent+shishan",
       "tier": "M1",
-      "rank": 30
+      "rank": 31
     },
     {
       "name": "Gemini 4 Argon [medium]",
@@ -2131,7 +2157,7 @@
       "sources_R": "",
       "sources_E": "scale_hil",
       "tier": "M2",
-      "rank": 31
+      "rank": 32
     },
     {
       "name": "Grok 4.7",
@@ -2157,7 +2183,7 @@
       "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text",
       "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+pydantic_sql+programbench+srebench+terminal-bench-science+scale_cooperation+designarena_webdev+andon_vending2",
       "tier": "M2",
-      "rank": 32
+      "rank": 33
     },
     {
       "name": "SWE-2",
@@ -2183,7 +2209,7 @@
       "sources_R": "",
       "sources_E": "scale_hil",
       "tier": "M2",
-      "rank": 33
+      "rank": 34
     },
     {
       "name": "Haiku 5.5",
@@ -2209,7 +2235,7 @@
       "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_decision+pydantic_research+lmarena_text",
       "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+andon_vending2",
       "tier": "M2",
-      "rank": 34
+      "rank": 35
     },
     {
       "name": "GLM-5.4",
@@ -2235,7 +2261,7 @@
       "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_mystery+gpqa_diamond+aime_pub",
       "sources_E": "code_v3+lb2_coding+lb2_agentic+lb2_design+lmarena_agent",
       "tier": "M2",
-      "rank": 35
+      "rank": 36
     },
     {
       "name": "Qwen3.8-2.4T-A95B",
@@ -2261,7 +2287,7 @@
       "sources_R": "matharena+scale_hle_diamond+scale_prbench",
       "sources_E": "scale_mcp_atlas",
       "tier": "M2",
-      "rank": 36
+      "rank": 37
     },
     {
       "name": "Muse Spark 1.3",
@@ -2287,7 +2313,7 @@
       "sources_R": "aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+aime_pub+matharena+proof_bench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text",
       "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+scale_hil+pydantic_sql+programbench+terminal-bench-science+scale_mcp_atlas+designarena_webdev",
       "tier": "M2",
-      "rank": 37
+      "rank": 38
     },
     {
       "name": "Mythos 5",
@@ -2313,7 +2339,7 @@
       "sources_R": "",
       "sources_E": "hku_osworld",
       "tier": "M2",
-      "rank": 38
+      "rank": 39
     },
     {
       "name": "GLM-5.3",
@@ -2339,7 +2365,7 @@
       "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text",
       "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+scale_rsi_bench+scale_hil+pydantic_sql+shishan+skillsbench+programbench+srebench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon",
       "tier": "M2",
-      "rank": 39
+      "rank": 40
     },
     {
       "name": "Grok 4.6",
@@ -2365,7 +2391,7 @@
       "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+biomysterybench+simplebench+pydantic_research+lmarena_text",
       "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+programbench+terminal-bench-science+designarena_webdev+andon_vending2",
       "tier": "M2",
-      "rank": 40
+      "rank": 41
     },
     {
       "name": "qwen4-35b-a3b",
@@ -2391,7 +2417,7 @@
       "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
       "sources_E": "lb2_coding+lb2_agentic+lb2_design",
       "tier": "M2",
-      "rank": 41
+      "rank": 42
     },
     {
       "name": "MiniMax-M3.1-Flash",
@@ -2417,7 +2443,7 @@
       "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+sage+scale_hle_diamond+scale_prbench+pydantic_research",
       "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+scale_hil+pydantic_sql+scale_swe_pro_v2+designarena_webdev",
       "tier": "M2",
-      "rank": 42
+      "rank": 43
     },
     {
       "name": "Qwen3.8-Max",
@@ -2443,7 +2469,7 @@
       "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text+thudm_longbench_v2+openai_mrcr_v2",
       "sources_E": "code_v3+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+pydantic_sql+shishan+skillsbench+terminal-bench-science+designarena_webdev+hku_osworld+toolathlon",
       "tier": "M2",
-      "rank": 43
+      "rank": 44
     },
     {
       "name": "Qwen4-Max-Preview",
@@ -2469,7 +2495,7 @@
       "sources_R": "",
       "sources_E": "shishan",
       "tier": "M2",
-      "rank": 44
+      "rank": 45
     },
     {
       "name": "MiMo-V2.6-Pro",
@@ -2495,7 +2521,7 @@
       "sources_R": "aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+stembench+proof_bench+mysterymechanism+sage+pydantic_research+lmarena_text",
       "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+hku_osworld+toolathlon",
       "tier": "M2",
-      "rank": 45
+      "rank": 46
     },
     {
       "name": "DeepSeek V4 Pro 0813",
@@ -2521,7 +2547,7 @@
       "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench",
       "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+ioi+skillsbench+srebench+terminal-bench-science",
       "tier": "M2",
-      "rank": 46
+      "rank": 47
     },
     {
       "name": "GPT-5.6 Terra",
@@ -2547,7 +2573,7 @@
       "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+simplebench+pydantic_research+lmarena_text",
       "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
       "tier": "M2",
-      "rank": 47
+      "rank": 48
     },
     {
       "name": "GPT-5.6 Sol [medium]",
@@ -2573,7 +2599,7 @@
       "sources_R": "",
       "sources_E": "designarena_webdev",
       "tier": "M2",
-      "rank": 48
+      "rank": 49
     },
     {
       "name": "GPT-6 Luna",
@@ -2599,7 +2625,7 @@
       "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+sage+biomysterybench+scale_prbench+pydantic_decision+pydantic_research+lmarena_text",
       "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+designarena_webdev",
       "tier": "M2",
-      "rank": 49
+      "rank": 50
     },
     {
       "name": "DeepSeek V4.1 Flash",
@@ -2625,7 +2651,7 @@
       "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+lmarena_text",
       "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+pydantic_browser+sakana_ale_bench+skillsbench+programbench+srebench+terminal-bench-science",
       "tier": "M2",
-      "rank": 50
+      "rank": 51
     },
     {
       "name": "Inkling 2 Small",
@@ -2651,7 +2677,7 @@
       "sources_R": "aa_hle+aa_lcr+lb2_reasoning+lb2_research+lb2_data_analysis+arc_agi_2+matharena+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+lmarena_text+thudm_longbench_v2",
       "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+swebench-multimodal+programbench+srebench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2",
       "tier": "M2",
-      "rank": 51
+      "rank": 52
     },
     {
       "name": "Holo3-35B-A3B",
@@ -2677,7 +2703,7 @@
       "sources_R": "",
       "sources_E": "hku_osworld",
       "tier": "M2",
-      "rank": 52
+      "rank": 53
     },
     {
       "name": "Hy4-Flash",
@@ -2703,7 +2729,7 @@
       "sources_R": "",
       "sources_E": "vibe-code+terminal-bench-4",
       "tier": "M2",
-      "rank": 53
+      "rank": 54
     },
     {
       "name": "Hy4 preview",
@@ -2715,10 +2741,10 @@
       "is_preview": false,
       "is_new": false,
       "release_date": "",
-      "shrink_note": "",
-      "S_plan": 1.041,
-      "S_exec": 0.861,
-      "R": 1.175,
+      "shrink_note": "R低覆盖收缩(1.18→0.95)",
+      "S_plan": 0.88,
+      "S_exec": 0.792,
+      "R": 0.946,
       "E": 0.726,
       "err_R": 0.14,
       "err_E": 0.086,
@@ -2729,7 +2755,7 @@
       "sources_R": "stembench+proof_bench+biomysterybench",
       "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+ioi+srebench+toolathlon",
       "tier": "M2",
-      "rank": 54
+      "rank": 55
     },
     {
       "name": "GLM-5.3-Flash",
@@ -2755,7 +2781,7 @@
       "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text",
       "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+scale_hil+pydantic_sql+skillsbench+srebench+terminal-bench-science+toolathlon",
       "tier": "M2",
-      "rank": 55
+      "rank": 56
     },
     {
       "name": "Kimi-K3",
@@ -2781,7 +2807,7 @@
       "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+sage+biomysterybench+scale_hle_diamond+simplebench+lmarena_text",
       "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+programbench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon",
       "tier": "M2",
-      "rank": 56
+      "rank": 57
     },
     {
       "name": "Claude Opus 4.8",
@@ -2807,7 +2833,7 @@
       "sources_R": "aa_hle+aa_lcr+aa_critpt+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text",
       "sources_E": "terminal-bench-4+aa_scicode+sakana_ale_bench+scale_hil+scale_rli+skillsbench+programbench+terminal-bench-science+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
       "tier": "M2",
-      "rank": 57
+      "rank": 58
     },
     {
       "name": "Gemini 3.7 Flash",
@@ -2833,7 +2859,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+lmarena_text",
       "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+scale_rli+skillsbench+srebench+terminal-bench-science+designarena_webdev",
       "tier": "M2",
-      "rank": 58
+      "rank": 59
     },
     {
       "name": "GPT-6 Luna [medium]",
@@ -2859,7 +2885,7 @@
       "sources_R": "",
       "sources_E": "lmarena_agent",
       "tier": "M2",
-      "rank": 59
+      "rank": 60
     },
     {
       "name": "MiMo-V2.6-Flash",
@@ -2885,7 +2911,7 @@
       "sources_R": "proof_bench+mysterymechanism+sage+biomysterybench+lmarena_text",
       "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+programbench+srebench+terminal-bench-science+hku_osworld+toolathlon",
       "tier": "M2",
-      "rank": 60
+      "rank": 61
     },
     {
       "name": "Mistral Large 4",
@@ -2911,7 +2937,7 @@
       "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+lmarena_text",
       "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_hil+shishan",
       "tier": "M2",
-      "rank": 61
+      "rank": 62
     },
     {
       "name": "Gemini 3.8 Flash",
@@ -2937,7 +2963,7 @@
       "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_decision+pydantic_research+lmarena_text",
       "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_hil+scale_rli+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
       "tier": "M2",
-      "rank": 62
+      "rank": 63
     },
     {
       "name": "Sonnet 5",
@@ -2963,7 +2989,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+simplebench+pydantic_research+lmarena_text",
       "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2+hku_osworld",
       "tier": "M2",
-      "rank": 63
+      "rank": 64
     },
     {
       "name": "Step 5",
@@ -2989,7 +3015,7 @@
       "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+proof_bench+mysterymechanism+biomysterybench+lmarena_text",
       "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+ioi+swebench-multimodal+shishan+srebench+terminal-bench-science+toolathlon",
       "tier": "M2",
-      "rank": 64
+      "rank": 65
     },
     {
       "name": "GPT-5.6 Luna",
@@ -3014,32 +3040,6 @@
       "free_channels": "",
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+biomysterybench+simplebench+pydantic_research+lmarena_text",
       "sources_E": "terminal-bench-4+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+srebench+andon_vending2",
-      "tier": "M2",
-      "rank": 65
-    },
-    {
-      "name": "Gemini 4 Carbon [medium]",
-      "key": "gemini4carbon@medium",
-      "vendor": "Google",
-      "effort": "medium",
-      "effort_tags": "medium",
-      "avail": "双池",
-      "is_preview": true,
-      "is_new": false,
-      "release_date": "2026-11-10",
-      "shrink_note": "",
-      "S_plan": 1.209,
-      "S_exec": 0.906,
-      "R": 1.436,
-      "E": 0.679,
-      "err_R": 0.23,
-      "err_E": 0.311,
-      "n_R": 1,
-      "n_E": 1,
-      "n_total": 2,
-      "free_channels": "",
-      "sources_R": "arc_agi_2",
-      "sources_E": "scale_hil",
       "tier": "M2",
       "rank": 66
     },
@@ -3226,32 +3226,6 @@
       "rank": 73
     },
     {
-      "name": "DeepSeek V4 Pro 0423",
-      "key": "deepseekv4pro0423",
-      "vendor": "DeepSeek",
-      "effort": "default",
-      "effort_tags": "high/max/none",
-      "avail": "双池",
-      "is_preview": false,
-      "is_new": false,
-      "release_date": "",
-      "shrink_note": "",
-      "S_plan": 0.464,
-      "S_exec": 0.553,
-      "R": 0.397,
-      "E": 0.62,
-      "err_R": 0.139,
-      "err_E": 0.294,
-      "n_R": 8,
-      "n_E": 2,
-      "n_total": 10,
-      "free_channels": "",
-      "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+pydantic_research+lmarena_text",
-      "sources_E": "sakana_ale_bench+pydantic_sql",
-      "tier": "M2",
-      "rank": 74
-    },
-    {
       "name": "GPT-5.5",
       "key": "gpt5.5",
       "vendor": "OpenAI",
@@ -3275,7 +3249,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+matharena+simplebench+lmarena_text+ppbench",
       "sources_E": "sakana_ale_bench+lmarena_agent+scale_hil+scale_rli+skillsbench+programbench+srebench+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
       "tier": "M2",
-      "rank": 75
+      "rank": 74
     },
     {
       "name": "Holo3-122B-A10B",
@@ -3301,7 +3275,7 @@
       "sources_R": "",
       "sources_E": "hku_osworld",
       "tier": "M2",
-      "rank": 76
+      "rank": 75
     },
     {
       "name": "inkling-2-mini",
@@ -3327,7 +3301,7 @@
       "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+lmarena_text+thudm_longbench_v2",
       "sources_E": "lb2_coding+lb2_agentic+lb2_design+lmarena_agent",
       "tier": "M2",
-      "rank": 77
+      "rank": 76
     },
     {
       "name": "Qwen3.8-27B",
@@ -3353,7 +3327,7 @@
       "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+simplebench+pydantic_research+lmarena_text",
       "sources_E": "lb2_coding+lb2_agentic+lb2_design+lmarena_agent+ioi+pydantic_sql+shishan+skillsbench+hku_osworld",
       "tier": "M2",
-      "rank": 78
+      "rank": 77
     },
     {
       "name": "DeepSeek-v4-Flash",
@@ -3379,7 +3353,7 @@
       "sources_R": "matharena",
       "sources_E": "scale_hil+shishan",
       "tier": "M2",
-      "rank": 79
+      "rank": 78
     },
     {
       "name": "GPT-6 Luna [low]",
@@ -3405,7 +3379,7 @@
       "sources_R": "",
       "sources_E": "lmarena_agent",
       "tier": "M2",
-      "rank": 80
+      "rank": 79
     },
     {
       "name": "UI-Mate-27B",
@@ -3431,7 +3405,7 @@
       "sources_R": "",
       "sources_E": "hku_osworld",
       "tier": "M2",
-      "rank": 81
+      "rank": 80
     },
     {
       "name": "Grok 4.5",
@@ -3457,7 +3431,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text",
       "sources_E": "sakana_ale_bench+designarena_webdev+andon_vending2",
       "tier": "M2",
-      "rank": 82
+      "rank": 81
     },
     {
       "name": "Gemini 3.5 Flash",
@@ -3483,7 +3457,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+simplebench+lmarena_text+ppbench+openai_mrcr_v2",
       "sources_E": "terminal-bench-4+sakana_ale_bench+scale_hil+skillsbench+terminal-bench-science+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
       "tier": "M2",
-      "rank": 83
+      "rank": 82
     },
     {
       "name": "Muse Spark 1.2",
@@ -3509,7 +3483,7 @@
       "sources_R": "kaggle_chess+proof_bench+biomysterybench+simplebench+lmarena_text",
       "sources_E": "terminal-bench-4+lmarena_agent+ioi+skillsbench+programbench+designarena_webdev",
       "tier": "M2",
-      "rank": 84
+      "rank": 83
     },
     {
       "name": "muse-spark-open",
@@ -3535,7 +3509,7 @@
       "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+matharena+scale_hle_diamond+scale_prbench+pydantic_research",
       "sources_E": "lb2_coding+lb2_agentic+lb2_design+scale_hil+pydantic_sql+scale_swe_pro_v2+designarena_webdev+toolathlon",
       "tier": "M2",
-      "rank": 85
+      "rank": 84
     },
     {
       "name": "Ornith-1.5-397B",
@@ -3561,7 +3535,7 @@
       "sources_R": "",
       "sources_E": "toolathlon",
       "tier": "M2",
-      "rank": 86
+      "rank": 85
     },
     {
       "name": "Qwen3.7-Max",
@@ -3587,7 +3561,7 @@
       "sources_R": "",
       "sources_E": "lmarena_agent",
       "tier": "M3",
-      "rank": 87
+      "rank": 86
     },
     {
       "name": "Gemini 3.1 Pro",
@@ -3613,7 +3587,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+biomysterybench+scale_prbench+simplebench+lmarena_text+ppbench",
       "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+scale_hil+terminal-bench-science+scale_mcp_atlas+designarena_webdev+andon_vending2",
       "tier": "M3",
-      "rank": 88
+      "rank": 87
     },
     {
       "name": "DeepSeek V4 Pro",
@@ -3639,7 +3613,7 @@
       "sources_R": "matharena+proof_bench+scale_hle_diamond+ppbench",
       "sources_E": "terminal-bench-4+lmarena_agent+scale_hil+skillsbench+andon_vending2+toolathlon",
       "tier": "M3",
-      "rank": 89
+      "rank": 88
     },
     {
       "name": "Opus 4.6",
@@ -3665,7 +3639,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+simplebench+lmarena_text+ppbench+supergpqa",
       "sources_E": "sakana_ale_bench+scale_hil+scale_rli+shishan+scale_mcp_atlas+designarena_webdev+andon_vending2+nebius_swe_rebench+hku_osworld",
       "tier": "M3",
-      "rank": 90
+      "rank": 89
     },
     {
       "name": "Qwen3.7 Plus",
@@ -3691,7 +3665,7 @@
       "sources_R": "epoch_frontiermath+kaggle_mystery+gpqa_diamond+aime_pub+sage+lmarena_text+ppbench+openai_mrcr_v2+supergpqa",
       "sources_E": "lmarena_agent+skillsbench+hku_osworld",
       "tier": "M3",
-      "rank": 91
+      "rank": 90
     },
     {
       "name": "Spark X2.6",
@@ -3717,7 +3691,7 @@
       "sources_R": "logic",
       "sources_E": "lmarena_agent",
       "tier": "M3",
-      "rank": 92
+      "rank": 91
     },
     {
       "name": "Qwen3.7",
@@ -3743,7 +3717,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+simplebench+ppbench+openai_mrcr_v2+supergpqa",
       "sources_E": "sakana_ale_bench+designarena_webdev",
       "tier": "M3",
-      "rank": 93
+      "rank": 92
     },
     {
       "name": "GPT-5.4",
@@ -3769,7 +3743,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+lmarena_text+ppbench",
       "sources_E": "sakana_ale_bench+lmarena_agent+scale_hil+scale_mcp_atlas+andon_vending2+hku_osworld",
       "tier": "M3",
-      "rank": 94
+      "rank": 93
     },
     {
       "name": "Beam 1.0",
@@ -3795,7 +3769,7 @@
       "sources_R": "aa_hle+aa_lcr+aa_critpt+arc_agi_2+proof_bench+mysterymechanism+biomysterybench+scale_prbench+lmarena_text+thudm_longbench_v2",
       "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+sakana_ale_bench+lmarena_agent+ioi+terminal-bench-science",
       "tier": "M3",
-      "rank": 95
+      "rank": 94
     },
     {
       "name": "Inkling Mini 1117",
@@ -3820,6 +3794,32 @@
       "free_channels": "",
       "sources_R": "proof_bench+mysterymechanism+sage+biomysterybench",
       "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+ioi+swebench-multimodal+skillsbench+programbench",
+      "tier": "M3",
+      "rank": 95
+    },
+    {
+      "name": "DeepSeek V4 Pro 0423",
+      "key": "deepseekv4pro0423",
+      "vendor": "DeepSeek",
+      "effort": "default",
+      "effort_tags": "high/max/none",
+      "avail": "双池",
+      "is_preview": false,
+      "is_new": false,
+      "release_date": "",
+      "shrink_note": "E低覆盖收缩(0.62→0.45)",
+      "S_plan": 0.413,
+      "S_exec": 0.436,
+      "R": 0.397,
+      "E": 0.452,
+      "err_R": 0.139,
+      "err_E": 0.294,
+      "n_R": 8,
+      "n_E": 2,
+      "n_total": 10,
+      "free_channels": "",
+      "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+pydantic_research+lmarena_text",
+      "sources_E": "sakana_ale_bench+pydantic_sql",
       "tier": "M3",
       "rank": 96
     },
@@ -4006,32 +4006,6 @@
       "rank": 103
     },
     {
-      "name": "LongCat-2.0",
-      "key": "longcat2.0",
-      "vendor": "Meituan (LongCat)",
-      "effort": "default",
-      "effort_tags": "high/max",
-      "avail": "双池",
-      "is_preview": true,
-      "is_new": false,
-      "release_date": "",
-      "shrink_note": "",
-      "S_plan": -0.235,
-      "S_exec": 0.129,
-      "R": -0.508,
-      "E": 0.403,
-      "err_R": 0.209,
-      "err_E": 0.166,
-      "n_R": 1,
-      "n_E": 1,
-      "n_total": 2,
-      "free_channels": "",
-      "sources_R": "logic",
-      "sources_E": "shishan",
-      "tier": "M3",
-      "rank": 104
-    },
-    {
       "name": "Mistral Medium 3.5",
       "key": "mistralmedium3.5",
       "vendor": "Mistral",
@@ -4055,7 +4029,7 @@
       "sources_R": "proof_bench+sage+lmarena_text",
       "sources_E": "lmarena_agent",
       "tier": "M3",
-      "rank": 105
+      "rank": 104
     },
     {
       "name": "MiniMax-M3",
@@ -4081,7 +4055,7 @@
       "sources_R": "logic+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+simplebench+pydantic_research+lmarena_text+ppbench",
       "sources_E": "code-migration-v1-1+terminal-bench-4+sakana_ale_bench+lmarena_agent+swebench-multimodal+scale_hil+pydantic_sql+skillsbench+designarena_webdev+andon_vending2+hku_osworld",
       "tier": "M3",
-      "rank": 106
+      "rank": 105
     },
     {
       "name": "smaug-nemotron-3.5-nvfp4",
@@ -4107,7 +4081,7 @@
       "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
       "sources_E": "lb2_coding+lb2_agentic+lb2_design",
       "tier": "M3",
-      "rank": 107
+      "rank": 106
     },
     {
       "name": "MiMo-V2.5-Pro",
@@ -4133,7 +4107,7 @@
       "sources_R": "proof_bench+lmarena_text",
       "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent",
       "tier": "M3",
-      "rank": 108
+      "rank": 107
     },
     {
       "name": "Kimi K2.7 Code",
@@ -4159,7 +4133,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+gpqa_diamond+aime_pub+simplebench+ppbench",
       "sources_E": "sakana_ale_bench+designarena_webdev+andon_vending2",
       "tier": "M3",
-      "rank": 109
+      "rank": 108
     },
     {
       "name": "Gemini 3.5 Flash Lite",
@@ -4185,7 +4159,7 @@
       "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+gpqa_diamond+aime_pub+sage+lmarena_text+openai_mrcr_v2",
       "sources_E": "sakana_ale_bench+hku_osworld",
       "tier": "M3",
-      "rank": 110
+      "rank": 109
     },
     {
       "name": "Opus 4.5",
@@ -4211,7 +4185,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+scale_prbench+simplebench+lmarena_text+ppbench+thudm_longbench_v2+supergpqa",
       "sources_E": "sakana_ale_bench+scale_rli+scale_mcp_atlas+sierra_tau_bench+andon_vending2+hku_osworld",
       "tier": "M3",
-      "rank": 111
+      "rank": 110
     },
     {
       "name": "Nemotron 3.5 Super VL",
@@ -4237,7 +4211,7 @@
       "sources_R": "aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+scale_prbench+pydantic_research",
       "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_sql",
       "tier": "M3",
-      "rank": 112
+      "rank": 111
     },
     {
       "name": "Gemini 3 Pro",
@@ -4263,7 +4237,7 @@
       "sources_R": "matharena+scale_prbench+ppbench",
       "sources_E": "scale_rli+scale_mcp_atlas+andon_vending2",
       "tier": "M3",
-      "rank": 113
+      "rank": 112
     },
     {
       "name": "GLM 5",
@@ -4289,7 +4263,7 @@
       "sources_R": "arc_agi_2+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text+ppbench+thudm_longbench_v2+supergpqa",
       "sources_E": "sakana_ale_bench+designarena_webdev+andon_vending2+nebius_swe_rebench",
       "tier": "M3",
-      "rank": 114
+      "rank": 113
     },
     {
       "name": "MiMo-V2-Flash",
@@ -4315,7 +4289,7 @@
       "sources_R": "ppbench+thudm_longbench_v2",
       "sources_E": "sierra_tau_bench",
       "tier": "M3",
-      "rank": 115
+      "rank": 114
     },
     {
       "name": "Manus 1.6",
@@ -4341,7 +4315,7 @@
       "sources_R": "",
       "sources_E": "scale_rli",
       "tier": "M3",
-      "rank": 116
+      "rank": 115
     },
     {
       "name": "DeepSeek V4 Flash 0423",
@@ -4367,7 +4341,7 @@
       "sources_R": "simplebench+pydantic_research+lmarena_text",
       "sources_E": "sakana_ale_bench+pydantic_sql",
       "tier": "M3",
-      "rank": 117
+      "rank": 116
     },
     {
       "name": "K2 Horizon 375B A23B",
@@ -4393,7 +4367,7 @@
       "sources_R": "aa_hle+aa_lcr+aa_critpt",
       "sources_E": "aa_scicode",
       "tier": "M3",
-      "rank": 118
+      "rank": 117
     },
     {
       "name": "GPT-5 Mini",
@@ -4419,7 +4393,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+matharena+lmarena_text",
       "sources_E": "sakana_ale_bench",
       "tier": "M3",
-      "rank": 119
+      "rank": 118
     },
     {
       "name": "Inkling Small",
@@ -4445,7 +4419,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+lmarena_text",
       "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lmarena_agent+ioi+skillsbench+programbench+scale_mcp_atlas+toolathlon",
       "tier": "M3",
-      "rank": 120
+      "rank": 119
     },
     {
       "name": "Qwen 3.6",
@@ -4471,7 +4445,7 @@
       "sources_R": "supergpqa",
       "sources_E": "andon_vending2",
       "tier": "M3",
-      "rank": 121
+      "rank": 120
     },
     {
       "name": "Inkling",
@@ -4497,7 +4471,7 @@
       "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+proof_bench+scale_hle_diamond+simplebench+lmarena_text",
       "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+skillsbench+scale_mcp_atlas+scale_swe_pro_v2",
       "tier": "M3",
-      "rank": 122
+      "rank": 121
     },
     {
       "name": "GPT-5",
@@ -4523,7 +4497,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+simplebench+lmarena_text+ppbench",
       "sources_E": "sakana_ale_bench+scale_rli",
       "tier": "M3",
-      "rank": 123
+      "rank": 122
     },
     {
       "name": "GLM 5V Turbo",
@@ -4549,7 +4523,7 @@
       "sources_R": "",
       "sources_E": "designarena_webdev",
       "tier": "M3",
-      "rank": 124
+      "rank": 123
     },
     {
       "name": "Grok 4.20",
@@ -4575,7 +4549,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+ppbench",
       "sources_E": "sakana_ale_bench+scale_hil+andon_vending2",
       "tier": "M3",
-      "rank": 125
+      "rank": 124
     },
     {
       "name": "Manus 1.0",
@@ -4601,7 +4575,7 @@
       "sources_R": "",
       "sources_E": "scale_rli",
       "tier": "M3",
-      "rank": 126
+      "rank": 125
     },
     {
       "name": "Manus 1.5",
@@ -4627,7 +4601,7 @@
       "sources_R": "",
       "sources_E": "scale_rli",
       "tier": "M3",
-      "rank": 127
+      "rank": 126
     },
     {
       "name": "Qwen3.5 Plus 2026-04-20",
@@ -4653,7 +4627,7 @@
       "sources_R": "kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+pydantic_research",
       "sources_E": "sakana_ale_bench+pydantic_sql",
       "tier": "M3",
-      "rank": 128
+      "rank": 127
     },
     {
       "name": "Qwen3.6 Plus",
@@ -4679,7 +4653,7 @@
       "sources_R": "epoch_frontiermath+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+lmarena_text+ppbench+thudm_longbench_v2+supergpqa",
       "sources_E": "sakana_ale_bench+andon_vending2",
       "tier": "M3",
-      "rank": 129
+      "rank": 128
     },
     {
       "name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B",
@@ -4705,7 +4679,7 @@
       "sources_R": "",
       "sources_E": "lmarena_agent",
       "tier": "M3",
-      "rank": 130
+      "rank": 129
     },
     {
       "name": "MiniMax M3.1 Flash [medium]",
@@ -4731,7 +4705,7 @@
       "sources_R": "",
       "sources_E": "pydantic_browser",
       "tier": "M3",
-      "rank": 131
+      "rank": 130
     },
     {
       "name": "UI-Mate-9B",
@@ -4757,7 +4731,7 @@
       "sources_R": "",
       "sources_E": "hku_osworld",
       "tier": "M4",
-      "rank": 132
+      "rank": 131
     },
     {
       "name": "Step 3.7 Flash",
@@ -4783,7 +4757,7 @@
       "sources_R": "matharena",
       "sources_E": "sakana_ale_bench",
       "tier": "M4",
-      "rank": 133
+      "rank": 132
     },
     {
       "name": "GPT-5.3-Codex",
@@ -4809,7 +4783,7 @@
       "sources_R": "",
       "sources_E": "sakana_ale_bench+scale_hil+andon_vending2+nebius_swe_rebench+hku_osworld",
       "tier": "M4",
-      "rank": 134
+      "rank": 133
     },
     {
       "name": "nemotron-super-vl-3.5-nvfp4",
@@ -4835,7 +4809,7 @@
       "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
       "sources_E": "lb2_coding+lb2_agentic+lb2_design",
       "tier": "M4",
-      "rank": 135
+      "rank": 134
     },
     {
       "name": "GPT-5.2",
@@ -4861,7 +4835,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text+ppbench",
       "sources_E": "sakana_ale_bench+scale_rli+scale_mcp_atlas+sierra_tau_bench+andon_vending2+hku_osworld",
       "tier": "M4",
-      "rank": 136
+      "rank": 135
     },
     {
       "name": "Qwen3.5-122B-A10B",
@@ -4887,7 +4861,7 @@
       "sources_R": "kaggle_mystery+lmarena_text+thudm_longbench_v2+supergpqa",
       "sources_E": "hku_osworld",
       "tier": "M4",
-      "rank": 137
+      "rank": 136
     },
     {
       "name": "GPT 5.2 [medium]",
@@ -4913,7 +4887,7 @@
       "sources_R": "",
       "sources_E": "scale_rli",
       "tier": "M4",
-      "rank": 138
+      "rank": 137
     },
     {
       "name": "ChatGPT agent",
@@ -4939,7 +4913,7 @@
       "sources_R": "",
       "sources_E": "scale_rli",
       "tier": "M4",
-      "rank": 139
+      "rank": 138
     },
     {
       "name": "GPT-5.4 Mini",
@@ -4965,7 +4939,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+lmarena_text",
       "sources_E": "sakana_ale_bench+scale_mcp_atlas+hku_osworld",
       "tier": "M4",
-      "rank": 140
+      "rank": 139
     },
     {
       "name": "Gemini 2.5 Pro 06-05",
@@ -4991,7 +4965,7 @@
       "sources_R": "",
       "sources_E": "scale_rli",
       "tier": "M4",
-      "rank": 141
+      "rank": 140
     },
     {
       "name": "Opus 4.1",
@@ -5017,7 +4991,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_mystery+gpqa_diamond+aime_pub+scale_prbench+simplebench+lmarena_text",
       "sources_E": "sakana_ale_bench",
       "tier": "M4",
-      "rank": 142
+      "rank": 141
     },
     {
       "name": "Grok 4.1 Fast",
@@ -5043,7 +5017,7 @@
       "sources_R": "matharena+ppbench",
       "sources_E": "andon_vending2",
       "tier": "M4",
-      "rank": 143
+      "rank": 142
     },
     {
       "name": "GPT-5 Nano",
@@ -5069,7 +5043,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+matharena+lmarena_text",
       "sources_E": "sakana_ale_bench",
       "tier": "M4",
-      "rank": 144
+      "rank": 143
     },
     {
       "name": "R1 0528",
@@ -5095,7 +5069,7 @@
       "sources_R": "arc_agi_2+gpqa_diamond+aime_pub+simplebench+lmarena_text",
       "sources_E": "sakana_ale_bench",
       "tier": "M4",
-      "rank": 145
+      "rank": 144
     },
     {
       "name": "Sonnet 4.5",
@@ -5120,6 +5094,32 @@
       "free_channels": "",
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+simplebench+lmarena_text+ppbench",
       "sources_E": "sakana_ale_bench+scale_rli+scale_mcp_atlas+andon_vending2+hku_osworld",
+      "tier": "M4",
+      "rank": 145
+    },
+    {
+      "name": "LongCat-2.0",
+      "key": "longcat2.0",
+      "vendor": "Meituan (LongCat)",
+      "effort": "default",
+      "effort_tags": "high/max",
+      "avail": "双池",
+      "is_preview": true,
+      "is_new": false,
+      "release_date": "",
+      "shrink_note": "1v1撕裂收缩(R -0.51→-0.31, E 0.40→0.14)",
+      "S_plan": -0.175,
+      "S_exec": 0.007,
+      "R": -0.312,
+      "E": 0.143,
+      "err_R": 0.209,
+      "err_E": 0.166,
+      "n_R": 1,
+      "n_E": 1,
+      "n_total": 2,
+      "free_channels": "",
+      "sources_R": "logic",
+      "sources_E": "shishan",
       "tier": "M4",
       "rank": 146
     },
@@ -11192,10 +11192,10 @@
         },
         "tier_counts": {
           "M0": 9,
-          "M1": 21,
-          "M2": 56,
+          "M1": 22,
+          "M2": 54,
           "M3": 45,
-          "M4": 68,
+          "M4": 69,
           "仅R": 151
         },
         "total_models": 350,
@@ -11724,6 +11724,32 @@
           "rank": 20
         },
         {
+          "name": "Gemini 4 Carbon [medium]",
+          "key": "gemini4carbon@medium",
+          "vendor": "Google",
+          "effort": "medium",
+          "effort_tags": "medium",
+          "avail": "双池",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2026-11-10",
+          "shrink_note": "1v1撕裂收缩(R 1.44→1.32, E 0.68→0.94)",
+          "S_plan": 1.209,
+          "S_exec": 1.058,
+          "R": 1.322,
+          "E": 0.944,
+          "err_R": 0.23,
+          "err_E": 0.311,
+          "n_R": 1,
+          "n_E": 1,
+          "n_total": 2,
+          "free_channels": "",
+          "sources_R": "arc_agi_2",
+          "sources_E": "scale_hil",
+          "tier": "M1",
+          "rank": 21
+        },
+        {
           "name": "Fable 5",
           "key": "fable5",
           "vendor": "Fable",
@@ -11747,7 +11773,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+scale_prbench+simplebench+lmarena_text+ppbench",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+sakana_ale_bench+lmarena_agent+scale_hil+scale_rli+programbench+terminal-bench-science+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M1",
-          "rank": 21
+          "rank": 22
         },
         {
           "name": "Muse Wonder 1.0",
@@ -11773,7 +11799,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_mystery+aime_pub+matharena+stembench+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+pydantic_sql+terminal-bench-science+scale_cooperation+scale_swe_pro_v2+designarena_webdev+andon_vending2",
           "tier": "M1",
-          "rank": 22
+          "rank": 23
         },
         {
           "name": "Kimi-K3.1-Pro",
@@ -11799,7 +11825,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text",
           "sources_E": "code_v3+vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+scale_hil+pydantic_sql+srebench+terminal-bench-science+scale_cooperation+designarena_webdev",
           "tier": "M1",
-          "rank": 23
+          "rank": 24
         },
         {
           "name": "DeepSeek V4.1 Flash 1017",
@@ -11825,7 +11851,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent",
           "tier": "M1",
-          "rank": 24
+          "rank": 25
         },
         {
           "name": "GPT-6.1 Sol [medium]",
@@ -11851,7 +11877,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent+scale_hil",
           "tier": "M1",
-          "rank": 25
+          "rank": 26
         },
         {
           "name": "GPT-6.1 Terra [medium]",
@@ -11877,7 +11903,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent+scale_hil",
           "tier": "M1",
-          "rank": 26
+          "rank": 27
         },
         {
           "name": "Qwen4-Max",
@@ -11903,7 +11929,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena",
           "sources_E": "code_v3+vibe-code+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent",
           "tier": "M1",
-          "rank": 27
+          "rank": 28
         },
         {
           "name": "Muse Ember",
@@ -11929,7 +11955,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+aime_pub+scale_hle_diamond+scale_prbench+simplebench",
           "sources_E": "vibe-code+terminal-bench-4+lmarena_agent+scale_hil",
           "tier": "M1",
-          "rank": 28
+          "rank": 29
         },
         {
           "name": "Amazon Ergo",
@@ -11955,7 +11981,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+mysterymechanism+biomysterybench",
           "sources_E": "vibe-code+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+terminal-bench-science+scale_cooperation",
           "tier": "M1",
-          "rank": 29
+          "rank": 30
         },
         {
           "name": "Hy4",
@@ -11981,7 +12007,7 @@
           "sources_R": "",
           "sources_E": "code_v3+vibe-code+terminal-bench-4+lmarena_agent+shishan",
           "tier": "M1",
-          "rank": 30
+          "rank": 31
         },
         {
           "name": "Gemini 4 Argon [medium]",
@@ -12007,7 +12033,7 @@
           "sources_R": "",
           "sources_E": "scale_hil",
           "tier": "M2",
-          "rank": 31
+          "rank": 32
         },
         {
           "name": "Grok 4.7",
@@ -12033,7 +12059,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+pydantic_sql+programbench+srebench+terminal-bench-science+scale_cooperation+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 32
+          "rank": 33
         },
         {
           "name": "SWE-2",
@@ -12059,7 +12085,7 @@
           "sources_R": "",
           "sources_E": "scale_hil",
           "tier": "M2",
-          "rank": 33
+          "rank": 34
         },
         {
           "name": "Haiku 5.5",
@@ -12085,7 +12111,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_decision+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+andon_vending2",
           "tier": "M2",
-          "rank": 34
+          "rank": 35
         },
         {
           "name": "GLM-5.4",
@@ -12111,7 +12137,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_mystery+gpqa_diamond+aime_pub",
           "sources_E": "code_v3+lb2_coding+lb2_agentic+lb2_design+lmarena_agent",
           "tier": "M2",
-          "rank": 35
+          "rank": 36
         },
         {
           "name": "Qwen3.8-2.4T-A95B",
@@ -12137,7 +12163,7 @@
           "sources_R": "matharena+scale_hle_diamond+scale_prbench",
           "sources_E": "scale_mcp_atlas",
           "tier": "M2",
-          "rank": 36
+          "rank": 37
         },
         {
           "name": "Muse Spark 1.3",
@@ -12163,7 +12189,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+aime_pub+matharena+proof_bench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+scale_hil+pydantic_sql+programbench+terminal-bench-science+scale_mcp_atlas+designarena_webdev",
           "tier": "M2",
-          "rank": 37
+          "rank": 38
         },
         {
           "name": "Mythos 5",
@@ -12189,7 +12215,7 @@
           "sources_R": "",
           "sources_E": "hku_osworld",
           "tier": "M2",
-          "rank": 38
+          "rank": 39
         },
         {
           "name": "GLM-5.3",
@@ -12215,7 +12241,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+scale_rsi_bench+scale_hil+pydantic_sql+shishan+skillsbench+programbench+srebench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon",
           "tier": "M2",
-          "rank": 39
+          "rank": 40
         },
         {
           "name": "Grok 4.6",
@@ -12241,7 +12267,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+biomysterybench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+programbench+terminal-bench-science+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 40
+          "rank": 41
         },
         {
           "name": "qwen4-35b-a3b",
@@ -12267,7 +12293,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
           "sources_E": "lb2_coding+lb2_agentic+lb2_design",
           "tier": "M2",
-          "rank": 41
+          "rank": 42
         },
         {
           "name": "MiniMax-M3.1-Flash",
@@ -12293,7 +12319,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+sage+scale_hle_diamond+scale_prbench+pydantic_research",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+scale_hil+pydantic_sql+scale_swe_pro_v2+designarena_webdev",
           "tier": "M2",
-          "rank": 42
+          "rank": 43
         },
         {
           "name": "Qwen3.8-Max",
@@ -12319,7 +12345,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text+thudm_longbench_v2+openai_mrcr_v2",
           "sources_E": "code_v3+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+pydantic_sql+shishan+skillsbench+terminal-bench-science+designarena_webdev+hku_osworld+toolathlon",
           "tier": "M2",
-          "rank": 43
+          "rank": 44
         },
         {
           "name": "Qwen4-Max-Preview",
@@ -12345,7 +12371,7 @@
           "sources_R": "",
           "sources_E": "shishan",
           "tier": "M2",
-          "rank": 44
+          "rank": 45
         },
         {
           "name": "MiMo-V2.6-Pro",
@@ -12371,7 +12397,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+stembench+proof_bench+mysterymechanism+sage+pydantic_research+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+hku_osworld+toolathlon",
           "tier": "M2",
-          "rank": 45
+          "rank": 46
         },
         {
           "name": "DeepSeek V4 Pro 0813",
@@ -12397,7 +12423,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+ioi+skillsbench+srebench+terminal-bench-science",
           "tier": "M2",
-          "rank": 46
+          "rank": 47
         },
         {
           "name": "GPT-5.6 Terra",
@@ -12423,7 +12449,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 47
+          "rank": 48
         },
         {
           "name": "GPT-5.6 Sol [medium]",
@@ -12449,7 +12475,7 @@
           "sources_R": "",
           "sources_E": "designarena_webdev",
           "tier": "M2",
-          "rank": 48
+          "rank": 49
         },
         {
           "name": "GPT-6 Luna",
@@ -12475,7 +12501,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+sage+biomysterybench+scale_prbench+pydantic_decision+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+designarena_webdev",
           "tier": "M2",
-          "rank": 49
+          "rank": 50
         },
         {
           "name": "DeepSeek V4.1 Flash",
@@ -12501,7 +12527,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+pydantic_browser+sakana_ale_bench+skillsbench+programbench+srebench+terminal-bench-science",
           "tier": "M2",
-          "rank": 50
+          "rank": 51
         },
         {
           "name": "Inkling 2 Small",
@@ -12527,7 +12553,7 @@
           "sources_R": "aa_hle+aa_lcr+lb2_reasoning+lb2_research+lb2_data_analysis+arc_agi_2+matharena+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+lmarena_text+thudm_longbench_v2",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+swebench-multimodal+programbench+srebench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2",
           "tier": "M2",
-          "rank": 51
+          "rank": 52
         },
         {
           "name": "Holo3-35B-A3B",
@@ -12553,7 +12579,7 @@
           "sources_R": "",
           "sources_E": "hku_osworld",
           "tier": "M2",
-          "rank": 52
+          "rank": 53
         },
         {
           "name": "Hy4-Flash",
@@ -12579,7 +12605,7 @@
           "sources_R": "",
           "sources_E": "vibe-code+terminal-bench-4",
           "tier": "M2",
-          "rank": 53
+          "rank": 54
         },
         {
           "name": "Hy4 preview",
@@ -12591,10 +12617,10 @@
           "is_preview": false,
           "is_new": false,
           "release_date": "",
-          "shrink_note": "",
-          "S_plan": 1.041,
-          "S_exec": 0.861,
-          "R": 1.175,
+          "shrink_note": "R低覆盖收缩(1.18→0.95)",
+          "S_plan": 0.88,
+          "S_exec": 0.792,
+          "R": 0.946,
           "E": 0.726,
           "err_R": 0.14,
           "err_E": 0.086,
@@ -12605,7 +12631,7 @@
           "sources_R": "stembench+proof_bench+biomysterybench",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+ioi+srebench+toolathlon",
           "tier": "M2",
-          "rank": 54
+          "rank": 55
         },
         {
           "name": "GLM-5.3-Flash",
@@ -12631,7 +12657,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+scale_hil+pydantic_sql+skillsbench+srebench+terminal-bench-science+toolathlon",
           "tier": "M2",
-          "rank": 55
+          "rank": 56
         },
         {
           "name": "Kimi-K3",
@@ -12657,7 +12683,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+sage+biomysterybench+scale_hle_diamond+simplebench+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+programbench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon",
           "tier": "M2",
-          "rank": 56
+          "rank": 57
         },
         {
           "name": "Claude Opus 4.8",
@@ -12683,7 +12709,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text",
           "sources_E": "terminal-bench-4+aa_scicode+sakana_ale_bench+scale_hil+scale_rli+skillsbench+programbench+terminal-bench-science+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M2",
-          "rank": 57
+          "rank": 58
         },
         {
           "name": "Gemini 3.7 Flash",
@@ -12709,7 +12735,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+lmarena_text",
           "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+scale_rli+skillsbench+srebench+terminal-bench-science+designarena_webdev",
           "tier": "M2",
-          "rank": 58
+          "rank": 59
         },
         {
           "name": "GPT-6 Luna [medium]",
@@ -12735,7 +12761,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent",
           "tier": "M2",
-          "rank": 59
+          "rank": 60
         },
         {
           "name": "MiMo-V2.6-Flash",
@@ -12761,7 +12787,7 @@
           "sources_R": "proof_bench+mysterymechanism+sage+biomysterybench+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+programbench+srebench+terminal-bench-science+hku_osworld+toolathlon",
           "tier": "M2",
-          "rank": 60
+          "rank": 61
         },
         {
           "name": "Mistral Large 4",
@@ -12787,7 +12813,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_hil+shishan",
           "tier": "M2",
-          "rank": 61
+          "rank": 62
         },
         {
           "name": "Gemini 3.8 Flash",
@@ -12813,7 +12839,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_decision+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_hil+scale_rli+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 62
+          "rank": 63
         },
         {
           "name": "Sonnet 5",
@@ -12839,7 +12865,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M2",
-          "rank": 63
+          "rank": 64
         },
         {
           "name": "Step 5",
@@ -12865,7 +12891,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+proof_bench+mysterymechanism+biomysterybench+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+ioi+swebench-multimodal+shishan+srebench+terminal-bench-science+toolathlon",
           "tier": "M2",
-          "rank": 64
+          "rank": 65
         },
         {
           "name": "GPT-5.6 Luna",
@@ -12890,32 +12916,6 @@
           "free_channels": "",
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+biomysterybench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+srebench+andon_vending2",
-          "tier": "M2",
-          "rank": 65
-        },
-        {
-          "name": "Gemini 4 Carbon [medium]",
-          "key": "gemini4carbon@medium",
-          "vendor": "Google",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "双池",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2026-11-10",
-          "shrink_note": "",
-          "S_plan": 1.209,
-          "S_exec": 0.906,
-          "R": 1.436,
-          "E": 0.679,
-          "err_R": 0.23,
-          "err_E": 0.311,
-          "n_R": 1,
-          "n_E": 1,
-          "n_total": 2,
-          "free_channels": "",
-          "sources_R": "arc_agi_2",
-          "sources_E": "scale_hil",
           "tier": "M2",
           "rank": 66
         },
@@ -13102,32 +13102,6 @@
           "rank": 73
         },
         {
-          "name": "DeepSeek V4 Pro 0423",
-          "key": "deepseekv4pro0423",
-          "vendor": "DeepSeek",
-          "effort": "default",
-          "effort_tags": "high/max/none",
-          "avail": "双池",
-          "is_preview": false,
-          "is_new": false,
-          "release_date": "",
-          "shrink_note": "",
-          "S_plan": 0.464,
-          "S_exec": 0.553,
-          "R": 0.397,
-          "E": 0.62,
-          "err_R": 0.139,
-          "err_E": 0.294,
-          "n_R": 8,
-          "n_E": 2,
-          "n_total": 10,
-          "free_channels": "",
-          "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+pydantic_research+lmarena_text",
-          "sources_E": "sakana_ale_bench+pydantic_sql",
-          "tier": "M2",
-          "rank": 74
-        },
-        {
           "name": "GPT-5.5",
           "key": "gpt5.5",
           "vendor": "OpenAI",
@@ -13151,7 +13125,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+matharena+simplebench+lmarena_text+ppbench",
           "sources_E": "sakana_ale_bench+lmarena_agent+scale_hil+scale_rli+skillsbench+programbench+srebench+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M2",
-          "rank": 75
+          "rank": 74
         },
         {
           "name": "Holo3-122B-A10B",
@@ -13177,7 +13151,7 @@
           "sources_R": "",
           "sources_E": "hku_osworld",
           "tier": "M2",
-          "rank": 76
+          "rank": 75
         },
         {
           "name": "inkling-2-mini",
@@ -13203,7 +13177,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+lmarena_text+thudm_longbench_v2",
           "sources_E": "lb2_coding+lb2_agentic+lb2_design+lmarena_agent",
           "tier": "M2",
-          "rank": 77
+          "rank": 76
         },
         {
           "name": "Qwen3.8-27B",
@@ -13229,7 +13203,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "lb2_coding+lb2_agentic+lb2_design+lmarena_agent+ioi+pydantic_sql+shishan+skillsbench+hku_osworld",
           "tier": "M2",
-          "rank": 78
+          "rank": 77
         },
         {
           "name": "DeepSeek-v4-Flash",
@@ -13255,7 +13229,7 @@
           "sources_R": "matharena",
           "sources_E": "scale_hil+shishan",
           "tier": "M2",
-          "rank": 79
+          "rank": 78
         },
         {
           "name": "GPT-6 Luna [low]",
@@ -13281,7 +13255,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent",
           "tier": "M2",
-          "rank": 80
+          "rank": 79
         },
         {
           "name": "UI-Mate-27B",
@@ -13307,7 +13281,7 @@
           "sources_R": "",
           "sources_E": "hku_osworld",
           "tier": "M2",
-          "rank": 81
+          "rank": 80
         },
         {
           "name": "Grok 4.5",
@@ -13333,7 +13307,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text",
           "sources_E": "sakana_ale_bench+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 82
+          "rank": 81
         },
         {
           "name": "Gemini 3.5 Flash",
@@ -13359,7 +13333,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+simplebench+lmarena_text+ppbench+openai_mrcr_v2",
           "sources_E": "terminal-bench-4+sakana_ale_bench+scale_hil+skillsbench+terminal-bench-science+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M2",
-          "rank": 83
+          "rank": 82
         },
         {
           "name": "Muse Spark 1.2",
@@ -13385,7 +13359,7 @@
           "sources_R": "kaggle_chess+proof_bench+biomysterybench+simplebench+lmarena_text",
           "sources_E": "terminal-bench-4+lmarena_agent+ioi+skillsbench+programbench+designarena_webdev",
           "tier": "M2",
-          "rank": 84
+          "rank": 83
         },
         {
           "name": "muse-spark-open",
@@ -13411,7 +13385,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+matharena+scale_hle_diamond+scale_prbench+pydantic_research",
           "sources_E": "lb2_coding+lb2_agentic+lb2_design+scale_hil+pydantic_sql+scale_swe_pro_v2+designarena_webdev+toolathlon",
           "tier": "M2",
-          "rank": 85
+          "rank": 84
         },
         {
           "name": "Ornith-1.5-397B",
@@ -13437,7 +13411,7 @@
           "sources_R": "",
           "sources_E": "toolathlon",
           "tier": "M2",
-          "rank": 86
+          "rank": 85
         },
         {
           "name": "Qwen3.7-Max",
@@ -13463,7 +13437,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent",
           "tier": "M3",
-          "rank": 87
+          "rank": 86
         },
         {
           "name": "Gemini 3.1 Pro",
@@ -13489,7 +13463,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+biomysterybench+scale_prbench+simplebench+lmarena_text+ppbench",
           "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+scale_hil+terminal-bench-science+scale_mcp_atlas+designarena_webdev+andon_vending2",
           "tier": "M3",
-          "rank": 88
+          "rank": 87
         },
         {
           "name": "DeepSeek V4 Pro",
@@ -13515,7 +13489,7 @@
           "sources_R": "matharena+proof_bench+scale_hle_diamond+ppbench",
           "sources_E": "terminal-bench-4+lmarena_agent+scale_hil+skillsbench+andon_vending2+toolathlon",
           "tier": "M3",
-          "rank": 89
+          "rank": 88
         },
         {
           "name": "Opus 4.6",
@@ -13541,7 +13515,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+simplebench+lmarena_text+ppbench+supergpqa",
           "sources_E": "sakana_ale_bench+scale_hil+scale_rli+shishan+scale_mcp_atlas+designarena_webdev+andon_vending2+nebius_swe_rebench+hku_osworld",
           "tier": "M3",
-          "rank": 90
+          "rank": 89
         },
         {
           "name": "Qwen3.7 Plus",
@@ -13567,7 +13541,7 @@
           "sources_R": "epoch_frontiermath+kaggle_mystery+gpqa_diamond+aime_pub+sage+lmarena_text+ppbench+openai_mrcr_v2+supergpqa",
           "sources_E": "lmarena_agent+skillsbench+hku_osworld",
           "tier": "M3",
-          "rank": 91
+          "rank": 90
         },
         {
           "name": "Spark X2.6",
@@ -13593,7 +13567,7 @@
           "sources_R": "logic",
           "sources_E": "lmarena_agent",
           "tier": "M3",
-          "rank": 92
+          "rank": 91
         },
         {
           "name": "Qwen3.7",
@@ -13619,7 +13593,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+simplebench+ppbench+openai_mrcr_v2+supergpqa",
           "sources_E": "sakana_ale_bench+designarena_webdev",
           "tier": "M3",
-          "rank": 93
+          "rank": 92
         },
         {
           "name": "GPT-5.4",
@@ -13645,7 +13619,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+lmarena_text+ppbench",
           "sources_E": "sakana_ale_bench+lmarena_agent+scale_hil+scale_mcp_atlas+andon_vending2+hku_osworld",
           "tier": "M3",
-          "rank": 94
+          "rank": 93
         },
         {
           "name": "Beam 1.0",
@@ -13671,7 +13645,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+arc_agi_2+proof_bench+mysterymechanism+biomysterybench+scale_prbench+lmarena_text+thudm_longbench_v2",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+sakana_ale_bench+lmarena_agent+ioi+terminal-bench-science",
           "tier": "M3",
-          "rank": 95
+          "rank": 94
         },
         {
           "name": "Inkling Mini 1117",
@@ -13696,6 +13670,32 @@
           "free_channels": "",
           "sources_R": "proof_bench+mysterymechanism+sage+biomysterybench",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+ioi+swebench-multimodal+skillsbench+programbench",
+          "tier": "M3",
+          "rank": 95
+        },
+        {
+          "name": "DeepSeek V4 Pro 0423",
+          "key": "deepseekv4pro0423",
+          "vendor": "DeepSeek",
+          "effort": "default",
+          "effort_tags": "high/max/none",
+          "avail": "双池",
+          "is_preview": false,
+          "is_new": false,
+          "release_date": "",
+          "shrink_note": "E低覆盖收缩(0.62→0.45)",
+          "S_plan": 0.413,
+          "S_exec": 0.436,
+          "R": 0.397,
+          "E": 0.452,
+          "err_R": 0.139,
+          "err_E": 0.294,
+          "n_R": 8,
+          "n_E": 2,
+          "n_total": 10,
+          "free_channels": "",
+          "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+pydantic_research+lmarena_text",
+          "sources_E": "sakana_ale_bench+pydantic_sql",
           "tier": "M3",
           "rank": 96
         },
@@ -13882,32 +13882,6 @@
           "rank": 103
         },
         {
-          "name": "LongCat-2.0",
-          "key": "longcat2.0",
-          "vendor": "Meituan (LongCat)",
-          "effort": "default",
-          "effort_tags": "high/max",
-          "avail": "双池",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "",
-          "shrink_note": "",
-          "S_plan": -0.235,
-          "S_exec": 0.129,
-          "R": -0.508,
-          "E": 0.403,
-          "err_R": 0.209,
-          "err_E": 0.166,
-          "n_R": 1,
-          "n_E": 1,
-          "n_total": 2,
-          "free_channels": "",
-          "sources_R": "logic",
-          "sources_E": "shishan",
-          "tier": "M3",
-          "rank": 104
-        },
-        {
           "name": "Mistral Medium 3.5",
           "key": "mistralmedium3.5",
           "vendor": "Mistral",
@@ -13931,7 +13905,7 @@
           "sources_R": "proof_bench+sage+lmarena_text",
           "sources_E": "lmarena_agent",
           "tier": "M3",
-          "rank": 105
+          "rank": 104
         },
         {
           "name": "MiniMax-M3",
@@ -13957,7 +13931,7 @@
           "sources_R": "logic+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+simplebench+pydantic_research+lmarena_text+ppbench",
           "sources_E": "code-migration-v1-1+terminal-bench-4+sakana_ale_bench+lmarena_agent+swebench-multimodal+scale_hil+pydantic_sql+skillsbench+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M3",
-          "rank": 106
+          "rank": 105
         },
         {
           "name": "smaug-nemotron-3.5-nvfp4",
@@ -13983,7 +13957,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
           "sources_E": "lb2_coding+lb2_agentic+lb2_design",
           "tier": "M3",
-          "rank": 107
+          "rank": 106
         },
         {
           "name": "MiMo-V2.5-Pro",
@@ -14009,7 +13983,7 @@
           "sources_R": "proof_bench+lmarena_text",
           "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent",
           "tier": "M3",
-          "rank": 108
+          "rank": 107
         },
         {
           "name": "Kimi K2.7 Code",
@@ -14035,7 +14009,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+gpqa_diamond+aime_pub+simplebench+ppbench",
           "sources_E": "sakana_ale_bench+designarena_webdev+andon_vending2",
           "tier": "M3",
-          "rank": 109
+          "rank": 108
         },
         {
           "name": "Gemini 3.5 Flash Lite",
@@ -14061,7 +14035,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+gpqa_diamond+aime_pub+sage+lmarena_text+openai_mrcr_v2",
           "sources_E": "sakana_ale_bench+hku_osworld",
           "tier": "M3",
-          "rank": 110
+          "rank": 109
         },
         {
           "name": "Opus 4.5",
@@ -14087,7 +14061,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+scale_prbench+simplebench+lmarena_text+ppbench+thudm_longbench_v2+supergpqa",
           "sources_E": "sakana_ale_bench+scale_rli+scale_mcp_atlas+sierra_tau_bench+andon_vending2+hku_osworld",
           "tier": "M3",
-          "rank": 111
+          "rank": 110
         },
         {
           "name": "Nemotron 3.5 Super VL",
@@ -14113,7 +14087,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+scale_prbench+pydantic_research",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_sql",
           "tier": "M3",
-          "rank": 112
+          "rank": 111
         },
         {
           "name": "Gemini 3 Pro",
@@ -14139,7 +14113,7 @@
           "sources_R": "matharena+scale_prbench+ppbench",
           "sources_E": "scale_rli+scale_mcp_atlas+andon_vending2",
           "tier": "M3",
-          "rank": 113
+          "rank": 112
         },
         {
           "name": "GLM 5",
@@ -14165,7 +14139,7 @@
           "sources_R": "arc_agi_2+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text+ppbench+thudm_longbench_v2+supergpqa",
           "sources_E": "sakana_ale_bench+designarena_webdev+andon_vending2+nebius_swe_rebench",
           "tier": "M3",
-          "rank": 114
+          "rank": 113
         },
         {
           "name": "MiMo-V2-Flash",
@@ -14191,7 +14165,7 @@
           "sources_R": "ppbench+thudm_longbench_v2",
           "sources_E": "sierra_tau_bench",
           "tier": "M3",
-          "rank": 115
+          "rank": 114
         },
         {
           "name": "Manus 1.6",
@@ -14217,7 +14191,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M3",
-          "rank": 116
+          "rank": 115
         },
         {
           "name": "DeepSeek V4 Flash 0423",
@@ -14243,7 +14217,7 @@
           "sources_R": "simplebench+pydantic_research+lmarena_text",
           "sources_E": "sakana_ale_bench+pydantic_sql",
           "tier": "M3",
-          "rank": 117
+          "rank": 116
         },
         {
           "name": "K2 Horizon 375B A23B",
@@ -14269,7 +14243,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt",
           "sources_E": "aa_scicode",
           "tier": "M3",
-          "rank": 118
+          "rank": 117
         },
         {
           "name": "GPT-5 Mini",
@@ -14295,7 +14269,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+matharena+lmarena_text",
           "sources_E": "sakana_ale_bench",
           "tier": "M3",
-          "rank": 119
+          "rank": 118
         },
         {
           "name": "Inkling Small",
@@ -14321,7 +14295,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lmarena_agent+ioi+skillsbench+programbench+scale_mcp_atlas+toolathlon",
           "tier": "M3",
-          "rank": 120
+          "rank": 119
         },
         {
           "name": "Qwen 3.6",
@@ -14347,7 +14321,7 @@
           "sources_R": "supergpqa",
           "sources_E": "andon_vending2",
           "tier": "M3",
-          "rank": 121
+          "rank": 120
         },
         {
           "name": "Inkling",
@@ -14373,7 +14347,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+proof_bench+scale_hle_diamond+simplebench+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+skillsbench+scale_mcp_atlas+scale_swe_pro_v2",
           "tier": "M3",
-          "rank": 122
+          "rank": 121
         },
         {
           "name": "GPT-5",
@@ -14399,7 +14373,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+simplebench+lmarena_text+ppbench",
           "sources_E": "sakana_ale_bench+scale_rli",
           "tier": "M3",
-          "rank": 123
+          "rank": 122
         },
         {
           "name": "GLM 5V Turbo",
@@ -14425,7 +14399,7 @@
           "sources_R": "",
           "sources_E": "designarena_webdev",
           "tier": "M3",
-          "rank": 124
+          "rank": 123
         },
         {
           "name": "Grok 4.20",
@@ -14451,7 +14425,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+ppbench",
           "sources_E": "sakana_ale_bench+scale_hil+andon_vending2",
           "tier": "M3",
-          "rank": 125
+          "rank": 124
         },
         {
           "name": "Manus 1.0",
@@ -14477,7 +14451,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M3",
-          "rank": 126
+          "rank": 125
         },
         {
           "name": "Manus 1.5",
@@ -14503,7 +14477,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M3",
-          "rank": 127
+          "rank": 126
         },
         {
           "name": "Qwen3.5 Plus 2026-04-20",
@@ -14529,7 +14503,7 @@
           "sources_R": "kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+pydantic_research",
           "sources_E": "sakana_ale_bench+pydantic_sql",
           "tier": "M3",
-          "rank": 128
+          "rank": 127
         },
         {
           "name": "Qwen3.6 Plus",
@@ -14555,7 +14529,7 @@
           "sources_R": "epoch_frontiermath+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+lmarena_text+ppbench+thudm_longbench_v2+supergpqa",
           "sources_E": "sakana_ale_bench+andon_vending2",
           "tier": "M3",
-          "rank": 129
+          "rank": 128
         },
         {
           "name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B",
@@ -14581,7 +14555,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent",
           "tier": "M3",
-          "rank": 130
+          "rank": 129
         },
         {
           "name": "MiniMax M3.1 Flash [medium]",
@@ -14607,7 +14581,7 @@
           "sources_R": "",
           "sources_E": "pydantic_browser",
           "tier": "M3",
-          "rank": 131
+          "rank": 130
         },
         {
           "name": "UI-Mate-9B",
@@ -14633,7 +14607,7 @@
           "sources_R": "",
           "sources_E": "hku_osworld",
           "tier": "M4",
-          "rank": 132
+          "rank": 131
         },
         {
           "name": "Step 3.7 Flash",
@@ -14659,7 +14633,7 @@
           "sources_R": "matharena",
           "sources_E": "sakana_ale_bench",
           "tier": "M4",
-          "rank": 133
+          "rank": 132
         },
         {
           "name": "GPT-5.3-Codex",
@@ -14685,7 +14659,7 @@
           "sources_R": "",
           "sources_E": "sakana_ale_bench+scale_hil+andon_vending2+nebius_swe_rebench+hku_osworld",
           "tier": "M4",
-          "rank": 134
+          "rank": 133
         },
         {
           "name": "nemotron-super-vl-3.5-nvfp4",
@@ -14711,7 +14685,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
           "sources_E": "lb2_coding+lb2_agentic+lb2_design",
           "tier": "M4",
-          "rank": 135
+          "rank": 134
         },
         {
           "name": "GPT-5.2",
@@ -14737,7 +14711,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text+ppbench",
           "sources_E": "sakana_ale_bench+scale_rli+scale_mcp_atlas+sierra_tau_bench+andon_vending2+hku_osworld",
           "tier": "M4",
-          "rank": 136
+          "rank": 135
         },
         {
           "name": "Qwen3.5-122B-A10B",
@@ -14763,7 +14737,7 @@
           "sources_R": "kaggle_mystery+lmarena_text+thudm_longbench_v2+supergpqa",
           "sources_E": "hku_osworld",
           "tier": "M4",
-          "rank": 137
+          "rank": 136
         },
         {
           "name": "GPT 5.2 [medium]",
@@ -14789,7 +14763,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M4",
-          "rank": 138
+          "rank": 137
         },
         {
           "name": "ChatGPT agent",
@@ -14815,7 +14789,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M4",
-          "rank": 139
+          "rank": 138
         },
         {
           "name": "GPT-5.4 Mini",
@@ -14841,7 +14815,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+lmarena_text",
           "sources_E": "sakana_ale_bench+scale_mcp_atlas+hku_osworld",
           "tier": "M4",
-          "rank": 140
+          "rank": 139
         },
         {
           "name": "Gemini 2.5 Pro 06-05",
@@ -14867,7 +14841,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M4",
-          "rank": 141
+          "rank": 140
         },
         {
           "name": "Opus 4.1",
@@ -14893,7 +14867,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_mystery+gpqa_diamond+aime_pub+scale_prbench+simplebench+lmarena_text",
           "sources_E": "sakana_ale_bench",
           "tier": "M4",
-          "rank": 142
+          "rank": 141
         },
         {
           "name": "Grok 4.1 Fast",
@@ -14919,7 +14893,7 @@
           "sources_R": "matharena+ppbench",
           "sources_E": "andon_vending2",
           "tier": "M4",
-          "rank": 143
+          "rank": 142
         },
         {
           "name": "GPT-5 Nano",
@@ -14945,7 +14919,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+matharena+lmarena_text",
           "sources_E": "sakana_ale_bench",
           "tier": "M4",
-          "rank": 144
+          "rank": 143
         },
         {
           "name": "R1 0528",
@@ -14971,7 +14945,7 @@
           "sources_R": "arc_agi_2+gpqa_diamond+aime_pub+simplebench+lmarena_text",
           "sources_E": "sakana_ale_bench",
           "tier": "M4",
-          "rank": 145
+          "rank": 144
         },
         {
           "name": "Sonnet 4.5",
@@ -14996,6 +14970,32 @@
           "free_channels": "",
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+simplebench+lmarena_text+ppbench",
           "sources_E": "sakana_ale_bench+scale_rli+scale_mcp_atlas+andon_vending2+hku_osworld",
+          "tier": "M4",
+          "rank": 145
+        },
+        {
+          "name": "LongCat-2.0",
+          "key": "longcat2.0",
+          "vendor": "Meituan (LongCat)",
+          "effort": "default",
+          "effort_tags": "high/max",
+          "avail": "双池",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "",
+          "shrink_note": "1v1撕裂收缩(R -0.51→-0.31, E 0.40→0.14)",
+          "S_plan": -0.175,
+          "S_exec": 0.007,
+          "R": -0.312,
+          "E": 0.143,
+          "err_R": 0.209,
+          "err_E": 0.166,
+          "n_R": 1,
+          "n_E": 1,
+          "n_total": 2,
+          "free_channels": "",
+          "sources_R": "logic",
+          "sources_E": "shishan",
           "tier": "M4",
           "rank": 146
         },
@@ -21068,10 +21068,10 @@
         },
         "tier_counts": {
           "M0": 9,
-          "M1": 21,
-          "M2": 49,
-          "M3": 47,
-          "M4": 73,
+          "M1": 22,
+          "M2": 48,
+          "M3": 46,
+          "M4": 74,
           "仅R": 151
         },
         "total_models": 350,
@@ -21600,6 +21600,32 @@
           "rank": 20
         },
         {
+          "name": "Gemini 4 Carbon [medium]",
+          "key": "gemini4carbon@medium",
+          "vendor": "Google",
+          "effort": "medium",
+          "effort_tags": "medium",
+          "avail": "双池",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2026-11-10",
+          "shrink_note": "1v1撕裂收缩(R 1.44→1.32, E 0.68→0.95)",
+          "S_plan": 1.211,
+          "S_exec": 1.061,
+          "R": 1.324,
+          "E": 0.948,
+          "err_R": 0.218,
+          "err_E": 0.317,
+          "n_R": 1,
+          "n_E": 1,
+          "n_total": 2,
+          "free_channels": "",
+          "sources_R": "arc_agi_2",
+          "sources_E": "scale_hil",
+          "tier": "M1",
+          "rank": 21
+        },
+        {
           "name": "Fable 5",
           "key": "fable5",
           "vendor": "Fable",
@@ -21623,7 +21649,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+scale_prbench+simplebench+lmarena_text+ppbench",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+sakana_ale_bench+lmarena_agent+scale_hil+scale_rli+programbench+terminal-bench-science+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M1",
-          "rank": 21
+          "rank": 22
         },
         {
           "name": "Muse Wonder 1.0",
@@ -21649,7 +21675,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_mystery+aime_pub+matharena+stembench+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+pydantic_sql+terminal-bench-science+scale_cooperation+scale_swe_pro_v2+designarena_webdev+andon_vending2",
           "tier": "M1",
-          "rank": 22
+          "rank": 23
         },
         {
           "name": "Kimi-K3.1-Pro",
@@ -21675,7 +21701,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text",
           "sources_E": "code_v3+vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+scale_hil+pydantic_sql+srebench+terminal-bench-science+scale_cooperation+designarena_webdev",
           "tier": "M1",
-          "rank": 23
+          "rank": 24
         },
         {
           "name": "GPT-6.1 Sol [medium]",
@@ -21701,7 +21727,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent+scale_hil",
           "tier": "M1",
-          "rank": 24
+          "rank": 25
         },
         {
           "name": "Qwen4-Max",
@@ -21727,7 +21753,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena",
           "sources_E": "code_v3+vibe-code+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent",
           "tier": "M1",
-          "rank": 25
+          "rank": 26
         },
         {
           "name": "GPT-6.1 Terra [medium]",
@@ -21753,7 +21779,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent+scale_hil",
           "tier": "M1",
-          "rank": 26
+          "rank": 27
         },
         {
           "name": "DeepSeek V4.1 Flash 1017",
@@ -21779,7 +21805,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent",
           "tier": "M1",
-          "rank": 27
+          "rank": 28
         },
         {
           "name": "Muse Ember",
@@ -21805,7 +21831,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+aime_pub+scale_hle_diamond+scale_prbench+simplebench",
           "sources_E": "vibe-code+terminal-bench-4+lmarena_agent+scale_hil",
           "tier": "M1",
-          "rank": 28
+          "rank": 29
         },
         {
           "name": "Amazon Ergo",
@@ -21831,7 +21857,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+mysterymechanism+biomysterybench",
           "sources_E": "vibe-code+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+terminal-bench-science+scale_cooperation",
           "tier": "M1",
-          "rank": 29
+          "rank": 30
         },
         {
           "name": "Hy4",
@@ -21857,7 +21883,7 @@
           "sources_R": "",
           "sources_E": "code_v3+vibe-code+terminal-bench-4+lmarena_agent+shishan",
           "tier": "M1",
-          "rank": 30
+          "rank": 31
         },
         {
           "name": "Gemini 4 Argon [medium]",
@@ -21883,7 +21909,7 @@
           "sources_R": "",
           "sources_E": "scale_hil",
           "tier": "M2",
-          "rank": 31
+          "rank": 32
         },
         {
           "name": "GLM-5.4",
@@ -21909,7 +21935,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_mystery+gpqa_diamond+aime_pub",
           "sources_E": "code_v3+lb2_coding+lb2_agentic+lb2_design+lmarena_agent",
           "tier": "M2",
-          "rank": 32
+          "rank": 33
         },
         {
           "name": "SWE-2",
@@ -21935,7 +21961,7 @@
           "sources_R": "",
           "sources_E": "scale_hil",
           "tier": "M2",
-          "rank": 33
+          "rank": 34
         },
         {
           "name": "Grok 4.7",
@@ -21961,7 +21987,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+pydantic_sql+programbench+srebench+terminal-bench-science+scale_cooperation+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 34
+          "rank": 35
         },
         {
           "name": "Haiku 5.5",
@@ -21987,7 +22013,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_decision+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+andon_vending2",
           "tier": "M2",
-          "rank": 35
+          "rank": 36
         },
         {
           "name": "Qwen3.8-2.4T-A95B",
@@ -22013,7 +22039,7 @@
           "sources_R": "matharena+scale_hle_diamond+scale_prbench",
           "sources_E": "scale_mcp_atlas",
           "tier": "M2",
-          "rank": 36
+          "rank": 37
         },
         {
           "name": "Muse Spark 1.3",
@@ -22039,7 +22065,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+aime_pub+matharena+proof_bench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+scale_hil+pydantic_sql+programbench+terminal-bench-science+scale_mcp_atlas+designarena_webdev",
           "tier": "M2",
-          "rank": 37
+          "rank": 38
         },
         {
           "name": "GLM-5.3",
@@ -22065,7 +22091,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+scale_rsi_bench+scale_hil+pydantic_sql+shishan+skillsbench+programbench+srebench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon",
           "tier": "M2",
-          "rank": 38
+          "rank": 39
         },
         {
           "name": "Mythos 5",
@@ -22091,7 +22117,7 @@
           "sources_R": "",
           "sources_E": "hku_osworld",
           "tier": "M2",
-          "rank": 39
+          "rank": 40
         },
         {
           "name": "Qwen3.8-Max",
@@ -22117,7 +22143,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text+thudm_longbench_v2+openai_mrcr_v2",
           "sources_E": "code_v3+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+pydantic_sql+shishan+skillsbench+terminal-bench-science+designarena_webdev+hku_osworld+toolathlon",
           "tier": "M2",
-          "rank": 40
+          "rank": 41
         },
         {
           "name": "qwen4-35b-a3b",
@@ -22143,7 +22169,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
           "sources_E": "lb2_coding+lb2_agentic+lb2_design",
           "tier": "M2",
-          "rank": 41
+          "rank": 42
         },
         {
           "name": "Grok 4.6",
@@ -22169,7 +22195,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+biomysterybench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+programbench+terminal-bench-science+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 42
+          "rank": 43
         },
         {
           "name": "MiniMax-M3.1-Flash",
@@ -22195,7 +22221,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+sage+scale_hle_diamond+scale_prbench+pydantic_research",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+scale_hil+pydantic_sql+scale_swe_pro_v2+designarena_webdev",
           "tier": "M2",
-          "rank": 43
+          "rank": 44
         },
         {
           "name": "Qwen4-Max-Preview",
@@ -22221,7 +22247,7 @@
           "sources_R": "",
           "sources_E": "shishan",
           "tier": "M2",
-          "rank": 44
+          "rank": 45
         },
         {
           "name": "GPT-5.6 Terra",
@@ -22247,7 +22273,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 45
+          "rank": 46
         },
         {
           "name": "MiMo-V2.6-Pro",
@@ -22273,7 +22299,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+stembench+proof_bench+mysterymechanism+sage+pydantic_research+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+hku_osworld+toolathlon",
           "tier": "M2",
-          "rank": 46
+          "rank": 47
         },
         {
           "name": "GPT-5.6 Sol [medium]",
@@ -22299,7 +22325,7 @@
           "sources_R": "",
           "sources_E": "designarena_webdev",
           "tier": "M2",
-          "rank": 47
+          "rank": 48
         },
         {
           "name": "GPT-6 Luna",
@@ -22325,7 +22351,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+sage+biomysterybench+scale_prbench+pydantic_decision+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+designarena_webdev",
           "tier": "M2",
-          "rank": 48
+          "rank": 49
         },
         {
           "name": "DeepSeek V4 Pro 0813",
@@ -22351,7 +22377,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+ioi+skillsbench+srebench+terminal-bench-science",
           "tier": "M2",
-          "rank": 49
+          "rank": 50
         },
         {
           "name": "Inkling 2 Small",
@@ -22377,7 +22403,7 @@
           "sources_R": "aa_hle+aa_lcr+lb2_reasoning+lb2_research+lb2_data_analysis+arc_agi_2+matharena+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+lmarena_text+thudm_longbench_v2",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+swebench-multimodal+programbench+srebench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2",
           "tier": "M2",
-          "rank": 50
+          "rank": 51
         },
         {
           "name": "DeepSeek V4.1 Flash",
@@ -22403,7 +22429,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+pydantic_browser+sakana_ale_bench+skillsbench+programbench+srebench+terminal-bench-science",
           "tier": "M2",
-          "rank": 51
+          "rank": 52
         },
         {
           "name": "Holo3-35B-A3B",
@@ -22429,7 +22455,7 @@
           "sources_R": "",
           "sources_E": "hku_osworld",
           "tier": "M2",
-          "rank": 52
+          "rank": 53
         },
         {
           "name": "GLM-5.3-Flash",
@@ -22455,7 +22481,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+scale_hil+pydantic_sql+skillsbench+srebench+terminal-bench-science+toolathlon",
           "tier": "M2",
-          "rank": 53
+          "rank": 54
         },
         {
           "name": "Claude Opus 4.8",
@@ -22481,7 +22507,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text",
           "sources_E": "terminal-bench-4+aa_scicode+sakana_ale_bench+scale_hil+scale_rli+skillsbench+programbench+terminal-bench-science+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M2",
-          "rank": 54
+          "rank": 55
         },
         {
           "name": "Hy4 preview",
@@ -22493,10 +22519,10 @@
           "is_preview": false,
           "is_new": false,
           "release_date": "",
-          "shrink_note": "",
-          "S_plan": 1.016,
-          "S_exec": 0.849,
-          "R": 1.141,
+          "shrink_note": "R低覆盖收缩(1.14→0.93)",
+          "S_plan": 0.87,
+          "S_exec": 0.786,
+          "R": 0.932,
           "E": 0.724,
           "err_R": 0.156,
           "err_E": 0.088,
@@ -22507,7 +22533,7 @@
           "sources_R": "stembench+proof_bench+biomysterybench",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+ioi+srebench+toolathlon",
           "tier": "M2",
-          "rank": 55
+          "rank": 56
         },
         {
           "name": "GPT-6 Luna [medium]",
@@ -22533,7 +22559,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent",
           "tier": "M2",
-          "rank": 56
+          "rank": 57
         },
         {
           "name": "Kimi-K3",
@@ -22559,7 +22585,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+sage+biomysterybench+scale_hle_diamond+simplebench+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+programbench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon",
           "tier": "M2",
-          "rank": 57
+          "rank": 58
         },
         {
           "name": "Gemini 3.7 Flash",
@@ -22585,7 +22611,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+lmarena_text",
           "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+scale_rli+skillsbench+srebench+terminal-bench-science+designarena_webdev",
           "tier": "M2",
-          "rank": 58
+          "rank": 59
         },
         {
           "name": "Hy4-Flash",
@@ -22611,7 +22637,7 @@
           "sources_R": "",
           "sources_E": "vibe-code+terminal-bench-4",
           "tier": "M2",
-          "rank": 59
+          "rank": 60
         },
         {
           "name": "MiMo-V2.6-Flash",
@@ -22637,7 +22663,7 @@
           "sources_R": "proof_bench+mysterymechanism+sage+biomysterybench+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+programbench+srebench+terminal-bench-science+hku_osworld+toolathlon",
           "tier": "M2",
-          "rank": 60
+          "rank": 61
         },
         {
           "name": "GPT-5.6 Luna",
@@ -22663,7 +22689,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+biomysterybench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+srebench+andon_vending2",
           "tier": "M2",
-          "rank": 61
+          "rank": 62
         },
         {
           "name": "Mistral Large 4",
@@ -22689,7 +22715,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_hil+shishan",
           "tier": "M2",
-          "rank": 62
+          "rank": 63
         },
         {
           "name": "Gemini 3.8 Flash",
@@ -22715,7 +22741,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_decision+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_hil+scale_rli+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 63
+          "rank": 64
         },
         {
           "name": "Step 5",
@@ -22740,32 +22766,6 @@
           "free_channels": "modelscope(task), nvidia(task)",
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+proof_bench+mysterymechanism+biomysterybench+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+ioi+swebench-multimodal+shishan+srebench+terminal-bench-science+toolathlon",
-          "tier": "M2",
-          "rank": 64
-        },
-        {
-          "name": "Gemini 4 Carbon [medium]",
-          "key": "gemini4carbon@medium",
-          "vendor": "Google",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "双池",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2026-11-10",
-          "shrink_note": "",
-          "S_plan": 1.21,
-          "S_exec": 0.91,
-          "R": 1.436,
-          "E": 0.684,
-          "err_R": 0.218,
-          "err_E": 0.317,
-          "n_R": 1,
-          "n_E": 1,
-          "n_total": 2,
-          "free_channels": "",
-          "sources_R": "arc_agi_2",
-          "sources_E": "scale_hil",
           "tier": "M2",
           "rank": 65
         },
@@ -23758,32 +23758,6 @@
           "rank": 103
         },
         {
-          "name": "LongCat-2.0",
-          "key": "longcat2.0",
-          "vendor": "Meituan (LongCat)",
-          "effort": "default",
-          "effort_tags": "high/max",
-          "avail": "双池",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "",
-          "shrink_note": "",
-          "S_plan": -0.204,
-          "S_exec": 0.143,
-          "R": -0.465,
-          "E": 0.403,
-          "err_R": 0.202,
-          "err_E": 0.168,
-          "n_R": 1,
-          "n_E": 1,
-          "n_total": 2,
-          "free_channels": "",
-          "sources_R": "logic",
-          "sources_E": "shishan",
-          "tier": "M3",
-          "rank": 104
-        },
-        {
           "name": "Mistral Medium 3.5",
           "key": "mistralmedium3.5",
           "vendor": "Mistral",
@@ -23807,7 +23781,7 @@
           "sources_R": "proof_bench+sage+lmarena_text",
           "sources_E": "lmarena_agent",
           "tier": "M3",
-          "rank": 105
+          "rank": 104
         },
         {
           "name": "smaug-nemotron-3.5-nvfp4",
@@ -23833,7 +23807,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
           "sources_E": "lb2_coding+lb2_agentic+lb2_design",
           "tier": "M3",
-          "rank": 106
+          "rank": 105
         },
         {
           "name": "MiniMax-M3",
@@ -23859,7 +23833,7 @@
           "sources_R": "logic+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+simplebench+pydantic_research+lmarena_text+ppbench",
           "sources_E": "code-migration-v1-1+terminal-bench-4+sakana_ale_bench+lmarena_agent+swebench-multimodal+scale_hil+pydantic_sql+skillsbench+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M3",
-          "rank": 107
+          "rank": 106
         },
         {
           "name": "MiMo-V2.5-Pro",
@@ -23885,7 +23859,7 @@
           "sources_R": "proof_bench+lmarena_text",
           "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent",
           "tier": "M3",
-          "rank": 108
+          "rank": 107
         },
         {
           "name": "Nemotron 3.5 Super VL",
@@ -23911,7 +23885,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+scale_prbench+pydantic_research",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_sql",
           "tier": "M3",
-          "rank": 109
+          "rank": 108
         },
         {
           "name": "K2 Horizon 375B A23B",
@@ -23937,7 +23911,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt",
           "sources_E": "aa_scicode",
           "tier": "M3",
-          "rank": 110
+          "rank": 109
         },
         {
           "name": "Gemini 3.5 Flash Lite",
@@ -23963,7 +23937,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+gpqa_diamond+aime_pub+sage+lmarena_text+openai_mrcr_v2",
           "sources_E": "sakana_ale_bench+hku_osworld",
           "tier": "M3",
-          "rank": 111
+          "rank": 110
         },
         {
           "name": "Kimi K2.7 Code",
@@ -23989,7 +23963,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+gpqa_diamond+aime_pub+simplebench+ppbench",
           "sources_E": "sakana_ale_bench+designarena_webdev+andon_vending2",
           "tier": "M3",
-          "rank": 112
+          "rank": 111
         },
         {
           "name": "Gemini 3 Pro",
@@ -24015,7 +23989,7 @@
           "sources_R": "matharena+scale_prbench+ppbench",
           "sources_E": "scale_rli+scale_mcp_atlas+andon_vending2",
           "tier": "M3",
-          "rank": 113
+          "rank": 112
         },
         {
           "name": "MiMo-V2-Flash",
@@ -24041,7 +24015,7 @@
           "sources_R": "ppbench+thudm_longbench_v2",
           "sources_E": "sierra_tau_bench",
           "tier": "M3",
-          "rank": 114
+          "rank": 113
         },
         {
           "name": "Opus 4.5",
@@ -24067,7 +24041,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+scale_prbench+simplebench+lmarena_text+ppbench+thudm_longbench_v2+supergpqa",
           "sources_E": "sakana_ale_bench+scale_rli+scale_mcp_atlas+sierra_tau_bench+andon_vending2+hku_osworld",
           "tier": "M3",
-          "rank": 115
+          "rank": 114
         },
         {
           "name": "GLM 5",
@@ -24093,7 +24067,7 @@
           "sources_R": "arc_agi_2+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text+ppbench+thudm_longbench_v2+supergpqa",
           "sources_E": "sakana_ale_bench+designarena_webdev+andon_vending2+nebius_swe_rebench",
           "tier": "M3",
-          "rank": 116
+          "rank": 115
         },
         {
           "name": "GPT-5 Mini",
@@ -24119,7 +24093,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+matharena+lmarena_text",
           "sources_E": "sakana_ale_bench",
           "tier": "M3",
-          "rank": 117
+          "rank": 116
         },
         {
           "name": "GPT-5",
@@ -24145,7 +24119,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+simplebench+lmarena_text+ppbench",
           "sources_E": "sakana_ale_bench+scale_rli",
           "tier": "M3",
-          "rank": 118
+          "rank": 117
         },
         {
           "name": "Manus 1.6",
@@ -24171,7 +24145,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M3",
-          "rank": 119
+          "rank": 118
         },
         {
           "name": "Inkling Small",
@@ -24197,7 +24171,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lmarena_agent+ioi+skillsbench+programbench+scale_mcp_atlas+toolathlon",
           "tier": "M3",
-          "rank": 120
+          "rank": 119
         },
         {
           "name": "Qwen 3.6",
@@ -24223,7 +24197,7 @@
           "sources_R": "supergpqa",
           "sources_E": "andon_vending2",
           "tier": "M3",
-          "rank": 121
+          "rank": 120
         },
         {
           "name": "GPT-5.3-Codex",
@@ -24249,7 +24223,7 @@
           "sources_R": "",
           "sources_E": "sakana_ale_bench+scale_hil+andon_vending2+nebius_swe_rebench+hku_osworld",
           "tier": "M3",
-          "rank": 122
+          "rank": 121
         },
         {
           "name": "Grok 4.20",
@@ -24275,7 +24249,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+ppbench",
           "sources_E": "sakana_ale_bench+scale_hil+andon_vending2",
           "tier": "M3",
-          "rank": 123
+          "rank": 122
         },
         {
           "name": "Inkling",
@@ -24301,7 +24275,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+proof_bench+scale_hle_diamond+simplebench+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+skillsbench+scale_mcp_atlas+scale_swe_pro_v2",
           "tier": "M3",
-          "rank": 124
+          "rank": 123
         },
         {
           "name": "Manus 1.0",
@@ -24327,7 +24301,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M3",
-          "rank": 125
+          "rank": 124
         },
         {
           "name": "Manus 1.5",
@@ -24353,7 +24327,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M3",
-          "rank": 126
+          "rank": 125
         },
         {
           "name": "GLM 5V Turbo",
@@ -24379,7 +24353,7 @@
           "sources_R": "",
           "sources_E": "designarena_webdev",
           "tier": "M4",
-          "rank": 127
+          "rank": 126
         },
         {
           "name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B",
@@ -24405,7 +24379,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent",
           "tier": "M4",
-          "rank": 128
+          "rank": 127
         },
         {
           "name": "MiniMax M3.1 Flash [medium]",
@@ -24431,7 +24405,7 @@
           "sources_R": "",
           "sources_E": "pydantic_browser",
           "tier": "M4",
-          "rank": 129
+          "rank": 128
         },
         {
           "name": "GPT-5.4 Mini",
@@ -24457,7 +24431,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+lmarena_text",
           "sources_E": "sakana_ale_bench+scale_mcp_atlas+hku_osworld",
           "tier": "M4",
-          "rank": 130
+          "rank": 129
         },
         {
           "name": "DeepSeek V4 Flash 0423",
@@ -24483,7 +24457,7 @@
           "sources_R": "simplebench+pydantic_research+lmarena_text",
           "sources_E": "sakana_ale_bench+pydantic_sql",
           "tier": "M4",
-          "rank": 131
+          "rank": 130
         },
         {
           "name": "Qwen3.6 Plus",
@@ -24509,7 +24483,7 @@
           "sources_R": "epoch_frontiermath+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+lmarena_text+ppbench+thudm_longbench_v2+supergpqa",
           "sources_E": "sakana_ale_bench+andon_vending2",
           "tier": "M4",
-          "rank": 132
+          "rank": 131
         },
         {
           "name": "UI-Mate-9B",
@@ -24535,7 +24509,7 @@
           "sources_R": "",
           "sources_E": "hku_osworld",
           "tier": "M4",
-          "rank": 133
+          "rank": 132
         },
         {
           "name": "nemotron-super-vl-3.5-nvfp4",
@@ -24561,7 +24535,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
           "sources_E": "lb2_coding+lb2_agentic+lb2_design",
           "tier": "M4",
-          "rank": 134
+          "rank": 133
         },
         {
           "name": "Qwen3.5 Plus 2026-04-20",
@@ -24587,7 +24561,7 @@
           "sources_R": "kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+pydantic_research",
           "sources_E": "sakana_ale_bench+pydantic_sql",
           "tier": "M4",
-          "rank": 135
+          "rank": 134
         },
         {
           "name": "ChatGPT agent",
@@ -24613,7 +24587,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M4",
-          "rank": 136
+          "rank": 135
         },
         {
           "name": "Qwen3.5-122B-A10B",
@@ -24639,7 +24613,7 @@
           "sources_R": "kaggle_mystery+lmarena_text+thudm_longbench_v2+supergpqa",
           "sources_E": "hku_osworld",
           "tier": "M4",
-          "rank": 137
+          "rank": 136
         },
         {
           "name": "GPT-5.2",
@@ -24665,7 +24639,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text+ppbench",
           "sources_E": "sakana_ale_bench+scale_rli+scale_mcp_atlas+sierra_tau_bench+andon_vending2+hku_osworld",
           "tier": "M4",
-          "rank": 138
+          "rank": 137
         },
         {
           "name": "GPT 5.2 [medium]",
@@ -24691,7 +24665,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M4",
-          "rank": 139
+          "rank": 138
         },
         {
           "name": "Opus 4.1",
@@ -24717,7 +24691,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_mystery+gpqa_diamond+aime_pub+scale_prbench+simplebench+lmarena_text",
           "sources_E": "sakana_ale_bench",
           "tier": "M4",
-          "rank": 140
+          "rank": 139
         },
         {
           "name": "GPT-5 Nano",
@@ -24743,7 +24717,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+matharena+lmarena_text",
           "sources_E": "sakana_ale_bench",
           "tier": "M4",
-          "rank": 141
+          "rank": 140
         },
         {
           "name": "Grok 4.1 Fast",
@@ -24769,7 +24743,7 @@
           "sources_R": "matharena+ppbench",
           "sources_E": "andon_vending2",
           "tier": "M4",
-          "rank": 142
+          "rank": 141
         },
         {
           "name": "Gemini 2.5 Pro 06-05",
@@ -24794,6 +24768,32 @@
           "free_channels": "",
           "sources_R": "",
           "sources_E": "scale_rli",
+          "tier": "M4",
+          "rank": 142
+        },
+        {
+          "name": "LongCat-2.0",
+          "key": "longcat2.0",
+          "vendor": "Meituan (LongCat)",
+          "effort": "default",
+          "effort_tags": "high/max",
+          "avail": "双池",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "",
+          "shrink_note": "1v1撕裂收缩(R -0.46→-0.28, E 0.40→0.16)",
+          "S_plan": -0.148,
+          "S_exec": 0.025,
+          "R": -0.278,
+          "E": 0.156,
+          "err_R": 0.202,
+          "err_E": 0.168,
+          "n_R": 1,
+          "n_E": 1,
+          "n_total": 2,
+          "free_channels": "",
+          "sources_R": "logic",
+          "sources_E": "shishan",
           "tier": "M4",
           "rank": 143
         },
@@ -30944,10 +30944,10 @@
         },
         "tier_counts": {
           "M0": 9,
-          "M1": 21,
-          "M2": 49,
-          "M3": 51,
-          "M4": 69,
+          "M1": 22,
+          "M2": 48,
+          "M3": 50,
+          "M4": 70,
           "仅R": 151
         },
         "total_models": 350,
@@ -31502,6 +31502,32 @@
           "rank": 21
         },
         {
+          "name": "Gemini 4 Carbon [medium]",
+          "key": "gemini4carbon@medium",
+          "vendor": "Google",
+          "effort": "medium",
+          "effort_tags": "medium",
+          "avail": "双池",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2026-11-10",
+          "shrink_note": "1v1撕裂收缩(R 1.43→1.31, E 0.68→0.94)",
+          "S_plan": 1.201,
+          "S_exec": 1.051,
+          "R": 1.312,
+          "E": 0.94,
+          "err_R": 0.209,
+          "err_E": 0.315,
+          "n_R": 1,
+          "n_E": 1,
+          "n_total": 2,
+          "free_channels": "",
+          "sources_R": "arc_agi_2",
+          "sources_E": "scale_hil",
+          "tier": "M1",
+          "rank": 22
+        },
+        {
           "name": "Fable 5",
           "key": "fable5",
           "vendor": "Fable",
@@ -31525,7 +31551,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+scale_prbench+simplebench+lmarena_text+ppbench",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+sakana_ale_bench+lmarena_agent+scale_hil+scale_rli+programbench+terminal-bench-science+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M1",
-          "rank": 22
+          "rank": 23
         },
         {
           "name": "Muse Wonder 1.0",
@@ -31551,7 +31577,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_mystery+aime_pub+matharena+stembench+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+pydantic_sql+terminal-bench-science+scale_cooperation+scale_swe_pro_v2+designarena_webdev+andon_vending2",
           "tier": "M1",
-          "rank": 23
+          "rank": 24
         },
         {
           "name": "Qwen4-Max",
@@ -31577,7 +31603,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena",
           "sources_E": "code_v3+vibe-code+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent",
           "tier": "M1",
-          "rank": 24
+          "rank": 25
         },
         {
           "name": "GPT-6.1 Sol [medium]",
@@ -31603,7 +31629,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent+scale_hil",
           "tier": "M1",
-          "rank": 25
+          "rank": 26
         },
         {
           "name": "GPT-6.1 Terra [medium]",
@@ -31629,7 +31655,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent+scale_hil",
           "tier": "M1",
-          "rank": 26
+          "rank": 27
         },
         {
           "name": "DeepSeek V4.1 Flash 1017",
@@ -31655,7 +31681,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent",
           "tier": "M1",
-          "rank": 27
+          "rank": 28
         },
         {
           "name": "Muse Ember",
@@ -31681,7 +31707,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+aime_pub+scale_hle_diamond+scale_prbench+simplebench",
           "sources_E": "vibe-code+terminal-bench-4+lmarena_agent+scale_hil",
           "tier": "M1",
-          "rank": 28
+          "rank": 29
         },
         {
           "name": "Hy4",
@@ -31707,7 +31733,7 @@
           "sources_R": "",
           "sources_E": "code_v3+vibe-code+terminal-bench-4+lmarena_agent+shishan",
           "tier": "M1",
-          "rank": 29
+          "rank": 30
         },
         {
           "name": "Amazon Ergo",
@@ -31733,7 +31759,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+mysterymechanism+biomysterybench",
           "sources_E": "vibe-code+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+terminal-bench-science+scale_cooperation",
           "tier": "M1",
-          "rank": 30
+          "rank": 31
         },
         {
           "name": "Gemini 4 Argon [medium]",
@@ -31759,7 +31785,7 @@
           "sources_R": "",
           "sources_E": "scale_hil",
           "tier": "M2",
-          "rank": 31
+          "rank": 32
         },
         {
           "name": "GLM-5.4",
@@ -31785,7 +31811,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_mystery+gpqa_diamond+aime_pub",
           "sources_E": "code_v3+lb2_coding+lb2_agentic+lb2_design+lmarena_agent",
           "tier": "M2",
-          "rank": 32
+          "rank": 33
         },
         {
           "name": "SWE-2",
@@ -31811,7 +31837,7 @@
           "sources_R": "",
           "sources_E": "scale_hil",
           "tier": "M2",
-          "rank": 33
+          "rank": 34
         },
         {
           "name": "Grok 4.7",
@@ -31837,7 +31863,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+pydantic_sql+programbench+srebench+terminal-bench-science+scale_cooperation+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 34
+          "rank": 35
         },
         {
           "name": "Qwen3.8-2.4T-A95B",
@@ -31863,7 +31889,7 @@
           "sources_R": "matharena+scale_hle_diamond+scale_prbench",
           "sources_E": "scale_mcp_atlas",
           "tier": "M2",
-          "rank": 35
+          "rank": 36
         },
         {
           "name": "Haiku 5.5",
@@ -31889,7 +31915,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_decision+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+andon_vending2",
           "tier": "M2",
-          "rank": 36
+          "rank": 37
         },
         {
           "name": "GLM-5.3",
@@ -31915,7 +31941,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+scale_rsi_bench+scale_hil+pydantic_sql+shishan+skillsbench+programbench+srebench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon",
           "tier": "M2",
-          "rank": 37
+          "rank": 38
         },
         {
           "name": "Muse Spark 1.3",
@@ -31941,7 +31967,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+aime_pub+matharena+proof_bench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+scale_hil+pydantic_sql+programbench+terminal-bench-science+scale_mcp_atlas+designarena_webdev",
           "tier": "M2",
-          "rank": 38
+          "rank": 39
         },
         {
           "name": "Qwen3.8-Max",
@@ -31967,7 +31993,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text+thudm_longbench_v2+openai_mrcr_v2",
           "sources_E": "code_v3+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+pydantic_sql+shishan+skillsbench+terminal-bench-science+designarena_webdev+hku_osworld+toolathlon",
           "tier": "M2",
-          "rank": 39
+          "rank": 40
         },
         {
           "name": "Mythos 5",
@@ -31993,7 +32019,7 @@
           "sources_R": "",
           "sources_E": "hku_osworld",
           "tier": "M2",
-          "rank": 40
+          "rank": 41
         },
         {
           "name": "qwen4-35b-a3b",
@@ -32019,7 +32045,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
           "sources_E": "lb2_coding+lb2_agentic+lb2_design",
           "tier": "M2",
-          "rank": 41
+          "rank": 42
         },
         {
           "name": "Qwen4-Max-Preview",
@@ -32045,7 +32071,7 @@
           "sources_R": "",
           "sources_E": "shishan",
           "tier": "M2",
-          "rank": 42
+          "rank": 43
         },
         {
           "name": "MiniMax-M3.1-Flash",
@@ -32071,7 +32097,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+sage+scale_hle_diamond+scale_prbench+pydantic_research",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+scale_hil+pydantic_sql+scale_swe_pro_v2+designarena_webdev",
           "tier": "M2",
-          "rank": 43
+          "rank": 44
         },
         {
           "name": "GPT-5.6 Terra",
@@ -32097,7 +32123,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 44
+          "rank": 45
         },
         {
           "name": "Grok 4.6",
@@ -32123,7 +32149,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+biomysterybench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+programbench+terminal-bench-science+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 45
+          "rank": 46
         },
         {
           "name": "MiMo-V2.6-Pro",
@@ -32149,7 +32175,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+stembench+proof_bench+mysterymechanism+sage+pydantic_research+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+hku_osworld+toolathlon",
           "tier": "M2",
-          "rank": 46
+          "rank": 47
         },
         {
           "name": "GPT-5.6 Sol [medium]",
@@ -32175,7 +32201,7 @@
           "sources_R": "",
           "sources_E": "designarena_webdev",
           "tier": "M2",
-          "rank": 47
+          "rank": 48
         },
         {
           "name": "GPT-6 Luna",
@@ -32201,7 +32227,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+sage+biomysterybench+scale_prbench+pydantic_decision+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+designarena_webdev",
           "tier": "M2",
-          "rank": 48
+          "rank": 49
         },
         {
           "name": "DeepSeek V4 Pro 0813",
@@ -32227,7 +32253,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+ioi+skillsbench+srebench+terminal-bench-science",
           "tier": "M2",
-          "rank": 49
+          "rank": 50
         },
         {
           "name": "GLM-5.3-Flash",
@@ -32253,7 +32279,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+scale_hil+pydantic_sql+skillsbench+srebench+terminal-bench-science+toolathlon",
           "tier": "M2",
-          "rank": 50
+          "rank": 51
         },
         {
           "name": "Inkling 2 Small",
@@ -32279,7 +32305,7 @@
           "sources_R": "aa_hle+aa_lcr+lb2_reasoning+lb2_research+lb2_data_analysis+arc_agi_2+matharena+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+lmarena_text+thudm_longbench_v2",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+swebench-multimodal+programbench+srebench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2",
           "tier": "M2",
-          "rank": 51
+          "rank": 52
         },
         {
           "name": "Claude Opus 4.8",
@@ -32305,7 +32331,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text",
           "sources_E": "terminal-bench-4+aa_scicode+sakana_ale_bench+scale_hil+scale_rli+skillsbench+programbench+terminal-bench-science+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M2",
-          "rank": 52
+          "rank": 53
         },
         {
           "name": "Holo3-35B-A3B",
@@ -32331,7 +32357,7 @@
           "sources_R": "",
           "sources_E": "hku_osworld",
           "tier": "M2",
-          "rank": 53
+          "rank": 54
         },
         {
           "name": "DeepSeek V4.1 Flash",
@@ -32357,7 +32383,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+pydantic_browser+sakana_ale_bench+skillsbench+programbench+srebench+terminal-bench-science",
           "tier": "M2",
-          "rank": 54
+          "rank": 55
         },
         {
           "name": "GPT-6 Luna [medium]",
@@ -32383,7 +32409,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent",
           "tier": "M2",
-          "rank": 55
+          "rank": 56
         },
         {
           "name": "Hy4 preview",
@@ -32409,7 +32435,7 @@
           "sources_R": "stembench+proof_bench+biomysterybench",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+ioi+srebench+toolathlon",
           "tier": "M2",
-          "rank": 56
+          "rank": 57
         },
         {
           "name": "Kimi-K3",
@@ -32435,7 +32461,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+sage+biomysterybench+scale_hle_diamond+simplebench+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+programbench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon",
           "tier": "M2",
-          "rank": 57
+          "rank": 58
         },
         {
           "name": "Gemini 3.7 Flash",
@@ -32461,7 +32487,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+lmarena_text",
           "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+scale_rli+skillsbench+srebench+terminal-bench-science+designarena_webdev",
           "tier": "M2",
-          "rank": 58
+          "rank": 59
         },
         {
           "name": "GPT-5.6 Luna",
@@ -32487,7 +32513,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+biomysterybench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+srebench+andon_vending2",
           "tier": "M2",
-          "rank": 59
+          "rank": 60
         },
         {
           "name": "MiMo-V2.6-Flash",
@@ -32513,7 +32539,7 @@
           "sources_R": "proof_bench+mysterymechanism+sage+biomysterybench+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+programbench+srebench+terminal-bench-science+hku_osworld+toolathlon",
           "tier": "M2",
-          "rank": 60
+          "rank": 61
         },
         {
           "name": "Hy4-Flash",
@@ -32539,7 +32565,7 @@
           "sources_R": "",
           "sources_E": "vibe-code+terminal-bench-4",
           "tier": "M2",
-          "rank": 61
+          "rank": 62
         },
         {
           "name": "Gemini 3.8 Flash",
@@ -32565,7 +32591,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_decision+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_hil+scale_rli+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 62
+          "rank": 63
         },
         {
           "name": "Mistral Large 4",
@@ -32591,7 +32617,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_hil+shishan",
           "tier": "M2",
-          "rank": 63
+          "rank": 64
         },
         {
           "name": "Step 5",
@@ -32616,32 +32642,6 @@
           "free_channels": "modelscope(task), nvidia(task)",
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+proof_bench+mysterymechanism+biomysterybench+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+ioi+swebench-multimodal+shishan+srebench+terminal-bench-science+toolathlon",
-          "tier": "M2",
-          "rank": 64
-        },
-        {
-          "name": "Gemini 4 Carbon [medium]",
-          "key": "gemini4carbon@medium",
-          "vendor": "Google",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "双池",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2026-11-10",
-          "shrink_note": "",
-          "S_plan": 1.205,
-          "S_exec": 0.906,
-          "R": 1.428,
-          "E": 0.683,
-          "err_R": 0.209,
-          "err_E": 0.315,
-          "n_R": 1,
-          "n_E": 1,
-          "n_total": 2,
-          "free_channels": "",
-          "sources_R": "arc_agi_2",
-          "sources_E": "scale_hil",
           "tier": "M2",
           "rank": 65
         },
@@ -33634,32 +33634,6 @@
           "rank": 103
         },
         {
-          "name": "LongCat-2.0",
-          "key": "longcat2.0",
-          "vendor": "Meituan (LongCat)",
-          "effort": "default",
-          "effort_tags": "high/max",
-          "avail": "双池",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "",
-          "shrink_note": "",
-          "S_plan": -0.172,
-          "S_exec": 0.158,
-          "R": -0.421,
-          "E": 0.407,
-          "err_R": 0.196,
-          "err_E": 0.164,
-          "n_R": 1,
-          "n_E": 1,
-          "n_total": 2,
-          "free_channels": "",
-          "sources_R": "logic",
-          "sources_E": "shishan",
-          "tier": "M3",
-          "rank": 104
-        },
-        {
           "name": "Mistral Medium 3.5",
           "key": "mistralmedium3.5",
           "vendor": "Mistral",
@@ -33683,7 +33657,7 @@
           "sources_R": "proof_bench+sage+lmarena_text",
           "sources_E": "lmarena_agent",
           "tier": "M3",
-          "rank": 105
+          "rank": 104
         },
         {
           "name": "smaug-nemotron-3.5-nvfp4",
@@ -33709,7 +33683,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
           "sources_E": "lb2_coding+lb2_agentic+lb2_design",
           "tier": "M3",
-          "rank": 106
+          "rank": 105
         },
         {
           "name": "MiniMax-M3",
@@ -33735,7 +33709,7 @@
           "sources_R": "logic+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+simplebench+pydantic_research+lmarena_text+ppbench",
           "sources_E": "code-migration-v1-1+terminal-bench-4+sakana_ale_bench+lmarena_agent+swebench-multimodal+scale_hil+pydantic_sql+skillsbench+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M3",
-          "rank": 107
+          "rank": 106
         },
         {
           "name": "MiMo-V2.5-Pro",
@@ -33761,7 +33735,7 @@
           "sources_R": "proof_bench+lmarena_text",
           "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent",
           "tier": "M3",
-          "rank": 108
+          "rank": 107
         },
         {
           "name": "K2 Horizon 375B A23B",
@@ -33787,7 +33761,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt",
           "sources_E": "aa_scicode",
           "tier": "M3",
-          "rank": 109
+          "rank": 108
         },
         {
           "name": "Nemotron 3.5 Super VL",
@@ -33813,7 +33787,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+scale_prbench+pydantic_research",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_sql",
           "tier": "M3",
-          "rank": 110
+          "rank": 109
         },
         {
           "name": "Gemini 3.5 Flash Lite",
@@ -33839,7 +33813,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+gpqa_diamond+aime_pub+sage+lmarena_text+openai_mrcr_v2",
           "sources_E": "sakana_ale_bench+hku_osworld",
           "tier": "M3",
-          "rank": 111
+          "rank": 110
         },
         {
           "name": "Gemini 3 Pro",
@@ -33865,7 +33839,7 @@
           "sources_R": "matharena+scale_prbench+ppbench",
           "sources_E": "scale_rli+scale_mcp_atlas+andon_vending2",
           "tier": "M3",
-          "rank": 112
+          "rank": 111
         },
         {
           "name": "MiMo-V2-Flash",
@@ -33891,7 +33865,7 @@
           "sources_R": "ppbench+thudm_longbench_v2",
           "sources_E": "sierra_tau_bench",
           "tier": "M3",
-          "rank": 113
+          "rank": 112
         },
         {
           "name": "Kimi K2.7 Code",
@@ -33917,7 +33891,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+gpqa_diamond+aime_pub+simplebench+ppbench",
           "sources_E": "sakana_ale_bench+designarena_webdev+andon_vending2",
           "tier": "M3",
-          "rank": 114
+          "rank": 113
         },
         {
           "name": "Opus 4.5",
@@ -33943,7 +33917,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+scale_prbench+simplebench+lmarena_text+ppbench+thudm_longbench_v2+supergpqa",
           "sources_E": "sakana_ale_bench+scale_rli+scale_mcp_atlas+sierra_tau_bench+andon_vending2+hku_osworld",
           "tier": "M3",
-          "rank": 115
+          "rank": 114
         },
         {
           "name": "GPT-5 Mini",
@@ -33969,7 +33943,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+matharena+lmarena_text",
           "sources_E": "sakana_ale_bench",
           "tier": "M3",
-          "rank": 116
+          "rank": 115
         },
         {
           "name": "GPT-5",
@@ -33995,7 +33969,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+simplebench+lmarena_text+ppbench",
           "sources_E": "sakana_ale_bench+scale_rli",
           "tier": "M3",
-          "rank": 117
+          "rank": 116
         },
         {
           "name": "GPT-5.3-Codex",
@@ -34021,7 +33995,7 @@
           "sources_R": "",
           "sources_E": "sakana_ale_bench+scale_hil+andon_vending2+nebius_swe_rebench+hku_osworld",
           "tier": "M3",
-          "rank": 118
+          "rank": 117
         },
         {
           "name": "GLM 5",
@@ -34047,7 +34021,7 @@
           "sources_R": "arc_agi_2+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text+ppbench+thudm_longbench_v2+supergpqa",
           "sources_E": "sakana_ale_bench+designarena_webdev+andon_vending2+nebius_swe_rebench",
           "tier": "M3",
-          "rank": 119
+          "rank": 118
         },
         {
           "name": "Inkling Small",
@@ -34073,7 +34047,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lmarena_agent+ioi+skillsbench+programbench+scale_mcp_atlas+toolathlon",
           "tier": "M3",
-          "rank": 120
+          "rank": 119
         },
         {
           "name": "Manus 1.6",
@@ -34099,7 +34073,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M3",
-          "rank": 121
+          "rank": 120
         },
         {
           "name": "Grok 4.20",
@@ -34125,7 +34099,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+ppbench",
           "sources_E": "sakana_ale_bench+scale_hil+andon_vending2",
           "tier": "M3",
-          "rank": 122
+          "rank": 121
         },
         {
           "name": "Qwen 3.6",
@@ -34151,7 +34125,7 @@
           "sources_R": "supergpqa",
           "sources_E": "andon_vending2",
           "tier": "M3",
-          "rank": 123
+          "rank": 122
         },
         {
           "name": "Inkling",
@@ -34177,7 +34151,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+proof_bench+scale_hle_diamond+simplebench+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+skillsbench+scale_mcp_atlas+scale_swe_pro_v2",
           "tier": "M3",
-          "rank": 124
+          "rank": 123
         },
         {
           "name": "Manus 1.0",
@@ -34203,7 +34177,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M3",
-          "rank": 125
+          "rank": 124
         },
         {
           "name": "Manus 1.5",
@@ -34229,7 +34203,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M3",
-          "rank": 126
+          "rank": 125
         },
         {
           "name": "GPT-5.4 Mini",
@@ -34255,7 +34229,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+lmarena_text",
           "sources_E": "sakana_ale_bench+scale_mcp_atlas+hku_osworld",
           "tier": "M3",
-          "rank": 127
+          "rank": 126
         },
         {
           "name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B",
@@ -34281,7 +34255,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent",
           "tier": "M3",
-          "rank": 128
+          "rank": 127
         },
         {
           "name": "MiniMax M3.1 Flash [medium]",
@@ -34307,7 +34281,7 @@
           "sources_R": "",
           "sources_E": "pydantic_browser",
           "tier": "M3",
-          "rank": 129
+          "rank": 128
         },
         {
           "name": "GLM 5V Turbo",
@@ -34333,7 +34307,7 @@
           "sources_R": "",
           "sources_E": "designarena_webdev",
           "tier": "M3",
-          "rank": 130
+          "rank": 129
         },
         {
           "name": "UI-Mate-9B",
@@ -34359,7 +34333,7 @@
           "sources_R": "",
           "sources_E": "hku_osworld",
           "tier": "M4",
-          "rank": 131
+          "rank": 130
         },
         {
           "name": "Qwen3.6 Plus",
@@ -34385,7 +34359,7 @@
           "sources_R": "epoch_frontiermath+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+lmarena_text+ppbench+thudm_longbench_v2+supergpqa",
           "sources_E": "sakana_ale_bench+andon_vending2",
           "tier": "M4",
-          "rank": 132
+          "rank": 131
         },
         {
           "name": "DeepSeek V4 Flash 0423",
@@ -34411,7 +34385,7 @@
           "sources_R": "simplebench+pydantic_research+lmarena_text",
           "sources_E": "sakana_ale_bench+pydantic_sql",
           "tier": "M4",
-          "rank": 133
+          "rank": 132
         },
         {
           "name": "nemotron-super-vl-3.5-nvfp4",
@@ -34437,7 +34411,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
           "sources_E": "lb2_coding+lb2_agentic+lb2_design",
           "tier": "M4",
-          "rank": 134
+          "rank": 133
         },
         {
           "name": "ChatGPT agent",
@@ -34463,7 +34437,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M4",
-          "rank": 135
+          "rank": 134
         },
         {
           "name": "Gemini 3 Flash Preview",
@@ -34489,7 +34463,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+matharena+simplebench+ppbench",
           "sources_E": "sakana_ale_bench+scale_mcp_atlas+designarena_webdev+andon_vending2",
           "tier": "M4",
-          "rank": 136
+          "rank": 135
         },
         {
           "name": "Qwen3.5-122B-A10B",
@@ -34514,6 +34488,32 @@
           "free_channels": "alibaba-model-studio(task), modelscope(task)",
           "sources_R": "kaggle_mystery+lmarena_text+thudm_longbench_v2+supergpqa",
           "sources_E": "hku_osworld",
+          "tier": "M4",
+          "rank": 136
+        },
+        {
+          "name": "LongCat-2.0",
+          "key": "longcat2.0",
+          "vendor": "Meituan (LongCat)",
+          "effort": "default",
+          "effort_tags": "high/max",
+          "avail": "双池",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "",
+          "shrink_note": "1v1撕裂收缩(R -0.42→-0.23, E 0.41→0.18)",
+          "S_plan": -0.11,
+          "S_exec": 0.055,
+          "R": -0.234,
+          "E": 0.179,
+          "err_R": 0.196,
+          "err_E": 0.164,
+          "n_R": 1,
+          "n_E": 1,
+          "n_total": 2,
+          "free_channels": "",
+          "sources_R": "logic",
+          "sources_E": "shishan",
           "tier": "M4",
           "rank": 137
         },
@@ -40820,10 +40820,10 @@
         },
         "tier_counts": {
           "M0": 9,
-          "M1": 21,
-          "M2": 49,
-          "M3": 51,
-          "M4": 69,
+          "M1": 22,
+          "M2": 48,
+          "M3": 50,
+          "M4": 70,
           "仅R": 151
         },
         "total_models": 350,
@@ -41378,6 +41378,32 @@
           "rank": 21
         },
         {
+          "name": "Gemini 4 Carbon [medium]",
+          "key": "gemini4carbon@medium",
+          "vendor": "Google",
+          "effort": "medium",
+          "effort_tags": "medium",
+          "avail": "双池",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "2026-11-10",
+          "shrink_note": "1v1撕裂收缩(R 1.42→1.31, E 0.68→0.94)",
+          "S_plan": 1.195,
+          "S_exec": 1.047,
+          "R": 1.306,
+          "E": 0.937,
+          "err_R": 0.207,
+          "err_E": 0.315,
+          "n_R": 1,
+          "n_E": 1,
+          "n_total": 2,
+          "free_channels": "",
+          "sources_R": "arc_agi_2",
+          "sources_E": "scale_hil",
+          "tier": "M1",
+          "rank": 22
+        },
+        {
           "name": "Fable 5",
           "key": "fable5",
           "vendor": "Fable",
@@ -41401,7 +41427,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+scale_prbench+simplebench+lmarena_text+ppbench",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+sakana_ale_bench+lmarena_agent+scale_hil+scale_rli+programbench+terminal-bench-science+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M1",
-          "rank": 22
+          "rank": 23
         },
         {
           "name": "Muse Wonder 1.0",
@@ -41427,7 +41453,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_mystery+aime_pub+matharena+stembench+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+pydantic_sql+terminal-bench-science+scale_cooperation+scale_swe_pro_v2+designarena_webdev+andon_vending2",
           "tier": "M1",
-          "rank": 23
+          "rank": 24
         },
         {
           "name": "Qwen4-Max",
@@ -41453,7 +41479,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena",
           "sources_E": "code_v3+vibe-code+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent",
           "tier": "M1",
-          "rank": 24
+          "rank": 25
         },
         {
           "name": "GPT-6.1 Sol [medium]",
@@ -41479,7 +41505,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent+scale_hil",
           "tier": "M1",
-          "rank": 25
+          "rank": 26
         },
         {
           "name": "GPT-6.1 Terra [medium]",
@@ -41505,7 +41531,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent+scale_hil",
           "tier": "M1",
-          "rank": 26
+          "rank": 27
         },
         {
           "name": "DeepSeek V4.1 Flash 1017",
@@ -41531,7 +41557,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent",
           "tier": "M1",
-          "rank": 27
+          "rank": 28
         },
         {
           "name": "Muse Ember",
@@ -41557,7 +41583,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+aime_pub+scale_hle_diamond+scale_prbench+simplebench",
           "sources_E": "vibe-code+terminal-bench-4+lmarena_agent+scale_hil",
           "tier": "M1",
-          "rank": 28
+          "rank": 29
         },
         {
           "name": "Hy4",
@@ -41583,7 +41609,7 @@
           "sources_R": "",
           "sources_E": "code_v3+vibe-code+terminal-bench-4+lmarena_agent+shishan",
           "tier": "M1",
-          "rank": 29
+          "rank": 30
         },
         {
           "name": "Amazon Ergo",
@@ -41609,7 +41635,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+mysterymechanism+biomysterybench",
           "sources_E": "vibe-code+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+terminal-bench-science+scale_cooperation",
           "tier": "M1",
-          "rank": 30
+          "rank": 31
         },
         {
           "name": "Gemini 4 Argon [medium]",
@@ -41635,7 +41661,7 @@
           "sources_R": "",
           "sources_E": "scale_hil",
           "tier": "M2",
-          "rank": 31
+          "rank": 32
         },
         {
           "name": "GLM-5.4",
@@ -41661,7 +41687,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_mystery+gpqa_diamond+aime_pub",
           "sources_E": "code_v3+lb2_coding+lb2_agentic+lb2_design+lmarena_agent",
           "tier": "M2",
-          "rank": 32
+          "rank": 33
         },
         {
           "name": "SWE-2",
@@ -41687,7 +41713,7 @@
           "sources_R": "",
           "sources_E": "scale_hil",
           "tier": "M2",
-          "rank": 33
+          "rank": 34
         },
         {
           "name": "Grok 4.7",
@@ -41713,7 +41739,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+pydantic_sql+programbench+srebench+terminal-bench-science+scale_cooperation+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 34
+          "rank": 35
         },
         {
           "name": "Qwen3.8-2.4T-A95B",
@@ -41739,7 +41765,7 @@
           "sources_R": "matharena+scale_hle_diamond+scale_prbench",
           "sources_E": "scale_mcp_atlas",
           "tier": "M2",
-          "rank": 35
+          "rank": 36
         },
         {
           "name": "Haiku 5.5",
@@ -41765,7 +41791,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_decision+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+andon_vending2",
           "tier": "M2",
-          "rank": 36
+          "rank": 37
         },
         {
           "name": "GLM-5.3",
@@ -41791,7 +41817,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+scale_rsi_bench+scale_hil+pydantic_sql+shishan+skillsbench+programbench+srebench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon",
           "tier": "M2",
-          "rank": 37
+          "rank": 38
         },
         {
           "name": "Muse Spark 1.3",
@@ -41817,7 +41843,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+aime_pub+matharena+proof_bench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+scale_hil+pydantic_sql+programbench+terminal-bench-science+scale_mcp_atlas+designarena_webdev",
           "tier": "M2",
-          "rank": 38
+          "rank": 39
         },
         {
           "name": "Qwen3.8-Max",
@@ -41843,7 +41869,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text+thudm_longbench_v2+openai_mrcr_v2",
           "sources_E": "code_v3+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+pydantic_sql+shishan+skillsbench+terminal-bench-science+designarena_webdev+hku_osworld+toolathlon",
           "tier": "M2",
-          "rank": 39
+          "rank": 40
         },
         {
           "name": "Mythos 5",
@@ -41869,7 +41895,7 @@
           "sources_R": "",
           "sources_E": "hku_osworld",
           "tier": "M2",
-          "rank": 40
+          "rank": 41
         },
         {
           "name": "qwen4-35b-a3b",
@@ -41895,7 +41921,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
           "sources_E": "lb2_coding+lb2_agentic+lb2_design",
           "tier": "M2",
-          "rank": 41
+          "rank": 42
         },
         {
           "name": "Qwen4-Max-Preview",
@@ -41921,7 +41947,7 @@
           "sources_R": "",
           "sources_E": "shishan",
           "tier": "M2",
-          "rank": 42
+          "rank": 43
         },
         {
           "name": "MiniMax-M3.1-Flash",
@@ -41947,7 +41973,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+sage+scale_hle_diamond+scale_prbench+pydantic_research",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+scale_hil+pydantic_sql+scale_swe_pro_v2+designarena_webdev",
           "tier": "M2",
-          "rank": 43
+          "rank": 44
         },
         {
           "name": "GPT-5.6 Terra",
@@ -41973,7 +41999,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 44
+          "rank": 45
         },
         {
           "name": "Grok 4.6",
@@ -41999,7 +42025,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+biomysterybench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+programbench+terminal-bench-science+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 45
+          "rank": 46
         },
         {
           "name": "MiMo-V2.6-Pro",
@@ -42025,7 +42051,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+stembench+proof_bench+mysterymechanism+sage+pydantic_research+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+hku_osworld+toolathlon",
           "tier": "M2",
-          "rank": 46
+          "rank": 47
         },
         {
           "name": "GPT-5.6 Sol [medium]",
@@ -42051,7 +42077,7 @@
           "sources_R": "",
           "sources_E": "designarena_webdev",
           "tier": "M2",
-          "rank": 47
+          "rank": 48
         },
         {
           "name": "GPT-6 Luna",
@@ -42077,7 +42103,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+sage+biomysterybench+scale_prbench+pydantic_decision+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+designarena_webdev",
           "tier": "M2",
-          "rank": 48
+          "rank": 49
         },
         {
           "name": "DeepSeek V4 Pro 0813",
@@ -42103,7 +42129,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+ioi+skillsbench+srebench+terminal-bench-science",
           "tier": "M2",
-          "rank": 49
+          "rank": 50
         },
         {
           "name": "GLM-5.3-Flash",
@@ -42129,7 +42155,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+scale_hil+pydantic_sql+skillsbench+srebench+terminal-bench-science+toolathlon",
           "tier": "M2",
-          "rank": 50
+          "rank": 51
         },
         {
           "name": "Inkling 2 Small",
@@ -42155,7 +42181,7 @@
           "sources_R": "aa_hle+aa_lcr+lb2_reasoning+lb2_research+lb2_data_analysis+arc_agi_2+matharena+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+lmarena_text+thudm_longbench_v2",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+swebench-multimodal+programbench+srebench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2",
           "tier": "M2",
-          "rank": 51
+          "rank": 52
         },
         {
           "name": "Claude Opus 4.8",
@@ -42181,7 +42207,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text",
           "sources_E": "terminal-bench-4+aa_scicode+sakana_ale_bench+scale_hil+scale_rli+skillsbench+programbench+terminal-bench-science+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M2",
-          "rank": 52
+          "rank": 53
         },
         {
           "name": "Holo3-35B-A3B",
@@ -42207,7 +42233,7 @@
           "sources_R": "",
           "sources_E": "hku_osworld",
           "tier": "M2",
-          "rank": 53
+          "rank": 54
         },
         {
           "name": "DeepSeek V4.1 Flash",
@@ -42233,7 +42259,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+pydantic_browser+sakana_ale_bench+skillsbench+programbench+srebench+terminal-bench-science",
           "tier": "M2",
-          "rank": 54
+          "rank": 55
         },
         {
           "name": "GPT-6 Luna [medium]",
@@ -42259,7 +42285,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent",
           "tier": "M2",
-          "rank": 55
+          "rank": 56
         },
         {
           "name": "Hy4 preview",
@@ -42285,7 +42311,7 @@
           "sources_R": "stembench+proof_bench+biomysterybench",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+ioi+srebench+toolathlon",
           "tier": "M2",
-          "rank": 56
+          "rank": 57
         },
         {
           "name": "Kimi-K3",
@@ -42311,7 +42337,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+sage+biomysterybench+scale_hle_diamond+simplebench+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+programbench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon",
           "tier": "M2",
-          "rank": 57
+          "rank": 58
         },
         {
           "name": "Gemini 3.7 Flash",
@@ -42337,7 +42363,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+lmarena_text",
           "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+scale_rli+skillsbench+srebench+terminal-bench-science+designarena_webdev",
           "tier": "M2",
-          "rank": 58
+          "rank": 59
         },
         {
           "name": "GPT-5.6 Luna",
@@ -42363,7 +42389,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+biomysterybench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+srebench+andon_vending2",
           "tier": "M2",
-          "rank": 59
+          "rank": 60
         },
         {
           "name": "MiMo-V2.6-Flash",
@@ -42389,7 +42415,7 @@
           "sources_R": "proof_bench+mysterymechanism+sage+biomysterybench+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+programbench+srebench+terminal-bench-science+hku_osworld+toolathlon",
           "tier": "M2",
-          "rank": 60
+          "rank": 61
         },
         {
           "name": "Hy4-Flash",
@@ -42415,7 +42441,7 @@
           "sources_R": "",
           "sources_E": "vibe-code+terminal-bench-4",
           "tier": "M2",
-          "rank": 61
+          "rank": 62
         },
         {
           "name": "Gemini 3.8 Flash",
@@ -42441,7 +42467,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_decision+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_hil+scale_rli+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 62
+          "rank": 63
         },
         {
           "name": "Mistral Large 4",
@@ -42467,7 +42493,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_hil+shishan",
           "tier": "M2",
-          "rank": 63
+          "rank": 64
         },
         {
           "name": "Step 5",
@@ -42492,32 +42518,6 @@
           "free_channels": "modelscope(task), nvidia(task)",
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+proof_bench+mysterymechanism+biomysterybench+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+ioi+swebench-multimodal+shishan+srebench+terminal-bench-science+toolathlon",
-          "tier": "M2",
-          "rank": 64
-        },
-        {
-          "name": "Gemini 4 Carbon [medium]",
-          "key": "gemini4carbon@medium",
-          "vendor": "Google",
-          "effort": "medium",
-          "effort_tags": "medium",
-          "avail": "双池",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "2026-11-10",
-          "shrink_note": "",
-          "S_plan": 1.2,
-          "S_exec": 0.905,
-          "R": 1.422,
-          "E": 0.683,
-          "err_R": 0.207,
-          "err_E": 0.315,
-          "n_R": 1,
-          "n_E": 1,
-          "n_total": 2,
-          "free_channels": "",
-          "sources_R": "arc_agi_2",
-          "sources_E": "scale_hil",
           "tier": "M2",
           "rank": 65
         },
@@ -43510,32 +43510,6 @@
           "rank": 103
         },
         {
-          "name": "LongCat-2.0",
-          "key": "longcat2.0",
-          "vendor": "Meituan (LongCat)",
-          "effort": "default",
-          "effort_tags": "high/max",
-          "avail": "双池",
-          "is_preview": true,
-          "is_new": false,
-          "release_date": "",
-          "shrink_note": "",
-          "S_plan": -0.161,
-          "S_exec": 0.163,
-          "R": -0.404,
-          "E": 0.407,
-          "err_R": 0.193,
-          "err_E": 0.164,
-          "n_R": 1,
-          "n_E": 1,
-          "n_total": 2,
-          "free_channels": "",
-          "sources_R": "logic",
-          "sources_E": "shishan",
-          "tier": "M3",
-          "rank": 104
-        },
-        {
           "name": "Mistral Medium 3.5",
           "key": "mistralmedium3.5",
           "vendor": "Mistral",
@@ -43559,7 +43533,7 @@
           "sources_R": "proof_bench+sage+lmarena_text",
           "sources_E": "lmarena_agent",
           "tier": "M3",
-          "rank": 105
+          "rank": 104
         },
         {
           "name": "smaug-nemotron-3.5-nvfp4",
@@ -43585,7 +43559,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
           "sources_E": "lb2_coding+lb2_agentic+lb2_design",
           "tier": "M3",
-          "rank": 106
+          "rank": 105
         },
         {
           "name": "MiniMax-M3",
@@ -43611,7 +43585,7 @@
           "sources_R": "logic+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+simplebench+pydantic_research+lmarena_text+ppbench",
           "sources_E": "code-migration-v1-1+terminal-bench-4+sakana_ale_bench+lmarena_agent+swebench-multimodal+scale_hil+pydantic_sql+skillsbench+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M3",
-          "rank": 107
+          "rank": 106
         },
         {
           "name": "MiMo-V2.5-Pro",
@@ -43637,7 +43611,7 @@
           "sources_R": "proof_bench+lmarena_text",
           "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent",
           "tier": "M3",
-          "rank": 108
+          "rank": 107
         },
         {
           "name": "K2 Horizon 375B A23B",
@@ -43663,7 +43637,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt",
           "sources_E": "aa_scicode",
           "tier": "M3",
-          "rank": 109
+          "rank": 108
         },
         {
           "name": "Nemotron 3.5 Super VL",
@@ -43689,7 +43663,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+scale_prbench+pydantic_research",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_sql",
           "tier": "M3",
-          "rank": 110
+          "rank": 109
         },
         {
           "name": "Gemini 3.5 Flash Lite",
@@ -43715,7 +43689,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+gpqa_diamond+aime_pub+sage+lmarena_text+openai_mrcr_v2",
           "sources_E": "sakana_ale_bench+hku_osworld",
           "tier": "M3",
-          "rank": 111
+          "rank": 110
         },
         {
           "name": "Gemini 3 Pro",
@@ -43741,7 +43715,7 @@
           "sources_R": "matharena+scale_prbench+ppbench",
           "sources_E": "scale_rli+scale_mcp_atlas+andon_vending2",
           "tier": "M3",
-          "rank": 112
+          "rank": 111
         },
         {
           "name": "MiMo-V2-Flash",
@@ -43767,7 +43741,7 @@
           "sources_R": "ppbench+thudm_longbench_v2",
           "sources_E": "sierra_tau_bench",
           "tier": "M3",
-          "rank": 113
+          "rank": 112
         },
         {
           "name": "Kimi K2.7 Code",
@@ -43793,7 +43767,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+gpqa_diamond+aime_pub+simplebench+ppbench",
           "sources_E": "sakana_ale_bench+designarena_webdev+andon_vending2",
           "tier": "M3",
-          "rank": 114
+          "rank": 113
         },
         {
           "name": "Opus 4.5",
@@ -43819,7 +43793,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+scale_prbench+simplebench+lmarena_text+ppbench+thudm_longbench_v2+supergpqa",
           "sources_E": "sakana_ale_bench+scale_rli+scale_mcp_atlas+sierra_tau_bench+andon_vending2+hku_osworld",
           "tier": "M3",
-          "rank": 115
+          "rank": 114
         },
         {
           "name": "GPT-5 Mini",
@@ -43845,7 +43819,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+matharena+lmarena_text",
           "sources_E": "sakana_ale_bench",
           "tier": "M3",
-          "rank": 116
+          "rank": 115
         },
         {
           "name": "GPT-5",
@@ -43871,7 +43845,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+scale_prbench+simplebench+lmarena_text+ppbench",
           "sources_E": "sakana_ale_bench+scale_rli",
           "tier": "M3",
-          "rank": 117
+          "rank": 116
         },
         {
           "name": "GPT-5.3-Codex",
@@ -43897,7 +43871,7 @@
           "sources_R": "",
           "sources_E": "sakana_ale_bench+scale_hil+andon_vending2+nebius_swe_rebench+hku_osworld",
           "tier": "M3",
-          "rank": 118
+          "rank": 117
         },
         {
           "name": "GLM 5",
@@ -43923,7 +43897,7 @@
           "sources_R": "arc_agi_2+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text+ppbench+thudm_longbench_v2+supergpqa",
           "sources_E": "sakana_ale_bench+designarena_webdev+andon_vending2+nebius_swe_rebench",
           "tier": "M3",
-          "rank": 119
+          "rank": 118
         },
         {
           "name": "Inkling Small",
@@ -43949,7 +43923,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lmarena_agent+ioi+skillsbench+programbench+scale_mcp_atlas+toolathlon",
           "tier": "M3",
-          "rank": 120
+          "rank": 119
         },
         {
           "name": "Manus 1.6",
@@ -43975,7 +43949,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M3",
-          "rank": 121
+          "rank": 120
         },
         {
           "name": "Grok 4.20",
@@ -44001,7 +43975,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+ppbench",
           "sources_E": "sakana_ale_bench+scale_hil+andon_vending2",
           "tier": "M3",
-          "rank": 122
+          "rank": 121
         },
         {
           "name": "Qwen 3.6",
@@ -44027,7 +44001,7 @@
           "sources_R": "supergpqa",
           "sources_E": "andon_vending2",
           "tier": "M3",
-          "rank": 123
+          "rank": 122
         },
         {
           "name": "Inkling",
@@ -44053,7 +44027,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+proof_bench+scale_hle_diamond+simplebench+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+skillsbench+scale_mcp_atlas+scale_swe_pro_v2",
           "tier": "M3",
-          "rank": 124
+          "rank": 123
         },
         {
           "name": "Manus 1.0",
@@ -44079,7 +44053,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M3",
-          "rank": 125
+          "rank": 124
         },
         {
           "name": "Manus 1.5",
@@ -44105,7 +44079,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M3",
-          "rank": 126
+          "rank": 125
         },
         {
           "name": "GPT-5.4 Mini",
@@ -44131,7 +44105,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+lmarena_text",
           "sources_E": "sakana_ale_bench+scale_mcp_atlas+hku_osworld",
           "tier": "M3",
-          "rank": 127
+          "rank": 126
         },
         {
           "name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B",
@@ -44157,7 +44131,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent",
           "tier": "M3",
-          "rank": 128
+          "rank": 127
         },
         {
           "name": "MiniMax M3.1 Flash [medium]",
@@ -44183,7 +44157,7 @@
           "sources_R": "",
           "sources_E": "pydantic_browser",
           "tier": "M3",
-          "rank": 129
+          "rank": 128
         },
         {
           "name": "GLM 5V Turbo",
@@ -44209,7 +44183,7 @@
           "sources_R": "",
           "sources_E": "designarena_webdev",
           "tier": "M3",
-          "rank": 130
+          "rank": 129
         },
         {
           "name": "UI-Mate-9B",
@@ -44235,7 +44209,7 @@
           "sources_R": "",
           "sources_E": "hku_osworld",
           "tier": "M4",
-          "rank": 131
+          "rank": 130
         },
         {
           "name": "Qwen3.6 Plus",
@@ -44261,7 +44235,7 @@
           "sources_R": "epoch_frontiermath+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+lmarena_text+ppbench+thudm_longbench_v2+supergpqa",
           "sources_E": "sakana_ale_bench+andon_vending2",
           "tier": "M4",
-          "rank": 132
+          "rank": 131
         },
         {
           "name": "DeepSeek V4 Flash 0423",
@@ -44287,7 +44261,7 @@
           "sources_R": "simplebench+pydantic_research+lmarena_text",
           "sources_E": "sakana_ale_bench+pydantic_sql",
           "tier": "M4",
-          "rank": 133
+          "rank": 132
         },
         {
           "name": "nemotron-super-vl-3.5-nvfp4",
@@ -44313,7 +44287,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
           "sources_E": "lb2_coding+lb2_agentic+lb2_design",
           "tier": "M4",
-          "rank": 134
+          "rank": 133
         },
         {
           "name": "ChatGPT agent",
@@ -44339,7 +44313,7 @@
           "sources_R": "",
           "sources_E": "scale_rli",
           "tier": "M4",
-          "rank": 135
+          "rank": 134
         },
         {
           "name": "Gemini 3 Flash Preview",
@@ -44365,7 +44339,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+matharena+simplebench+ppbench",
           "sources_E": "sakana_ale_bench+scale_mcp_atlas+designarena_webdev+andon_vending2",
           "tier": "M4",
-          "rank": 136
+          "rank": 135
         },
         {
           "name": "Qwen3.5-122B-A10B",
@@ -44390,6 +44364,32 @@
           "free_channels": "alibaba-model-studio(task), modelscope(task)",
           "sources_R": "kaggle_mystery+lmarena_text+thudm_longbench_v2+supergpqa",
           "sources_E": "hku_osworld",
+          "tier": "M4",
+          "rank": 136
+        },
+        {
+          "name": "LongCat-2.0",
+          "key": "longcat2.0",
+          "vendor": "Meituan (LongCat)",
+          "effort": "default",
+          "effort_tags": "high/max",
+          "avail": "双池",
+          "is_preview": true,
+          "is_new": false,
+          "release_date": "",
+          "shrink_note": "1v1撕裂收缩(R -0.40→-0.22, E 0.41→0.19)",
+          "S_plan": -0.099,
+          "S_exec": 0.063,
+          "R": -0.22,
+          "E": 0.185,
+          "err_R": 0.193,
+          "err_E": 0.164,
+          "n_R": 1,
+          "n_E": 1,
+          "n_total": 2,
+          "free_channels": "",
+          "sources_R": "logic",
+          "sources_E": "shishan",
           "tier": "M4",
           "rank": 137
         },

@@ -42,6 +42,7 @@
 | **M1** | Opus 5 | 1.208 | 1.090 | 1.296 | 1.001 | — |
 | **M1** | MiniMax-M4 | 1.047 | 1.066 | 1.033 | 1.081 | — |
 | **M1** | GPT-5.6 Sol | 1.171 | 1.058 | 1.255 | 0.974 | — |
+| **M1** | Gemini 4 Carbon [medium] | 1.209 | 1.058 | 1.322 | 0.944 | — |
 | **M1** | Fable 5 | 1.191 | 1.056 | 1.293 | 0.955 | — |
 | **M1** | Muse Wonder 1.0 | 1.096 | 1.028 | 1.147 | 0.977 | — |
 | **M1** | Kimi-K3.1-Pro | 1.058 | 1.008 | 1.094 | 0.971 | huggingface(burst), llmtr(burst), modelscope(task), nvidia(task), wallaby(burst) |

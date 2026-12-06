@@ -372,5 +372,19 @@ class TestBenchmarkRE(unittest.TestCase):
         self.assertNotIn("GPT-6 Astra [m", svg,
                          "Effort variant leaked into static SVG (should be default-effort only)")
 
+    def test_22_low_coverage_anti_inflation_shrinkage(self):
+        # v3.5: conservative low-coverage anti-inflation & 1v1 extreme-split shrinkage
+        # Hy4 preview: 3 weak R sources (w_sum<0.10) vs 7 well-covered E sources must not inflate R
+        hy4p = self.by_key["hy4preview"]
+        self.assertEqual(hy4p["tier"], "M2", f"Hy4 preview tier drift: {hy4p['tier']}")
+        self.assertLess(float(hy4p["R"]), 1.00, f"Hy4 preview R still inflated: {hy4p['R']}")
+        self.assertLess(float(hy4p["S_plan"]), 0.92, f"Hy4 preview S_plan still inflated: {hy4p['S_plan']}")
+        # DeepSeek V4 Pro 0423: 2 weak E sources (w_sum<0.10) vs 8 well-covered R sources must not inflate E into M2
+        dsp = self.by_key["deepseekv4pro0423"]
+        self.assertEqual(dsp["tier"], "M3", f"DeepSeek V4 Pro 0423 tier drift: {dsp['tier']} (E={dsp['E']})")
+        # LongCat-2.0: 1v1 logic(R) vs shishan(E) extreme split (|R-E|=0.911) must shrink into M4
+        lc = self.by_key["longcat2.0"]
+        self.assertEqual(lc["tier"], "M4", f"LongCat-2.0 tier drift: {lc['tier']} (E={lc['E']})")
+
 if __name__ == "__main__":
     unittest.main()
