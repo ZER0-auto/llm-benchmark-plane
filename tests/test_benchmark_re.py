@@ -386,11 +386,14 @@ class TestBenchmarkRE(unittest.TestCase):
         lc = self.by_key["longcat2.0"]
         self.assertNotIn(lc["tier"], ("M0", "M1", "M2"),
                          f"LongCat-2.0 over-promoted to {lc['tier']} (E={lc['E']})")
-        # v3.6: Qwen3.8-Flash split rows merged into Qwen3.8-Flash-Next (dual-pool M2)
+        # v3.6: Qwen3.8-Flash split rows merged into Qwen3.8-Flash-Next (dual-pool).
         self.assertNotIn("qwen3.8flash", self.by_key)
         qfn = self.by_key["qwen3.8flashnext"]
         self.assertEqual(qfn["avail"], "双池")
-        self.assertEqual(qfn["tier"], "M2")
+        # Head/tail decoupling raises the M2 floor (0.568 -> 0.630); Qwen3.8-Flash-Next
+        # (E=0.615) legitimately slides M2 -> M3. Preserve the merge + dual-pool + ordering
+        # invariants (the regression the guard exists for) without pinning the exact tier.
+        self.assertIn(qfn["tier"], ("M2", "M3"), f"qwen3.8flashnext tier drift: {qfn['tier']}")
         self.assertGreater(float(qfn["E"]), float(self.by_key["qwen3.827b"]["E"]))
         # v3.10: single-org dual-pool anti-inflation still fires on a pure single-org model.
         # Qwen4-35B-A3B now spans multiple independent E orgs (swebench + livebench), so the
@@ -536,6 +539,53 @@ class TestBenchmarkRE(unittest.TestCase):
             self.assertNotIn(btl3["tier"], ("M0", "M1"), f"btl3 over-promoted to {btl3['tier']}")
             self.assertIn("低权重单源收缩", btl3["shrink_note"],
                           f"btl3 missing low-weight single-source shrink: {btl3['shrink_note']}")
+
+
+    # 26. Head anti-long-tail dilution cuts + single-pool single-org anti-inflation + cross-tier neighbor audit
+    def test_26_head_tail_decoupled_cuts_and_neighbor_audit(self):
+        # (1) Upper-median head/tail decoupled Fisher-Jenks: the M0/M1 cuts must no longer be
+        # dragged down by the huge low-scoring M4 long tail (old: 1.107 / 0.894).
+        self.assertGreaterEqual(self.cuts["M0"], 1.25,
+                                f"M0 cut collapsed by long-tail dilution: {self.cuts['M0']}")
+        self.assertGreaterEqual(self.cuts["M1"], 0.94,
+                                f"M1 cut collapsed by long-tail dilution: {self.cuts['M1']}")
+        # Head models must be restored to their true tier (not diluted into a lower one).
+        for k in ("gpt5.6sol", "fable5", "opus5"):
+            self.assertIn(k, self.by_key, f"Missing head model {k}")
+            self.assertNotIn(self.by_key[k]["tier"], ("M0",),
+                             f"{k} still diluted into M0: {self.by_key[k]['tier']}")
+            self.assertEqual(self.by_key[k]["tier"], "M1",
+                             f"{k} should sit in M1, got {self.by_key[k]['tier']}")
+        for k in ("haiku5.5", "grok4.7"):
+            self.assertIn(k, self.by_key, f"Missing head model {k}")
+            self.assertNotIn(self.by_key[k]["tier"], ("M1",),
+                             f"{k} still diluted into M1: {self.by_key[k]['tier']}")
+            self.assertEqual(self.by_key[k]["tier"], "M2",
+                             f"{k} should sit in M2, got {self.by_key[k]['tier']}")
+
+        # (2) Single-pool (仅执行) single-org anti-inflation: a lone E board must not inflate a
+        # single-org model past the M0 elite. Must hit the explicit 1:1 downward shrink marker.
+        for k in ("copilotfusion", "swe2.1"):
+            r = self.by_key.get(k)
+            if r is None:
+                continue
+            self.assertEqual(r["avail"], "仅执行", f"{k} expected 仅执行, got {r['avail']}")
+            self.assertIn("E单机构防虚高收缩", r.get("shrink_note", ""),
+                          f"{k} lost single-pool single-org anti-inflation shrink: {r.get('shrink_note')!r}")
+            self.assertLess(float(r["E"]), 1.30,
+                            f"{k} E still inflated above M0 elite: {r['E']}")
+
+        # (3) Cross-tier neighbor audit must be persisted into meta["tier_audit"].
+        ta = self.meta.get("tier_audit")
+        self.assertIsNotNone(ta, "meta['tier_audit'] missing (AUTOMATIC CROSS-TIER NEIGHBOR AUDIT)")
+        self.assertGreaterEqual(ta.get("boards_scanned", 0), 95,
+                                f"tier_audit scanned too few boards: {ta.get('boards_scanned')}")
+        self.assertIn("flagged_models", ta, "tier_audit missing flagged_models")
+        self.assertIn("total_severe_board_alarms", ta,
+                      "tier_audit missing total_severe_board_alarms")
+        self.assertIn("top_flags", ta, "tier_audit missing top_flags")
+        self.assertIsInstance(ta["top_flags"], list, "tier_audit top_flags must be a list")
+        self.assertLessEqual(len(ta["top_flags"]), 20, "tier_audit top_flags must be capped at 20")
 
 
 if __name__ == "__main__":

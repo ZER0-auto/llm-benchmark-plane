@@ -1370,14 +1370,22 @@ def main():
             elif R_raw is None and E_raw is not None:
                 # 仅执行单池：单机构 + 极低权重(<0.01) + 高于先验 -> 向多机构中位先验保守收缩，
                 # 防单个 E 子榜把纯执行模型虚抬到双池上游水平。
-                if len(orgs_E) == 1 and wE_sum < 0.01 and E_raw > prior_E:
+                if n_oE == 1 and wE_sum < 0.01 and E_raw > prior_E:
                     E = (wE_sum * E_raw + 0.02 * prior_E) / (wE_sum + 0.02)
                     shrink_note = f"E低权重单源收缩({E_raw:.2f}→{E:.2f})"
+                elif n_oE == 1 and E_raw > prior_E:
+                    # 单机构防虚高：唯一 E 子榜权重已不低(>=0.01)却仍高于多机构中位先验，
+                    # 用 1:1 保守下向收缩到 (raw+prior)/2，防纯执行模型压过 M0 顶层。
+                    E = 0.5 * (E_raw + prior_E)
+                    shrink_note = f"E单机构防虚高收缩({E_raw:.2f}→{E:.2f})"
             elif E_raw is None and R_raw is not None:
                 # 仅推理单池：对称处理
-                if len(orgs_R) == 1 and wR_sum < 0.01 and R_raw > prior_R:
+                if n_oR == 1 and wR_sum < 0.01 and R_raw > prior_R:
                     R = (wR_sum * R_raw + 0.02 * prior_R) / (wR_sum + 0.02)
                     shrink_note = f"R低权重单源收缩({R_raw:.2f}→{R:.2f})"
+                elif n_oR == 1 and R_raw > prior_R:
+                    R = 0.5 * (R_raw + prior_R)
+                    shrink_note = f"R单机构防虚高收缩({R_raw:.2f}→{R:.2f})"
 
             if R is not None and E is not None:
                 s_plan = 0.70 * R + 0.30 * E
@@ -1448,15 +1456,21 @@ def main():
                 r["shrink_note"] = (r["shrink_note"] + "; " if r["shrink_note"] else "") + "思考档约束(" + ",".join(clamped) + ")"
 
         # 五档级联精确 Fisher-Jenks 动态规划（完全数据驱动，零硬编码区间与模型名）
+        # 头尾解耦：M0/M1 切点改在「上中位数子空间」内拟合，使头部切点对低分 M4 模型
+        # 数量膨胀免疫（不再被海量长尾拖塌）。rem_e_pos 仍保持 k=3 不变。
         main_dual = [r for r in p_rows if r["avail"] == "双池" and r["effort"] == "default" and r["n_total"] >= 3]
         dual_plan_pos = [float(r["S_plan"]) for r in main_dual if r["S_plan"] != "" and float(r["S_plan"]) >= 0.0]
-        m0_cut = snap_local_max_gap(dual_plan_pos, exact_jenks_dp(dual_plan_pos, 6)[0], radius=0.05)
+        med_plan = statistics.median(dual_plan_pos) if dual_plan_pos else 0.0
+        upper_plan = [x for x in dual_plan_pos if x >= med_plan]
+        m0_cut = snap_local_max_gap(upper_plan, exact_jenks_dp(upper_plan, 6)[0], radius=0.05)
 
         non_m0_exec = [
             float(r["S_exec"]) for r in main_dual
             if r["S_exec"] != "" and float(r["S_exec"]) >= 0.0 and float(r["S_plan"]) < m0_cut
         ]
-        m1_cut = snap_local_max_gap(non_m0_exec, exact_jenks_dp(non_m0_exec, 5)[0], radius=0.05)
+        med_exec = statistics.median(non_m0_exec) if non_m0_exec else 0.0
+        upper_exec = [x for x in non_m0_exec if x >= med_exec]
+        m1_cut = snap_local_max_gap(upper_exec, exact_jenks_dp(upper_exec, 3)[0], radius=0.05)
 
         rem_e_pos = [
             float(r["E"]) for r in main_dual
@@ -1591,6 +1605,103 @@ def main():
         print(f"  [{r['tier']:2s}] {r['name']:24s} | R={r['R']:>6.3f}({r['n_R']}) vs E={r['E']:>6.3f}({r['n_E']}) | Δ(R-E)={gap:+.3f}")
         print(f"       R: {r_det}")
         print(f"       E: {e_det}")
+
+    # === AUTOMATIC CROSS-TIER NEIGHBOR AUDIT (逐榜跨档邻居报警) ===
+    # 读刚写出的 out/benchmark_re.json，取 default 档最终层级映射 M0..M4 -> 0..4。
+    # 逐榜扫描全部活跃榜（s_id in w_R or w_E，且有效默认档模型数 >= 10），按该榜原始分降序排名；
+    # 对每个模型取前后 ±2 名邻居（至少 3 个），算单榜邻居中位层级 med_n；若 |med_n - own_t| >= 1.5，
+    # 或 4 个邻居全部严格高于/低于 own_t，记为严重单榜跨档报警。按模型汇总 median_neighbor_tier
+    # 与严重跨档榜数，凡 total_boards >= 3 且（|median_neighbor_tier - own_t| >= 0.75 或
+    # alarm_boards >= 4 且占比 >= 0.30）按偏离降序打印前 20 条，并写入 meta["tier_audit"]。
+    with open(OUT / "benchmark_re.json", encoding="utf-8") as f:
+        _ta_data = json.load(f)
+    _TIER_NUM = {"M0": 0, "M1": 1, "M2": 2, "M3": 3, "M4": 4}
+    _NUM_TIER = {0: "M0", 1: "M1", 2: "M2", 3: "M3", 4: "M4"}
+    _own_tier = {}
+    for r in _ta_data["rows"]:
+        if r["effort"] == "default" and r["tier"] in _TIER_NUM:
+            _own_tier[r["key"]] = _TIER_NUM[r["tier"]]
+
+    # 逐榜：默认档 + 有最终层级的模型，按原始分降序排名
+    board_rank = {}
+    for s_id, by_key in per_source.items():
+        if s_id not in w_R and s_id not in w_E:
+            continue
+        items = []
+        for k, rr in by_key.items():
+            if rr.get("effort") != "default" or k not in _own_tier:
+                continue
+            try:
+                v = float(rr.get("value"))
+            except (TypeError, ValueError):
+                continue
+            items.append((k, v))
+        if len(items) < 10:
+            continue
+        items.sort(key=lambda t: -t[1])
+        board_rank[s_id] = items
+
+    boards_scanned = len(board_rank)
+    _agg = {}          # key -> {own_t, nbr_tiers[], total_boards, alarm_boards}
+    total_severe = 0
+    for items in board_rank.values():
+        n = len(items)
+        for i, (k, _v) in enumerate(items):
+            own_t = _own_tier[k]
+            lo, hi = max(0, i - 2), min(n, i + 3)
+            neigh_idx = [j for j in range(lo, hi) if j != i]
+            if len(neigh_idx) < 3:
+                continue
+            neigh_t = [_own_tier[items[j][0]] for j in neigh_idx]
+            med_n = statistics.median(neigh_t)
+            severe = (abs(med_n - own_t) >= 1.5) or (
+                len(neigh_idx) == 4 and (all(t > own_t for t in neigh_t) or all(t < own_t for t in neigh_t))
+            )
+            a = _agg.setdefault(k, {"own_t": own_t, "nbr_tiers": [], "total_boards": 0, "alarm_boards": 0})
+            a["nbr_tiers"].extend(neigh_t)
+            a["total_boards"] += 1
+            if severe:
+                a["alarm_boards"] += 1
+                total_severe += 1
+
+    flagged = []
+    for k, a in _agg.items():
+        if a["total_boards"] < 3:
+            continue
+        med_nt = statistics.median(a["nbr_tiers"])
+        dev = abs(med_nt - a["own_t"])
+        hit = (dev >= 0.75) or (a["alarm_boards"] >= 4 and a["alarm_boards"] / a["total_boards"] >= 0.30)
+        if hit:
+            flagged.append({
+                "key": k, "name": names.get(k, k),
+                "own_tier": _NUM_TIER.get(a["own_t"], "?"),
+                "median_neighbor_tier": round(med_nt, 3),
+                "deviation": round(dev, 3),
+                "total_boards": a["total_boards"],
+                "alarm_boards": a["alarm_boards"],
+                "alarm_ratio": round(a["alarm_boards"] / a["total_boards"], 3),
+            })
+    flagged.sort(key=lambda t: -t["deviation"])
+    top_flags = flagged[:20]
+
+    print("\n=== AUTOMATIC CROSS-TIER NEIGHBOR AUDIT (逐榜跨档邻居报警) ===")
+    print(f"  boards_scanned={boards_scanned} | models_with_neighbors={len(_agg)} | "
+          f"flagged_models={len(flagged)} | total_severe_board_alarms={total_severe}")
+    for t in top_flags:
+        print(f"  [{t['own_tier']}/nbr={t['median_neighbor_tier']} Δ={t['deviation']:.2f}] "
+              f"{t['key']:26s} boards={t['total_boards']:3d} alarm={t['alarm_boards']:3d} "
+              f"({t['alarm_ratio']:.0%}) | {t['name']}")
+
+    meta["tier_audit"] = {
+        "boards_scanned": boards_scanned,
+        "flagged_models": len(flagged),
+        "total_severe_board_alarms": total_severe,
+        "models_with_neighbors": len(_agg),
+        "top_flags": top_flags,
+    }
+    # 将 tier_audit 回写进已写出的 out/benchmark_re.json（保持 meta 与文件一致）
+    json.dump({"meta": meta, "rows": rows_out, "profiles": profiles},
+              open(OUT / "benchmark_re.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
     # === AUTOMATIC DUPLICATE-SPLIT AUDIT (audit hint only, never auto-merge) ===
     print("\n=== AUTOMATIC DUPLICATE-SPLIT AUDIT (default effort, audit only) ===")
