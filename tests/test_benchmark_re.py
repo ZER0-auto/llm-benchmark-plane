@@ -587,6 +587,47 @@ class TestBenchmarkRE(unittest.TestCase):
         self.assertIsInstance(ta["top_flags"], list, "tier_audit top_flags must be a list")
         self.assertLessEqual(len(ta["top_flags"]), 20, "tier_audit top_flags must be capped at 20")
 
+    # 27. Frontier + coverage weighted LOO error, 4-knot monotone piecewise alignment,
+    #     double-MAD truncation fix and per-model org capping.
+    def test_27_frontier_weighted_calibration_and_pw_alignment(self):
+        # (1) Weighted LOO error + standard MAD must materially lower normalized RMSE
+        #     (baseline before this upgrade: R 0.4866 / E 0.2517).
+        self.assertLessEqual(self.meta["nrmse"]["R"], 0.38,
+                             f"R NRMSE not improved by frontier-weighted LOO: {self.meta['nrmse']['R']}")
+        self.assertLessEqual(self.meta["nrmse"]["E"], 0.23,
+                             f"E NRMSE not improved by frontier-weighted LOO: {self.meta['nrmse']['E']}")
+
+        # (2) Top-level ordering: Fable 5.2 must outrank Gemini 4 Neon on both composite axes,
+        #     and all three frontier models must sit in M0.
+        fb = self.by_key["fable5.2"]
+        gn = self.by_key["gemini4neon"]
+        ga = self.by_key["gpt6.2astra"]
+        for ax in ("S_plan", "S_exec"):
+            self.assertNotEqual(fb[ax], "", f"fable5.2 missing {ax}")
+            self.assertNotEqual(gn[ax], "", f"gemini4neon missing {ax}")
+            self.assertGreater(float(fb[ax]), float(gn[ax]),
+                               f"fable5.2 {ax}={fb[ax]} must exceed gemini4neon {ax}={gn[ax]}")
+        for r in (fb, gn, ga):
+            self.assertEqual(r["tier"], "M0", f"{r['name']} should be M0, got {r['tier']}")
+
+        # (3) Mid-tier sanity: Qwen3.8-Flash-Next returns to M2 and out-plans Qwen4-35B-A3B;
+        #     Haiku 5.5 / Grok 4.7 stay in M2.
+        qfn = self.by_key["qwen3.8flashnext"]
+        q35 = self.by_key["qwen435ba3b"]
+        self.assertEqual(qfn["tier"], "M2", f"qwen3.8flashnext should be M2, got {qfn['tier']}")
+        self.assertGreaterEqual(float(qfn["S_plan"]), float(q35["S_plan"]),
+                                f"qwen3.8flashnext S_plan={qfn['S_plan']} < qwen435ba3b {q35['S_plan']}")
+        for k in ("haiku5.5", "grok4.7"):
+            self.assertEqual(self.by_key[k]["tier"], "M2", f"{k} should stay M2, got {self.by_key[k]['tier']}")
+
+        # (4) Cut stability across all public-cap profiles.
+        profiles = self.data.get("profiles", {})
+        for cap_str in ("0.2", "0.3", "0.4", "0.5"):
+            self.assertIn(cap_str, profiles, f"missing profile {cap_str}")
+            c = profiles[cap_str]["meta"]["cuts"]
+            self.assertGreaterEqual(c["M0"], 1.22, f"[{cap_str}] M0 cut unstable: {c['M0']}")
+            self.assertGreaterEqual(c["M1"], 0.92, f"[{cap_str}] M1 cut unstable: {c['M1']}")
+
 
 if __name__ == "__main__":
     unittest.main()

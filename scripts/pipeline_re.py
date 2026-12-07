@@ -821,8 +821,10 @@ def fit_1d_robust(items, min_n=4, k=2.0, floor=0.25, rounds=8):
         s_new = sum(wf[i] * rs[i] for i in range(len(items))) / sum(wf)
         res = [abs(rs[i] - s_new) for i in range(len(items))]
         med = statistics.median(res)
-        dev = statistics.median([abs(v - med) for v in res])
-        scale = 1.345 * dev if dev > 0 else math.sqrt(sum(w0[i] * res[i] ** 2 for i in range(len(items))) / tw)
+        # Standard MAD of the residuals (scale factor 1.4826 for consistency with sigma).
+        # The old code took a second MAD around the absolute residuals (double MAD), which
+        # systematically under-estimated the scale and over-truncated frontier models.
+        scale = 1.4826 * med if med > 0 else math.sqrt(sum(w0[i] * res[i] ** 2 for i in range(len(items))) / tw)
         if scale <= 1e-9:
             s = s_new; break
         new_fac = [min(1.0, max(floor, k * scale / res[i])) if res[i] > 1e-9 else 1.0 for i in range(len(items))]
@@ -880,9 +882,136 @@ def spearman_rho(xs, ys):
     dy = math.sqrt(sum((b - my) ** 2 for b in ry))
     return num / (dx * dy) if dx > 1e-12 and dy > 1e-12 else 0.0
 
+def _average_ranks(vals):
+    """1-based average ranks with tie handling (shared by weighted Spearman)."""
+    n = len(vals)
+    order = sorted(range(n), key=lambda i: vals[i])
+    r = [0.0] * n
+    i = 0
+    while i < n:
+        j = i
+        while j + 1 < n and vals[order[j + 1]] == vals[order[i]]:
+            j += 1
+        avg = (i + j) / 2.0 + 1.0
+        for k in range(i, j + 1):
+            r[order[k]] = avg
+        i = j + 1
+    return r
+
+
+def weighted_spearman_rho(xs, ys, ws):
+    """Weighted Spearman rho = weighted Pearson correlation of average ranks.
+
+    Falls back to the unweighted spearman_rho when the weights are degenerate.
+    """
+    if sum(ws) <= 1e-12:
+        return spearman_rho(xs, ys)
+    n = len(xs)
+    if n < 4:
+        return 0.0
+    rx, ry = _average_ranks(xs), _average_ranks(ys)
+    sw = sum(ws)
+    mx = sum(w * a for w, a in zip(ws, rx)) / sw
+    my = sum(w * b for w, b in zip(ws, ry)) / sw
+    num = sum(w * (a - mx) * (b - my) for w, a, b in zip(ws, rx, ry))
+    dx = math.sqrt(sum(w * (a - mx) ** 2 for w, a in zip(ws, rx)))
+    dy = math.sqrt(sum(w * (b - my) ** 2 for w, b in zip(ws, ry)))
+    return num / (dx * dy) if dx > 1e-12 and dy > 1e-12 else 0.0
+
+
+def error_obs_weight(pred, n_rest):
+    """Frontier + coverage weight for one LOO error observation.
+
+    Level weight is a logistic in the predicted score (frontier ~1.0 gets ~10x the
+    weight of a ~0.2 tail model); coverage factor n_rest/(n_rest+5) smoothly down-
+    weights models backed by few boards.
+    """
+    z = max(-20.0, min(20.0, -3.2 * (pred - 0.95)))
+    w_level = 0.12 + 3.88 / (1.0 + math.exp(z))
+    w_cov = n_rest / (n_rest + 5.0)
+    return w_level * w_cov
+
+
+def apply_pw_map(x, spec):
+    """Apply a 2-tuple linear (a, b) or 4-tuple monotone piecewise-linear map.
+
+    4-tuple spec is (a, b, kx, ky): piecewise linear through the knots (kx[j], ky[j]),
+    linearly extrapolated with the first/last segment slope outside the knot range.
+    The (a, b) head is kept as the linear fallback.
+    """
+    if not spec:
+        return x
+    if len(spec) == 2:
+        a, b = spec
+        return a * x + b
+    a, b, kx, ky = spec
+    if len(kx) < 2:
+        return a * x + b
+    if x <= kx[0]:
+        span = kx[1] - kx[0]
+        slope = (ky[1] - ky[0]) / span if span > 1e-12 else a
+        return ky[0] + slope * (x - kx[0])
+    if x >= kx[-1]:
+        span = kx[-1] - kx[-2]
+        slope = (ky[-1] - ky[-2]) / span if span > 1e-12 else a
+        return ky[-1] + slope * (x - kx[-1])
+    for j in range(len(kx) - 1):
+        if kx[j] <= x <= kx[j + 1]:
+            span = kx[j + 1] - kx[j]
+            t = (x - kx[j]) / span if span > 1e-12 else 0.0
+            return ky[j] + t * (ky[j + 1] - ky[j])
+    return a * x + b
+
+
+def cap_per_model_org_items(items, org_cap=0.45):
+    """Cap one model's per-org weight share inside a pool while keeping total weight.
+
+    items: [(w, r)] or [(w, r, source_id)]. Orgs come from SOURCES[s]["org"].
+    With >= 2 independent orgs the cap is max(org_cap, 1/len(orgs)+0.05), enforced by
+    at most 10 rebalancing rounds. Returns [(w_capped, r), ...].
+    """
+    if not items:
+        return []
+    rows = [(float(it[0]), it[1], it[2] if len(it) > 2 else None) for it in items]
+    tot = sum(w for w, _, _ in rows)
+    if tot <= 0:
+        return [(w, r) for w, r, _ in rows]
+    org_idx = {}
+    for i, (_, _, s) in enumerate(rows):
+        org = SOURCES.get(s, {}).get("org", "other") if s is not None else "other"
+        org_idx.setdefault(org, []).append(i)
+    if len(org_idx) < 2:
+        return [(w, r) for w, r, _ in rows]
+    cap = max(org_cap, 1.0 / len(org_idx) + 0.05)
+    ws = [w for w, _, _ in rows]
+    for _ in range(10):
+        over = {}
+        for org, idxs in org_idx.items():
+            osum = sum(ws[i] for i in idxs)
+            if osum > cap * tot + 1e-12:
+                over[org] = osum
+        if not over:
+            break
+        for org, osum in over.items():
+            sc = cap * tot / osum
+            for i in org_idx[org]:
+                ws[i] *= sc
+        slack = tot - sum(ws)
+        if slack > 1e-12:
+            free = [i for i in range(len(ws)) if all(i not in org_idx[o] for o in over)]
+            fw = sum(ws[i] for i in free)
+            if free and fw > 1e-12:
+                for i in free:
+                    ws[i] += slack * ws[i] / fw
+            else:
+                for i in range(len(ws)):
+                    ws[i] += slack / len(ws)
+    return [(ws[i], rows[i][1]) for i in range(len(rows))]
+
+
 def calibrate_pool_weights(pool_parts, pool_sids, pool_name="R", single_cap=SINGLE_POOL_CAP, public_cap=PUBLIC_POOL_CAP):
     """闭环锁尺 RMA 仿射去偏 + 阻尼 LOO-IRLS + 单源/同机构权重上限校准。
-    返回 (weights, affine_map, reliability_metrics, pool_nrmse)。
+    返回 (weights, affine_map, reliability_metrics, pool_nrmse, piecewise_map)。
     """
     by_src = {s: [] for s in pool_sids}
     for mk, items in pool_parts.items():
@@ -891,7 +1020,8 @@ def calibrate_pool_weights(pool_parts, pool_sids, pool_name="R", single_cap=SING
     active = [s for s in pool_sids if len(by_src[s]) >= 3]
     if not active:
         eq = {s: 1.0 / max(1, len(pool_sids)) for s in pool_sids}
-        return eq, {s: (1.0, 0.0) for s in pool_sids}, {}, 0.0
+        ident = {s: (1.0, 0.0) for s in pool_sids}
+        return eq, ident, {}, 0.0, dict(ident)
 
     fam_caps = FAMILY_CAP.get(pool_name, {})
 
@@ -947,7 +1077,7 @@ def calibrate_pool_weights(pool_parts, pool_sids, pool_name="R", single_cap=SING
         tot = sum(v.values())
         return {k: val / tot for k, val in v.items()}
 
-    def eval_loo(adj_parts, weights):
+    def eval_loo(weights, adj_parts):
         pairs = {s: [] for s in active}
         for mk, items in adj_parts.items():
             if len(items) < 3: continue
@@ -957,7 +1087,7 @@ def calibrate_pool_weights(pool_parts, pool_sids, pool_name="R", single_cap=SING
                 if len(rest) < 2: continue
                 pred = fit_1d_robust(rest)
                 if pred is not None:
-                    pairs[s_i].append((r_i, pred))
+                    pairs[s_i].append((r_i, pred, error_obs_weight(pred, len(rest))))
         out = {}
         for s in active:
             ps = pairs[s]
@@ -965,11 +1095,12 @@ def calibrate_pool_weights(pool_parts, pool_sids, pool_name="R", single_cap=SING
             if n == 0:
                 out[s] = {"n_eval": 0, "loo_rmse": 0.35, "spearman": 0.0, "outlier_rate": 0.0, "reliability": 0.0}
                 continue
-            xs, ys = [p[0] for p in ps], [p[1] for p in ps]
+            xs, ys, us = [p[0] for p in ps], [p[1] for p in ps], [p[2] for p in ps]
             res = [x - y for x, y in zip(xs, ys)]
-            rmse = math.sqrt(sum(r * r for r in res) / n)
-            rho = spearman_rho(xs, ys)
-            out_r = sum(1 for r in res if abs(r) > 0.35) / n
+            u_sum = sum(us)
+            rmse = math.sqrt(sum(u * r * r for u, r in zip(us, res)) / max(u_sum, 1e-9))
+            rho = weighted_spearman_rho(xs, ys, us)
+            out_r = sum(u for u, r in zip(us, res) if abs(r) > 0.35) / max(u_sum, 1e-9)
             cov = math.sqrt(n / (n + 6.0))
             rel = 100.0 * cov * (0.50 / (1.0 + rmse / 0.25) + 0.50 * (max(0.0, rho) ** 2)) * max(0.2, 1.0 - 0.5 * out_r)
             out[s] = {"n_eval": n, "loo_rmse": round(rmse, 4), "spearman": round(rho, 4),
@@ -978,6 +1109,7 @@ def calibrate_pool_weights(pool_parts, pool_sids, pool_name="R", single_cap=SING
 
     w = cap_norm({s: SOURCES[s]["w_prior"] for s in active})
     aff = {s: (1.0, 0.0) for s in active}
+    pw_map = {s: (1.0, 0.0) for s in active}
 
     for _iter in range(10):
         # 1. Estimate per-source RMA affine alignment against LOO consensus
@@ -986,12 +1118,12 @@ def calibrate_pool_weights(pool_parts, pool_sids, pool_name="R", single_cap=SING
             if len(items) < 3: continue
             for i, (r_i, s_i) in enumerate(items):
                 if s_i not in pairs_raw: continue
-                rest = [(w[s_j], aff[s_j][0] * r_j + aff[s_j][1]) for j, (r_j, s_j) in enumerate(items) if j != i and s_j in w]
+                rest = [(w[s_j], apply_pw_map(r_j, pw_map[s_j])) for j, (r_j, s_j) in enumerate(items) if j != i and s_j in w]
                 if len(rest) < 2: continue
                 pred = fit_1d_robust(rest)
                 if pred is not None:
                     pairs_raw[s_i].append((r_i, pred))
-        raw_aff = {}
+        raw_pw = {}
         for s in active:
             ps = pairs_raw[s]
             if len(ps) >= 6:
@@ -1009,26 +1141,54 @@ def calibrate_pool_weights(pool_parts, pool_sids, pool_name="R", single_cap=SING
                 b_lo = -2.20 if rho_s >= 0.70 else -0.80
                 a_s = max(0.35, min(a_hi, lam * a_rma + (1.0 - lam) * 1.0))
                 b_s = max(b_lo, min(1.20, lam * b_rma))
-                raw_aff[s] = (0.5 * a_s + 0.5 * aff[s][0], 0.5 * b_s + 0.5 * aff[s][1])
+                a_blend = 0.5 * a_s + 0.5 * aff[s][0]
+                b_blend = 0.5 * b_s + 0.5 * aff[s][1]
+                raw_pw[s] = (a_blend, b_blend)
+                # 4-node regularized monotone piecewise quantile alignment: only for
+                # well-covered high-signal sources, mixed with linear RMA by coverage.
+                if len(ps) >= 16 and rho_s >= 0.72:
+                    q_probs = (0.15, 0.50, 0.80, 0.96)
+                    kx = [quantile(sxs, q) for q in q_probs]
+                    ky_q = [quantile(sys_, q) for q in q_probs]
+                    beta = min(0.75, len(ps) / (len(ps) + 16.0))
+                    ky = [(1.0 - beta) * (a_blend * kx[j] + b_blend) + beta * ky_q[j] for j in range(4)]
+                    if all(kx[j + 1] - kx[j] > 1e-4 for j in range(3)):
+                        slopes = [(ky[j + 1] - ky[j]) / (kx[j + 1] - kx[j]) for j in range(3)]
+                        slopes = [max(0.25, min(4.0, sl)) for sl in slopes]
+                        # Rebuild monotonically from the clamped segment slopes, then shift
+                        # the whole curve so the median node keeps its mixed value ky[1].
+                        ky_med = ky[1]
+                        ky = [0.0, ky_med, 0.0, 0.0]
+                        ky[2] = ky[1] + slopes[1] * (kx[2] - kx[1])
+                        ky[3] = ky[2] + slopes[2] * (kx[3] - kx[2])
+                        ky[0] = ky[1] - slopes[0] * (kx[1] - kx[0])
+                        raw_pw[s] = (a_blend, b_blend, tuple(kx), tuple(ky))
             else:
-                raw_aff[s] = aff[s]
+                raw_pw[s] = pw_map[s]
         # 2. Pin global gauge by reference consensus (Anchor=1.0, initial 15th-pct preserved)
         #    so negative-intercept compressed sources (sage/aa_lcr/biomystery) never lift normal sources' floor!
         if _iter == 0:
             init_vals = sorted([fit_1d_robust([(w[s], r) for r, s in items if s in w]) for items in pool_parts.values() if len(items) >= 2])
             init_vals = [v for v in init_vals if v is not None]
             ref_lo, ref_hi = quantile(init_vals, 0.15), quantile(init_vals, 0.85)
-        tmp_adj = {mk: [(raw_aff[s][0] * r + raw_aff[s][1], s) for r, s in items if s in active] for mk, items in pool_parts.items()}
+        tmp_adj = {mk: [(apply_pw_map(r, raw_pw[s]), s) for r, s in items if s in active] for mk, items in pool_parts.items()}
         cur_vals = sorted([fit_1d_robust([(w[s], r) for r, s in items if s in w]) for items in tmp_adj.values() if len(items) >= 2])
         cur_vals = [v for v in cur_vals if v is not None]
         cur_lo, cur_hi = quantile(cur_vals, 0.15), quantile(cur_vals, 0.85)
         sc = (ref_hi - ref_lo) / max(cur_hi - cur_lo, 1e-6)
         sh = ref_hi - sc * cur_hi
-        aff = {s: (raw_aff[s][0] * sc, raw_aff[s][1] * sc + sh) for s in active}
-
+        aff = {s: (raw_pw[s][0] * sc, raw_pw[s][1] * sc + sh) for s in active}
+        pw_map = {}
+        for s in active:
+            spec = raw_pw[s]
+            if len(spec) == 2:
+                pw_map[s] = (spec[0] * sc, spec[1] * sc + sh)
+            else:
+                pw_map[s] = (spec[0] * sc, spec[1] * sc + sh, spec[2],
+                             tuple(y * sc + sh for y in spec[3]))
         # 3. Evaluate LOO reliability on calibrated ratios and damped-update weights
-        adj_parts = {mk: [(aff[s][0] * r + aff[s][1], s) for r, s in items if s in active] for mk, items in pool_parts.items()}
-        m = eval_loo(adj_parts, w)
+        adj_parts = {mk: [(apply_pw_map(r, pw_map[s]), s) for r, s in items if s in active] for mk, items in pool_parts.items()}
+        m = eval_loo(w, adj_parts)
         cand = {}
         for s in active:
             g = GRADE_MAP.get(SOURCES[s]["grade"], 0.70)
@@ -1038,13 +1198,13 @@ def calibrate_pool_weights(pool_parts, pool_sids, pool_name="R", single_cap=SING
         w_t = cap_norm(cand)
         w = cap_norm({s: 0.5 * w_t[s] + 0.5 * w[s] for s in active})
 
-    adj_parts = {mk: [(aff[s][0] * r + aff[s][1], s) for r, s in items if s in active] for mk, items in pool_parts.items()}
-    m_final = eval_loo(adj_parts, w)
+    adj_parts = {mk: [(apply_pw_map(r, pw_map[s]), s) for r, s in items if s in active] for mk, items in pool_parts.items()}
+    m_final = eval_loo(w, adj_parts)
     fits = [fit_1d_robust([(w[s], r) for r, s in items]) for mk, items in adj_parts.items() if len(items) >= 2]
     fits = [f for f in fits if f is not None]
     std_y = statistics.pstdev(fits) if fits else 1.0
     w_rmse = sum(w[s] * m_final[s]["loo_rmse"] for s in active)
-    return w, aff, m_final, round(w_rmse / max(std_y, 1e-6), 4)
+    return w, aff, m_final, round(w_rmse / max(std_y, 1e-6), 4), pw_map
 
 def main():
     logic_ok = usable_versions(load_logic())
@@ -1284,16 +1444,16 @@ def main():
     all_keys = sorted(set(raw_R_base) | set(raw_E_base))
 
     def build_profile(pub_cap):
-        w_R, aff_R, rel_R, nrmse_R = calibrate_pool_weights(
+        w_R, aff_R, rel_R, nrmse_R, pw_R = calibrate_pool_weights(
             raw_R_base, r_sids, pool_name="R", single_cap=SINGLE_POOL_CAP, public_cap=pub_cap
         )
-        w_E, aff_E, rel_E, nrmse_E = calibrate_pool_weights(
+        w_E, aff_E, rel_E, nrmse_E, pw_E = calibrate_pool_weights(
             raw_E_base, e_sids, pool_name="E", single_cap=SINGLE_POOL_CAP, public_cap=pub_cap
         )
 
-        # Apply calibrated RMA affine alignment before final model fitting
-        cal_R = {k: [(aff_R[s][0] * r + aff_R[s][1], s) for r, s in items if s in aff_R] for k, items in raw_R_base.items()}
-        cal_E = {k: [(aff_E[s][0] * r + aff_E[s][1], s) for r, s in items if s in aff_E] for k, items in raw_E_base.items()}
+        # Apply calibrated (piecewise) alignment before final model fitting
+        cal_R = {k: [(apply_pw_map(r, pw_R[s]), s) for r, s in items if s in pw_R] for k, items in raw_R_base.items()}
+        cal_E = {k: [(apply_pw_map(r, pw_E[s]), s) for r, s in items if s in pw_E] for k, items in raw_E_base.items()}
 
         # Pure constant re-pinning so ANCHOR_KEY == 1.000 on both R and E (preserves all ranks & Jenks breaks)
         anc_R = fit_1d_robust([(w_R[s] * zero_pen.get(s, 1.0), r) for r, s in cal_R.get(ANCHOR_KEY, []) if s in w_R])
@@ -1326,8 +1486,8 @@ def main():
         for k in all_keys:
             pR = [(w_R[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_R.get(k, []) if s in w_R]
             pE = [(w_E[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_E.get(k, []) if s in w_E]
-            R_raw = fit_1d_robust([(w, r) for w, r, _ in pR]) if pR else None
-            E_raw = fit_1d_robust([(w, r) for w, r, _ in pE]) if pE else None
+            R_raw = fit_1d_robust(cap_per_model_org_items(pR)) if pR else None
+            E_raw = fit_1d_robust(cap_per_model_org_items(pE)) if pE else None
             if R_raw is None and E_raw is None:
                 continue
 
