@@ -1,0 +1,17 @@
+{
+  "id": "bl_agenticrl",
+  "org": "agenticrl",
+  "pool": "E",
+  "public": true,
+  "note": "AgenticRL Bench",
+  "scores": {
+    "GPT-6.1 Sol": 22.80701754385965,
+    "Gemini 4 Carbon": 19.29824561403509,
+    "GPT-6.2 Astra": 17.543859649122805,
+    "Claude Opus 5.5": 14.035087719298247,
+    "GPT-6 Astra": 14.035087719298247,
+    "Gemini 4 Neon": 10.526315789473685,
+    "GPT-6.2 Sol": 10.526315789473685,
+    "Gemini 4 Argon": 7.017543859649123
+  }
+}

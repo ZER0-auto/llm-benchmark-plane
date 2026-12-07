@@ -173,7 +173,7 @@
     "pool": "R",
     "public": false,
     "note": "Pydantic AI Decision",
-    "count": 19
+    "count": 17
   },
   {
     "id": "pydantic_research",
@@ -197,7 +197,7 @@
     "pool": "E",
     "public": false,
     "note": "Pydantic UI Compose",
-    "count": 19
+    "count": 17
   },
   {
     "id": "pydantic_browser",
@@ -240,14 +240,6 @@
     "count": 123
   },
   {
-    "id": "swe_bench_live",
-    "org": "msr_swebench_live",
-    "pool": "E",
-    "public": false,
-    "note": "MSR SWE-bench-Live",
-    "count": 25
-  },
-  {
     "id": "sierra_tau_bench",
     "org": "sierra",
     "pool": "E",
@@ -261,7 +253,7 @@
     "pool": "E",
     "public": false,
     "note": "Design Arena Overall",
-    "count": 53
+    "count": 55
   },
   {
     "id": "andon_vending2",
@@ -285,7 +277,7 @@
     "pool": "E",
     "public": false,
     "note": "LMArena Agent",
-    "count": 77
+    "count": 78
   },
   {
     "id": "ppbench",
@@ -350,5 +342,405 @@
     "public": true,
     "note": "ToolAthlon Verified",
     "count": 23
+  },
+  {
+    "id": "bl_aa_automation",
+    "org": "aa",
+    "pool": "E",
+    "public": false,
+    "note": "AA AutomationBench",
+    "count": 27
+  },
+  {
+    "id": "bl_aa_cwebench",
+    "org": "aa",
+    "pool": "E",
+    "public": false,
+    "note": "AA CWE-Bench",
+    "count": 21
+  },
+  {
+    "id": "bl_aa_cybergym",
+    "org": "aa",
+    "pool": "E",
+    "public": false,
+    "note": "AA CyberGym E2E",
+    "count": 22
+  },
+  {
+    "id": "bl_aa_enterpriseops",
+    "org": "aa",
+    "pool": "E",
+    "public": false,
+    "note": "AA EnterpriseOps-Gym",
+    "count": 23
+  },
+  {
+    "id": "bl_aalivecodebench",
+    "org": "livecodebench",
+    "pool": "E",
+    "public": true,
+    "note": "AA LiveCodeBench",
+    "count": 13
+  },
+  {
+    "id": "bl_agenticrl",
+    "org": "agenticrl",
+    "pool": "E",
+    "public": true,
+    "note": "AgenticRL Bench",
+    "count": 8
+  },
+  {
+    "id": "bl_agentslastexam",
+    "org": "agentslastexam",
+    "pool": "E",
+    "public": true,
+    "note": "Agents Last Exam",
+    "count": 21
+  },
+  {
+    "id": "bl_aliencode",
+    "org": "explorationbench",
+    "pool": "E",
+    "public": false,
+    "note": "ExplorationBench AlienCode",
+    "count": 10
+  },
+  {
+    "id": "bl_alienlogic",
+    "org": "explorationbench",
+    "pool": "R",
+    "public": false,
+    "note": "ExplorationBench AlienLogic",
+    "count": 10
+  },
+  {
+    "id": "bl_arcagi3",
+    "org": "arcprize",
+    "pool": "R",
+    "public": false,
+    "note": "ARC-AGI-3",
+    "count": 90
+  },
+  {
+    "id": "bl_browsecomp",
+    "org": "openai_browsecomp",
+    "pool": "R",
+    "public": true,
+    "note": "OpenAI BrowseComp",
+    "count": 65
+  },
+  {
+    "id": "bl_bughunt",
+    "org": "bughunt",
+    "pool": "E",
+    "public": false,
+    "note": "Bug Hunt Bench",
+    "count": 21
+  },
+  {
+    "id": "bl_cursorbench",
+    "org": "cursor",
+    "pool": "E",
+    "public": false,
+    "note": "CursorBench",
+    "count": 17
+  },
+  {
+    "id": "bl_cwebench",
+    "org": "cwe_bench",
+    "pool": "E",
+    "public": true,
+    "note": "CWE-Bench",
+    "count": 23
+  },
+  {
+    "id": "bl_cybergym",
+    "org": "cybergym",
+    "pool": "E",
+    "public": true,
+    "note": "CyberGym",
+    "count": 29
+  },
+  {
+    "id": "bl_deepsearchqa",
+    "org": "deepsearchqa",
+    "pool": "R",
+    "public": false,
+    "note": "DeepSearchQA",
+    "count": 26
+  },
+  {
+    "id": "bl_deepswe11",
+    "org": "deepswe",
+    "pool": "E",
+    "public": false,
+    "note": "DeepSWE 1.1",
+    "count": 54
+  },
+  {
+    "id": "bl_draco",
+    "org": "perplexity",
+    "pool": "R",
+    "public": false,
+    "note": "Perplexity DRACO",
+    "count": 10
+  },
+  {
+    "id": "bl_facts_search",
+    "org": "google_facts",
+    "pool": "R",
+    "public": false,
+    "note": "Google FACTS Search",
+    "count": 31
+  },
+  {
+    "id": "bl_frontiercode",
+    "org": "frontiercode",
+    "pool": "E",
+    "public": false,
+    "note": "FrontierCode",
+    "count": 44
+  },
+  {
+    "id": "bl_frontiercode2",
+    "org": "frontiercode",
+    "pool": "E",
+    "public": false,
+    "note": "FrontierCode 2",
+    "count": 32
+  },
+  {
+    "id": "bl_frontiercs2",
+    "org": "frontiercs",
+    "pool": "E",
+    "public": false,
+    "note": "FrontierCS 2",
+    "count": 27
+  },
+  {
+    "id": "bl_frontiermemory",
+    "org": "frontiermemory",
+    "pool": "R",
+    "public": false,
+    "note": "FrontierMemory",
+    "count": 24
+  },
+  {
+    "id": "bl_frontierphysics",
+    "org": "frontierphysics",
+    "pool": "R",
+    "public": false,
+    "note": "FrontierPhysics",
+    "count": 28
+  },
+  {
+    "id": "bl_frontierrsi",
+    "org": "frontierrsi",
+    "pool": "E",
+    "public": false,
+    "note": "FrontierRSI",
+    "count": 14
+  },
+  {
+    "id": "bl_frontierswe",
+    "org": "frontierswe",
+    "pool": "E",
+    "public": false,
+    "note": "FrontierSWE",
+    "count": 17
+  },
+  {
+    "id": "bl_frontierswev2",
+    "org": "frontierswe",
+    "pool": "E",
+    "public": false,
+    "note": "FrontierSWE v2",
+    "count": 28
+  },
+  {
+    "id": "bl_hmmtfeb2026",
+    "org": "hmmt",
+    "pool": "R",
+    "public": true,
+    "note": "HMMT Feb 2026",
+    "count": 30
+  },
+  {
+    "id": "bl_ifbench",
+    "org": "allenai_ifbench",
+    "pool": "R",
+    "public": true,
+    "note": "AllenAI IFBench",
+    "count": 58
+  },
+  {
+    "id": "bl_ifeval",
+    "org": "google_ifeval",
+    "pool": "R",
+    "public": true,
+    "note": "Google IFEval",
+    "count": 69
+  },
+  {
+    "id": "bl_jobbench",
+    "org": "jobbench",
+    "pool": "E",
+    "public": false,
+    "note": "JobBench",
+    "count": 38
+  },
+  {
+    "id": "bl_lisanbench",
+    "org": "lisanbench",
+    "pool": "R",
+    "public": true,
+    "note": "LisanBench",
+    "count": 154
+  },
+  {
+    "id": "bl_livecodebench_pro",
+    "org": "livecodebench",
+    "pool": "E",
+    "public": true,
+    "note": "LiveCodeBench Pro",
+    "count": 9
+  },
+  {
+    "id": "bl_matharena_apex",
+    "org": "matharena",
+    "pool": "R",
+    "public": false,
+    "note": "MathArena Apex",
+    "count": 13
+  },
+  {
+    "id": "bl_nl2repo",
+    "org": "nl2repo",
+    "pool": "E",
+    "public": false,
+    "note": "NL2Repo",
+    "count": 37
+  },
+  {
+    "id": "bl_officeqapro",
+    "org": "officeqa",
+    "pool": "E",
+    "public": false,
+    "note": "OfficeQA Pro",
+    "count": 16
+  },
+  {
+    "id": "bl_posttrainbench",
+    "org": "posttrainbench",
+    "pool": "E",
+    "public": true,
+    "note": "PostTrainBench",
+    "count": 25
+  },
+  {
+    "id": "bl_reactnative",
+    "org": "reactnative",
+    "pool": "E",
+    "public": true,
+    "note": "React Native Evals",
+    "count": 16
+  },
+  {
+    "id": "bl_researchclaw",
+    "org": "researchclaw",
+    "pool": "R",
+    "public": false,
+    "note": "ResearchClaw Bench",
+    "count": 25
+  },
+  {
+    "id": "bl_scale_multichallenge",
+    "org": "scale",
+    "pool": "R",
+    "public": false,
+    "note": "Scale MultiChallenge",
+    "count": 41
+  },
+  {
+    "id": "bl_scale_swe_atlas",
+    "org": "scale",
+    "pool": "E",
+    "public": false,
+    "note": "Scale SWE-Atlas Overall",
+    "count": 34
+  },
+  {
+    "id": "bl_scale_tool_enterprise",
+    "org": "scale",
+    "pool": "E",
+    "public": false,
+    "note": "Scale Tool Use Enterprise",
+    "count": 35
+  },
+  {
+    "id": "bl_seniorswebench",
+    "org": "seniorswebench",
+    "pool": "E",
+    "public": false,
+    "note": "Senior SWE-Bench",
+    "count": 10
+  },
+  {
+    "id": "bl_swebench_multilingual",
+    "org": "swebench",
+    "pool": "E",
+    "public": true,
+    "note": "SWE-bench Multilingual",
+    "count": 62
+  },
+  {
+    "id": "bl_swebench_pro",
+    "org": "swe_pro",
+    "pool": "E",
+    "public": true,
+    "note": "SWE-bench Pro",
+    "count": 86
+  },
+  {
+    "id": "bl_swebench_verified",
+    "org": "swebench",
+    "pool": "E",
+    "public": true,
+    "note": "SWE-bench Verified",
+    "count": 117
+  },
+  {
+    "id": "bl_swemarathon",
+    "org": "swemarathon",
+    "pool": "E",
+    "public": false,
+    "note": "SWE-Marathon",
+    "count": 12
+  },
+  {
+    "id": "bl_terminal_bench",
+    "org": "tbench",
+    "pool": "E",
+    "public": true,
+    "note": "Terminal-Bench 2.1",
+    "count": 56
+  },
+  {
+    "id": "bl_vulcanbench",
+    "org": "vulcanbench",
+    "pool": "E",
+    "public": false,
+    "note": "VulcanBench",
+    "count": 21
+  },
+  {
+    "id": "bl_wideresearch",
+    "org": "wideresearch",
+    "pool": "R",
+    "public": false,
+    "note": "WideResearch",
+    "count": 17
   }
 ]

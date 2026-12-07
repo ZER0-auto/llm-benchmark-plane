@@ -1,0 +1,30 @@
+{
+  "id": "bl_aa_cwebench",
+  "org": "aa",
+  "pool": "E",
+  "public": false,
+  "note": "AA CWE-Bench",
+  "scores": {
+    "DeepSeek V4.1 Flash 1017": 68.3,
+    "Grok 4.7": 68.3,
+    "GPT-6.2 Astra": 65.0,
+    "GPT-6 Sol": 64.2,
+    "GPT-6 Astra": 63.3,
+    "MiMo-V2.6-Pro": 63.3,
+    "GPT-6.2 Sol": 61.7,
+    "Step 5": 61.7,
+    "Kimi K3.1 Pro": 60.8,
+    "Claude Opus 5.5": 58.3,
+    "Mistral Large 4": 58.3,
+    "GPT-6 Luna": 56.7,
+    "GLM-5.3": 55.8,
+    "GLM-5.3-Flash": 55.8,
+    "Kimi K3": 53.3,
+    "Gemini 3.8 Flash": 52.5,
+    "Step 5 Preview": 52.5,
+    "Qwen3.8-27B": 52.5,
+    "Claude Fable 5.1": 50.8,
+    "Beam 1.0 501B-A23B": 49.2,
+    "MiniMax M3": 41.7
+  }
+}

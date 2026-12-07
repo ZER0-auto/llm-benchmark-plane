@@ -1,0 +1,19 @@
+{
+  "id": "bl_seniorswebench",
+  "org": "seniorswebench",
+  "pool": "E",
+  "public": false,
+  "note": "Senior SWE-Bench",
+  "scores": {
+    "Claude Opus 5.5": 39.3,
+    "GPT-6 Astra": 36.8,
+    "Claude Fable 5.1": 34.7,
+    "Claude Fable 5": 34.7,
+    "Claude Opus 5": 34.7,
+    "GPT-5.6 Sol": 34.7,
+    "Claude Opus 4.8": 30.5,
+    "GPT-5.5": 29.5,
+    "Claude Sonnet 5": 28.0,
+    "Gemini 4 Argon": 27.7
+  }
+}

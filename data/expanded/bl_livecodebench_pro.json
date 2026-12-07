@@ -1,0 +1,18 @@
+{
+  "id": "bl_livecodebench_pro",
+  "org": "livecodebench",
+  "pool": "E",
+  "public": true,
+  "note": "LiveCodeBench Pro",
+  "scores": {
+    "Sakana Fugu-Ultra": 90.8,
+    "Sakana Fugu": 87.8,
+    "GPT-5.4": 87.5,
+    "Gemini 3.1 Pro": 82.9,
+    "Muse Spark": 80.0,
+    "Grok 4.20": 74.2,
+    "Claude Opus 4.6": 70.7,
+    "LFM3-1.7B": 31.74,
+    "MiniCPM5-1B": 22.68
+  }
+}

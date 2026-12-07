@@ -1,0 +1,32 @@
+{
+  "id": "bl_cwebench",
+  "org": "cwe_bench",
+  "pool": "E",
+  "public": true,
+  "note": "CWE-Bench",
+  "scores": {
+    "Claude Fable 5.2": 75.0,
+    "Gemini 4 Neon": 70.7,
+    "Gemini 4 Hydrogen": 68.1,
+    "Gemini 4 Carbon": 67.3,
+    "Claude Opus 5.5": 67.1,
+    "GPT-6.2 Astra": 66.8,
+    "Muse Wonder": 66.1,
+    "GPT-6.2 Sol": 66.0,
+    "Gemini 4 Argon": 65.0,
+    "GPT-6 Astra": 64.2,
+    "Hy4": 64.1,
+    "Claude Sonnet 5.5": 61.4,
+    "GPT-6.1 Terra": 60.0,
+    "DeepSeek V4.1 Flash 1017": 57.6,
+    "Amazon Ergo": 55.9,
+    "Grok 4.7": 54.7,
+    "GPT-5.6 Cyber": 50.5,
+    "MiniMax M3.1 Flash": 49.4,
+    "Hy4 preview": 47.3,
+    "Mistral Large 4": 45.6,
+    "Qwen3.8 Max": 45.4,
+    "Kimi K3.1 Pro": 45.3,
+    "GLM-5.3": 42.0
+  }
+}

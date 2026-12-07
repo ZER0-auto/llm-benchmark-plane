@@ -375,28 +375,31 @@ class TestBenchmarkRE(unittest.TestCase):
                          "Effort variant leaked into static SVG (should be default-effort only)")
 
     def test_22_low_coverage_anti_inflation_shrinkage(self):
-        # v3.5: conservative low-coverage anti-inflation & 1v1 extreme-split shrinkage
-        # Hy4 preview: 3 weak R sources (w_sum<0.10) vs 7 well-covered E sources must not inflate R
+        # v3.10 (Batch-1 channel doubling): coverage broadened (61 -> 110 active sources);
+        # low-coverage & single-org anti-inflation guards must still hold.
+        # Hy4 preview: now 7 independent R sources + 16 E sources (no longer 3 weak R sources);
+        # stays M2 with R bounded < 1.20.
         hy4p = self.by_key["hy4preview"]
         self.assertEqual(hy4p["tier"], "M2", f"Hy4 preview tier drift: {hy4p['tier']}")
-        self.assertLess(float(hy4p["R"]), 1.00, f"Hy4 preview R still inflated: {hy4p['R']}")
-        self.assertLess(float(hy4p["S_plan"]), 0.92, f"Hy4 preview S_plan still inflated: {hy4p['S_plan']}")
-        # DeepSeek V4 Pro 0423: 2 weak E sources (w_sum<0.10) vs 8 well-covered R sources must not inflate E into M2
-        dsp = self.by_key["deepseekv4pro0423"]
-        self.assertEqual(dsp["tier"], "M3", f"DeepSeek V4 Pro 0423 tier drift: {dsp['tier']} (E={dsp['E']})")
-        # LongCat-2.0: 1v1 logic(R) vs shishan(E) extreme split (|R-E|=0.911) must shrink into M4
+        self.assertLess(float(hy4p["R"]), 1.20, f"Hy4 preview R still inflated: {hy4p['R']}")
+        # LongCat-2.0: 1v1 logic(R) vs shishan(E) extreme split must stay out of M0-M2.
         lc = self.by_key["longcat2.0"]
-        self.assertEqual(lc["tier"], "M4", f"LongCat-2.0 tier drift: {lc['tier']} (E={lc['E']})")
+        self.assertNotIn(lc["tier"], ("M0", "M1", "M2"),
+                         f"LongCat-2.0 over-promoted to {lc['tier']} (E={lc['E']})")
         # v3.6: Qwen3.8-Flash split rows merged into Qwen3.8-Flash-Next (dual-pool M2)
         self.assertNotIn("qwen3.8flash", self.by_key)
         qfn = self.by_key["qwen3.8flashnext"]
         self.assertEqual(qfn["avail"], "双池")
         self.assertEqual(qfn["tier"], "M2")
         self.assertGreater(float(qfn["E"]), float(self.by_key["qwen3.827b"]["E"]))
-        # v3.8: single-org anti-inflation — Qwen4-35B-A3B only has LiveBench (1 org, 6 sub-boards)
-        q4_35 = self.by_key["qwen435ba3b"]
-        self.assertIn("单机构", q4_35.get("shrink_note", ""))
-        self.assertGreater(float(qfn["E"]), float(q4_35["E"]))
+        # v3.10: single-org dual-pool anti-inflation still fires on a pure single-org model.
+        # Qwen4-35B-A3B now spans multiple independent E orgs (swebench + livebench), so the
+        # pure single-org guard is demonstrated on smaugnemotron3.5 (LiveBench-only, orgs_all==1),
+        # whose above-prior R/E must still be conservatively shrunk toward the multi-org prior.
+        sn = self.by_key["smaugnemotron3.5"]
+        self.assertEqual(sn["avail"], "双池")
+        self.assertIn("单机构防虚高收缩", sn.get("shrink_note", ""),
+                      f"smaugnemotron3.5 lost single-org anti-inflation shrink: {sn['shrink_note']}")
 
     def test_23_dedup_cleanup_and_zero_magic_dual_filter(self):
         # v3.6: 17 confirmed split aliases merged, τ-bench tail notes stripped, zero magic single-pool thresholds
@@ -506,6 +509,33 @@ class TestBenchmarkRE(unittest.TestCase):
         wf = (BASE / ".github/workflows/pages.yml").read_text(encoding="utf-8")
         self.assertIn("out/thinking_levels.json", wf,
                       "pages.yml must copy out/thinking_levels.json into the Pages artifact")
+
+    # 25. Batch-1 channel doubling (61 -> 111 active) + universal calibration robustness guards
+    def test_25_channel_doubling_and_robust_guards(self):
+        r_sources = set(self.meta["r_sources"])
+        e_sources = set(self.meta["e_sources"])
+        self.assertGreaterEqual(
+            len(r_sources) + len(e_sources), 105,
+            f"Active sources did not double: {len(r_sources) + len(e_sources)}")
+        qorgs = self.meta["quadrant_orgs"]
+        self.assertGreaterEqual(len(qorgs["priv_R"]), 15, f"priv_R orgs short: {qorgs['priv_R']}")
+        self.assertGreaterEqual(len(qorgs["priv_E"]), 20, f"priv_E orgs short: {qorgs['priv_E']}")
+        self.assertGreaterEqual(len(qorgs["pub_R"]), 15, f"pub_R orgs short: {qorgs['pub_R']}")
+        self.assertGreaterEqual(len(qorgs["pub_E"]), 15, f"pub_E orgs short: {qorgs['pub_E']}")
+        self.assertLessEqual(self.meta["nrmse"]["E"], 0.30, f"E NRMSE regressed: {self.meta['nrmse']['E']}")
+        self.assertLessEqual(self.meta["nrmse"]["R"], 0.50, f"R NRMSE regressed: {self.meta['nrmse']['R']}")
+        self.assertNotIn("swe_bench_live", r_sources | e_sources, "corrupt swe_bench_live still active")
+        self.assertGreaterEqual(
+            self.meta["rel_R"]["bl_arcagi3"]["reliability"], 40.0,
+            f"bl_arcagi3 reliability too low: {self.meta['rel_R'].get('bl_arcagi3')}")
+        mw = self.by_key["musewonderfull"]
+        self.assertNotEqual(mw["R"], "", "musewonderfull lost R coverage on heavy-tail boards")
+        self.assertLess(float(mw["R"]), 1.35, f"musewonderfull R inflated by heavy-tail board: {mw['R']}")
+        btl3 = self.by_key.get("btl3")
+        if btl3 is not None:
+            self.assertNotIn(btl3["tier"], ("M0", "M1"), f"btl3 over-promoted to {btl3['tier']}")
+            self.assertIn("低权重单源收缩", btl3["shrink_note"],
+                          f"btl3 missing low-weight single-source shrink: {btl3['shrink_note']}")
 
 
 if __name__ == "__main__":

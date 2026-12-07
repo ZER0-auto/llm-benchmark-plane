@@ -86,6 +86,7 @@ ALIAS = {
     "gemini2.5pro0605": "gemini2.5pro",
     "qwen3.82.4ta95b": "qwen3.8max",
     "musesparkopen": "musespark1.2",
+    "musewonder": "musewonder1.0",
 }
 
 REASON_SOURCES = {"logic", "proof_bench", "mysterymechanism", "biomysterybench", "sage", "aa_hle", "aa_critpt", "aa_lcr"}
@@ -132,6 +133,9 @@ def norm_base(name):
     交给 Stage 2 apply_rule_based_auto_merges()。
     """
     s = re.sub(r"^claude(?:[\s\-_]+|(?=opus|sonnet|haiku))", "", name.strip(), flags=re.I)
+    # Batch-1: strip "anthropic" vendor prefix when it directly precedes opus/sonnet/haiku
+    # (handles both "anthropic opus" and "anthropicopus" forms), mirroring the claude strip.
+    s = re.sub(r"^anthropic[\s\-_]*(?=opus|sonnet|haiku)", "", s, flags=re.I)
     s = re.sub(r"[\s\-_·]+", "", s).lower()
     # 厂商前缀（NVIDIA 只在其后紧跟 nemotron 时剥离，避免误伤 Nvidia 自有型号名）
     s = re.sub(r"^nvidia(?=nemotron)", "", s)
@@ -342,8 +346,8 @@ def build_thinking_levels_ssot(profiles, rows_out, free_model_ids, generated_at)
 
 VENDOR_RULES = [
     (re.compile(r"^(?:gemini|gemma)"), "Google"),
-    (re.compile(r"^(?:gpt|chatgpt|o1(?:@|$)|o3|o4)"), "OpenAI"),
-    (re.compile(r"^(?:opus|sonnet|haiku|claude|3\.5sonnet|3\.7sonnet)"), "Anthropic"),
+    (re.compile(r"^(?:gpt|chatgpt|o1(?:mini|preview|pro|@|$)|o3|o4)"), "OpenAI"),
+    (re.compile(r"^(?:opus|sonnet|haiku|claude|(?:3\.5|3\.7|4\.1|4|3)(?:opus|sonnet|haiku))"), "Anthropic"),
     (re.compile(r"^(?:deepseek|r10528)"), "DeepSeek"),
     (re.compile(r"^(?:qwen|qwq)"), "Alibaba (Qwen)"),
     (re.compile(r"^fable"), "Fable"),
@@ -539,7 +543,7 @@ def load_aa():
             "version": "aa-live", "date": (r.get("fetched_at") or "")[:10], "value": val})
     return agg
 
-HARNESS_RE = re.compile(r"\s*\((?:codex|claude[\s\-]code|mini-swe-agent|mcp-atlas|swe-agent|gemini cli|openhands|opencode|muse[\s\-]code|grok[\s\-]build|antigravity[\s\-]sdk|terminus[\s\-]2|0902|dsh|max,\s*dsh|0\.99|adaptive|thinking|default)\)", re.I)
+HARNESS_RE = re.compile(r"\s*\((?:codex|claude[\s\-]code|mini-swe-agent|mcp-atlas|swe-agent|gemini cli|openhands|opencode|muse[\s\-]code|grok[\s\-]build|antigravity[\s\-](?:sdk|cli)|deepseek[\s\-]harness|kimi[\s\-]code[\s\-]cli|mistral[\s\-]vibe|terminus[\s\-]2|0902|dsh|max,\s*dsh|0\.99|adaptive|thinking|default)\)", re.I)
 TRAIL_EFF_RE = re.compile(r"\s+(?:xhigh|high|max|medium|low|minimal)$", re.I)
 CLAUDE_PREF_RE = re.compile(r"^claude[\s\-_]+", re.I)
 EFF_MAP_CANON = {
@@ -617,23 +621,44 @@ def load_expanded():
         doc = json.load(open(fp, encoding="utf-8"))
         org = doc["org"]
         pool = doc["pool"]
-        is_pub = bool(doc.get("public", False))
+        # Batch-1 robustness: accept both bool and string ("public"/"private") public flags,
+        # prefer doc-provided name/url, and register the board under SOURCES for downstream caps.
+        pub_raw = doc.get("public", False)
+        is_pub = (pub_raw is True) or (isinstance(pub_raw, str) and pub_raw.strip().lower() == "public")
         SOURCES[sid] = {
-            "name": doc.get("note", sid),
+            "name": doc.get("name") or doc.get("note") or sid,
             "w_prior": 0.02 if is_pub else 0.05,
             "w": 0.02 if is_pub else 0.05,
             "pool": pool,
             "grade": "B" if is_pub else "B+",
             "public": "public" if is_pub else "private",
             "org": org,
-            "url": EXPANDED_URLS.get(org, ""),
+            "url": doc.get("url") or EXPANDED_URLS.get(org, ""),
         }
-        dedup = {}
+        # Batch-1 robustness: drop corrupted negative raw scores (e.g. swe-bench-live -9761.67)
+        # so a poisoned data source can never enter the scale.
+        vals = []
         for raw_m, val in doc.get("scores", {}).items():
             try:
                 fv = float(val)
             except Exception:
                 continue
+            if fv < 0:
+                continue
+            vals.append((raw_m, fv))
+        if not vals:
+            continue
+        # Batch-1 robustness: heavy-tail exponential boards (max>500 and max/median>10) are log1p'd
+        # so val/anchor is not amplified ~100x. log1p is monotonic, so per-key max-dedup stays correct.
+        # (Verified: only bl_lisanbench (max 11089) triggers among all 96 boards; lmarena/andon do not.)
+        arr = [v for _, v in vals]
+        if len(arr) >= 5:
+            mx = max(arr)
+            med = statistics.median(arr)
+            if mx > 500 and mx / max(med, 1e-6) > 10.0:
+                vals = [(rm, math.log1p(v)) for rm, v in vals]
+        dedup = {}
+        for raw_m, fv in vals:
             k, disp, eb, etag = canon_expanded_name(raw_m)
             if not k or len(k) < 3:
                 continue
@@ -1049,9 +1074,19 @@ def main():
     vals_ok, vals_chained = {}, {}
     for slug, rows in vals.items():
         if slug not in SOURCES: continue
-        if any(r["key"] == ANCHOR_KEY for r in rows) and len(rows) >= MIN_MODELS_PER_VERSION:
-            vals_ok[slug] = rows
-        elif any(r["key"] == SECONDARY_KEY for r in rows) and len(rows) >= MIN_MODELS_PER_VERSION:
+        if len(rows) < MIN_MODELS_PER_VERSION:
+            continue
+        # Batch-1 robustness: a board that carries the main anchor but with a near-zero anchor
+        # value (bl_arcagi3-style ultra-hard board, anc_v < 5% of board max) would amplify
+        # val/anchor ~100x -> defer it to chained/anchor-free RMA guidance instead of vals_ok.
+        anchor_rows = [r for r in rows if r["key"] == ANCHOR_KEY]
+        if anchor_rows:
+            anc_v = anchor_rows[0]["value"]
+            max_v = max(r["value"] for r in rows)
+            if anc_v > 0 and anc_v >= 0.05 * max_v:
+                vals_ok[slug] = rows
+                continue
+        if any(r["key"] == SECONDARY_KEY for r in rows):
             vals_chained[slug] = rows
     if any(r["key"] == SECONDARY_KEY for r in shi_rows):
         vals_chained["shishan"] = shi_rows
@@ -1141,7 +1176,9 @@ def main():
                     by_m[r["key"]] = r
             # Filter out floor-censored raw <= 0.0 scores so hard benchmarks don't project 0 -> intercept (+0.55)
             by_m = {k: r for k, r in by_m.items() if r["value"] > 0.0}
-            ov = [(r["value"], target[k]) for k, r in by_m.items() if k in target]
+            # Batch-1 robustness: drop extreme prelim-consensus outliers from the RMA overlap set
+            ov = [(r["value"], target[k]) for k, r in by_m.items()
+                  if k in target and -2.0 <= target[k] <= 3.0]
             if len(ov) < 5:
                 continue
             xs, ys = [p[0] for p in ov], [p[1] for p in ov]
@@ -1296,13 +1333,13 @@ def main():
 
             shrink_note = ""
             R, E = R_raw, E_raw
+            wR_sum = sum(w for w, _, _ in pR)
+            wE_sum = sum(w for w, _, _ in pE)
+            orgs_R = {SOURCES[s]["org"] for _, _, s in pR}
+            orgs_E = {SOURCES[s]["org"] for _, _, s in pE}
+            orgs_all = orgs_R | orgs_E
+            n_oR, n_oE = len(orgs_R), len(orgs_E)
             if R_raw is not None and E_raw is not None:
-                wR_sum = sum(w for w, _, _ in pR)
-                wE_sum = sum(w for w, _, _ in pE)
-                orgs_R = {SOURCES[s]["org"] for _, _, s in pR}
-                orgs_E = {SOURCES[s]["org"] for _, _, s in pE}
-                orgs_all = orgs_R | orgs_E
-                n_oR, n_oE = len(orgs_R), len(orgs_E)
                 if len(orgs_all) == 1:
                     # 全库单机构防虚高：同一机构的 R/E 子榜互相"背书"不构成独立证据，
                     # 仅对高于先验的分数做 1:1 向下保守收缩（不反向拉抬低于先验的旧模型）
@@ -1330,6 +1367,17 @@ def main():
                     R = 0.5 * R_raw + 0.5 * mid
                     E = 0.5 * E_raw + 0.5 * mid
                     shrink_note = f"1v1撕裂收缩(R {R_raw:.2f}→{R:.2f}, E {E_raw:.2f}→{E:.2f})"
+            elif R_raw is None and E_raw is not None:
+                # 仅执行单池：单机构 + 极低权重(<0.01) + 高于先验 -> 向多机构中位先验保守收缩，
+                # 防单个 E 子榜把纯执行模型虚抬到双池上游水平。
+                if len(orgs_E) == 1 and wE_sum < 0.01 and E_raw > prior_E:
+                    E = (wE_sum * E_raw + 0.02 * prior_E) / (wE_sum + 0.02)
+                    shrink_note = f"E低权重单源收缩({E_raw:.2f}→{E:.2f})"
+            elif E_raw is None and R_raw is not None:
+                # 仅推理单池：对称处理
+                if len(orgs_R) == 1 and wR_sum < 0.01 and R_raw > prior_R:
+                    R = (wR_sum * R_raw + 0.02 * prior_R) / (wR_sum + 0.02)
+                    shrink_note = f"R低权重单源收缩({R_raw:.2f}→{R:.2f})"
 
             if R is not None and E is not None:
                 s_plan = 0.70 * R + 0.30 * E

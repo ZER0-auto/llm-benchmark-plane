@@ -1,0 +1,19 @@
+{
+  "id": "bl_draco",
+  "org": "perplexity",
+  "pool": "R",
+  "public": false,
+  "note": "Perplexity DRACO",
+  "scores": {
+    "Claude Opus 5": 88.6,
+    "Claude Fable 5.1": 87.7,
+    "Claude Fable 5.2": 87.7,
+    "Claude Opus 5.5": 87.4,
+    "Claude Sonnet 5.5": 87.0,
+    "Ling 3.1 Flash": 85.49,
+    "ERNIE 5.5 Flash Preview": 84.9,
+    "Step 5 Preview": 83.3,
+    "Hy4 preview": 77.2,
+    "Ling 3.0 Flash": 70.4
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "bl_alienlogic",
+  "org": "explorationbench",
+  "pool": "R",
+  "public": false,
+  "note": "ExplorationBench AlienLogic",
+  "scores": {
+    "Grok 4.6": 81.0,
+    "Claude Opus 5": 79.5,
+    "Qwen3.8-Max": 77.6,
+    "GPT-5.6 Sol": 76.7,
+    "Hy4 preview": 76.2,
+    "DeepSeek-V4-Pro": 75.2,
+    "Kimi K3": 74.3,
+    "DeepSeek-V4.1-Flash": 73.8,
+    "Seed2.1 Pro": 69.0,
+    "Gemini 3.8 Flash": 59.5
+  }
+}

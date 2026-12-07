@@ -1,0 +1,26 @@
+{
+  "id": "bl_wideresearch",
+  "org": "wideresearch",
+  "pool": "R",
+  "public": false,
+  "note": "WideResearch",
+  "scores": {
+    "Mercury 2": 92.3,
+    "Hy4 preview": 83.9,
+    "Ling 3.1 Flash": 83.32,
+    "Qwen3.8 Max": 81.9,
+    "Atria Dawn Preview": 81.9,
+    "Kimi K2.6": 80.8,
+    "Ornith-1.5-397B": 80.8,
+    "dots3-note Preview": 78.9,
+    "Claude Opus 4.5": 76.4,
+    "Qwen3.6 Plus": 74.3,
+    "Qwen3.5 397B": 74.0,
+    "Ling 3.0 Flash": 73.6,
+    "Kimi K2.5": 72.7,
+    "GLM-5": 69.8,
+    "Ornith-1.5-35B-A3B": 67.8,
+    "Qwen3.6-35B-A3B": 60.1,
+    "Ornith-1.5-9B": 59.5
+  }
+}

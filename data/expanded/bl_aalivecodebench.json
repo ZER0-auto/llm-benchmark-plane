@@ -1,0 +1,22 @@
+{
+  "id": "bl_aalivecodebench",
+  "org": "livecodebench",
+  "pool": "E",
+  "public": true,
+  "note": "AA LiveCodeBench",
+  "scores": {
+    "Gemini 3 Pro": 91.7,
+    "GLM-4.7": 89.4,
+    "GPT-OSS 120B": 87.8,
+    "Claude Opus 4.5 Thinking": 87.1,
+    "GPT-5.1": 86.8,
+    "o4-mini": 85.9,
+    "GPT-5": 84.6,
+    "GPT-5 mini": 83.8,
+    "Grok 4 Fast (Reasoning)": 83.2,
+    "Grok 4.1 Fast (Reasoning)": 82.2,
+    "Grok 4": 81.9,
+    "o3": 80.8,
+    "Gemini 2.5 Pro": 80.1
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "bl_officeqapro",
+  "org": "officeqa",
+  "pool": "E",
+  "public": false,
+  "note": "OfficeQA Pro",
+  "scores": {
+    "Claude Fable 5.2": 72.9,
+    "Claude Fable 5.1": 69.0,
+    "Claude Opus 5.5": 67.7,
+    "Kimi K3.1 Pro": 67.4,
+    "Claude Opus 5": 66.9,
+    "Claude Opus 4.8": 66.2,
+    "Hy4 preview": 66.2,
+    "Claude Sonnet 5.5": 65.6,
+    "Kimi K3": 63.3,
+    "GLM-5.3-Flash": 62.4,
+    "Step 5 Preview": 60.3,
+    "Claude Fable 5": 57.9,
+    "GPT-5.5": 54.1,
+    "GPT-5.4": 53.2,
+    "MiniMax M3": 45.1,
+    "Claude Opus 4.7": 43.6
+  }
+}

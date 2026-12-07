@@ -1,0 +1,30 @@
+{
+  "id": "bl_vulcanbench",
+  "org": "vulcanbench",
+  "pool": "E",
+  "public": false,
+  "note": "VulcanBench",
+  "scores": {
+    "Claude Fable 5.2": 93.85,
+    "Grok 4.7": 93.15,
+    "Claude Haiku 5.5": 92.16,
+    "Claude Sonnet 5.5": 92.02,
+    "Claude Fable 5.1": 91.84,
+    "Claude Opus 5.5": 91.11,
+    "GPT-6.1 Terra": 90.0,
+    "GPT-6.2 Astra": 89.42,
+    "GPT-6 Astra": 89.3,
+    "GPT-5.6 Terra": 89.05,
+    "GPT-6.2 Sol": 89.01,
+    "GPT-6.1 Sol": 88.78,
+    "DeepSeek V4.1 Flash 1017": 88.65,
+    "Muse Wonder Full": 88.36,
+    "Gemini 4 Neon": 87.87,
+    "GPT-5.6 Sol": 87.18,
+    "GPT-6 Sol": 86.82,
+    "GPT-5.6 Luna": 84.15,
+    "GPT-5.5": 78.46,
+    "GPT-6 Luna": 71.94,
+    "Beam 1.0 501B-A23B": 64.72
+  }
+}

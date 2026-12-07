@@ -1,0 +1,21 @@
+{
+  "id": "bl_swemarathon",
+  "org": "swemarathon",
+  "pool": "E",
+  "public": false,
+  "note": "SWE-Marathon",
+  "scores": {
+    "Grok 4.5": 29.0,
+    "Claude Opus 4.8": 26.0,
+    "Claude Fable 5": 24.0,
+    "Claude Opus 4.7": 16.0,
+    "GLM 5.2": 13.0,
+    "GPT-5.5": 12.0,
+    "Gemini 3.5 Flash": 7.0,
+    "Gemini 3.1 Pro Preview": 4.0,
+    "DeepSeek V4 Pro": 4.0,
+    "GLM 5.1": 1.0,
+    "MiniMax M2.7": 0.0,
+    "Kimi K2.6": 0.0
+  }
+}

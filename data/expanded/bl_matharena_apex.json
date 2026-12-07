@@ -1,0 +1,22 @@
+{
+  "id": "bl_matharena_apex",
+  "org": "matharena",
+  "pool": "R",
+  "public": false,
+  "note": "MathArena Apex",
+  "scores": {
+    "Hy4 preview": 74.2,
+    "DeepSeek V4.1 Flash 1017": 65.6,
+    "Inkling 2 Small": 63.5,
+    "A.X K2": 45.8,
+    "Qwen3.7 Max": 44.5,
+    "DeepSeek V4 Pro": 38.3,
+    "Inkling 2 Mini": 34.4,
+    "DeepSeek V4 Flash 0731": 33.0,
+    "ZAYA1-8B": 32.2,
+    "DeepSeek V4 Pro (High)": 27.4,
+    "Qwen3.7 Plus": 22.7,
+    "DeepSeek V4 Flash (High)": 19.1,
+    "DeepSeek V4 Flash": 1.0
+  }
+}
