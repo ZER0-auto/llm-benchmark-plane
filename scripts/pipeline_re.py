@@ -154,6 +154,200 @@ def make_key(base_name, effort_bucket):
     return k if effort_bucket == "default" else f"{k}@{effort_bucket}"
 
 
+# === Unified thinking-effort SSOT (out/thinking_levels.json, schema_version 1) ===
+# Canonical 7-level ordering. 'default' is NOT a level: it means "flagship / no explicit
+# effort variant". Leaderboard-parenthesis noise (preview / cowork / nvfp4 / devin / manus /
+# chatgpt / 05-06 / openrouter run / default ...) is always dropped, never emitted.
+THINKING_CANONICAL_ORDER = ["off", "minimal", "low", "medium", "high", "xhigh", "max"]
+_THINKING_OFF = {"off", "none", "no thinking", "no-thinking", "no_thinking",
+                 "non-reasoning", "non reasoning", "nonreasoning",
+                 "non-think", "non-thinking", "non-reason", "non_reasoning"}
+_THINKING_HIGH = {"high", "think", "thinking", "reasoning"}
+_THINKING_XHIGH = {"xhigh", "x-high", "x_high", "extra high", "extra_high", "extra-high", "extrahigh"}
+_THINKING_SPLIT_RE = re.compile(r"[/,|;]+")
+_AA_PAREN_RE = re.compile(r"\s*[\(（]([^)）]*)[\)）]\s*$")
+
+
+def normalize_thinking_level(token):
+    """Map one raw effort label to the strict 7-level whitelist (None => drop as noise)."""
+    if not token:
+        return None
+    t = token.strip().lower()
+    if not t:
+        return None
+    if t in _THINKING_OFF:
+        return "off"
+    if t == "minimal":
+        return "minimal"
+    if t == "low":
+        return "low"
+    if t in ("medium", "med"):
+        return "medium"
+    if t in _THINKING_HIGH:
+        return "high"
+    if t in _THINKING_XHIGH:
+        return "xhigh"
+    if t == "max":
+        return "max"
+    return None
+
+
+def effort_field_to_level(eff):
+    """Map a parsed effort *bucket* to a canonical level ('default' carries no level)."""
+    if eff == "none":
+        return "off"
+    if eff in ("minimal", "low", "medium"):
+        return eff
+    return None
+
+
+def collect_aa_thinking_and_slugs():
+    """Scan data/aa/aa_rows.csv: per base_k collect explicit effort parens + raw AA slugs.
+
+    Mapping: AA_MAP hit wins, else fall back to norm_base(parse_name_and_effort(name)[0]);
+    both then run through ALIAS. Parentheses are split on [/,|;] and each token normalized.
+    """
+    aa_levels, aa_slugs = {}, {}
+    path = DATA / "aa" / "aa_rows.csv"
+    if not path.exists():
+        return aa_levels, aa_slugs
+    with open(path, encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            slug = (r.get("model_slug") or "").strip()
+            name = (r.get("model_name") or "").strip()
+            if not slug:
+                continue
+            k = AA_MAP.get(slug)
+            if not k:
+                k = norm_base(parse_name_and_effort(name)[0])
+            k = ALIAS.get(k, k)
+            if not k:
+                continue
+            aa_slugs.setdefault(k, set()).add(slug)
+            m = _AA_PAREN_RE.search(name)
+            if not m:
+                continue
+            for tok in _THINKING_SPLIT_RE.split(m.group(1)):
+                lv = normalize_thinking_level(tok)
+                if lv:
+                    aa_levels.setdefault(k, set()).add(lv)
+    return aa_levels, aa_slugs
+
+
+def _strip_effort_display(name):
+    """'Mistral [medium]' -> 'Mistral' (for orphan @<effort> rows with no bare parent)."""
+    return re.sub(r"\s*\[[^\]]*\]\s*$", "", (name or "")).strip()
+
+
+def _thinking_aliases(base_k, display_name, aa_slugs, free_ids):
+    """Ordered, de-duplicated alias list: base_k first, then name variants / reverse ALIAS / slugs / ids."""
+    aliases = [base_k]
+
+    def _add(a):
+        if a and a not in aliases:
+            aliases.append(a)
+
+    dn = (display_name or "").strip()
+    if dn:
+        low = dn.lower()
+        dotted = re.sub(r"\s+", "-", low)   # keep dots: "qwen3.8-max"
+        hyphen = dotted.replace(".", "-")   # all-hyphen: "qwen3-8-max"
+        _add(dotted)
+        _add(hyphen)
+    for ak, tgt in ALIAS.items():
+        if tgt == base_k and ak != base_k:
+            _add(ak)
+    for s in sorted(aa_slugs or ()):
+        _add(s)
+    for mid in sorted(free_ids or ()):
+        _add(mid)
+    return aliases
+
+
+def build_thinking_levels_ssot(profiles, rows_out, free_model_ids, generated_at):
+    """Aggregate per-base-model thinking levels from parent + @<effort> sub-rows + AA evidence.
+
+    Never fabricates a level: with no evidence the model keeps thinking_levels=[] and
+    default_thinking_level=None. The highest level (last in canonical order) is the default.
+    Mutates every row across all profiles to carry (thinking_levels, default_thinking_level)
+    for backward compatibility, then writes out/thinking_levels.json.
+    """
+    aa_levels, aa_slugs = collect_aa_thinking_and_slugs()
+
+    by_base, order = {}, []
+    for r in rows_out:
+        bk = r["key"].split("@")[0]
+        if bk not in by_base:
+            by_base[bk] = {"parent": None, "subs": []}
+            order.append(bk)
+        if "@" in r["key"]:
+            by_base[bk]["subs"].append(r)
+        else:
+            by_base[bk]["parent"] = r
+
+    models = {}
+    for bk in order:
+        info = by_base[bk]
+        levels = set()
+        parent = info["parent"]
+        if parent is not None:
+            lv = effort_field_to_level(parent["effort"])
+            if lv:
+                levels.add(lv)
+            for tok in _THINKING_SPLIT_RE.split(parent["effort_tags"] or ""):
+                lv = normalize_thinking_level(tok)
+                if lv:
+                    levels.add(lv)
+        for sub in info["subs"]:
+            lv = effort_field_to_level(sub["effort"])
+            if lv:
+                levels.add(lv)
+            for tok in _THINKING_SPLIT_RE.split(sub["effort_tags"] or ""):
+                lv = normalize_thinking_level(tok)
+                if lv:
+                    levels.add(lv)
+        for lv in aa_levels.get(bk, ()):  # AA explicit parentheses still count even for orphans
+            levels.add(lv)
+        thinking_levels = [x for x in THINKING_CANONICAL_ORDER if x in levels]
+        default_thinking_level = thinking_levels[-1] if thinking_levels else None
+
+        if parent is not None:
+            display_name = parent["name"]
+        elif info["subs"]:
+            display_name = _strip_effort_display(info["subs"][0]["name"])
+        else:
+            display_name = bk
+
+        models[bk] = {
+            "name": display_name,
+            "aliases": _thinking_aliases(bk, display_name, aa_slugs.get(bk, ()), free_model_ids.get(bk, ())),
+            "thinking_levels": thinking_levels,
+            "default_thinking_level": default_thinking_level,
+        }
+
+    def _attach(row):
+        m = models.get(row["key"].split("@")[0])
+        if m is not None:
+            row["thinking_levels"] = list(m["thinking_levels"])
+            row["default_thinking_level"] = m["default_thinking_level"]
+
+    for prof in (profiles or {}).values():
+        for row in prof.get("rows", []):
+            _attach(row)
+    for row in rows_out:
+        _attach(row)
+
+    ssot = {
+        "schema_version": 1,
+        "generated_at": generated_at,
+        "canonical_order": list(THINKING_CANONICAL_ORDER),
+        "models": models,
+    }
+    with open(OUT / "thinking_levels.json", "w", encoding="utf-8") as f:
+        json.dump(ssot, f, ensure_ascii=False, indent=2)
+    return ssot
+
+
 VENDOR_RULES = [
     (re.compile(r"^(?:gemini|gemma)"), "Google"),
     (re.compile(r"^(?:gpt|chatgpt|o1(?:@|$)|o3|o4)"), "OpenAI"),
@@ -850,6 +1044,7 @@ def main():
     e_sids = sorted(s for s in per_source if SOURCES[s]["pool"] == "E")
 
     free_map = {}
+    free_model_ids = {}
     fc_v1 = OUT / "free_channels.json"
     fc_old = OUT / "free_catalog.json"
     if fc_v1.exists():
@@ -858,6 +1053,8 @@ def main():
         for m in fc.get("entries", []):
             pk = m["plane_key"].split("@")[0]
             free_map.setdefault(pk, []).append(f"{m['provider']}({m['capacity']})")
+            if m.get("model_id"):
+                free_model_ids.setdefault(pk, set()).add(m["model_id"])
     elif fc_old.exists():
         with open(fc_old, encoding="utf-8") as f:
             fc = json.load(f)
@@ -1162,6 +1359,15 @@ def main():
         },
         **def_meta,
     }
+
+    # === Unified thinking-effort SSOT -> out/thinking_levels.json (+ attach to every row) ===
+    ssot = build_thinking_levels_ssot(profiles, rows_out, free_model_ids, meta["generated_at"])
+    tl_models = ssot["models"]
+    tl_empty = sum(1 for m in tl_models.values() if not m["thinking_levels"])
+    print(f"\n[thinking_levels SSOT] wrote {OUT / 'thinking_levels.json'} | "
+          f"models={len(tl_models)} | empty_levels={tl_empty} | "
+          f"canonical_order={THINKING_CANONICAL_ORDER}")
+
     json.dump({"meta": meta, "rows": rows_out, "profiles": profiles}, open(OUT / "benchmark_re.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
     kk = next((r for r in rows_out if r["key"] == "kimik3"), None)

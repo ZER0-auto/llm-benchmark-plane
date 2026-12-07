@@ -54,30 +54,30 @@
 | **M1** | Amazon Ergo | 0.922 | 0.947 | 0.902 | 0.967 | — |
 | **M1** | Hy4 | — | 0.938 | — | 0.938 | huggingface(burst) |
 
-### M1 / M2 长任务免费渠道（共 55 条 `task` 级，完整 86 渠道见 [`out/free_channels.csv`](out/free_channels.csv)）
+### M1 / M2 长任务免费渠道（共 56 条 `task` 级，完整 86 渠道见 [`out/free_channels.csv`](out/free_channels.csv)）
 
 | 档位 | 模型 | 渠道 | Model ID | 执行 E |
 | --- | --- | --- | --- | ---: |
-| **M1** | Gemini 4 Hydrogen | `google-ai-studio` | `gemini-4-hydrogen` | 1.144 |
-| **M1** | Kimi-K3.1-Pro | `modelscope` | `moonshotai/Kimi-K3.1-Pro` | 0.971 |
-| **M1** | Kimi-K3.1-Pro | `nvidia` | `moonshotai/kimi-k3.1-pro` | 0.971 |
+| **M1** | Gemini 4 Hydrogen | `google-ai-studio` | `gemini-4-hydrogen` | 1.131 |
+| **M1** | Kimi-K3.1-Pro | `modelscope` | `moonshotai/Kimi-K3.1-Pro` | 0.974 |
+| **M1** | Kimi-K3.1-Pro | `nvidia` | `moonshotai/kimi-k3.1-pro` | 0.974 |
 | **M1** | DeepSeek V4.1 Flash 1017 | `chutes` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | 1.000 |
-| **M1** | DeepSeek V4.1 Flash 1017 | `chutes` | `deepseek-ai/DeepSeek-V4.1-Flash-1017-TEE` | 1.000 |
 | **M1** | DeepSeek V4.1 Flash 1017 | `modelscope` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | 1.000 |
-| **M1** | Qwen4-Max | `chutes` | `Qwen/Qwen4-Max` | 0.954 |
-| **M2** | Qwen3.8-2.4T-A95B | `alibaba-model-studio` | `qwen3.8-2.4t-a95b` | 0.850 |
-| **M2** | Qwen3.8-2.4T-A95B | `chutes` | `Qwen/Qwen3.8-2.4T-A95B` | 0.850 |
-| **M2** | Qwen3.8-Max | `alibaba-model-studio` | `qwen3.8-max` | 0.772 |
-| **M2** | Qwen3.8-Max | `chutes` | `Qwen/Qwen3.8-Max-0902` | 0.772 |
-| **M2** | GLM-5.3 | `alibaba-model-studio` | `glm-5.3` | 0.798 |
-| **M2** | GLM-5.3 | `chutes` | `zai-org/GLM-5.3` | 0.798 |
-| **M2** | Inkling 2 Small | `nvidia` | `thinkingmachines/inkling-2-small` | 0.737 |
-| **M2** | GLM-5.3 | `sambanova` | `GLM-5.3` | 0.798 |
-| **M2** | DeepSeek V4 Pro 0813 | `chutes` | `deepseek-ai/DeepSeek-V4-Pro-0813` | 0.755 |
-| **M2** | DeepSeek V4 Pro 0813 | `modelscope` | `deepseek-ai/DeepSeek-V4-Pro-0813` | 0.755 |
-| **M2** | MiniMax-M3.1-Flash | `nvidia` | `minimaxai/minimax-m3.1-flash` | 0.774 |
-| **M2** | MiniMax-M3.1-Flash | `routeway` | `minimax-m3.1-flash:free` | 0.774 |
-| **M2** | MiniMax-M3.1-Flash | `sambanova` | `MiniMax-M3.1-Flash` | 0.774 |
+| **M1** | Qwen4-Max | `chutes` | `Qwen/Qwen4-Max` | 0.953 |
+| **M2** | Qwen3.8-2.4T-A95B | `alibaba-model-studio` | `qwen3.8-2.4t-a95b` | 0.849 |
+| **M2** | Qwen3.8-2.4T-A95B | `chutes` | `Qwen/Qwen3.8-2.4T-A95B` | 0.849 |
+| **M2** | Inkling 2 Small | `nvidia` | `thinkingmachines/inkling-2-small` | 0.756 |
+| **M2** | Qwen3.8-Max | `alibaba-model-studio` | `qwen3.8-max` | 0.780 |
+| **M2** | Qwen3.8-Max | `chutes` | `Qwen/Qwen3.8-Max-0902` | 0.780 |
+| **M2** | GLM-5.3 | `alibaba-model-studio` | `glm-5.3` | 0.805 |
+| **M2** | GLM-5.3 | `chutes` | `zai-org/GLM-5.3` | 0.805 |
+| **M2** | GLM-5.3 | `sambanova` | `GLM-5.3` | 0.805 |
+| **M2** | DeepSeek V4 Pro 0813 | `chutes` | `deepseek-ai/DeepSeek-V4-Pro-0813` | 0.770 |
+| **M2** | DeepSeek V4 Pro 0813 | `modelscope` | `deepseek-ai/DeepSeek-V4-Pro-0813` | 0.770 |
+| **M2** | DeepSeek V4.1 Flash | `alibaba-model-studio` | `deepseek-v4.1-flash` | 0.758 |
+| **M2** | DeepSeek V4.1 Flash | `amd-token-factory` | `DeepSeek-V4.1-Flash` | 0.758 |
+| **M2** | DeepSeek V4.1 Flash | `modelscope` | `deepseek-ai/DeepSeek-V4.1-Flash` | 0.758 |
+| **M2** | DeepSeek V4.1 Flash | `nvidia` | `deepseek-ai/deepseek-v4.1-flash` | 0.758 |
 
 <!-- AUTO-TABLE-END -->
 

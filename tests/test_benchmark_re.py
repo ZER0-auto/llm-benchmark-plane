@@ -417,5 +417,84 @@ class TestBenchmarkRE(unittest.TestCase):
         self.assertIn('href="https://github.com/ZER0-auto/llm-benchmark-plane"', html)
         self.assertNotIn("M3 截止", html)
 
+    # 24. Unified model-level thinking_levels.json SSOT (schema_version 1)
+    def test_24_thinking_effort_ssot_metadata(self):
+        tl_path = OUT / "thinking_levels.json"
+        self.assertTrue(tl_path.exists(), "out/thinking_levels.json must exist")
+        with open(tl_path, encoding="utf-8") as f:
+            tl = json.load(f)
+        self.assertEqual(tl.get("schema_version"), 1)
+        self.assertEqual(
+            tl.get("canonical_order"),
+            ["off", "minimal", "low", "medium", "high", "xhigh", "max"],
+        )
+        self.assertIn("generated_at", tl)
+        models = tl.get("models", {})
+        self.assertGreater(len(models), 200, "SSOT should cover the whole model plane")
+
+        canonical = ["off", "minimal", "low", "medium", "high", "xhigh", "max"]
+        noise_tokens = {"default", "preview", "openrouter run", "cowork",
+                        "nvfp4", "devin", "manus", "chatgpt", "05-06"}
+        empty_count = 0
+        both_xmax = False
+        for key, m in models.items():
+            # SSOT keys are base models only; @<effort> sub-rows are folded into the parent
+            self.assertNotIn("@", key, f"SSOT key must be a base model, not an effort sub-row: {key}")
+            levels = m.get("thinking_levels", [])
+            # strictly within the 7-level whitelist, canonical-ordered and deduped, no noise tokens
+            for lv in levels:
+                self.assertIn(lv, canonical, f"{key} has non-canonical thinking level {lv!r}")
+                self.assertNotIn(lv, noise_tokens, f"{key} leaked noise token {lv!r}")
+            self.assertEqual(levels, [x for x in canonical if x in set(levels)],
+                             f"{key} thinking_levels not deduped/canonical-ordered: {levels}")
+            default_lv = m.get("default_thinking_level")
+            if levels:
+                self.assertEqual(default_lv, levels[-1],
+                                 f"{key} default_thinking_level must equal the highest level")
+            else:
+                self.assertIsNone(default_lv,
+                                  f"{key} empty thinking_levels must have None default (no fabricated fallback)")
+            self.assertIn(key, m.get("aliases", []),
+                          f"{key} aliases must include the canonical key itself")
+            if "xhigh" in levels and "max" in levels:
+                both_xmax = True  # xhigh and max are strictly distinct levels, never merged
+            if not levels:
+                empty_count += 1
+        self.assertTrue(both_xmax, "Expected at least one model carrying both xhigh and max strictly distinct")
+        self.assertGreater(empty_count, 50,
+                           "Too few empty-thinking-level models (possible fabricated off/high fallback)")
+
+        # Gemini 4 family must never claim 'off'; Carbon has no xhigh evidence
+        for k in ("gemini4neon", "gemini4hydrogen", "gemini4carbon"):
+            self.assertNotIn("off", models[k]["thinking_levels"],
+                             f"{k} must not carry an 'off' thinking level")
+        self.assertNotIn("xhigh", models["gemini4carbon"]["thinking_levels"],
+                         "gemini4carbon must not carry xhigh")
+        # gpt5.4mini carries an explicit 'none' variant on the board -> normalizes to 'off'
+        self.assertIn("off", models["gpt5.4mini"]["thinking_levels"],
+                      "gpt5.4mini should carry 'off' from its explicit none variant")
+        # sub-row merge: parent inherits the effort variants folded in from @<effort> rows
+        self.assertIn("low", models["gpt6astra"]["thinking_levels"])
+        self.assertIn("medium", models["gpt6astra"]["thinking_levels"])
+        self.assertIn("low", models["opus5.5"]["thinking_levels"])
+        for k in ("fable5.2", "gemini4neon", "gemini4carbon"):
+            self.assertIn("medium", models[k]["thinking_levels"],
+                          f"{k} should inherit medium from its @medium sub-row")
+
+        # consistency: every benchmark_re.json row agrees with the SSOT for its base_k
+        for r in self.rows:
+            base = r["key"].split("@")[0]
+            self.assertIn(base, models, f"SSOT missing base_k {base} for row {r['key']}")
+            self.assertEqual(r.get("thinking_levels"), models[base]["thinking_levels"],
+                             f"row {r['key']} thinking_levels disagrees with SSOT")
+            self.assertEqual(r.get("default_thinking_level"), models[base]["default_thinking_level"],
+                             f"row {r['key']} default_thinking_level disagrees with SSOT")
+
+        # workflow must publish the SSOT artifact to GitHub Pages
+        wf = (BASE / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+        self.assertIn("out/thinking_levels.json", wf,
+                      "pages.yml must copy out/thinking_levels.json into the Pages artifact")
+
+
 if __name__ == "__main__":
     unittest.main()

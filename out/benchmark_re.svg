@@ -160,7 +160,7 @@
 <text x="217" y="1057.1" class="lbl" fill="#475569" opacity="1" text-anchor="start">DeepSeek V4 Pr… 0.41</text>
 <circle cx="205" cy="1090.0" r="4.2" fill="#475569" stroke="#475569" stroke-width="1" opacity="1"/>
 <line x1="205" y1="1090.0" x2="215" y2="1065.7" stroke="#475569" stroke-width="0.8" opacity="0.4"/>
-<text x="217" y="1069.7" class="lbl" fill="#475569" opacity="1" text-anchor="start">Qwen 3.6 0.41</text>
+<text x="217" y="1069.7" class="lbl" fill="#475569" opacity="1" text-anchor="start">★Qwen 3.6 0.41</text>
 <circle cx="205" cy="1094.8" r="4.2" fill="#475569" stroke="#475569" stroke-width="1" opacity="1"/>
 <circle cx="205" cy="1102.9" r="4.2" fill="#475569" stroke="#475569" stroke-width="1" opacity="1"/>
 <line x1="205" y1="1102.9" x2="215" y2="1090.5" stroke="#475569" stroke-width="0.8" opacity="0.4"/>
@@ -745,7 +745,7 @@
 <circle cx="560" cy="1203.6" r="4.2" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" opacity="0.55"/>
 <circle cx="560" cy="1228.5" r="4.2" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" opacity="0.55"/>
 <line x1="560" y1="1228.5" x2="550" y2="1231.7" stroke="#94a3b8" stroke-width="0.8" opacity="0.4"/>
-<text x="548" y="1235.7" class="lbl" fill="#94a3b8" opacity="0.55" text-anchor="end">0.23 Nemotron 3 Ult…</text>
+<text x="548" y="1235.7" class="lbl" fill="#94a3b8" opacity="0.55" text-anchor="end">0.23 ★Nemotron 3 Ult…</text>
 <circle cx="560" cy="1258.3" r="4.2" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" opacity="0.55"/>
 <circle cx="560" cy="1266.4" r="4.2" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" opacity="0.55"/>
 <line x1="560" y1="1266.4" x2="550" y2="1254.2" stroke="#94a3b8" stroke-width="0.8" opacity="0.4"/>
