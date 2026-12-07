@@ -23,6 +23,7 @@ OUT = BASE / "out"
 OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(BASE / "scripts"))
 import fetchlib
+from pipeline_re import ALIAS as PLANE_ALIAS
 
 TIMEOUT = 20
 BANNED_PROVIDERS = {"groq", "groq-free"}
@@ -91,6 +92,16 @@ def match_benchmark(raw_model_id, raw_name, plane_by_key):
         k_no_size = re.sub(r"\d+[tb](a\d+b)?$", "", k_no_inst)
         if k_no_size and k_no_size != k_no_inst:
             candidates.append(k_no_size)
+
+    # v3.9: 别名感知——把 Stage-1 归一化后的键再按 pipeline_re 的 ALIAS 映射到规范键，
+    # 使 qwen3.8-2.4t-a95b 命中 qwen3.8max、Muse-Spark-Open-816B 命中 musespark1.2。
+    expanded = []
+    for c in candidates:
+        expanded.append(c)
+        ali = PLANE_ALIAS.get(c)
+        if ali and ali not in expanded:
+            expanded.append(ali)
+    candidates = expanded
 
     for c in candidates:
         if c in plane_by_key:

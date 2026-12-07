@@ -422,6 +422,12 @@ class TestBenchmarkRE(unittest.TestCase):
         self.assertIn('<div class="hdr-row"><h1>LLM 能力分档</h1>', html)
         self.assertIn('href="https://github.com/ZER0-auto/llm-benchmark-plane"', html)
         self.assertNotIn("M3 截止", html)
+        # Step 5 (2026-12-01) and Step 5 Preview (2026-09-20) are distinct releases and must NOT be merged
+        self.assertIn("step5", self.by_key)
+        self.assertIn("step5preview", self.by_key)
+        # Free-channel matcher must resolve ALIAS targets (e.g. musesparkopen -> musespark1.2)
+        self.assertTrue(bool(self.by_key["musespark1.2"].get("free_channels")),
+                        "musespark1.2 lost free_channels after musesparkopen alias merge")
 
     # 24. Unified model-level thinking_levels.json SSOT (schema_version 1)
     def test_24_thinking_effort_ssot_metadata(self):

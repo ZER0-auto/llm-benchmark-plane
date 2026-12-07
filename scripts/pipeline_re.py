@@ -77,7 +77,6 @@ ALIAS = {
     "qwen3.8max0902": "qwen3.8max",
     "ergo": "amazonergo",
     "musespark": "musespark1.3",
-    "step5": "step5preview",
     "nemotronsupervl3.5": "nemotron3.5supervl",
     "mistrallarge40": "mistrallarge4",
     "gemini3.1propreview": "gemini3.1pro",
