@@ -402,6 +402,8 @@ class TestBenchmarkRE(unittest.TestCase):
             "nemotron3.5bolte4bbf16", "qwen3.827bnvfp4closedbook", "beam1.0501ba23bfp8",
             "beam1.0501ba23bnvfp4", "gemma431bit", "qwen3.635b", "opus4.5thinking",
             "sonnet4.5thinking", "grok4.20reasoning", "qwen3.5plus", "gemini2.5pro0605",
+            # v3.7: handled by the 2-stage rule engine (ALIAS 15 kept semantic maps only)
+            "qwen3.82.4ta95b", "qwen3.7", "musesparkopen",
         ):
             self.assertNotIn(dup, self.by_key, f"Duplicate/dirty model key not merged: {dup}")
         for r in self.rows:

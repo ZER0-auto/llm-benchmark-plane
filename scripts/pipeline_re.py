@@ -67,44 +67,26 @@ EXPANDED_URLS = {
     "toolathlon": "https://benchlm.ai/benchmarks/toolathlonverified",
 }
 GRADE_MAP = {"A": 1.00, "A-": 0.90, "B+": 0.80, "B": 0.70, "C+": 0.55, "C": 0.40}
+# v3.7: 只保留 15 条「不可化简的语义跨名映射」（中文名/缩写/代号 → 规范键）。
+# 厂商前缀、量化后缀、思考档、日期尾巴、参数量/MoE 尾巴等结构性拆裂一律交给
+# norm_base()（Stage 1 归一化）+ apply_rule_based_auto_merges()（Stage 2 存在性校验引擎），
+# 不再逐条硬编码——新增模型只要符合通用规则即可自动合并。
 ALIAS = {
     "混元3.0": "hy3",
     "deepseekflash": "deepseekv4.1flash",
-    "qwen4": "qwen4max",
-    "qwen3.8": "qwen3.8max",
     "qwen3.8max0902": "qwen3.8max",
     "ergo": "amazonergo",
-    "ergo1.0": "amazonergo",
-    "museember1.0": "museember",
-    "musewonder": "musewonder1.0",
     "musespark": "musespark1.3",
     "step5": "step5preview",
-    "beam1.0501ba23b": "beam1.0",
     "nemotronsupervl3.5": "nemotron3.5supervl",
-    "qwen3.5397b": "qwen3.5397ba17b",
+    "mistrallarge40": "mistrallarge4",
     "gemini3.1propreview": "gemini3.1pro",
     "gemini3flashpreview": "gemini3flash",
-    "claudeopus4.8": "opus4.8",
-    "deepseekv4.1flash20261017": "deepseekv4.1flash1017",
-    "mistrallarge40": "mistrallarge4",
-    # v3.6: 17 条确认拆裂映射（厂商前缀 / 量化后缀 / 思考档 / 日期后缀）
     "qwen3.8flash": "qwen3.8flashnext",
-    "gemini3prodeepmind": "gemini3pro",
-    "gemini3flashdeepmind": "gemini3flash",
-    "nvidianemotron3super": "nemotron3super",
-    "nvidianemotron3.5supervl120ba12b": "nemotron3.5supervl",
-    "nemotron3ultra550ba55b": "nemotron3ultra",
-    "nemotron3.5bolte4bbf16": "nemotron3.5bolte4b",
-    "qwen3.827bnvfp4closedbook": "qwen3.827b",
-    "beam1.0501ba23bfp8": "beam1.0",
-    "beam1.0501ba23bnvfp4": "beam1.0",
-    "gemma431bit": "gemma431b",
-    "qwen3.635b": "qwen3.635ba3b",
-    "opus4.5thinking": "opus4.5",
-    "sonnet4.5thinking": "sonnet4.5",
-    "grok4.20reasoning": "grok4.20",
     "qwen3.5plus": "qwen3.5plus20260420",
     "gemini2.5pro0605": "gemini2.5pro",
+    "qwen3.82.4ta95b": "qwen3.8max",
+    "musesparkopen": "musespark1.2",
 }
 
 REASON_SOURCES = {"logic", "proof_bench", "mysterymechanism", "biomysterybench", "sage", "aa_hle", "aa_critpt", "aa_lcr"}
@@ -145,8 +127,19 @@ def parse_name_and_effort(raw_name):
     return base_name, effort_bucket, effort_tag
 
 def norm_base(name):
-    s = re.sub(r"^claude[\s\-_]+", "", name.strip(), flags=re.I)
+    """Stage 1: 与存在性无关的纯文本归一化（厂商前后缀 + 量化/评测模式后缀 + 语义 ALIAS）。
+
+    只做「同一个名字的不同写法」的折叠，绝不猜测版本号；跨名归并（是否需要目标键真实存在）
+    交给 Stage 2 apply_rule_based_auto_merges()。
+    """
+    s = re.sub(r"^claude(?:[\s\-_]+|(?=opus|sonnet|haiku))", "", name.strip(), flags=re.I)
     s = re.sub(r"[\s\-_·]+", "", s).lower()
+    # 厂商前缀（NVIDIA 只在其后紧跟 nemotron 时剥离，避免误伤 Nvidia 自有型号名）
+    s = re.sub(r"^nvidia(?=nemotron)", "", s)
+    # 厂商后缀（Gemini 的 DeepMind 变体）
+    s = re.sub(r"deepmind$", "", s)
+    # 量化 / 评测模式后缀（可连续叠加，如 nvfp4closedbook）
+    s = re.sub(r"(?:nvfp4|fp8|fp4|bf16|int8|int4|awq|gguf|closedbook|openbook)+$", "", s)
     return ALIAS.get(s, s)
 
 def make_key(base_name, effort_bucket):
@@ -204,8 +197,8 @@ def effort_field_to_level(eff):
 def collect_aa_thinking_and_slugs():
     """Scan data/aa/aa_rows.csv: per base_k collect explicit effort parens + raw AA slugs.
 
-    Mapping: AA_MAP hit wins, else fall back to norm_base(parse_name_and_effort(name)[0]);
-    both then run through ALIAS. Parentheses are split on [/,|;] and each token normalized.
+    Mapping: AA_MAP hit wins, then both paths run through norm_base() (Stage 1 归一化，
+    含 ALIAS). Parentheses are split on [/,|;] and each token normalized.
     """
     aa_levels, aa_slugs = {}, {}
     path = DATA / "aa" / "aa_rows.csv"
@@ -219,8 +212,8 @@ def collect_aa_thinking_and_slugs():
                 continue
             k = AA_MAP.get(slug)
             if not k:
-                k = norm_base(parse_name_and_effort(name)[0])
-            k = ALIAS.get(k, k)
+                k = parse_name_and_effort(name)[0]
+            k = norm_base(k)
             if not k:
                 continue
             aa_slugs.setdefault(k, set()).add(slug)
@@ -537,7 +530,7 @@ def load_aa():
         if r["source_id"] not in CORE_SOURCES: continue
         k = AA_MAP.get(r["model_slug"])
         if not k: continue
-        k = ALIAS.get(k, k)
+        k = norm_base(k)
         try: val = float(r["score"])
         except Exception: continue
         bname, eb, etag = parse_name_and_effort(r["model_name"])
@@ -578,6 +571,7 @@ EFF_MAP_CANON = {
     "glm5.3": "GLM-5.3",
     "grok4.7": "Grok 4.7",
     "qwen3.8flashnext": "Qwen3.8-Flash-Next",
+    "qwen3.7max": "Qwen3.7-Max",
 }
 
 def canon_expanded_name(raw_name):
@@ -654,6 +648,134 @@ def load_expanded():
         if len(dedup) >= 5:
             agg[sid] = list(dedup.values())
     return agg
+
+# === Stage 2: existence-validated auto-merge engine =========================
+# Six generic rules. Every rule is *validated against the live key universe*
+# (the target key must actually exist and carry enough evidence), so a rule can
+# never invent a model or swallow a legitimately distinct SKU. Merges are
+# transitively closed first, then rewritten in place (effort suffix preserved).
+RULE_A_SIZE_RE = re.compile(r"^(.+?)(?:[1-9]\d{1,3}b|[1-9](?:\.\d+)?t)(?:a\d+(?:\.\d+)?b)?$")
+RULE_B_MOE_RE = re.compile(r"\d+b$")
+RULE_C_QWEN_FLAGSHIP_RE = re.compile(r"^qwen\d+(?:\.\d+)?$")
+RULE_D2_THINK_RE = re.compile(r"(?:thinking|reasoning)$")
+RULE_F_DATE_RE = re.compile(r"20\d{2}(\d{4})$")
+
+RULE_LABELS = {
+    "A": "参数量/MoE后缀→基座",
+    "B": "总参数量→完整MoE键",
+    "C": "Qwen旗舰省称→Max",
+    "D1": "-it 量化变体→基座",
+    "D2": "思考档后缀→基座",
+    "E": "1.0 无版本尾巴",
+    "F": "8位日期→4位日期",
+}
+
+
+def apply_rule_based_auto_merges(logic_ok, code_ok, shi_rows, vals):
+    """Stage 2: 存在性校验自动归并。就地重写 r["key"]（保留 @effort 后缀）。
+
+    统计全部活跃源（logic / code_v3 / shishan / 各 vals 源）的 src_cnt[bk] 与
+    has_think_tag，按 6 条通用规则计算合并映射 → 传递闭包 → 一步到位重写。
+    """
+    stream = []   # (source_id, row)
+    for _ver, rs in logic_ok.items():
+        stream.extend(("logic", r) for r in rs)
+    for _ver, rs in code_ok.items():
+        stream.extend(("code_v3", r) for r in rs)
+    stream.extend(("shishan", r) for r in shi_rows)
+    for slug, rs in vals.items():
+        stream.extend((slug, r) for r in rs)
+
+    src_of, has_think_tag = {}, {}
+    for sid, r in stream:
+        bk = r["key"].split("@")[0]
+        src_of.setdefault(bk, set()).add(sid)
+        et = (r.get("effort_tag") or "").lower()
+        if "think" in et or "reason" in et:
+            has_think_tag[bk] = True
+    src_cnt = {k: len(v) for k, v in src_of.items()}
+    keys = sorted(src_cnt)
+
+    merges = {}   # source_key -> (target_key, rule_id)
+
+    def _add(src_k, tgt_k, rule):
+        if src_k != tgt_k and src_k not in merges:
+            merges[src_k] = (tgt_k, rule)
+
+    for bk in keys:
+        # Rule A: 参数量 / MoE 尾巴（...550ba55b / ...2.4ta95b / ...n120ba12b）
+        m = RULE_A_SIZE_RE.match(bk)
+        if m:
+            base = m.group(1)
+            if src_cnt.get(base, 0) >= 2:
+                _add(bk, base, "A")
+                continue
+        # Rule B: 只有总参数量尾巴（...397b）且库内存在唯一的完整 MoE 键（...397ba17b）
+        if RULE_B_MOE_RE.search(bk):
+            cand = [k for k in keys if re.fullmatch(re.escape(bk) + r"a\d+(?:\.\d+)?b", k)]
+            if len(cand) == 1:
+                _add(bk, cand[0], "B")
+                continue
+        # Rule C: Qwen 旗舰省称（qwen3.7 → qwen3.7max）
+        if RULE_C_QWEN_FLAGSHIP_RE.match(bk) and (bk + "max") in src_cnt:
+            _add(bk, bk + "max", "C")
+            continue
+        # Rule D1: -it 量化变体（gemma431bit → gemma431b）
+        if bk.endswith("it") and bk[:-2] in src_cnt:
+            _add(bk, bk[:-2], "D1")
+            continue
+        # Rule D2: 思考/推理档后缀（...thinking / ...reasoning），基座须有思考档证据或足够覆盖
+        m = RULE_D2_THINK_RE.search(bk)
+        if m:
+            base = bk[:m.start()]
+            if base in src_cnt and (has_think_tag.get(base) or src_cnt[base] >= 4):
+                _add(bk, base, "D2")
+                continue
+        # Rule E: 1.0 无版本尾巴（ergo1.0 / museember1.0 / musewonder1.0）→ 归并到 src_cnt 更多的一方
+        if bk.endswith("1.0"):
+            cand = ALIAS.get(bk[:-3], bk[:-3])
+            if cand in src_cnt and cand != bk:
+                if src_cnt[cand] > src_cnt[bk]:
+                    _add(bk, cand, "E")
+                elif src_cnt[bk] > src_cnt[cand]:
+                    _add(cand, bk, "E")
+                else:
+                    _add(bk, cand, "E")
+                continue
+        # Rule F: 8 位日期 → 4 位日期键（...flash20261017 → ...flash1017）
+        fb = RULE_F_DATE_RE.sub(r"\1", bk)
+        if fb != bk and fb in src_cnt:
+            _add(bk, fb, "F")
+
+    # 传递闭包：链式合并一步到位（如 qwen3.82.4ta95b → qwen3.8 → qwen3.8max）
+    resolved = {}
+    for k in merges:
+        tgt, rule = merges[k]
+        seen = {k}
+        while tgt in merges and tgt not in seen:
+            seen.add(tgt)
+            tgt = merges[tgt][0]
+        resolved[k] = (tgt, rule)
+
+    rewritten = 0
+    for _sid, r in stream:
+        base, _at, eff = r["key"].partition("@")
+        if base not in resolved:
+            continue
+        new_base, _rule = resolved[base]
+        new_key = f"{new_base}@{eff}" if eff else new_base
+        if new_key != r["key"]:
+            r["key"] = new_key
+            rewritten += 1
+
+    print("\n=== [Auto-Merge Rules] Stage 2 存在性校验自动归并 ===")
+    for src_k in sorted(resolved):
+        tgt, rule = resolved[src_k]
+        print(f"  [Rule {rule}] {src_k} -> {tgt} "
+              f"(src_cnt {src_cnt.get(src_k, 0)} -> {src_cnt.get(tgt, 0)}) | {RULE_LABELS[rule]}")
+    print(f"  命中 {len(resolved)} 条自动规则合并 | 重写 {rewritten} 行")
+    return resolved
+
 
 def usable_versions(rows):
     by_ver = {}
@@ -907,6 +1029,7 @@ def main():
     vals = load_vals()
     vals.update(load_aa())
     vals.update(load_expanded())
+    apply_rule_based_auto_merges(logic_ok, code_ok, shi_rows, vals)
 
     def latest(by_ver):
         best = {}
@@ -1428,6 +1551,42 @@ def main():
     for a, b, reasons in suspects:
         print(f"  [{'/'.join(reasons)}] {a['key']} ({a['avail']}/{a['tier']}) <-> {b['key']} ({b['avail']}/{b['tier']})")
     print(f"  共 {len(suspects)} 组疑似拆裂候选（仅审计提示，未自动合并）")
+
+    # --- Rule 3: 同厂商 M0–M3 极近分审计（主轴差 <= 0.025 且源重叠 <= 50%，仅提示）---
+    def _src_set(k):
+        return {x["src"] for x in detail_R.get(k, [])} | {x["src"] for x in detail_E.get(k, [])}
+
+    close_pool = [r for r in def_rows if r["tier"] in ("M0", "M1", "M2", "M3")]
+    close_src = {r["key"]: _src_set(r["key"]) for r in close_pool}
+    close_pairs, pair_seen = [], set()
+    for i, a in enumerate(close_pool):
+        for b in close_pool[i + 1:]:
+            if a["vendor"] != b["vendor"] or a["vendor"] == "Other":
+                continue
+            pair = tuple(sorted((a["key"], b["key"])))
+            if pair in pair_seen:
+                continue
+            axes = [(ax, abs(float(a[ax]) - float(b[ax])))
+                    for ax in ("S_plan", "S_exec", "E")
+                    if a[ax] != "" and b[ax] != ""]
+            if not axes:
+                continue
+            ax, delta = min(axes, key=lambda t: t[1])
+            if delta > 0.025:
+                continue
+            sa, sb = close_src[a["key"]], close_src[b["key"]]
+            inter, union = len(sa & sb), len(sa | sb)
+            overlap = inter / union if union else 0.0
+            if overlap <= 0.5:
+                pair_seen.add(pair)
+                close_pairs.append((delta, a, b, ax, inter, union, overlap))
+    close_pairs.sort(key=lambda t: t[0])
+    print("\n--- Rule 3: 同厂商 M0–M3 主轴极近分（Δ<=0.025 且源重叠<=50%，仅审计）---")
+    for delta, a, b, ax, inter, union, overlap in close_pairs:
+        print(f"  [同厂商主轴极近分 {a['vendor']}] {a['key']}({a['tier']}) <-> {b['key']}({b['tier']}) | "
+              f"Δ{ax}={delta:.3f} | 源重叠 {inter}/{union}={overlap:.0%} | "
+              f"R {a['R'] or '—'}/{b['R'] or '—'} E {a['E'] or '—'}/{b['E'] or '—'}")
+    print(f"  共 {len(close_pairs)} 组同厂商极近分（仅审计提示，未自动合并）")
 
 if __name__ == "__main__":
     main()
