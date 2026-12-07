@@ -3,7 +3,7 @@
 LLM Benchmark Clean R/E Pipeline v2 (2026-12-04)
 - 纯推理池 R (7 源) 与纯执行/代码池 E (9 源) 各自独立做 1D 留一残差校准，单源池内占比硬上限 <= 25%
   （彻底根治旧 27 源 weight_cal 让 code-migration 占 43% 的扭曲）
-- 单源收缩护栏（n==1 向另一池温和收缩 k=1.5）
+- 单源收缩护栏（按独立机构数：单源向另一池温和收缩 k=1.5；全库单机构模型按多机构中位先验 1:1 防虚高收缩）
 - 内置 R-vs-E 异常审计器：自动列出所有 |R - E| >= 0.35 或跨档反常模型及其逐源明细，区分“真偏科”与“数据/权重异常”
 """
 import csv, json, math, os, re, statistics, sys
@@ -1267,6 +1267,25 @@ def main():
         if anc_E and anc_E > 0.2:
             cal_E = {k: [(r / anc_E, s) for r, s in items] for k, items in cal_E.items()}
 
+        # v3.8: 经验贝叶斯先验——全库「多机构双池」模型的 R/E 中位数（零魔数，供单机构防虚高收缩使用）
+        _multi_R, _multi_E = [], []
+        for k in all_keys:
+            if effort_of.get(k) != "default":
+                continue
+            _pR = [(w_R[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_R.get(k, []) if s in w_R]
+            _pE = [(w_E[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_E.get(k, []) if s in w_E]
+            if not _pR or not _pE:
+                continue
+            _orgs = {SOURCES[s]["org"] for _, _, s in _pR} | {SOURCES[s]["org"] for _, _, s in _pE}
+            if len(_orgs) >= 2:
+                _r0 = fit_1d_robust([(w, r) for w, r, _ in _pR])
+                _e0 = fit_1d_robust([(w, r) for w, r, _ in _pE])
+                if _r0 is not None and _e0 is not None:
+                    _multi_R.append(_r0)
+                    _multi_E.append(_e0)
+        prior_R = statistics.median(_multi_R) if _multi_R else 0.50
+        prior_E = statistics.median(_multi_E) if _multi_E else 0.50
+
         p_rows = []
         for k in all_keys:
             pR = [(w_R[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_R.get(k, []) if s in w_R]
@@ -1281,21 +1300,33 @@ def main():
             if R_raw is not None and E_raw is not None:
                 wR_sum = sum(w for w, _, _ in pR)
                 wE_sum = sum(w for w, _, _ in pE)
-                if len(pR) == 1 and (len(pE) >= 2 or wR_sum < 0.02):
+                orgs_R = {SOURCES[s]["org"] for _, _, s in pR}
+                orgs_E = {SOURCES[s]["org"] for _, _, s in pE}
+                orgs_all = orgs_R | orgs_E
+                n_oR, n_oE = len(orgs_R), len(orgs_E)
+                if len(orgs_all) == 1:
+                    # 全库单机构防虚高：同一机构的 R/E 子榜互相"背书"不构成独立证据，
+                    # 仅对高于先验的分数做 1:1 向下保守收缩（不反向拉抬低于先验的旧模型）
+                    R_sh = min(R_raw, 0.5 * (R_raw + prior_R))
+                    E_sh = min(E_raw, 0.5 * (E_raw + prior_E))
+                    if R_sh < R_raw - 1e-4 or E_sh < E_raw - 1e-4:
+                        R, E = R_sh, E_sh
+                        shrink_note = f"单机构防虚高收缩(R {R_raw:.2f}→{R:.2f}, E {E_raw:.2f}→{E:.2f})"
+                elif n_oR == 1 and (n_oE >= 2 or wR_sum < 0.02):
                     k_sh = 0.02 / max(wR_sum, 1e-4) if wR_sum < 0.02 else 1.5
                     R = (1.0 * R_raw + k_sh * E_raw) / (1.0 + k_sh)
                     shrink_note = f"R单源收缩({R_raw:.2f}→{R:.2f})"
-                elif len(pE) == 1 and (len(pR) >= 2 or wE_sum < 0.02):
+                elif n_oE == 1 and (n_oR >= 2 or wE_sum < 0.02):
                     k_sh = 0.02 / max(wE_sum, 1e-4) if wE_sum < 0.02 else 1.5
                     E = (1.0 * E_raw + k_sh * R_raw) / (1.0 + k_sh)
                     shrink_note = f"E单源收缩({E_raw:.2f}→{E:.2f})"
-                elif len(pR) > 1 and wR_sum < 0.10 and wE_sum >= 3.0 * wR_sum and len(pE) >= 5 and R_raw > E_raw + 0.15:
+                elif n_oR > 1 and wR_sum < 0.10 and wE_sum >= 3.0 * wR_sum and n_oE >= 5 and R_raw > E_raw + 0.15:
                     R = (wR_sum * R_raw + 0.10 * E_raw) / (wR_sum + 0.10)
                     shrink_note = f"R低覆盖收缩({R_raw:.2f}→{R:.2f})"
-                elif len(pE) > 1 and wE_sum < 0.10 and wR_sum >= 3.0 * wE_sum and len(pR) >= 5 and E_raw > R_raw + 0.15:
+                elif n_oE > 1 and wE_sum < 0.10 and wR_sum >= 3.0 * wE_sum and n_oR >= 5 and E_raw > R_raw + 0.15:
                     E = (wE_sum * E_raw + 0.10 * R_raw) / (wE_sum + 0.10)
                     shrink_note = f"E低覆盖收缩({E_raw:.2f}→{E:.2f})"
-                elif len(pR) == 1 and len(pE) == 1 and abs(R_raw - E_raw) >= 0.60:
+                elif n_oR == 1 and n_oE == 1 and abs(R_raw - E_raw) >= 0.60:
                     mid = (wR_sum * R_raw + wE_sum * E_raw) / max(wR_sum + wE_sum, 1e-6)
                     R = 0.5 * R_raw + 0.5 * mid
                     E = 0.5 * E_raw + 0.5 * mid

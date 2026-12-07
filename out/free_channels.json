@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-07T09:33:28Z",
+  "generated_at": "2026-12-07T09:59:26Z",
   "benchmark_ref": {
     "generated_at": "2026-12-05",
     "cuts": {
@@ -1498,7 +1498,7 @@
       "source": "radar:awesome-free-ai-coding",
       "url": "https://raw.githubusercontent.com/mvalentsev/awesome-free-ai-coding/main/configs/opencode.json",
       "status": 200,
-      "ms": 860,
+      "ms": 1272,
       "free_count": 337,
       "error": null
     },
@@ -1506,7 +1506,7 @@
       "source": "radar:awesome-freellm-apis",
       "url": "https://raw.githubusercontent.com/open-free-llm-api/awesome-freellm-apis/main/status.json",
       "status": 200,
-      "ms": 686,
+      "ms": 997,
       "providers_enriched": 22,
       "error": null
     },
@@ -1514,7 +1514,7 @@
       "source": "radar:ClawLabsAI/free-ai-models",
       "url": "https://raw.githubusercontent.com/ClawLabsAI/free-ai-models/main/data/models.json",
       "status": 200,
-      "ms": 601,
+      "ms": 624,
       "free_count": 16,
       "error": null
     },
@@ -1530,7 +1530,7 @@
       "source": "official:modelscope",
       "url": "https://api-inference.modelscope.cn/v1/models",
       "status": 200,
-      "ms": 120,
+      "ms": 91,
       "free_count": 40,
       "error": null
     },
@@ -1538,15 +1538,15 @@
       "source": "official:huggingface",
       "url": "https://router.huggingface.co/v1/models",
       "status": 200,
-      "ms": 649,
-      "free_count": 100,
+      "ms": 632,
+      "free_count": 101,
       "error": null
     },
     {
       "source": "official:chutes",
       "url": "https://llm.chutes.ai/v1/models",
       "status": 200,
-      "ms": 652,
+      "ms": 644,
       "free_count": 28,
       "error": null
     },
@@ -1554,7 +1554,7 @@
       "source": "official:sambanova",
       "url": "https://api.sambanova.ai/v1/models",
       "status": 200,
-      "ms": 587,
+      "ms": 526,
       "free_count": 4,
       "error": null
     },
@@ -1562,7 +1562,7 @@
       "source": "official:opencode",
       "url": "https://opencode.ai/zen/v1/models",
       "status": 200,
-      "ms": 932,
+      "ms": 914,
       "free_count": 11,
       "error": null
     },
@@ -1570,7 +1570,7 @@
       "source": "official:kilo",
       "url": "https://api.kilo.ai/api/openrouter/models",
       "status": 200,
-      "ms": 715,
+      "ms": 793,
       "free_count": 18,
       "error": null
     },
@@ -1578,7 +1578,7 @@
       "source": "official:requesty",
       "url": "https://router.requesty.ai/v1/models",
       "status": 200,
-      "ms": 1563,
+      "ms": 1518,
       "free_count": 4,
       "error": null
     },
@@ -1586,7 +1586,7 @@
       "source": "official:openrouter",
       "url": "https://openrouter.ai/api/v1/models",
       "status": 200,
-      "ms": 583,
+      "ms": 647,
       "free_count": 15,
       "error": null
     },
@@ -1594,7 +1594,7 @@
       "source": "official:navy",
       "url": "https://api.navy/v1/models",
       "status": 200,
-      "ms": 1450,
+      "ms": 1213,
       "free_count": 76,
       "error": null
     },
@@ -1602,7 +1602,7 @@
       "source": "official:ovh",
       "url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models",
       "status": 200,
-      "ms": 1150,
+      "ms": 1125,
       "free_count": 22,
       "error": null
     },
@@ -1610,7 +1610,7 @@
       "source": "official:routeway",
       "url": "https://api.routeway.ai/v1/models",
       "status": 200,
-      "ms": 639,
+      "ms": 648,
       "free_count": 6,
       "error": null
     }
@@ -1618,15 +1618,15 @@
   "summary": {
     "providers_total": 86,
     "providers_with_matched_models": 57,
-    "total_discovered_unique": 637,
-    "matched_count": 321,
+    "total_discovered_unique": 638,
+    "matched_count": 322,
     "unrated_count": 316,
     "by_tier": {
       "M0": 0,
       "M1": 15,
       "M2": 128,
       "M3": 42,
-      "M4": 94,
+      "M4": 95,
       "仅R": 42
     },
     "task_capable_by_tier": {
@@ -2397,48 +2397,6 @@
       "match_rule": "exact:gemini3.8flash"
     },
     {
-      "provider": "chutes",
-      "auth_type": "free_account",
-      "model_id": "Qwen/Qwen4-35B-A3B-TEE",
-      "plane_key": "qwen435ba3b",
-      "display_name": "qwen4-35b-a3b",
-      "tier": "M2",
-      "S_plan": 0.737,
-      "S_exec": 0.769,
-      "R": 0.713,
-      "E": 0.792,
-      "capacity": "task",
-      "capacity_reason": "ctx=1048k; 可持续配额(Community decentralized inference, ~20)",
-      "context_window": 1048576,
-      "latency": null,
-      "upstream_sources": [
-        "official:chutes"
-      ],
-      "upstream_status": "live",
-      "match_rule": "exact:qwen435ba3b"
-    },
-    {
-      "provider": "modelscope",
-      "auth_type": "free_account",
-      "model_id": "Qwen/Qwen4-35B-A3B",
-      "plane_key": "qwen435ba3b",
-      "display_name": "qwen4-35b-a3b",
-      "tier": "M2",
-      "S_plan": 0.737,
-      "S_exec": 0.769,
-      "R": 0.713,
-      "E": 0.792,
-      "capacity": "task",
-      "capacity_reason": "ctx=unknown; 可持续配额(2000 RPD free tier; avoid high-frequen)",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "official:modelscope"
-      ],
-      "upstream_status": "live",
-      "match_rule": "exact:qwen435ba3b"
-    },
-    {
       "provider": "amd-token-factory",
       "auth_type": "free_account",
       "model_id": "Hy4-flash",
@@ -2715,6 +2673,48 @@
       ],
       "upstream_status": "radar_verified",
       "match_rule": "exact:gemini3.6flash"
+    },
+    {
+      "provider": "chutes",
+      "auth_type": "free_account",
+      "model_id": "Qwen/Qwen4-35B-A3B-TEE",
+      "plane_key": "qwen435ba3b",
+      "display_name": "qwen4-35b-a3b",
+      "tier": "M2",
+      "S_plan": 0.648,
+      "S_exec": 0.651,
+      "R": 0.646,
+      "E": 0.653,
+      "capacity": "task",
+      "capacity_reason": "ctx=1048k; 可持续配额(Community decentralized inference, ~20)",
+      "context_window": 1048576,
+      "latency": null,
+      "upstream_sources": [
+        "official:chutes"
+      ],
+      "upstream_status": "live",
+      "match_rule": "exact:qwen435ba3b"
+    },
+    {
+      "provider": "modelscope",
+      "auth_type": "free_account",
+      "model_id": "Qwen/Qwen4-35B-A3B",
+      "plane_key": "qwen435ba3b",
+      "display_name": "qwen4-35b-a3b",
+      "tier": "M2",
+      "S_plan": 0.648,
+      "S_exec": 0.651,
+      "R": 0.646,
+      "E": 0.653,
+      "capacity": "task",
+      "capacity_reason": "ctx=unknown; 可持续配额(2000 RPD free tier; avoid high-frequen)",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "official:modelscope"
+      ],
+      "upstream_status": "live",
+      "match_rule": "exact:qwen435ba3b"
     },
     {
       "provider": "amd-token-factory",
@@ -3601,27 +3601,6 @@
       "match_rule": "exact:kimik3"
     },
     {
-      "provider": "huggingface",
-      "auth_type": "free_account",
-      "model_id": "Qwen/Qwen4-35B-A3B",
-      "plane_key": "qwen435ba3b",
-      "display_name": "qwen4-35b-a3b",
-      "tier": "M2",
-      "S_plan": 0.737,
-      "S_exec": 0.769,
-      "R": 0.713,
-      "E": 0.792,
-      "capacity": "burst",
-      "capacity_reason": "ctx=unknown; 月度免费额度(适合突发/轻任务)",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "official:huggingface"
-      ],
-      "upstream_status": "live",
-      "match_rule": "exact:qwen435ba3b"
-    },
-    {
       "provider": "beatapi",
       "auth_type": "free_account",
       "model_id": "hy4-flash-free",
@@ -4166,6 +4145,27 @@
       ],
       "upstream_status": "live",
       "match_rule": "exact:mistrallarge4"
+    },
+    {
+      "provider": "huggingface",
+      "auth_type": "free_account",
+      "model_id": "Qwen/Qwen4-35B-A3B",
+      "plane_key": "qwen435ba3b",
+      "display_name": "qwen4-35b-a3b",
+      "tier": "M2",
+      "S_plan": 0.648,
+      "S_exec": 0.651,
+      "R": 0.646,
+      "E": 0.653,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 月度免费额度(适合突发/轻任务)",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "official:huggingface"
+      ],
+      "upstream_status": "live",
+      "match_rule": "exact:qwen435ba3b"
     },
     {
       "provider": "huggingface",
@@ -6558,6 +6558,27 @@
       "match_rule": "exact:dots3notepreview"
     },
     {
+      "provider": "huggingface",
+      "auth_type": "free_account",
+      "model_id": "deepseek-ai/DeepSeek-V3.2",
+      "plane_key": "deepseekv3.2",
+      "display_name": "DeepSeek V3.2",
+      "tier": "M4",
+      "S_plan": 0.219,
+      "S_exec": 0.144,
+      "R": 0.275,
+      "E": 0.088,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 月度免费额度(适合突发/轻任务)",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "official:huggingface"
+      ],
+      "upstream_status": "live",
+      "match_rule": "exact:deepseekv3.2"
+    },
+    {
       "provider": "navy",
       "auth_type": "free_account",
       "model_id": "deepseek-v3.2",
@@ -6619,27 +6640,6 @@
       ],
       "upstream_status": "live",
       "match_rule": "exact:ling3.0flash"
-    },
-    {
-      "provider": "upstage",
-      "auth_type": "free_account",
-      "model_id": "solar-pro4",
-      "plane_key": "solarpro4",
-      "display_name": "Solar Pro 4",
-      "tier": "M4",
-      "S_plan": 0.118,
-      "S_exec": 0.133,
-      "R": 0.107,
-      "E": 0.144,
-      "capacity": "burst",
-      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "radar:awesome-free-ai-coding"
-      ],
-      "upstream_status": "radar_verified",
-      "match_rule": "exact:solarpro4"
     },
     {
       "provider": "huggingface",
@@ -6916,6 +6916,27 @@
       ],
       "upstream_status": "radar_verified",
       "match_rule": "exact:gptoss120b"
+    },
+    {
+      "provider": "upstage",
+      "auth_type": "free_account",
+      "model_id": "solar-pro4",
+      "plane_key": "solarpro4",
+      "display_name": "Solar Pro 4",
+      "tier": "M4",
+      "S_plan": 0.039,
+      "S_exec": 0.099,
+      "R": -0.006,
+      "E": 0.144,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:solarpro4"
     },
     {
       "provider": "huggingface",
@@ -8315,27 +8336,6 @@
     {
       "provider": "ovh",
       "auth_type": "keyless",
-      "model_id": "qwen3.6-35b-a3b",
-      "plane_key": "qwen3.635ba3b",
-      "display_name": "Qwen3.6 35B A3B",
-      "tier": "仅R",
-      "S_plan": 0.241,
-      "S_exec": "",
-      "R": 0.241,
-      "E": "",
-      "capacity": "burst",
-      "capacity_reason": "ctx=262k; 2RPM+2MB payload上限",
-      "context_window": 262144,
-      "latency": null,
-      "upstream_sources": [
-        "official:ovh"
-      ],
-      "upstream_status": "live",
-      "match_rule": "exact:qwen3.635ba3b"
-    },
-    {
-      "provider": "ovh",
-      "auth_type": "keyless",
       "model_id": "Qwen3.5-9B",
       "plane_key": "qwen3.59b",
       "display_name": "Qwen3.5-9B",
@@ -8353,6 +8353,27 @@
       ],
       "upstream_status": "live",
       "match_rule": "exact:qwen3.59b"
+    },
+    {
+      "provider": "ovh",
+      "auth_type": "keyless",
+      "model_id": "qwen3.6-35b-a3b",
+      "plane_key": "qwen3.635ba3b",
+      "display_name": "Qwen3.6 35B A3B",
+      "tier": "仅R",
+      "S_plan": 0.241,
+      "S_exec": "",
+      "R": 0.241,
+      "E": "",
+      "capacity": "burst",
+      "capacity_reason": "ctx=262k; 2RPM+2MB payload上限",
+      "context_window": 262144,
+      "latency": null,
+      "upstream_sources": [
+        "official:ovh"
+      ],
+      "upstream_status": "live",
+      "match_rule": "exact:qwen3.635ba3b"
     },
     {
       "provider": "ovh",

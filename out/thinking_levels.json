@@ -496,17 +496,6 @@
       ],
       "default_thinking_level": "max"
     },
-    "qwen435ba3b": {
-      "name": "qwen4-35b-a3b",
-      "aliases": [
-        "qwen435ba3b",
-        "qwen4-35b-a3b",
-        "Qwen/Qwen4-35B-A3B",
-        "Qwen/Qwen4-35B-A3B-TEE"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
     "minimaxm3.1flash": {
       "name": "MiniMax-M3.1-Flash",
       "aliases": [
@@ -873,6 +862,17 @@
         "high"
       ],
       "default_thinking_level": "high"
+    },
+    "qwen435ba3b": {
+      "name": "qwen4-35b-a3b",
+      "aliases": [
+        "qwen435ba3b",
+        "qwen4-35b-a3b",
+        "Qwen/Qwen4-35B-A3B",
+        "Qwen/Qwen4-35B-A3B-TEE"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
     },
     "glm5.2": {
       "name": "GLM 5.2",
@@ -1911,6 +1911,7 @@
         "deepseekv3.2",
         "deepseek-v3.2",
         "deepseek-v3-2",
+        "deepseek-ai/DeepSeek-V3.2",
         "deepseek-ai/DeepSeek-V3.2-TEE"
       ],
       "thinking_levels": [

@@ -393,6 +393,10 @@ class TestBenchmarkRE(unittest.TestCase):
         self.assertEqual(qfn["avail"], "双池")
         self.assertEqual(qfn["tier"], "M2")
         self.assertGreater(float(qfn["E"]), float(self.by_key["qwen3.827b"]["E"]))
+        # v3.8: single-org anti-inflation — Qwen4-35B-A3B only has LiveBench (1 org, 6 sub-boards)
+        q4_35 = self.by_key["qwen435ba3b"]
+        self.assertIn("单机构", q4_35.get("shrink_note", ""))
+        self.assertGreater(float(qfn["E"]), float(q4_35["E"]))
 
     def test_23_dedup_cleanup_and_zero_magic_dual_filter(self):
         # v3.6: 17 confirmed split aliases merged, τ-bench tail notes stripped, zero magic single-pool thresholds

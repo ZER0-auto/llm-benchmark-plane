@@ -2630,34 +2630,6 @@
       "default_thinking_level": "max"
     },
     {
-      "name": "qwen4-35b-a3b",
-      "key": "qwen435ba3b",
-      "vendor": "Alibaba (Qwen)",
-      "effort": "default",
-      "effort_tags": "default",
-      "avail": "双池",
-      "is_preview": false,
-      "is_new": true,
-      "release_date": "2026-12-04",
-      "shrink_note": "",
-      "S_plan": 0.737,
-      "S_exec": 0.769,
-      "R": 0.713,
-      "E": 0.792,
-      "err_R": 0.2,
-      "err_E": 0.122,
-      "n_R": 3,
-      "n_E": 3,
-      "n_total": 6,
-      "free_channels": "chutes(task), huggingface(burst), modelscope(task)",
-      "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
-      "sources_E": "lb2_coding+lb2_agentic+lb2_design",
-      "tier": "M2",
-      "rank": 42,
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    {
       "name": "MiniMax-M3.1-Flash",
       "key": "minimaxm3.1flash",
       "vendor": "MiniMax",
@@ -2681,7 +2653,7 @@
       "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+sage+scale_hle_diamond+scale_prbench+pydantic_research",
       "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+scale_hil+pydantic_sql+scale_swe_pro_v2+designarena_webdev",
       "tier": "M2",
-      "rank": 43,
+      "rank": 42,
       "thinking_levels": [
         "medium",
         "high",
@@ -2714,7 +2686,7 @@
       "sources_R": "aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+stembench+proof_bench+mysterymechanism+sage+pydantic_research+lmarena_text",
       "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+hku_osworld+toolathlon",
       "tier": "M2",
-      "rank": 44,
+      "rank": 43,
       "thinking_levels": [
         "high"
       ],
@@ -2744,7 +2716,7 @@
       "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench",
       "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+ioi+skillsbench+srebench+terminal-bench-science",
       "tier": "M2",
-      "rank": 45,
+      "rank": 44,
       "thinking_levels": [
         "max"
       ],
@@ -2774,7 +2746,7 @@
       "sources_R": "aa_hle+aa_lcr+lb2_reasoning+lb2_research+lb2_data_analysis+arc_agi_2+matharena+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+lmarena_text+thudm_longbench_v2",
       "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+swebench-multimodal+programbench+srebench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2",
       "tier": "M2",
-      "rank": 46,
+      "rank": 45,
       "thinking_levels": [
         "high",
         "xhigh"
@@ -2805,7 +2777,7 @@
       "sources_R": "",
       "sources_E": "shishan",
       "tier": "M2",
-      "rank": 47,
+      "rank": 46,
       "thinking_levels": [
         "high",
         "max"
@@ -2836,7 +2808,7 @@
       "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+simplebench+pydantic_research+lmarena_text",
       "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
       "tier": "M2",
-      "rank": 48,
+      "rank": 47,
       "thinking_levels": [
         "xhigh",
         "max"
@@ -2867,7 +2839,7 @@
       "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+lmarena_text",
       "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+pydantic_browser+sakana_ale_bench+skillsbench+programbench+srebench+terminal-bench-science",
       "tier": "M2",
-      "rank": 49,
+      "rank": 48,
       "thinking_levels": [
         "max"
       ],
@@ -2897,7 +2869,7 @@
       "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+sage+biomysterybench+scale_prbench+pydantic_decision+pydantic_research+lmarena_text",
       "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+designarena_webdev",
       "tier": "M2",
-      "rank": 50,
+      "rank": 49,
       "thinking_levels": [
         "low",
         "medium",
@@ -2930,7 +2902,7 @@
       "sources_R": "",
       "sources_E": "designarena_webdev",
       "tier": "M2",
-      "rank": 51,
+      "rank": 50,
       "thinking_levels": [
         "medium",
         "high",
@@ -2963,7 +2935,7 @@
       "sources_R": "",
       "sources_E": "vibe-code+terminal-bench-4",
       "tier": "M2",
-      "rank": 52,
+      "rank": 51,
       "thinking_levels": [],
       "default_thinking_level": null
     },
@@ -2991,7 +2963,7 @@
       "sources_R": "",
       "sources_E": "hku_osworld",
       "tier": "M2",
-      "rank": 53,
+      "rank": 52,
       "thinking_levels": [],
       "default_thinking_level": null
     },
@@ -3019,7 +2991,7 @@
       "sources_R": "stembench+proof_bench+biomysterybench",
       "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+ioi+srebench+toolathlon",
       "tier": "M2",
-      "rank": 54,
+      "rank": 53,
       "thinking_levels": [
         "high"
       ],
@@ -3049,7 +3021,7 @@
       "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text",
       "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+scale_hil+pydantic_sql+skillsbench+srebench+terminal-bench-science+toolathlon",
       "tier": "M2",
-      "rank": 55,
+      "rank": 54,
       "thinking_levels": [
         "high",
         "xhigh",
@@ -3081,7 +3053,7 @@
       "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+sage+biomysterybench+scale_hle_diamond+simplebench+lmarena_text",
       "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+programbench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon",
       "tier": "M2",
-      "rank": 56,
+      "rank": 55,
       "thinking_levels": [
         "high",
         "max"
@@ -3112,7 +3084,7 @@
       "sources_R": "aa_hle+aa_lcr+aa_critpt+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text",
       "sources_E": "terminal-bench-4+aa_scicode+sakana_ale_bench+scale_hil+scale_rli+skillsbench+programbench+terminal-bench-science+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
       "tier": "M2",
-      "rank": 57,
+      "rank": 56,
       "thinking_levels": [
         "high",
         "max"
@@ -3143,7 +3115,7 @@
       "sources_R": "",
       "sources_E": "lmarena_agent",
       "tier": "M2",
-      "rank": 58,
+      "rank": 57,
       "thinking_levels": [
         "low",
         "medium",
@@ -3176,7 +3148,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+lmarena_text",
       "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+scale_rli+skillsbench+srebench+terminal-bench-science+designarena_webdev",
       "tier": "M2",
-      "rank": 59,
+      "rank": 58,
       "thinking_levels": [
         "high"
       ],
@@ -3206,7 +3178,7 @@
       "sources_R": "proof_bench+mysterymechanism+sage+biomysterybench+lmarena_text",
       "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+programbench+srebench+terminal-bench-science+hku_osworld+toolathlon",
       "tier": "M2",
-      "rank": 60,
+      "rank": 59,
       "thinking_levels": [],
       "default_thinking_level": null
     },
@@ -3234,7 +3206,7 @@
       "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+lmarena_text",
       "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_hil+shishan",
       "tier": "M2",
-      "rank": 61,
+      "rank": 60,
       "thinking_levels": [
         "high",
         "max"
@@ -3265,7 +3237,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+simplebench+pydantic_research+lmarena_text",
       "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2+hku_osworld",
       "tier": "M2",
-      "rank": 62,
+      "rank": 61,
       "thinking_levels": [
         "high",
         "xhigh",
@@ -3297,7 +3269,7 @@
       "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_decision+pydantic_research+lmarena_text",
       "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_hil+scale_rli+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
       "tier": "M2",
-      "rank": 63,
+      "rank": 62,
       "thinking_levels": [
         "high"
       ],
@@ -3327,7 +3299,7 @@
       "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+proof_bench+mysterymechanism+biomysterybench+lmarena_text",
       "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+ioi+swebench-multimodal+shishan+srebench+terminal-bench-science+toolathlon",
       "tier": "M2",
-      "rank": 64,
+      "rank": 63,
       "thinking_levels": [
         "high",
         "max"
@@ -3358,7 +3330,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+biomysterybench+simplebench+pydantic_research+lmarena_text",
       "sources_E": "terminal-bench-4+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+srebench+andon_vending2",
       "tier": "M2",
-      "rank": 65,
+      "rank": 64,
       "thinking_levels": [
         "xhigh",
         "max"
@@ -3389,7 +3361,7 @@
       "sources_R": "logic",
       "sources_E": "lmarena_agent+toolathlon",
       "tier": "M2",
-      "rank": 66,
+      "rank": 65,
       "thinking_levels": [
         "xhigh"
       ],
@@ -3419,7 +3391,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+biomysterybench+simplebench",
       "sources_E": "terminal-bench-4+sakana_ale_bench+ioi+skillsbench+terminal-bench-science+toolathlon",
       "tier": "M2",
-      "rank": 67,
+      "rank": 66,
       "thinking_levels": [
         "max"
       ],
@@ -3449,7 +3421,7 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text+ppbench",
       "sources_E": "sakana_ale_bench+scale_hil+scale_mcp_atlas+andon_vending2+hku_osworld",
       "tier": "M2",
-      "rank": 68,
+      "rank": 67,
       "thinking_levels": [
         "high",
         "xhigh",
@@ -3481,7 +3453,7 @@
       "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+lmarena_text+thudm_longbench_v2",
       "sources_E": "lb2_coding+lb2_agentic+lb2_design+lmarena_agent",
       "tier": "M2",
-      "rank": 69,
+      "rank": 68,
       "thinking_levels": [
         "xhigh"
       ],
@@ -3511,12 +3483,40 @@
       "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_mystery+gpqa_diamond+aime_pub+matharena+biomysterybench+lmarena_text",
       "sources_E": "sakana_ale_bench+ioi+terminal-bench-science+designarena_webdev+hku_osworld",
       "tier": "M2",
-      "rank": 70,
+      "rank": 69,
       "thinking_levels": [
         "low",
         "high"
       ],
       "default_thinking_level": "high"
+    },
+    {
+      "name": "qwen4-35b-a3b",
+      "key": "qwen435ba3b",
+      "vendor": "Alibaba (Qwen)",
+      "effort": "default",
+      "effort_tags": "default",
+      "avail": "双池",
+      "is_preview": false,
+      "is_new": true,
+      "release_date": "2026-12-04",
+      "shrink_note": "单机构防虚高收缩(R 0.71→0.65, E 0.79→0.65)",
+      "S_plan": 0.648,
+      "S_exec": 0.651,
+      "R": 0.646,
+      "E": 0.653,
+      "err_R": 0.2,
+      "err_E": 0.122,
+      "n_R": 3,
+      "n_E": 3,
+      "n_total": 6,
+      "free_channels": "chutes(task), huggingface(burst), modelscope(task)",
+      "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
+      "sources_E": "lb2_coding+lb2_agentic+lb2_design",
+      "tier": "M2",
+      "rank": 70,
+      "thinking_levels": [],
+      "default_thinking_level": null
     },
     {
       "name": "GLM 5.2",
@@ -5715,10 +5715,10 @@
       "is_preview": true,
       "is_new": false,
       "release_date": "",
-      "shrink_note": "R单源收缩(-0.01→0.11)",
-      "S_plan": 0.118,
-      "S_exec": 0.133,
-      "R": 0.107,
+      "shrink_note": "",
+      "S_plan": 0.039,
+      "S_exec": 0.099,
+      "R": -0.006,
       "E": 0.144,
       "err_R": 0.464,
       "err_E": 0.113,
@@ -6160,7 +6160,7 @@
       "n_R": 4,
       "n_E": 2,
       "n_total": 6,
-      "free_channels": "chutes(task), navy(burst)",
+      "free_channels": "chutes(task), huggingface(burst), navy(burst)",
       "sources_R": "arc_agi_2+matharena+lmarena_text+ppbench",
       "sources_E": "andon_vending2+nebius_swe_rebench",
       "tier": "M4",
@@ -13133,34 +13133,6 @@
           "default_thinking_level": "max"
         },
         {
-          "name": "qwen4-35b-a3b",
-          "key": "qwen435ba3b",
-          "vendor": "Alibaba (Qwen)",
-          "effort": "default",
-          "effort_tags": "default",
-          "avail": "双池",
-          "is_preview": false,
-          "is_new": true,
-          "release_date": "2026-12-04",
-          "shrink_note": "",
-          "S_plan": 0.737,
-          "S_exec": 0.769,
-          "R": 0.713,
-          "E": 0.792,
-          "err_R": 0.2,
-          "err_E": 0.122,
-          "n_R": 3,
-          "n_E": 3,
-          "n_total": 6,
-          "free_channels": "chutes(task), huggingface(burst), modelscope(task)",
-          "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
-          "sources_E": "lb2_coding+lb2_agentic+lb2_design",
-          "tier": "M2",
-          "rank": 42,
-          "thinking_levels": [],
-          "default_thinking_level": null
-        },
-        {
           "name": "MiniMax-M3.1-Flash",
           "key": "minimaxm3.1flash",
           "vendor": "MiniMax",
@@ -13184,7 +13156,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+sage+scale_hle_diamond+scale_prbench+pydantic_research",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+scale_hil+pydantic_sql+scale_swe_pro_v2+designarena_webdev",
           "tier": "M2",
-          "rank": 43,
+          "rank": 42,
           "thinking_levels": [
             "medium",
             "high",
@@ -13217,7 +13189,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+stembench+proof_bench+mysterymechanism+sage+pydantic_research+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+hku_osworld+toolathlon",
           "tier": "M2",
-          "rank": 44,
+          "rank": 43,
           "thinking_levels": [
             "high"
           ],
@@ -13247,7 +13219,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+ioi+skillsbench+srebench+terminal-bench-science",
           "tier": "M2",
-          "rank": 45,
+          "rank": 44,
           "thinking_levels": [
             "max"
           ],
@@ -13277,7 +13249,7 @@
           "sources_R": "aa_hle+aa_lcr+lb2_reasoning+lb2_research+lb2_data_analysis+arc_agi_2+matharena+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+lmarena_text+thudm_longbench_v2",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+swebench-multimodal+programbench+srebench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2",
           "tier": "M2",
-          "rank": 46,
+          "rank": 45,
           "thinking_levels": [
             "high",
             "xhigh"
@@ -13308,7 +13280,7 @@
           "sources_R": "",
           "sources_E": "shishan",
           "tier": "M2",
-          "rank": 47,
+          "rank": 46,
           "thinking_levels": [
             "high",
             "max"
@@ -13339,7 +13311,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 48,
+          "rank": 47,
           "thinking_levels": [
             "xhigh",
             "max"
@@ -13370,7 +13342,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+pydantic_browser+sakana_ale_bench+skillsbench+programbench+srebench+terminal-bench-science",
           "tier": "M2",
-          "rank": 49,
+          "rank": 48,
           "thinking_levels": [
             "max"
           ],
@@ -13400,7 +13372,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+sage+biomysterybench+scale_prbench+pydantic_decision+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+designarena_webdev",
           "tier": "M2",
-          "rank": 50,
+          "rank": 49,
           "thinking_levels": [
             "low",
             "medium",
@@ -13433,7 +13405,7 @@
           "sources_R": "",
           "sources_E": "designarena_webdev",
           "tier": "M2",
-          "rank": 51,
+          "rank": 50,
           "thinking_levels": [
             "medium",
             "high",
@@ -13466,7 +13438,7 @@
           "sources_R": "",
           "sources_E": "vibe-code+terminal-bench-4",
           "tier": "M2",
-          "rank": 52,
+          "rank": 51,
           "thinking_levels": [],
           "default_thinking_level": null
         },
@@ -13494,7 +13466,7 @@
           "sources_R": "",
           "sources_E": "hku_osworld",
           "tier": "M2",
-          "rank": 53,
+          "rank": 52,
           "thinking_levels": [],
           "default_thinking_level": null
         },
@@ -13522,7 +13494,7 @@
           "sources_R": "stembench+proof_bench+biomysterybench",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+ioi+srebench+toolathlon",
           "tier": "M2",
-          "rank": 54,
+          "rank": 53,
           "thinking_levels": [
             "high"
           ],
@@ -13552,7 +13524,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+scale_hil+pydantic_sql+skillsbench+srebench+terminal-bench-science+toolathlon",
           "tier": "M2",
-          "rank": 55,
+          "rank": 54,
           "thinking_levels": [
             "high",
             "xhigh",
@@ -13584,7 +13556,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+sage+biomysterybench+scale_hle_diamond+simplebench+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+programbench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon",
           "tier": "M2",
-          "rank": 56,
+          "rank": 55,
           "thinking_levels": [
             "high",
             "max"
@@ -13615,7 +13587,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text",
           "sources_E": "terminal-bench-4+aa_scicode+sakana_ale_bench+scale_hil+scale_rli+skillsbench+programbench+terminal-bench-science+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M2",
-          "rank": 57,
+          "rank": 56,
           "thinking_levels": [
             "high",
             "max"
@@ -13646,7 +13618,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent",
           "tier": "M2",
-          "rank": 58,
+          "rank": 57,
           "thinking_levels": [
             "low",
             "medium",
@@ -13679,7 +13651,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+lmarena_text",
           "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+scale_rli+skillsbench+srebench+terminal-bench-science+designarena_webdev",
           "tier": "M2",
-          "rank": 59,
+          "rank": 58,
           "thinking_levels": [
             "high"
           ],
@@ -13709,7 +13681,7 @@
           "sources_R": "proof_bench+mysterymechanism+sage+biomysterybench+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+programbench+srebench+terminal-bench-science+hku_osworld+toolathlon",
           "tier": "M2",
-          "rank": 60,
+          "rank": 59,
           "thinking_levels": [],
           "default_thinking_level": null
         },
@@ -13737,7 +13709,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_hil+shishan",
           "tier": "M2",
-          "rank": 61,
+          "rank": 60,
           "thinking_levels": [
             "high",
             "max"
@@ -13768,7 +13740,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M2",
-          "rank": 62,
+          "rank": 61,
           "thinking_levels": [
             "high",
             "xhigh",
@@ -13800,7 +13772,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_decision+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_hil+scale_rli+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 63,
+          "rank": 62,
           "thinking_levels": [
             "high"
           ],
@@ -13830,7 +13802,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+proof_bench+mysterymechanism+biomysterybench+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+ioi+swebench-multimodal+shishan+srebench+terminal-bench-science+toolathlon",
           "tier": "M2",
-          "rank": 64,
+          "rank": 63,
           "thinking_levels": [
             "high",
             "max"
@@ -13861,7 +13833,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+biomysterybench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+srebench+andon_vending2",
           "tier": "M2",
-          "rank": 65,
+          "rank": 64,
           "thinking_levels": [
             "xhigh",
             "max"
@@ -13892,7 +13864,7 @@
           "sources_R": "logic",
           "sources_E": "lmarena_agent+toolathlon",
           "tier": "M2",
-          "rank": 66,
+          "rank": 65,
           "thinking_levels": [
             "xhigh"
           ],
@@ -13922,7 +13894,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+biomysterybench+simplebench",
           "sources_E": "terminal-bench-4+sakana_ale_bench+ioi+skillsbench+terminal-bench-science+toolathlon",
           "tier": "M2",
-          "rank": 67,
+          "rank": 66,
           "thinking_levels": [
             "max"
           ],
@@ -13952,7 +13924,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text+ppbench",
           "sources_E": "sakana_ale_bench+scale_hil+scale_mcp_atlas+andon_vending2+hku_osworld",
           "tier": "M2",
-          "rank": 68,
+          "rank": 67,
           "thinking_levels": [
             "high",
             "xhigh",
@@ -13984,7 +13956,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+lmarena_text+thudm_longbench_v2",
           "sources_E": "lb2_coding+lb2_agentic+lb2_design+lmarena_agent",
           "tier": "M2",
-          "rank": 69,
+          "rank": 68,
           "thinking_levels": [
             "xhigh"
           ],
@@ -14014,12 +13986,40 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_mystery+gpqa_diamond+aime_pub+matharena+biomysterybench+lmarena_text",
           "sources_E": "sakana_ale_bench+ioi+terminal-bench-science+designarena_webdev+hku_osworld",
           "tier": "M2",
-          "rank": 70,
+          "rank": 69,
           "thinking_levels": [
             "low",
             "high"
           ],
           "default_thinking_level": "high"
+        },
+        {
+          "name": "qwen4-35b-a3b",
+          "key": "qwen435ba3b",
+          "vendor": "Alibaba (Qwen)",
+          "effort": "default",
+          "effort_tags": "default",
+          "avail": "双池",
+          "is_preview": false,
+          "is_new": true,
+          "release_date": "2026-12-04",
+          "shrink_note": "单机构防虚高收缩(R 0.71→0.65, E 0.79→0.65)",
+          "S_plan": 0.648,
+          "S_exec": 0.651,
+          "R": 0.646,
+          "E": 0.653,
+          "err_R": 0.2,
+          "err_E": 0.122,
+          "n_R": 3,
+          "n_E": 3,
+          "n_total": 6,
+          "free_channels": "chutes(task), huggingface(burst), modelscope(task)",
+          "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
+          "sources_E": "lb2_coding+lb2_agentic+lb2_design",
+          "tier": "M2",
+          "rank": 70,
+          "thinking_levels": [],
+          "default_thinking_level": null
         },
         {
           "name": "GLM 5.2",
@@ -16218,10 +16218,10 @@
           "is_preview": true,
           "is_new": false,
           "release_date": "",
-          "shrink_note": "R单源收缩(-0.01→0.11)",
-          "S_plan": 0.118,
-          "S_exec": 0.133,
-          "R": 0.107,
+          "shrink_note": "",
+          "S_plan": 0.039,
+          "S_exec": 0.099,
+          "R": -0.006,
           "E": 0.144,
           "err_R": 0.464,
           "err_E": 0.113,
@@ -16663,7 +16663,7 @@
           "n_R": 4,
           "n_E": 2,
           "n_total": 6,
-          "free_channels": "chutes(task), navy(burst)",
+          "free_channels": "chutes(task), huggingface(burst), navy(burst)",
           "sources_R": "arc_agi_2+matharena+lmarena_text+ppbench",
           "sources_E": "andon_vending2+nebius_swe_rebench",
           "tier": "M4",
@@ -23605,34 +23605,6 @@
           "default_thinking_level": "max"
         },
         {
-          "name": "qwen4-35b-a3b",
-          "key": "qwen435ba3b",
-          "vendor": "Alibaba (Qwen)",
-          "effort": "default",
-          "effort_tags": "default",
-          "avail": "双池",
-          "is_preview": false,
-          "is_new": true,
-          "release_date": "2026-12-04",
-          "shrink_note": "",
-          "S_plan": 0.726,
-          "S_exec": 0.768,
-          "R": 0.694,
-          "E": 0.799,
-          "err_R": 0.193,
-          "err_E": 0.119,
-          "n_R": 3,
-          "n_E": 3,
-          "n_total": 6,
-          "free_channels": "chutes(task), huggingface(burst), modelscope(task)",
-          "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
-          "sources_E": "lb2_coding+lb2_agentic+lb2_design",
-          "tier": "M2",
-          "rank": 41,
-          "thinking_levels": [],
-          "default_thinking_level": null
-        },
-        {
           "name": "MiniMax-M3.1-Flash",
           "key": "minimaxm3.1flash",
           "vendor": "MiniMax",
@@ -23656,7 +23628,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+sage+scale_hle_diamond+scale_prbench+pydantic_research",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+scale_hil+pydantic_sql+scale_swe_pro_v2+designarena_webdev",
           "tier": "M2",
-          "rank": 42,
+          "rank": 41,
           "thinking_levels": [
             "medium",
             "high",
@@ -23689,7 +23661,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+biomysterybench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+programbench+terminal-bench-science+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 43,
+          "rank": 42,
           "thinking_levels": [
             "high",
             "xhigh"
@@ -23720,7 +23692,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 44,
+          "rank": 43,
           "thinking_levels": [
             "xhigh",
             "max"
@@ -23751,7 +23723,7 @@
           "sources_R": "",
           "sources_E": "shishan",
           "tier": "M2",
-          "rank": 45,
+          "rank": 44,
           "thinking_levels": [
             "high",
             "max"
@@ -23782,7 +23754,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+stembench+proof_bench+mysterymechanism+sage+pydantic_research+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+hku_osworld+toolathlon",
           "tier": "M2",
-          "rank": 46,
+          "rank": 45,
           "thinking_levels": [
             "high"
           ],
@@ -23812,7 +23784,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+ioi+skillsbench+srebench+terminal-bench-science",
           "tier": "M2",
-          "rank": 47,
+          "rank": 46,
           "thinking_levels": [
             "max"
           ],
@@ -23842,7 +23814,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+pydantic_browser+sakana_ale_bench+skillsbench+programbench+srebench+terminal-bench-science",
           "tier": "M2",
-          "rank": 48,
+          "rank": 47,
           "thinking_levels": [
             "max"
           ],
@@ -23872,7 +23844,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+sage+biomysterybench+scale_prbench+pydantic_decision+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+designarena_webdev",
           "tier": "M2",
-          "rank": 49,
+          "rank": 48,
           "thinking_levels": [
             "low",
             "medium",
@@ -23905,7 +23877,7 @@
           "sources_R": "",
           "sources_E": "designarena_webdev",
           "tier": "M2",
-          "rank": 50,
+          "rank": 49,
           "thinking_levels": [
             "medium",
             "high",
@@ -23938,7 +23910,7 @@
           "sources_R": "",
           "sources_E": "hku_osworld",
           "tier": "M2",
-          "rank": 51,
+          "rank": 50,
           "thinking_levels": [],
           "default_thinking_level": null
         },
@@ -23966,7 +23938,7 @@
           "sources_R": "aa_hle+aa_lcr+lb2_reasoning+lb2_research+lb2_data_analysis+arc_agi_2+matharena+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+lmarena_text+thudm_longbench_v2",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+swebench-multimodal+programbench+srebench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2",
           "tier": "M2",
-          "rank": 52,
+          "rank": 51,
           "thinking_levels": [
             "high",
             "xhigh"
@@ -23997,7 +23969,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+scale_hil+pydantic_sql+skillsbench+srebench+terminal-bench-science+toolathlon",
           "tier": "M2",
-          "rank": 53,
+          "rank": 52,
           "thinking_levels": [
             "high",
             "xhigh",
@@ -24029,7 +24001,7 @@
           "sources_R": "stembench+proof_bench+biomysterybench",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+ioi+srebench+toolathlon",
           "tier": "M2",
-          "rank": 54,
+          "rank": 53,
           "thinking_levels": [
             "high"
           ],
@@ -24059,7 +24031,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent",
           "tier": "M2",
-          "rank": 55,
+          "rank": 54,
           "thinking_levels": [
             "low",
             "medium",
@@ -24092,7 +24064,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text",
           "sources_E": "terminal-bench-4+aa_scicode+sakana_ale_bench+scale_hil+scale_rli+skillsbench+programbench+terminal-bench-science+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M2",
-          "rank": 56,
+          "rank": 55,
           "thinking_levels": [
             "high",
             "max"
@@ -24123,7 +24095,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+sage+biomysterybench+scale_hle_diamond+simplebench+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+programbench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon",
           "tier": "M2",
-          "rank": 57,
+          "rank": 56,
           "thinking_levels": [
             "high",
             "max"
@@ -24154,7 +24126,7 @@
           "sources_R": "",
           "sources_E": "vibe-code+terminal-bench-4",
           "tier": "M2",
-          "rank": 58,
+          "rank": 57,
           "thinking_levels": [],
           "default_thinking_level": null
         },
@@ -24182,7 +24154,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+lmarena_text",
           "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+scale_rli+skillsbench+srebench+terminal-bench-science+designarena_webdev",
           "tier": "M2",
-          "rank": 59,
+          "rank": 58,
           "thinking_levels": [
             "high"
           ],
@@ -24212,7 +24184,7 @@
           "sources_R": "proof_bench+mysterymechanism+sage+biomysterybench+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+programbench+srebench+terminal-bench-science+hku_osworld+toolathlon",
           "tier": "M2",
-          "rank": 60,
+          "rank": 59,
           "thinking_levels": [],
           "default_thinking_level": null
         },
@@ -24240,7 +24212,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_hil+shishan",
           "tier": "M2",
-          "rank": 61,
+          "rank": 60,
           "thinking_levels": [
             "high",
             "max"
@@ -24271,7 +24243,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_decision+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_hil+scale_rli+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 62,
+          "rank": 61,
           "thinking_levels": [
             "high"
           ],
@@ -24301,7 +24273,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+biomysterybench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+srebench+andon_vending2",
           "tier": "M2",
-          "rank": 63,
+          "rank": 62,
           "thinking_levels": [
             "xhigh",
             "max"
@@ -24332,7 +24304,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+proof_bench+mysterymechanism+biomysterybench+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+ioi+swebench-multimodal+shishan+srebench+terminal-bench-science+toolathlon",
           "tier": "M2",
-          "rank": 64,
+          "rank": 63,
           "thinking_levels": [
             "high",
             "max"
@@ -24363,7 +24335,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M2",
-          "rank": 65,
+          "rank": 64,
           "thinking_levels": [
             "high",
             "xhigh",
@@ -24395,7 +24367,7 @@
           "sources_R": "logic",
           "sources_E": "lmarena_agent+toolathlon",
           "tier": "M2",
-          "rank": 66,
+          "rank": 65,
           "thinking_levels": [
             "xhigh"
           ],
@@ -24425,7 +24397,7 @@
           "sources_R": "kaggle_chess+matharena+scale_prbench+lmarena_text",
           "sources_E": "lmarena_agent+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M2",
-          "rank": 67,
+          "rank": 66,
           "thinking_levels": [
             "xhigh"
           ],
@@ -24455,7 +24427,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+biomysterybench+simplebench",
           "sources_E": "terminal-bench-4+sakana_ale_bench+ioi+skillsbench+terminal-bench-science+toolathlon",
           "tier": "M2",
-          "rank": 68,
+          "rank": 67,
           "thinking_levels": [
             "max"
           ],
@@ -24485,7 +24457,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_mystery+gpqa_diamond+aime_pub+matharena+biomysterybench+lmarena_text",
           "sources_E": "sakana_ale_bench+ioi+terminal-bench-science+designarena_webdev+hku_osworld",
           "tier": "M2",
-          "rank": 69,
+          "rank": 68,
           "thinking_levels": [
             "low",
             "high"
@@ -24516,11 +24488,39 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+lmarena_text+thudm_longbench_v2",
           "sources_E": "lb2_coding+lb2_agentic+lb2_design+lmarena_agent",
           "tier": "M2",
-          "rank": 70,
+          "rank": 69,
           "thinking_levels": [
             "xhigh"
           ],
           "default_thinking_level": "xhigh"
+        },
+        {
+          "name": "qwen4-35b-a3b",
+          "key": "qwen435ba3b",
+          "vendor": "Alibaba (Qwen)",
+          "effort": "default",
+          "effort_tags": "default",
+          "avail": "双池",
+          "is_preview": false,
+          "is_new": true,
+          "release_date": "2026-12-04",
+          "shrink_note": "单机构防虚高收缩(R 0.69→0.64, E 0.80→0.66)",
+          "S_plan": 0.642,
+          "S_exec": 0.652,
+          "R": 0.636,
+          "E": 0.659,
+          "err_R": 0.193,
+          "err_E": 0.119,
+          "n_R": 3,
+          "n_E": 3,
+          "n_total": 6,
+          "free_channels": "chutes(task), huggingface(burst), modelscope(task)",
+          "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
+          "sources_E": "lb2_coding+lb2_agentic+lb2_design",
+          "tier": "M2",
+          "rank": 70,
+          "thinking_levels": [],
+          "default_thinking_level": null
         },
         {
           "name": "GPT-5.5",
@@ -26779,10 +26779,10 @@
           "is_preview": true,
           "is_new": false,
           "release_date": "",
-          "shrink_note": "R单源收缩(0.00→0.10)",
-          "S_plan": 0.109,
-          "S_exec": 0.12,
-          "R": 0.1,
+          "shrink_note": "",
+          "S_plan": 0.04,
+          "S_exec": 0.091,
+          "R": 0.002,
           "E": 0.129,
           "err_R": 0.458,
           "err_E": 0.114,
@@ -27315,7 +27315,7 @@
           "n_R": 4,
           "n_E": 2,
           "n_total": 6,
-          "free_channels": "chutes(task), navy(burst)",
+          "free_channels": "chutes(task), huggingface(burst), navy(burst)",
           "sources_R": "arc_agi_2+matharena+lmarena_text+ppbench",
           "sources_E": "andon_vending2+nebius_swe_rebench",
           "tier": "M4",
@@ -34108,34 +34108,6 @@
           "default_thinking_level": "max"
         },
         {
-          "name": "qwen4-35b-a3b",
-          "key": "qwen435ba3b",
-          "vendor": "Alibaba (Qwen)",
-          "effort": "default",
-          "effort_tags": "default",
-          "avail": "双池",
-          "is_preview": false,
-          "is_new": true,
-          "release_date": "2026-12-04",
-          "shrink_note": "",
-          "S_plan": 0.726,
-          "S_exec": 0.77,
-          "R": 0.692,
-          "E": 0.803,
-          "err_R": 0.183,
-          "err_E": 0.118,
-          "n_R": 3,
-          "n_E": 3,
-          "n_total": 6,
-          "free_channels": "chutes(task), huggingface(burst), modelscope(task)",
-          "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
-          "sources_E": "lb2_coding+lb2_agentic+lb2_design",
-          "tier": "M2",
-          "rank": 41,
-          "thinking_levels": [],
-          "default_thinking_level": null
-        },
-        {
           "name": "GPT-5.6 Terra",
           "key": "gpt5.6terra",
           "vendor": "OpenAI",
@@ -34159,7 +34131,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 42,
+          "rank": 41,
           "thinking_levels": [
             "xhigh",
             "max"
@@ -34190,7 +34162,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+sage+scale_hle_diamond+scale_prbench+pydantic_research",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+scale_hil+pydantic_sql+scale_swe_pro_v2+designarena_webdev",
           "tier": "M2",
-          "rank": 43,
+          "rank": 42,
           "thinking_levels": [
             "medium",
             "high",
@@ -34223,7 +34195,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+biomysterybench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+programbench+terminal-bench-science+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 44,
+          "rank": 43,
           "thinking_levels": [
             "high",
             "xhigh"
@@ -34254,7 +34226,7 @@
           "sources_R": "",
           "sources_E": "shishan",
           "tier": "M2",
-          "rank": 45,
+          "rank": 44,
           "thinking_levels": [
             "high",
             "max"
@@ -34285,7 +34257,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+stembench+proof_bench+mysterymechanism+sage+pydantic_research+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+hku_osworld+toolathlon",
           "tier": "M2",
-          "rank": 46,
+          "rank": 45,
           "thinking_levels": [
             "high"
           ],
@@ -34315,7 +34287,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+ioi+skillsbench+srebench+terminal-bench-science",
           "tier": "M2",
-          "rank": 47,
+          "rank": 46,
           "thinking_levels": [
             "max"
           ],
@@ -34345,7 +34317,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+sage+biomysterybench+scale_prbench+pydantic_decision+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+designarena_webdev",
           "tier": "M2",
-          "rank": 48,
+          "rank": 47,
           "thinking_levels": [
             "low",
             "medium",
@@ -34378,7 +34350,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+pydantic_browser+sakana_ale_bench+skillsbench+programbench+srebench+terminal-bench-science",
           "tier": "M2",
-          "rank": 49,
+          "rank": 48,
           "thinking_levels": [
             "max"
           ],
@@ -34408,7 +34380,7 @@
           "sources_R": "",
           "sources_E": "designarena_webdev",
           "tier": "M2",
-          "rank": 50,
+          "rank": 49,
           "thinking_levels": [
             "medium",
             "high",
@@ -34441,7 +34413,7 @@
           "sources_R": "",
           "sources_E": "hku_osworld",
           "tier": "M2",
-          "rank": 51,
+          "rank": 50,
           "thinking_levels": [],
           "default_thinking_level": null
         },
@@ -34469,7 +34441,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+scale_hil+pydantic_sql+skillsbench+srebench+terminal-bench-science+toolathlon",
           "tier": "M2",
-          "rank": 52,
+          "rank": 51,
           "thinking_levels": [
             "high",
             "xhigh",
@@ -34501,7 +34473,7 @@
           "sources_R": "aa_hle+aa_lcr+lb2_reasoning+lb2_research+lb2_data_analysis+arc_agi_2+matharena+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+lmarena_text+thudm_longbench_v2",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+swebench-multimodal+programbench+srebench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2",
           "tier": "M2",
-          "rank": 53,
+          "rank": 52,
           "thinking_levels": [
             "high",
             "xhigh"
@@ -34532,7 +34504,7 @@
           "sources_R": "stembench+proof_bench+biomysterybench",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+ioi+srebench+toolathlon",
           "tier": "M2",
-          "rank": 54,
+          "rank": 53,
           "thinking_levels": [
             "high"
           ],
@@ -34562,7 +34534,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text",
           "sources_E": "terminal-bench-4+aa_scicode+sakana_ale_bench+scale_hil+scale_rli+skillsbench+programbench+terminal-bench-science+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M2",
-          "rank": 55,
+          "rank": 54,
           "thinking_levels": [
             "high",
             "max"
@@ -34593,7 +34565,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent",
           "tier": "M2",
-          "rank": 56,
+          "rank": 55,
           "thinking_levels": [
             "low",
             "medium",
@@ -34626,7 +34598,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+sage+biomysterybench+scale_hle_diamond+simplebench+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+programbench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon",
           "tier": "M2",
-          "rank": 57,
+          "rank": 56,
           "thinking_levels": [
             "high",
             "max"
@@ -34657,7 +34629,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+lmarena_text",
           "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+scale_rli+skillsbench+srebench+terminal-bench-science+designarena_webdev",
           "tier": "M2",
-          "rank": 58,
+          "rank": 57,
           "thinking_levels": [
             "high"
           ],
@@ -34687,7 +34659,7 @@
           "sources_R": "",
           "sources_E": "vibe-code+terminal-bench-4",
           "tier": "M2",
-          "rank": 59,
+          "rank": 58,
           "thinking_levels": [],
           "default_thinking_level": null
         },
@@ -34715,7 +34687,7 @@
           "sources_R": "proof_bench+mysterymechanism+sage+biomysterybench+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+programbench+srebench+terminal-bench-science+hku_osworld+toolathlon",
           "tier": "M2",
-          "rank": 60,
+          "rank": 59,
           "thinking_levels": [],
           "default_thinking_level": null
         },
@@ -34743,7 +34715,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_decision+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_hil+scale_rli+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 61,
+          "rank": 60,
           "thinking_levels": [
             "high"
           ],
@@ -34773,7 +34745,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_hil+shishan",
           "tier": "M2",
-          "rank": 62,
+          "rank": 61,
           "thinking_levels": [
             "high",
             "max"
@@ -34804,7 +34776,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+biomysterybench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+srebench+andon_vending2",
           "tier": "M2",
-          "rank": 63,
+          "rank": 62,
           "thinking_levels": [
             "xhigh",
             "max"
@@ -34835,7 +34807,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+proof_bench+mysterymechanism+biomysterybench+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+ioi+swebench-multimodal+shishan+srebench+terminal-bench-science+toolathlon",
           "tier": "M2",
-          "rank": 64,
+          "rank": 63,
           "thinking_levels": [
             "high",
             "max"
@@ -34866,7 +34838,7 @@
           "sources_R": "logic",
           "sources_E": "lmarena_agent+toolathlon",
           "tier": "M2",
-          "rank": 65,
+          "rank": 64,
           "thinking_levels": [
             "xhigh"
           ],
@@ -34896,7 +34868,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M2",
-          "rank": 66,
+          "rank": 65,
           "thinking_levels": [
             "high",
             "xhigh",
@@ -34928,7 +34900,7 @@
           "sources_R": "kaggle_chess+matharena+scale_prbench+lmarena_text",
           "sources_E": "lmarena_agent+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M2",
-          "rank": 67,
+          "rank": 66,
           "thinking_levels": [
             "xhigh"
           ],
@@ -34958,7 +34930,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+biomysterybench+simplebench",
           "sources_E": "terminal-bench-4+sakana_ale_bench+ioi+skillsbench+terminal-bench-science+toolathlon",
           "tier": "M2",
-          "rank": 68,
+          "rank": 67,
           "thinking_levels": [
             "max"
           ],
@@ -34988,7 +34960,7 @@
           "sources_R": "logic",
           "sources_E": "toolathlon",
           "tier": "M2",
-          "rank": 69,
+          "rank": 68,
           "thinking_levels": [
             "max"
           ],
@@ -35018,7 +34990,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_mystery+gpqa_diamond+aime_pub+matharena+biomysterybench+lmarena_text",
           "sources_E": "sakana_ale_bench+ioi+terminal-bench-science+designarena_webdev+hku_osworld",
           "tier": "M2",
-          "rank": 70,
+          "rank": 69,
           "thinking_levels": [
             "low",
             "high"
@@ -35049,7 +35021,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+matharena+simplebench+lmarena_text+ppbench",
           "sources_E": "sakana_ale_bench+lmarena_agent+scale_hil+scale_rli+skillsbench+programbench+srebench+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M2",
-          "rank": 71,
+          "rank": 70,
           "thinking_levels": [
             "low",
             "high",
@@ -35081,11 +35053,39 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+lmarena_text+thudm_longbench_v2",
           "sources_E": "lb2_coding+lb2_agentic+lb2_design+lmarena_agent",
           "tier": "M2",
-          "rank": 72,
+          "rank": 71,
           "thinking_levels": [
             "xhigh"
           ],
           "default_thinking_level": "xhigh"
+        },
+        {
+          "name": "qwen4-35b-a3b",
+          "key": "qwen435ba3b",
+          "vendor": "Alibaba (Qwen)",
+          "effort": "default",
+          "effort_tags": "default",
+          "avail": "双池",
+          "is_preview": false,
+          "is_new": true,
+          "release_date": "2026-12-04",
+          "shrink_note": "单机构防虚高收缩(R 0.69→0.64, E 0.80→0.66)",
+          "S_plan": 0.644,
+          "S_exec": 0.654,
+          "R": 0.637,
+          "E": 0.662,
+          "err_R": 0.183,
+          "err_E": 0.118,
+          "n_R": 3,
+          "n_E": 3,
+          "n_total": 6,
+          "free_channels": "chutes(task), huggingface(burst), modelscope(task)",
+          "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
+          "sources_E": "lb2_coding+lb2_agentic+lb2_design",
+          "tier": "M2",
+          "rank": 72,
+          "thinking_levels": [],
+          "default_thinking_level": null
         },
         {
           "name": "Qwen3.8-27B",
@@ -37313,10 +37313,10 @@
           "is_preview": true,
           "is_new": false,
           "release_date": "",
-          "shrink_note": "R单源收缩(0.01→0.09)",
-          "S_plan": 0.101,
-          "S_exec": 0.109,
-          "R": 0.094,
+          "shrink_note": "",
+          "S_plan": 0.04,
+          "S_exec": 0.083,
+          "R": 0.008,
           "E": 0.115,
           "err_R": 0.446,
           "err_E": 0.115,
@@ -37850,7 +37850,7 @@
           "n_R": 4,
           "n_E": 2,
           "n_total": 6,
-          "free_channels": "chutes(task), navy(burst)",
+          "free_channels": "chutes(task), huggingface(burst), navy(burst)",
           "sources_R": "arc_agi_2+matharena+lmarena_text+ppbench",
           "sources_E": "andon_vending2+nebius_swe_rebench",
           "tier": "M4",
@@ -44611,34 +44611,6 @@
           "default_thinking_level": "max"
         },
         {
-          "name": "qwen4-35b-a3b",
-          "key": "qwen435ba3b",
-          "vendor": "Alibaba (Qwen)",
-          "effort": "default",
-          "effort_tags": "default",
-          "avail": "双池",
-          "is_preview": false,
-          "is_new": true,
-          "release_date": "2026-12-04",
-          "shrink_note": "",
-          "S_plan": 0.726,
-          "S_exec": 0.77,
-          "R": 0.692,
-          "E": 0.803,
-          "err_R": 0.182,
-          "err_E": 0.118,
-          "n_R": 3,
-          "n_E": 3,
-          "n_total": 6,
-          "free_channels": "chutes(task), huggingface(burst), modelscope(task)",
-          "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
-          "sources_E": "lb2_coding+lb2_agentic+lb2_design",
-          "tier": "M2",
-          "rank": 41,
-          "thinking_levels": [],
-          "default_thinking_level": null
-        },
-        {
           "name": "GPT-5.6 Terra",
           "key": "gpt5.6terra",
           "vendor": "OpenAI",
@@ -44662,7 +44634,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 42,
+          "rank": 41,
           "thinking_levels": [
             "xhigh",
             "max"
@@ -44693,7 +44665,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+sage+scale_hle_diamond+scale_prbench+pydantic_research",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+scale_hil+pydantic_sql+scale_swe_pro_v2+designarena_webdev",
           "tier": "M2",
-          "rank": 43,
+          "rank": 42,
           "thinking_levels": [
             "medium",
             "high",
@@ -44726,7 +44698,7 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+biomysterybench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+programbench+terminal-bench-science+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 44,
+          "rank": 43,
           "thinking_levels": [
             "high",
             "xhigh"
@@ -44757,7 +44729,7 @@
           "sources_R": "",
           "sources_E": "shishan",
           "tier": "M2",
-          "rank": 45,
+          "rank": 44,
           "thinking_levels": [
             "high",
             "max"
@@ -44788,7 +44760,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+stembench+proof_bench+mysterymechanism+sage+pydantic_research+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+hku_osworld+toolathlon",
           "tier": "M2",
-          "rank": 46,
+          "rank": 45,
           "thinking_levels": [
             "high"
           ],
@@ -44818,7 +44790,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+ioi+skillsbench+srebench+terminal-bench-science",
           "tier": "M2",
-          "rank": 47,
+          "rank": 46,
           "thinking_levels": [
             "max"
           ],
@@ -44848,7 +44820,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+sage+biomysterybench+scale_prbench+pydantic_decision+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+pydantic_sql+programbench+srebench+terminal-bench-science+designarena_webdev",
           "tier": "M2",
-          "rank": 48,
+          "rank": 47,
           "thinking_levels": [
             "low",
             "medium",
@@ -44881,7 +44853,7 @@
           "sources_R": "logic+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+pydantic_browser+sakana_ale_bench+skillsbench+programbench+srebench+terminal-bench-science",
           "tier": "M2",
-          "rank": 49,
+          "rank": 48,
           "thinking_levels": [
             "max"
           ],
@@ -44911,7 +44883,7 @@
           "sources_R": "",
           "sources_E": "designarena_webdev",
           "tier": "M2",
-          "rank": 50,
+          "rank": 49,
           "thinking_levels": [
             "medium",
             "high",
@@ -44944,7 +44916,7 @@
           "sources_R": "",
           "sources_E": "hku_osworld",
           "tier": "M2",
-          "rank": 51,
+          "rank": 50,
           "thinking_levels": [],
           "default_thinking_level": null
         },
@@ -44972,7 +44944,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+sage+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+scale_hil+pydantic_sql+skillsbench+srebench+terminal-bench-science+toolathlon",
           "tier": "M2",
-          "rank": 52,
+          "rank": 51,
           "thinking_levels": [
             "high",
             "xhigh",
@@ -45004,7 +44976,7 @@
           "sources_R": "aa_hle+aa_lcr+lb2_reasoning+lb2_research+lb2_data_analysis+arc_agi_2+matharena+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+lmarena_text+thudm_longbench_v2",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+swebench-multimodal+programbench+srebench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2",
           "tier": "M2",
-          "rank": 53,
+          "rank": 52,
           "thinking_levels": [
             "high",
             "xhigh"
@@ -45035,7 +45007,7 @@
           "sources_R": "stembench+proof_bench+biomysterybench",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+ioi+srebench+toolathlon",
           "tier": "M2",
-          "rank": 54,
+          "rank": 53,
           "thinking_levels": [
             "high"
           ],
@@ -45065,7 +45037,7 @@
           "sources_R": "aa_hle+aa_lcr+aa_critpt+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+simplebench+lmarena_text",
           "sources_E": "terminal-bench-4+aa_scicode+sakana_ale_bench+scale_hil+scale_rli+skillsbench+programbench+terminal-bench-science+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M2",
-          "rank": 55,
+          "rank": 54,
           "thinking_levels": [
             "high",
             "max"
@@ -45096,7 +45068,7 @@
           "sources_R": "",
           "sources_E": "lmarena_agent",
           "tier": "M2",
-          "rank": 56,
+          "rank": 55,
           "thinking_levels": [
             "low",
             "medium",
@@ -45129,7 +45101,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+sage+biomysterybench+scale_hle_diamond+simplebench+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+programbench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon",
           "tier": "M2",
-          "rank": 57,
+          "rank": 56,
           "thinking_levels": [
             "high",
             "max"
@@ -45160,7 +45132,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+lmarena_text",
           "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+scale_rli+skillsbench+srebench+terminal-bench-science+designarena_webdev",
           "tier": "M2",
-          "rank": 58,
+          "rank": 57,
           "thinking_levels": [
             "high"
           ],
@@ -45190,7 +45162,7 @@
           "sources_R": "",
           "sources_E": "vibe-code+terminal-bench-4",
           "tier": "M2",
-          "rank": 59,
+          "rank": 58,
           "thinking_levels": [],
           "default_thinking_level": null
         },
@@ -45218,7 +45190,7 @@
           "sources_R": "proof_bench+mysterymechanism+sage+biomysterybench+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+programbench+srebench+terminal-bench-science+hku_osworld+toolathlon",
           "tier": "M2",
-          "rank": 60,
+          "rank": 59,
           "thinking_levels": [],
           "default_thinking_level": null
         },
@@ -45246,7 +45218,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_decision+pydantic_research+lmarena_text",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_hil+scale_rli+pydantic_sql+skillsbench+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2",
           "tier": "M2",
-          "rank": 61,
+          "rank": 60,
           "thinking_levels": [
             "high"
           ],
@@ -45276,7 +45248,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench+proof_bench+mysterymechanism+biomysterybench+scale_hle_diamond+scale_prbench+lmarena_text",
           "sources_E": "terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+ioi+swebench-multimodal+scale_hil+shishan",
           "tier": "M2",
-          "rank": 62,
+          "rank": 61,
           "thinking_levels": [
             "high",
             "max"
@@ -45307,7 +45279,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+mysterymechanism+biomysterybench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+pydantic_browser+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+srebench+andon_vending2",
           "tier": "M2",
-          "rank": 63,
+          "rank": 62,
           "thinking_levels": [
             "xhigh",
             "max"
@@ -45338,7 +45310,7 @@
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+proof_bench+mysterymechanism+biomysterybench+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+lmarena_agent+ioi+swebench-multimodal+shishan+srebench+terminal-bench-science+toolathlon",
           "tier": "M2",
-          "rank": 64,
+          "rank": 63,
           "thinking_levels": [
             "high",
             "max"
@@ -45369,7 +45341,7 @@
           "sources_R": "logic",
           "sources_E": "lmarena_agent+toolathlon",
           "tier": "M2",
-          "rank": 65,
+          "rank": 64,
           "thinking_levels": [
             "xhigh"
           ],
@@ -45399,7 +45371,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+simplebench+pydantic_research+lmarena_text",
           "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent+ioi+pydantic_sql+skillsbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M2",
-          "rank": 66,
+          "rank": 65,
           "thinking_levels": [
             "high",
             "xhigh",
@@ -45431,7 +45403,7 @@
           "sources_R": "kaggle_chess+matharena+scale_prbench+lmarena_text",
           "sources_E": "lmarena_agent+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M2",
-          "rank": 67,
+          "rank": 66,
           "thinking_levels": [
             "xhigh"
           ],
@@ -45461,7 +45433,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+proof_bench+biomysterybench+simplebench",
           "sources_E": "terminal-bench-4+sakana_ale_bench+ioi+skillsbench+terminal-bench-science+toolathlon",
           "tier": "M2",
-          "rank": 68,
+          "rank": 67,
           "thinking_levels": [
             "max"
           ],
@@ -45491,7 +45463,7 @@
           "sources_R": "logic",
           "sources_E": "toolathlon",
           "tier": "M2",
-          "rank": 69,
+          "rank": 68,
           "thinking_levels": [
             "max"
           ],
@@ -45521,7 +45493,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_mystery+gpqa_diamond+aime_pub+matharena+biomysterybench+lmarena_text",
           "sources_E": "sakana_ale_bench+ioi+terminal-bench-science+designarena_webdev+hku_osworld",
           "tier": "M2",
-          "rank": 70,
+          "rank": 69,
           "thinking_levels": [
             "low",
             "high"
@@ -45552,7 +45524,7 @@
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+matharena+simplebench+lmarena_text+ppbench",
           "sources_E": "sakana_ale_bench+lmarena_agent+scale_hil+scale_rli+skillsbench+programbench+srebench+scale_mcp_atlas+designarena_webdev+andon_vending2+hku_osworld",
           "tier": "M2",
-          "rank": 71,
+          "rank": 70,
           "thinking_levels": [
             "low",
             "high",
@@ -45584,11 +45556,39 @@
           "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+gpqa_diamond+aime_pub+lmarena_text+thudm_longbench_v2",
           "sources_E": "lb2_coding+lb2_agentic+lb2_design+lmarena_agent",
           "tier": "M2",
-          "rank": 72,
+          "rank": 71,
           "thinking_levels": [
             "xhigh"
           ],
           "default_thinking_level": "xhigh"
+        },
+        {
+          "name": "qwen4-35b-a3b",
+          "key": "qwen435ba3b",
+          "vendor": "Alibaba (Qwen)",
+          "effort": "default",
+          "effort_tags": "default",
+          "avail": "双池",
+          "is_preview": false,
+          "is_new": true,
+          "release_date": "2026-12-04",
+          "shrink_note": "单机构防虚高收缩(R 0.69→0.64, E 0.80→0.66)",
+          "S_plan": 0.644,
+          "S_exec": 0.654,
+          "R": 0.636,
+          "E": 0.662,
+          "err_R": 0.182,
+          "err_E": 0.118,
+          "n_R": 3,
+          "n_E": 3,
+          "n_total": 6,
+          "free_channels": "chutes(task), huggingface(burst), modelscope(task)",
+          "sources_R": "lb2_reasoning+lb2_research+lb2_data_analysis",
+          "sources_E": "lb2_coding+lb2_agentic+lb2_design",
+          "tier": "M2",
+          "rank": 72,
+          "thinking_levels": [],
+          "default_thinking_level": null
         },
         {
           "name": "Qwen3.8-27B",
@@ -47816,10 +47816,10 @@
           "is_preview": true,
           "is_new": false,
           "release_date": "",
-          "shrink_note": "R单源收缩(0.01→0.09)",
-          "S_plan": 0.1,
-          "S_exec": 0.109,
-          "R": 0.094,
+          "shrink_note": "",
+          "S_plan": 0.038,
+          "S_exec": 0.082,
+          "R": 0.005,
           "E": 0.115,
           "err_R": 0.445,
           "err_E": 0.115,
@@ -48353,7 +48353,7 @@
           "n_R": 4,
           "n_E": 2,
           "n_total": 6,
-          "free_channels": "chutes(task), navy(burst)",
+          "free_channels": "chutes(task), huggingface(burst), navy(burst)",
           "sources_R": "arc_agi_2+matharena+lmarena_text+ppbench",
           "sources_E": "andon_vending2+nebius_swe_rebench",
           "tier": "M4",
