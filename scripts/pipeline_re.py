@@ -1031,6 +1031,120 @@ def cap_per_model_org_items(items, org_cap=0.45):
     return [(ws[i], rows[i][1]) for i in range(len(rows))]
 
 
+# Version token for same-series monotonicity audit. The optional v prefix and the
+# digit/dot boundaries keep "4.1.2" from being mis-read as "1.2".
+_VERSION_TOKEN_RE = re.compile(r"(?<![\d.])[vV]?(\d+(?:\.\d+)?)(?![\d.])")
+
+
+def series_version(name):
+    """Return (version-stripped family skeleton, float version) for a model name.
+
+    Versions are compared as floats, so "4.20" (4.2) is correctly older than "4.5"
+    instead of sorting after it as a string. 4-digit date suffixes (0423 / 0813 /
+    1017) are dropped from the skeleton, while parameter counts (235b, a22b) and
+    context sizes (128k) stay in it (different sizes are different SKUs) and are
+    never returned as the version. Returns (skeleton, None) when the name carries
+    no genuine version.
+    """
+    ver = None
+    kept, last = [], 0
+    for m in _VERSION_TOKEN_RE.finditer(name):
+        num = m.group(1)
+        start, end = m.span(1)
+        nxt = name[end:end + 1].lower()
+        prev = name[start - 1:start].lower() if start else ""
+        int_part = num.split(".")[0]
+        is_param = nxt in ("b", "k") or (prev == "a" and nxt == "b")
+        is_date = "." not in num and len(int_part) >= 4
+        if is_param:
+            continue                      # 规格标识：留在骨架里，不当版本
+        kept.append(name[last:m.start()])
+        last = m.end()
+        if not is_date and ver is None:    # 日期后缀只从骨架移除
+            ver = float(num)
+    kept.append(name[last:])
+    skeleton = re.sub(r"[^a-z0-9]+", " ", " ".join(kept).lower()).strip()
+    return skeleton, ver
+
+
+def build_version_audit(rows, per_source, w_R, w_E):
+    """Read-only same-series version-monotonicity audit (never edits scores).
+
+    Groups default-effort models by (vendor, version-stripped skeleton), orders
+    each family by float version, and flags every older->newer pair with
+    newer_score - older_score < -0.01. h2h_R / h2h_E report the NEWER model's raw
+    board wins-losses against the older one over shared active boards, e.g.
+    "2W-3L/5" (ties stay in the denominator).
+    """
+    scored = []
+    for r in rows:
+        if r.get("effort") != "default":
+            continue
+        avail = r.get("avail")
+        if avail == "双池":
+            vals = [float(r[f]) for f in ("S_plan", "S_exec") if r.get(f) not in ("", None)]
+        elif avail == "仅执行":
+            vals = [float(r["S_exec"])] if r.get("S_exec") not in ("", None) else []
+        else:  # 仅推理
+            vals = [float(r["S_plan"])] if r.get("S_plan") not in ("", None) else []
+        if not vals:
+            continue
+        skel, ver = series_version(r["name"])
+        if ver is None:
+            continue
+        scored.append({"key": r["key"], "name": r["name"], "vendor": r.get("vendor", "Other"),
+                       "tier": r.get("tier", "?"), "score": max(vals),
+                       "family": skel, "version": ver})
+
+    families = {}
+    for m in scored:
+        families.setdefault((m["vendor"], m["family"]), []).append(m)
+
+    def h2h(pool_sids, key_old, key_new):
+        wins = losses = n = 0
+        for sid in pool_sids:
+            by = per_source.get(sid, {})
+            ro, rn = by.get(key_old), by.get(key_new)
+            if not ro or not rn:
+                continue
+            if ro.get("effort") != "default" or rn.get("effort") != "default":
+                continue
+            try:
+                vo, vn = float(ro.get("value")), float(rn.get("value"))
+            except (TypeError, ValueError):
+                continue
+            n += 1
+            if vn > vo:
+                wins += 1
+            elif vn < vo:
+                losses += 1
+        return f"{wins}W-{losses}L/{n}"
+
+    checked = 0
+    inversions = []
+    for (vendor, fam), ms in families.items():
+        ms = sorted(ms, key=lambda m: (m["version"], m["key"]))
+        for i, old in enumerate(ms):
+            for new in ms[i + 1:]:
+                if new["version"] <= old["version"]:
+                    continue
+                checked += 1
+                delta = new["score"] - old["score"]
+                if delta >= -0.01:
+                    continue
+                inversions.append({
+                    "family": f"{vendor}: {fam}",
+                    "older_name": old["name"], "newer_name": new["name"],
+                    "older_tier": old["tier"], "newer_tier": new["tier"],
+                    "older_score": round(old["score"], 3), "newer_score": round(new["score"], 3),
+                    "delta": round(delta, 3),
+                    "h2h_R": h2h(list(w_R), old["key"], new["key"]),
+                    "h2h_E": h2h(list(w_E), old["key"], new["key"]),
+                })
+    inversions.sort(key=lambda x: (x["delta"], x["family"], x["older_name"], x["newer_name"]))
+    return {"checked_pairs": checked, "inversions_count": len(inversions), "inversions": inversions}
+
+
 def calibrate_pool_weights(pool_parts, pool_sids, pool_name="R", single_cap=SINGLE_POOL_CAP, public_cap=PUBLIC_POOL_CAP):
     """闭环锁尺 RMA 仿射去偏 + 阻尼 LOO-IRLS + 单源/同机构权重上限校准。
     返回 (weights, affine_map, reliability_metrics, pool_nrmse, piecewise_map)。
@@ -1980,7 +2094,20 @@ def main():
         "models_with_neighbors": len(_agg),
         "top_flags": top_flags,
     }
-    # 将 tier_audit 回写进已写出的 out/benchmark_re.json（保持 meta 与文件一致）
+
+    # === AUTOMATIC VERSION-MONOTONICITY AUDIT（同系列版本单调性，只读）===
+    # 同一 (vendor, 去版本号骨架) 家族内按浮点版本老→新比较主分；新版本反而更低
+    # （< -0.01）即记一条倒挂，并统计两者在共享活跃榜上的原始胜负。绝不改分数/切线。
+    va = build_version_audit(rows_out, per_source, w_R, w_E)
+    meta["version_audit"] = va
+    print("\n=== AUTOMATIC VERSION-MONOTONICITY AUDIT (same-series newer vs older) ===")
+    print(f"  checked_pairs={va['checked_pairs']} | inversions={va['inversions_count']}")
+    for rec in va["inversions"][:10]:
+        print(f"  [{rec['older_tier']}->{rec['newer_tier']} Δ={rec['delta']:+.3f}] "
+              f"{rec['family']} | {rec['older_name']} -> {rec['newer_name']} | "
+              f"R {rec['h2h_R']} E {rec['h2h_E']}")
+
+    # 将 tier_audit / version_audit 回写进已写出的 out/benchmark_re.json（保持 meta 与文件一致）
     json.dump({"meta": meta, "rows": rows_out, "profiles": profiles},
               open(OUT / "benchmark_re.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 

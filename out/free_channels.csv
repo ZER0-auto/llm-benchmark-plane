@@ -67,6 +67,7 @@ M2,DeepSeek V4.1 Flash,deepseekv4.1flash,0.89,0.837,0.798,beatapi,free_account,d
 M2,DeepSeek V4.1 Flash,deepseekv4.1flash,0.89,0.837,0.798,fireworks-ai,free_account,accounts/fireworks/models/deepseek-v4p1-flash,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:deepseekv4.1flash
 M2,DeepSeek V4.1 Flash,deepseekv4.1flash,0.89,0.837,0.798,huggingface,free_account,deepseek-ai/DeepSeek-V4.1-Flash,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:deepseekv4.1flash
 M2,DeepSeek V4.1 Flash,deepseekv4.1flash,0.89,0.837,0.798,impossibl,free_account,deepseek/deepseek-v4.1-flash,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:deepseekv4.1flash
+M2,DeepSeek V4.1 Flash,deepseekv4.1flash,0.89,0.837,0.798,logfare,free_account,deepseek-v4.1-flash,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:deepseekv4.1flash
 M2,DeepSeek V4.1 Flash,deepseekv4.1flash,0.89,0.837,0.798,navy,free_account,deepseek-v4.1-flash,burst,1048576,ctx=1048k; TPD=150K (<2M长任务门槛),live,exact:deepseekv4.1flash
 M2,DeepSeek V4.1 Flash,deepseekv4.1flash,0.89,0.837,0.798,orcarouter,free_account,deepseek/deepseek-v4.1-flash-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:deepseekv4.1flash
 M2,DeepSeek V4.1 Flash,deepseekv4.1flash,0.89,0.837,0.798,token-harbor,free_account,deepseek-v4.1-flash:free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:deepseekv4.1flash
@@ -89,7 +90,6 @@ M2,GLM-5.3-Flash,glm5.3flash,0.75,0.751,0.752,gonka-broker,free_account,zai-org/
 M2,GLM-5.3-Flash,glm5.3flash,0.75,0.751,0.752,hpc-ai,free_account,zai-org/glm-5.3-flash,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:glm5.3flash
 M2,GLM-5.3-Flash,glm5.3flash,0.75,0.751,0.752,huggingface,free_account,zai-org/GLM-5.3-Flash,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:glm5.3flash
 M2,GLM-5.3-Flash,glm5.3flash,0.75,0.751,0.752,impossibl,free_account,zai/glm-5.3-flash,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:glm5.3flash
-M2,GLM-5.3-Flash,glm5.3flash,0.75,0.751,0.752,logfare,free_account,glm-5.3-flash,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:glm5.3flash
 M2,GLM-5.3-Flash,glm5.3flash,0.75,0.751,0.752,navy,free_account,glm-5.3-flash,burst,1048576,ctx=1048k; TPD=150K (<2M长任务门槛),live,exact:glm5.3flash
 M2,GLM-5.3-Flash,glm5.3flash,0.75,0.751,0.752,orcarouter,free_account,z-ai/glm-5.3-flash-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:glm5.3flash
 M2,GLM-5.3-Flash,glm5.3flash,0.75,0.751,0.752,routerplex,free_account,glm-5.3-flash,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:glm5.3flash
@@ -318,6 +318,7 @@ M4,Mistral Small 4,mistralsmall4,,-0.17,-0.17,regolo,free_account,mistral-small-
 M4,Laguna XS 2.1,lagunaxs2.1,,-0.176,-0.176,blockrun,free_account,poolside/laguna-xs-2.1,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:lagunaxs2.1
 M4,Laguna XS 2.1,lagunaxs2.1,,-0.176,-0.176,ovh,keyless,laguna-xs-2.1,burst,131072,ctx=131k(需压缩); 2RPM+2MB payload上限,live,exact:lagunaxs2.1
 M4,Sarvam 105B,sarvam105b,0.025,-0.178,-0.33,sarvam,free_account,sarvam-105b,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:sarvam105b
+M4,DeepSeek V3,deepseekv3,-0.177,-0.372,-0.519,huggingface,free_account,deepseek-ai/DeepSeek-V3,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:deepseekv3
 M4,GPT-4.1 mini,gpt4.1mini,-0.092,-0.428,-0.68,onemin-ai,free_account,gpt-4.1-mini,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:gpt4.1mini
 M4,Nemotron 3 Super,nemotron3super,-0.282,-0.442,-0.562,navy,free_account,nemotron-3-super,burst,262144,ctx=262k; TPD=150K (<2M长任务门槛),live,exact:nemotron3super
 M4,Codestral 2508,codestral2508,-0.401,-0.478,-0.535,navy,free_account,codestral-2508,burst,256000,ctx=256k; TPD=150K (<2M长任务门槛),live,exact:codestral2508
@@ -341,17 +342,18 @@ M4,LFM2.5-2.6B,lfm2.52.6b,-2.733,-2.804,-2.856,aihubmix,free_account,lfm-2.5-2.6
 仅R,Llama 3.2 3B,llama3.23b,-0.231,,,huggingface,free_account,meta-llama/Llama-3.2-3B-Instruct,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:llama3.23b
 仅R,Llama 3.1 8B,llama3.18b,-0.169,,,huggingface,free_account,meta-llama/Llama-3.1-8B-Instruct,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:llama3.18b
 仅R,Gemma 3 4B,gemma34b,-0.069,,,huggingface,free_account,google/gemma-3-4b-it,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:gemma34b
-仅R,Gemma 3 12B,gemma312b,0.057,,,huggingface,free_account,google/gemma-3-12b-it,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:gemma312b
 仅R,Qwen3 14B,qwen314b,0.017,,,huggingface,free_account,Qwen/Qwen3-14B,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen314b
+仅R,Gemma 3 12B,gemma312b,0.057,,,huggingface,free_account,google/gemma-3-12b-it,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:gemma312b
 仅R,Llama 3.3 70B,llama3.370b,0.422,,,huggingface,free_account,meta-llama/Llama-3.3-70B-Instruct,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:llama3.370b
 仅R,Qwen3 32B,qwen332b,0.076,,,huggingface,free_account,Qwen/Qwen3-32B,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen332b
-仅R,Qwen3 235B A22B Instruct 2507,qwen3235ba22binstruct2507,0.453,,,huggingface,free_account,Qwen/Qwen3-235B-A22B-Instruct-2507,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen3235ba22binstruct2507
 仅R,Qwen3 Next 80B A3B Instruct,qwen3next80ba3binstruct,0.492,,,huggingface,free_account,Qwen/Qwen3-Next-80B-A3B-Instruct,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen3next80ba3binstruct
+仅R,Qwen3 235B A22B Instruct 2507,qwen3235ba22binstruct2507,0.453,,,huggingface,free_account,Qwen/Qwen3-235B-A22B-Instruct-2507,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen3235ba22binstruct2507
 仅R,Qwen3 VL 235B A22B Instruct,qwen3vl235ba22binstruct,0.518,,,huggingface,free_account,Qwen/Qwen3-VL-235B-A22B-Instruct,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen3vl235ba22binstruct
 仅R,Gemma 3 27B,gemma327b,0.168,,,huggingface,free_account,google/gemma-3-27b-it,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:gemma327b
 仅R,Llama 3.1 70B,llama3.170b,0.17,,,huggingface,free_account,meta-llama/Llama-3.1-70B-Instruct,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:llama3.170b
 仅R,DeepSeek-V3-03-24,deepseekv30324,0.127,,,huggingface,free_account,deepseek-ai/DeepSeek-V3-0324,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:deepseekv30324
 仅R,Qwen3-30B-A3B,qwen330ba3b,0.203,,,huggingface,free_account,Qwen/Qwen3-30B-A3B,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen330ba3b
+仅R,Qwen3 30B A3B Instruct 2507,qwen330ba3binstruct2507,-0.245,,,huggingface,free_account,Qwen/Qwen3-30B-A3B-Instruct-2507,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen330ba3binstruct2507
 仅R,Mercury 3,mercury3,0.585,,,inception-labs,free_account,mercury-3,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:mercury3
 仅R,Llama 3.1 8B,llama3.18b,-0.169,,,kiosapi-id,free_account,meta/llama-3.1-8b,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:llama3.18b
 仅R,Qwen3.5-4B,qwen3.54b,0.291,,,mixlayer,free_account,qwen/qwen3.5-4b-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:qwen3.54b

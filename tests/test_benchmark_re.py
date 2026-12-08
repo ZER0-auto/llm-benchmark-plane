@@ -731,6 +731,48 @@ class TestBenchmarkRE(unittest.TestCase):
         self.assertLessEqual(self.meta["nrmse"]["E"], 0.23,
                              f"E NRMSE regressed: {self.meta['nrmse']['E']}")
 
+    # 30. Version-monotonicity audit (v3.11 增量 2.7): 结构完整 + 浮点版本语义
+    def test_30_version_monotonicity_audit(self):
+        va = self.meta.get("version_audit")
+        self.assertIsInstance(va, dict, "meta.version_audit missing")
+        self.assertIsInstance(va.get("checked_pairs"), int)
+        self.assertGreaterEqual(va["checked_pairs"], 10)
+        self.assertIsInstance(va.get("inversions_count"), int)
+        self.assertGreaterEqual(va["inversions_count"], 0)
+        inv = va.get("inversions")
+        self.assertIsInstance(inv, list)
+        self.assertEqual(va["inversions_count"], len(inv))
+        for rec in inv:
+            for fld in ("family", "older_name", "newer_name", "older_tier", "newer_tier",
+                        "older_score", "newer_score", "delta", "h2h_R", "h2h_E"):
+                self.assertIn(fld, rec, f"version_audit inversion missing {fld}")
+            self.assertLess(rec["delta"], -0.01, f"non-inversion recorded: {rec}")
+            for fld in ("h2h_R", "h2h_E"):
+                self.assertRegex(rec[fld], r"^\d+W-\d+L/\d+$")
+
+        # 浮点版本语义：4.20 == 4.2 < 4.5（字符串排序会得出相反结论）
+        sys.path.insert(0, str(SCRIPTS))
+        import pipeline_re as pre
+        fam420, ver420 = pre.series_version("Grok 4.20")
+        fam45, ver45 = pre.series_version("Grok 4.5")
+        self.assertEqual(fam420, fam45)
+        self.assertAlmostEqual(ver420, 4.2, places=6)
+        self.assertAlmostEqual(ver45, 4.5, places=6)
+        self.assertLess(ver420, ver45)
+
+        # 4 位日期后缀不是版本号，且不拆散同系列
+        fam_d, ver_d = pre.series_version("DeepSeek V4.1 Flash 1017")
+        fam_s, ver_s = pre.series_version("DeepSeek V4.1 Flash 0423")
+        self.assertEqual(fam_d, fam_s)
+        self.assertAlmostEqual(ver_d, 4.1, places=6)
+        self.assertAlmostEqual(ver_s, 4.1, places=6)
+
+        # 参数量后缀（235b / a22b / 128k）同样不是版本号
+        _, ver_p = pre.series_version("Qwen3-235B-A22B")
+        self.assertAlmostEqual(ver_p, 3.0, places=6)
+        _, ver_k = pre.series_version("LongCat-128k")
+        self.assertIsNone(ver_k)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -3053,7 +3053,8 @@
       "name": "DeepSeek V3",
       "aliases": [
         "deepseekv3",
-        "deepseek-v3"
+        "deepseek-v3",
+        "deepseek-ai/DeepSeek-V3"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -4639,7 +4640,8 @@
       "name": "Qwen3 30B A3B Instruct 2507",
       "aliases": [
         "qwen330ba3binstruct2507",
-        "qwen3-30b-a3b-instruct-2507"
+        "qwen3-30b-a3b-instruct-2507",
+        "Qwen/Qwen3-30B-A3B-Instruct-2507"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
