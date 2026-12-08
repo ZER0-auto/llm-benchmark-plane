@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-07T14:39:06Z",
+  "generated_at": "2026-12-08T03:41:08Z",
   "benchmark_ref": {
     "generated_at": "2026-12-05",
     "cuts": {
@@ -1287,23 +1287,6 @@
         "note": "Discovered via community radar"
       }
     },
-    "pollinations": {
-      "display_name": "Pollinations.AI",
-      "base_url": "https://text.pollinations.ai/openai",
-      "models_url": null,
-      "api_format": "openai-compat",
-      "auth_type": "free_account",
-      "auth_env_hint": "POLLINATIONS_API_KEY",
-      "probe_policy": "allow_on_demand",
-      "signup_url": "",
-      "quota": {
-        "rpm": null,
-        "rph": null,
-        "rpd": null,
-        "tpd": null,
-        "note": "Discovered via community radar"
-      }
-    },
     "bytez": {
       "display_name": "Bytez",
       "base_url": "https://api.bytez.com/models/v2/openai/v1",
@@ -1515,15 +1498,15 @@
       "source": "radar:awesome-free-ai-coding",
       "url": "https://raw.githubusercontent.com/mvalentsev/awesome-free-ai-coding/main/configs/opencode.json",
       "status": 200,
-      "ms": 814,
-      "free_count": 341,
+      "ms": 1502,
+      "free_count": 338,
       "error": null
     },
     {
       "source": "radar:awesome-freellm-apis",
       "url": "https://raw.githubusercontent.com/open-free-llm-api/awesome-freellm-apis/main/status.json",
       "status": 200,
-      "ms": 491,
+      "ms": 1314,
       "providers_enriched": 22,
       "error": null
     },
@@ -1531,15 +1514,15 @@
       "source": "radar:ClawLabsAI/free-ai-models",
       "url": "https://raw.githubusercontent.com/ClawLabsAI/free-ai-models/main/data/models.json",
       "status": 200,
-      "ms": 434,
-      "free_count": 16,
+      "ms": 1233,
+      "free_count": 15,
       "error": null
     },
     {
       "source": "official:nvidia",
       "url": "https://integrate.api.nvidia.com/v1/models",
       "status": 200,
-      "ms": 416,
+      "ms": 1579,
       "free_count": 23,
       "error": null
     },
@@ -1547,7 +1530,7 @@
       "source": "official:modelscope",
       "url": "https://api-inference.modelscope.cn/v1/models",
       "status": 200,
-      "ms": 75,
+      "ms": 100,
       "free_count": 40,
       "error": null
     },
@@ -1555,15 +1538,15 @@
       "source": "official:huggingface",
       "url": "https://router.huggingface.co/v1/models",
       "status": 200,
-      "ms": 695,
-      "free_count": 100,
+      "ms": 2686,
+      "free_count": 101,
       "error": null
     },
     {
       "source": "official:chutes",
       "url": "https://llm.chutes.ai/v1/models",
       "status": 200,
-      "ms": 650,
+      "ms": 1694,
       "free_count": 28,
       "error": null
     },
@@ -1571,7 +1554,7 @@
       "source": "official:sambanova",
       "url": "https://api.sambanova.ai/v1/models",
       "status": 200,
-      "ms": 364,
+      "ms": 984,
       "free_count": 4,
       "error": null
     },
@@ -1579,7 +1562,7 @@
       "source": "official:opencode",
       "url": "https://opencode.ai/zen/v1/models",
       "status": 200,
-      "ms": 1537,
+      "ms": 905,
       "free_count": 11,
       "error": null
     },
@@ -1587,15 +1570,15 @@
       "source": "official:kilo",
       "url": "https://api.kilo.ai/api/openrouter/models",
       "status": 200,
-      "ms": 847,
-      "free_count": 18,
+      "ms": 3573,
+      "free_count": 19,
       "error": null
     },
     {
       "source": "official:requesty",
       "url": "https://router.requesty.ai/v1/models",
       "status": 200,
-      "ms": 1824,
+      "ms": 3023,
       "free_count": 4,
       "error": null
     },
@@ -1603,7 +1586,7 @@
       "source": "official:openrouter",
       "url": "https://openrouter.ai/api/v1/models",
       "status": 200,
-      "ms": 824,
+      "ms": 1986,
       "free_count": 15,
       "error": null
     },
@@ -1611,7 +1594,7 @@
       "source": "official:navy",
       "url": "https://api.navy/v1/models",
       "status": 200,
-      "ms": 386,
+      "ms": 2689,
       "free_count": 76,
       "error": null
     },
@@ -1619,7 +1602,7 @@
       "source": "official:ovh",
       "url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models",
       "status": 200,
-      "ms": 947,
+      "ms": 1592,
       "free_count": 22,
       "error": null
     },
@@ -1627,31 +1610,31 @@
       "source": "official:routeway",
       "url": "https://api.routeway.ai/v1/models",
       "status": 200,
-      "ms": 486,
+      "ms": 1858,
       "free_count": 6,
       "error": null
     }
   ],
   "summary": {
-    "providers_total": 87,
-    "providers_with_matched_models": 61,
-    "total_discovered_unique": 641,
+    "providers_total": 86,
+    "providers_with_matched_models": 60,
+    "total_discovered_unique": 640,
     "matched_count": 362,
-    "unrated_count": 279,
+    "unrated_count": 278,
     "by_tier": {
       "M0": 0,
-      "M1": 22,
-      "M2": 90,
-      "M3": 87,
-      "M4": 134,
-      "仅R": 29
+      "M1": 18,
+      "M2": 88,
+      "M3": 90,
+      "M4": 136,
+      "仅R": 30
     },
     "task_capable_by_tier": {
       "M0": 0,
-      "M1": 9,
-      "M2": 37,
-      "M3": 26,
-      "M4": 50
+      "M1": 7,
+      "M2": 36,
+      "M3": 28,
+      "M4": 52
     }
   },
   "entries": [
@@ -1782,27 +1765,6 @@
       "match_rule": "exact:deepseekv4.1flash1017"
     },
     {
-      "provider": "kilo",
-      "auth_type": "free_account",
-      "model_id": "baidu/ernie-5.5-flash-preview:free",
-      "plane_key": "ernie5.5flashpreview",
-      "display_name": "ERNIE-5.5-Flash-Preview",
-      "tier": "M1",
-      "S_plan": 0.917,
-      "S_exec": 0.988,
-      "R": 0.863,
-      "E": 1.041,
-      "capacity": "task",
-      "capacity_reason": "ctx=1024k; 可持续配额(200 req/hr/IP, no monthly cap)",
-      "context_window": 1024000,
-      "latency": null,
-      "upstream_sources": [
-        "radar:awesome-free-ai-coding"
-      ],
-      "upstream_status": "radar_verified",
-      "match_rule": "exact:ernie5.5flashpreview"
-    },
-    {
       "provider": "chutes",
       "auth_type": "free_account",
       "model_id": "Amazon-FMR/Ergo-TEE",
@@ -1822,27 +1784,6 @@
       ],
       "upstream_status": "live",
       "match_rule": "exact:amazonergo"
-    },
-    {
-      "provider": "requesty",
-      "auth_type": "free_account",
-      "model_id": "novita/ling-3.1-flash",
-      "plane_key": "ling3.1flash",
-      "display_name": "Ling-3.1-flash",
-      "tier": "M1",
-      "S_plan": 0.919,
-      "S_exec": 0.956,
-      "R": 0.891,
-      "E": 0.984,
-      "capacity": "task",
-      "capacity_reason": "ctx=unknown; RPD=200",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "radar:awesome-free-ai-coding"
-      ],
-      "upstream_status": "radar_verified",
-      "match_rule": "exact:ling3.1flash"
     },
     {
       "provider": "huggingface",
@@ -2013,49 +1954,6 @@
       "match_rule": "exact:deepseekv4.1flash1017"
     },
     {
-      "provider": "aihubmix",
-      "auth_type": "free_account",
-      "model_id": "ernie-5.5-flash-preview-free",
-      "plane_key": "ernie5.5flashpreview",
-      "display_name": "ERNIE-5.5-Flash-Preview",
-      "tier": "M1",
-      "S_plan": 0.917,
-      "S_exec": 0.988,
-      "R": 0.863,
-      "E": 1.041,
-      "capacity": "burst",
-      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "radar:awesome-free-ai-coding"
-      ],
-      "upstream_status": "radar_verified",
-      "match_rule": "exact:ernie5.5flashpreview"
-    },
-    {
-      "provider": "openrouter",
-      "auth_type": "free_account",
-      "model_id": "baidu/ernie-5.5-flash-preview:free",
-      "plane_key": "ernie5.5flashpreview",
-      "display_name": "ERNIE-5.5-Flash-Preview",
-      "tier": "M1",
-      "S_plan": 0.917,
-      "S_exec": 0.988,
-      "R": 0.863,
-      "E": 1.041,
-      "capacity": "burst",
-      "capacity_reason": "ctx=1024k; RPD=50 (<100安全线)",
-      "context_window": 1024000,
-      "latency": null,
-      "upstream_sources": [
-        "radar:awesome-free-ai-coding",
-        "radar:ClawLabsAI/free-ai-models"
-      ],
-      "upstream_status": "radar_verified",
-      "match_rule": "exact:ernie5.5flashpreview"
-    },
-    {
       "provider": "huggingface",
       "auth_type": "free_account",
       "model_id": "tencent/Hy4",
@@ -2119,6 +2017,48 @@
       "match_rule": "exact:glm5.4"
     },
     {
+      "provider": "kilo",
+      "auth_type": "free_account",
+      "model_id": "baidu/ernie-5.5-flash-preview:free",
+      "plane_key": "ernie5.5flashpreview",
+      "display_name": "ERNIE-5.5-Flash-Preview",
+      "tier": "M2",
+      "S_plan": 0.893,
+      "S_exec": 0.933,
+      "R": 0.863,
+      "E": 0.962,
+      "capacity": "task",
+      "capacity_reason": "ctx=1024k; 可持续配额(200 req/hr/IP, no monthly cap)",
+      "context_window": 1024000,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:ernie5.5flashpreview"
+    },
+    {
+      "provider": "requesty",
+      "auth_type": "free_account",
+      "model_id": "novita/ling-3.1-flash",
+      "plane_key": "ling3.1flash",
+      "display_name": "Ling-3.1-flash",
+      "tier": "M2",
+      "S_plan": 0.902,
+      "S_exec": 0.917,
+      "R": 0.891,
+      "E": 0.928,
+      "capacity": "task",
+      "capacity_reason": "ctx=unknown; RPD=200",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:ling3.1flash"
+    },
+    {
       "provider": "alibaba-model-studio",
       "auth_type": "free_account",
       "model_id": "glm-5.3",
@@ -2172,8 +2112,8 @@
       "R": 0.882,
       "E": 0.859,
       "capacity": "task",
-      "capacity_reason": "ctx=1048k; 可持续配额(Ultra-fast RDU inference, free tier RP)",
-      "context_window": 1048576,
+      "capacity_reason": "ctx=131k(需压缩); 可持续配额(Ultra-fast RDU inference, free tier RP)",
+      "context_window": 131072,
       "latency": null,
       "upstream_sources": [
         "official:sambanova"
@@ -2754,57 +2694,15 @@
       "match_rule": "prefix:mistrallarge4"
     },
     {
-      "provider": "amd-token-factory",
-      "auth_type": "free_account",
-      "model_id": "Hy4-flash",
-      "plane_key": "hy4flash",
-      "display_name": "Hy4-Flash",
-      "tier": "M2",
-      "S_plan": "",
-      "S_exec": 0.719,
-      "R": "",
-      "E": 0.719,
-      "capacity": "task",
-      "capacity_reason": "ctx=unknown; 可持续配额(AMD CN dev portal free inference)",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "radar:awesome-free-ai-coding"
-      ],
-      "upstream_status": "radar_verified",
-      "match_rule": "exact:hy4flash"
-    },
-    {
-      "provider": "opencode",
-      "auth_type": "free_account",
-      "model_id": "hy4-flash-free",
-      "plane_key": "hy4flash",
-      "display_name": "Hy4-Flash",
-      "tier": "M2",
-      "S_plan": "",
-      "S_exec": 0.719,
-      "R": "",
-      "E": 0.719,
-      "capacity": "task",
-      "capacity_reason": "ctx=unknown; 可持续配额(Dynamic daily quota (~800 RPD empirica)",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "official:opencode"
-      ],
-      "upstream_status": "live",
-      "match_rule": "exact:hy4flash"
-    },
-    {
       "provider": "alibaba-model-studio",
       "auth_type": "free_account",
       "model_id": "qwen3.8-flash",
       "plane_key": "qwen3.8flashnext",
       "display_name": "Qwen3.8-Flash",
       "tier": "M2",
-      "S_plan": 0.766,
-      "S_exec": 0.708,
-      "R": 0.81,
+      "S_plan": 0.725,
+      "S_exec": 0.691,
+      "R": 0.751,
       "E": 0.665,
       "capacity": "task",
       "capacity_reason": "ctx=unknown; 可持续配额(1M free tokens per model quota on inte)",
@@ -2823,9 +2721,9 @@
       "plane_key": "qwen3.8flashnext",
       "display_name": "Qwen3.8-Flash",
       "tier": "M2",
-      "S_plan": 0.766,
-      "S_exec": 0.708,
-      "R": 0.81,
+      "S_plan": 0.725,
+      "S_exec": 0.691,
+      "R": 0.751,
       "E": 0.665,
       "capacity": "task",
       "capacity_reason": "ctx=unknown; 可持续配额(AMD CN dev portal free inference)",
@@ -2844,9 +2742,9 @@
       "plane_key": "qwen3.8flashnext",
       "display_name": "Qwen3.8-Flash",
       "tier": "M2",
-      "S_plan": 0.766,
-      "S_exec": 0.708,
-      "R": 0.81,
+      "S_plan": 0.725,
+      "S_exec": 0.691,
+      "R": 0.751,
       "E": 0.665,
       "capacity": "task",
       "capacity_reason": "ctx=unknown; 可持续配额(2000 RPD free tier; avoid high-frequen)",
@@ -2858,27 +2756,6 @@
       ],
       "upstream_status": "live",
       "match_rule": "exact:qwen3.8flashnext"
-    },
-    {
-      "provider": "modelscope",
-      "auth_type": "free_account",
-      "model_id": "stepfun-ai/Step-3.5-Flash",
-      "plane_key": "step3.5flash",
-      "display_name": "Step 3.5 Flash",
-      "tier": "M2",
-      "S_plan": 0.625,
-      "S_exec": 0.687,
-      "R": 0.579,
-      "E": 0.733,
-      "capacity": "task",
-      "capacity_reason": "ctx=unknown; 可持续配额(2000 RPD free tier; avoid high-frequen)",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "official:modelscope"
-      ],
-      "upstream_status": "live",
-      "match_rule": "exact:step3.5flash"
     },
     {
       "provider": "google-ai-studio",
@@ -2900,6 +2777,48 @@
       ],
       "upstream_status": "radar_verified",
       "match_rule": "exact:gemini3.6flash"
+    },
+    {
+      "provider": "aihubmix",
+      "auth_type": "free_account",
+      "model_id": "ernie-5.5-flash-preview-free",
+      "plane_key": "ernie5.5flashpreview",
+      "display_name": "ERNIE-5.5-Flash-Preview",
+      "tier": "M2",
+      "S_plan": 0.893,
+      "S_exec": 0.933,
+      "R": 0.863,
+      "E": 0.962,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:ernie5.5flashpreview"
+    },
+    {
+      "provider": "openrouter",
+      "auth_type": "free_account",
+      "model_id": "baidu/ernie-5.5-flash-preview:free",
+      "plane_key": "ernie5.5flashpreview",
+      "display_name": "ERNIE-5.5-Flash-Preview",
+      "tier": "M2",
+      "S_plan": 0.893,
+      "S_exec": 0.933,
+      "R": 0.863,
+      "E": 0.962,
+      "capacity": "burst",
+      "capacity_reason": "ctx=1024k; RPD=50 (<100安全线)",
+      "context_window": 1024000,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:ernie5.5flashpreview"
     },
     {
       "provider": "aihubmix",
@@ -3952,90 +3871,6 @@
       "match_rule": "exact:mistrallarge4"
     },
     {
-      "provider": "beatapi",
-      "auth_type": "free_account",
-      "model_id": "hy4-flash-free",
-      "plane_key": "hy4flash",
-      "display_name": "Hy4-Flash",
-      "tier": "M2",
-      "S_plan": "",
-      "S_exec": 0.719,
-      "R": "",
-      "E": 0.719,
-      "capacity": "burst",
-      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "radar:awesome-free-ai-coding"
-      ],
-      "upstream_status": "radar_verified",
-      "match_rule": "exact:hy4flash"
-    },
-    {
-      "provider": "huggingface",
-      "auth_type": "free_account",
-      "model_id": "tencent/Hy4-flash",
-      "plane_key": "hy4flash",
-      "display_name": "Hy4-Flash",
-      "tier": "M2",
-      "S_plan": "",
-      "S_exec": 0.719,
-      "R": "",
-      "E": 0.719,
-      "capacity": "burst",
-      "capacity_reason": "ctx=unknown; 月度免费额度(适合突发/轻任务)",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "official:huggingface"
-      ],
-      "upstream_status": "live",
-      "match_rule": "exact:hy4flash"
-    },
-    {
-      "provider": "nous-portal",
-      "auth_type": "free_account",
-      "model_id": "tencent/hy4-flash:free",
-      "plane_key": "hy4flash",
-      "display_name": "Hy4-Flash",
-      "tier": "M2",
-      "S_plan": "",
-      "S_exec": 0.719,
-      "R": "",
-      "E": 0.719,
-      "capacity": "burst",
-      "capacity_reason": "ctx=1048k; 限额未知/保守归burst",
-      "context_window": 1048576,
-      "latency": null,
-      "upstream_sources": [
-        "radar:awesome-free-ai-coding"
-      ],
-      "upstream_status": "radar_verified",
-      "match_rule": "exact:hy4flash"
-    },
-    {
-      "provider": "opencode",
-      "auth_type": "free_account",
-      "model_id": "flint-40b-free",
-      "plane_key": "flint",
-      "display_name": "Flint",
-      "tier": "M3",
-      "S_plan": 0.753,
-      "S_exec": 0.653,
-      "R": 0.828,
-      "E": 0.578,
-      "capacity": "task",
-      "capacity_reason": "ctx=unknown; 可持续配额(Dynamic daily quota (~800 RPD empirica)",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "official:opencode"
-      ],
-      "upstream_status": "live",
-      "match_rule": "exact:flint"
-    },
-    {
       "provider": "alibaba-model-studio",
       "auth_type": "free_account",
       "model_id": "glm-5.2",
@@ -4119,6 +3954,27 @@
       ],
       "upstream_status": "live",
       "match_rule": "exact:glm5.2"
+    },
+    {
+      "provider": "modelscope",
+      "auth_type": "free_account",
+      "model_id": "stepfun-ai/Step-3.5-Flash",
+      "plane_key": "step3.5flash",
+      "display_name": "Step 3.5 Flash",
+      "tier": "M3",
+      "S_plan": 0.59,
+      "S_exec": 0.604,
+      "R": 0.579,
+      "E": 0.614,
+      "capacity": "task",
+      "capacity_reason": "ctx=unknown; 可持续配额(2000 RPD free tier; avoid high-frequen)",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "official:modelscope"
+      ],
+      "upstream_status": "live",
+      "match_rule": "exact:step3.5flash"
     },
     {
       "provider": "amd-token-factory",
@@ -4331,6 +4187,48 @@
       ],
       "upstream_status": "radar_verified",
       "match_rule": "exact:qwen3.7max"
+    },
+    {
+      "provider": "amd-token-factory",
+      "auth_type": "free_account",
+      "model_id": "Hy4-flash",
+      "plane_key": "hy4flash",
+      "display_name": "Hy4-Flash",
+      "tier": "M3",
+      "S_plan": "",
+      "S_exec": 0.549,
+      "R": "",
+      "E": 0.549,
+      "capacity": "task",
+      "capacity_reason": "ctx=unknown; 可持续配额(AMD CN dev portal free inference)",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:hy4flash"
+    },
+    {
+      "provider": "opencode",
+      "auth_type": "free_account",
+      "model_id": "hy4-flash-free",
+      "plane_key": "hy4flash",
+      "display_name": "Hy4-Flash",
+      "tier": "M3",
+      "S_plan": "",
+      "S_exec": 0.549,
+      "R": "",
+      "E": 0.549,
+      "capacity": "task",
+      "capacity_reason": "ctx=unknown; 可持续配额(Dynamic daily quota (~800 RPD empirica)",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "official:opencode"
+      ],
+      "upstream_status": "live",
+      "match_rule": "exact:hy4flash"
     },
     {
       "provider": "alibaba-model-studio",
@@ -4564,27 +4462,6 @@
       ],
       "upstream_status": "radar_verified",
       "match_rule": "exact:gemma426ba4b"
-    },
-    {
-      "provider": "infron",
-      "auth_type": "free_account",
-      "model_id": "internlm/atria-dawn-preview:free",
-      "plane_key": "atriadawnpreview",
-      "display_name": "Atria Dawn Preview",
-      "tier": "M3",
-      "S_plan": 0.894,
-      "S_exec": 0.722,
-      "R": 1.023,
-      "E": 0.593,
-      "capacity": "burst",
-      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "radar:awesome-free-ai-coding"
-      ],
-      "upstream_status": "radar_verified",
-      "match_rule": "exact:atriadawnpreview"
     },
     {
       "provider": "huggingface",
@@ -5113,6 +4990,90 @@
       "match_rule": "exact:deepseekv4flash0731"
     },
     {
+      "provider": "infron",
+      "auth_type": "free_account",
+      "model_id": "internlm/atria-dawn-preview:free",
+      "plane_key": "atriadawnpreview",
+      "display_name": "Atria Dawn Preview",
+      "tier": "M3",
+      "S_plan": 0.703,
+      "S_exec": 0.556,
+      "R": 0.812,
+      "E": 0.447,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:atriadawnpreview"
+    },
+    {
+      "provider": "beatapi",
+      "auth_type": "free_account",
+      "model_id": "hy4-flash-free",
+      "plane_key": "hy4flash",
+      "display_name": "Hy4-Flash",
+      "tier": "M3",
+      "S_plan": "",
+      "S_exec": 0.549,
+      "R": "",
+      "E": 0.549,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:hy4flash"
+    },
+    {
+      "provider": "huggingface",
+      "auth_type": "free_account",
+      "model_id": "tencent/Hy4-flash",
+      "plane_key": "hy4flash",
+      "display_name": "Hy4-Flash",
+      "tier": "M3",
+      "S_plan": "",
+      "S_exec": 0.549,
+      "R": "",
+      "E": 0.549,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 月度免费额度(适合突发/轻任务)",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "official:huggingface"
+      ],
+      "upstream_status": "live",
+      "match_rule": "exact:hy4flash"
+    },
+    {
+      "provider": "nous-portal",
+      "auth_type": "free_account",
+      "model_id": "tencent/hy4-flash:free",
+      "plane_key": "hy4flash",
+      "display_name": "Hy4-Flash",
+      "tier": "M3",
+      "S_plan": "",
+      "S_exec": 0.549,
+      "R": "",
+      "E": 0.549,
+      "capacity": "burst",
+      "capacity_reason": "ctx=1048k; 限额未知/保守归burst",
+      "context_window": 1048576,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:hy4flash"
+    },
+    {
       "provider": "huggingface",
       "auth_type": "free_account",
       "model_id": "deepseek-ai/DeepSeek-V4-Pro",
@@ -5413,9 +5374,9 @@
       "plane_key": "hy3",
       "display_name": "Hy3",
       "tier": "M3",
-      "S_plan": 0.568,
-      "S_exec": 0.477,
-      "R": 0.636,
+      "S_plan": 0.552,
+      "S_exec": 0.47,
+      "R": 0.613,
       "E": 0.41,
       "capacity": "burst",
       "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
@@ -5426,27 +5387,6 @@
       ],
       "upstream_status": "radar_verified",
       "match_rule": "exact:hy3"
-    },
-    {
-      "provider": "aihubmix",
-      "auth_type": "free_account",
-      "model_id": "mimo-v2-flash-free",
-      "plane_key": "mimov2flash",
-      "display_name": "MiMo-V2-Flash",
-      "tier": "M3",
-      "S_plan": 0.399,
-      "S_exec": 0.466,
-      "R": 0.348,
-      "E": 0.517,
-      "capacity": "burst",
-      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "radar:awesome-free-ai-coding"
-      ],
-      "upstream_status": "radar_verified",
-      "match_rule": "exact:mimov2flash"
     },
     {
       "provider": "huggingface",
@@ -5468,27 +5408,6 @@
       ],
       "upstream_status": "live",
       "match_rule": "exact:deepseekv4flashvisionexp"
-    },
-    {
-      "provider": "vercel-ai-gateway",
-      "auth_type": "free_account",
-      "model_id": "poolside/laguna-s-2.1-free",
-      "plane_key": "lagunas2.1",
-      "display_name": "Laguna S 2.1",
-      "tier": "M3",
-      "S_plan": "",
-      "S_exec": 0.434,
-      "R": "",
-      "E": 0.434,
-      "capacity": "burst",
-      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "radar:awesome-free-ai-coding"
-      ],
-      "upstream_status": "radar_verified",
-      "match_rule": "exact:lagunas2.1"
     },
     {
       "provider": "aihubmix",
@@ -5515,27 +5434,6 @@
       "provider": "fireworks-ai",
       "auth_type": "free_account",
       "model_id": "accounts/fireworks/models/minimax-m3",
-      "plane_key": "minimaxm3",
-      "display_name": "MiniMax-M3",
-      "tier": "M3",
-      "S_plan": 0.468,
-      "S_exec": 0.411,
-      "R": 0.511,
-      "E": 0.368,
-      "capacity": "burst",
-      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "radar:awesome-free-ai-coding"
-      ],
-      "upstream_status": "radar_verified",
-      "match_rule": "exact:minimaxm3"
-    },
-    {
-      "provider": "freeinference",
-      "auth_type": "free_account",
-      "model_id": "minimax-m3",
       "plane_key": "minimaxm3",
       "display_name": "MiniMax-M3",
       "tier": "M3",
@@ -5701,6 +5599,27 @@
       "match_rule": "exact:glm5.1"
     },
     {
+      "provider": "aihubmix",
+      "auth_type": "free_account",
+      "model_id": "mimo-v2-flash-free",
+      "plane_key": "mimov2flash",
+      "display_name": "MiMo-V2-Flash",
+      "tier": "M3",
+      "S_plan": 0.368,
+      "S_exec": 0.394,
+      "R": 0.348,
+      "E": 0.413,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:mimov2flash"
+    },
+    {
       "provider": "huggingface",
       "auth_type": "free_account",
       "model_id": "thinkingmachines/Inkling",
@@ -5722,16 +5641,16 @@
       "match_rule": "exact:inkling"
     },
     {
-      "provider": "freeinference",
+      "provider": "vercel-ai-gateway",
       "auth_type": "free_account",
-      "model_id": "qwen3.6-35b",
-      "plane_key": "qwen3.6",
-      "display_name": "Qwen 3.6",
+      "model_id": "poolside/laguna-s-2.1-free",
+      "plane_key": "lagunas2.1",
+      "display_name": "Laguna S 2.1",
       "tier": "M3",
-      "S_plan": 0.385,
-      "S_exec": 0.337,
-      "R": 0.421,
-      "E": 0.301,
+      "S_plan": "",
+      "S_exec": 0.335,
+      "R": "",
+      "E": 0.335,
       "capacity": "burst",
       "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
       "context_window": null,
@@ -5740,7 +5659,7 @@
         "radar:awesome-free-ai-coding"
       ],
       "upstream_status": "radar_verified",
-      "match_rule": "prefix:qwen3.6"
+      "match_rule": "exact:lagunas2.1"
     },
     {
       "provider": "aihubmix",
@@ -5984,9 +5903,9 @@
       "plane_key": "step3.7flash",
       "display_name": "Step 3.7 Flash",
       "tier": "M4",
-      "S_plan": 0.496,
-      "S_exec": 0.305,
-      "R": 0.64,
+      "S_plan": 0.481,
+      "S_exec": 0.298,
+      "R": 0.618,
       "E": 0.161,
       "capacity": "task",
       "capacity_reason": "ctx=unknown; 可持续配额(2000 RPD free tier; avoid high-frequen)",
@@ -6063,6 +5982,27 @@
       "match_rule": "exact:gemma431b"
     },
     {
+      "provider": "kilo",
+      "auth_type": "free_account",
+      "model_id": "google/gemma-4-31b-it:free",
+      "plane_key": "gemma431b",
+      "display_name": "gemma-4-31b",
+      "tier": "M4",
+      "S_plan": 0.382,
+      "S_exec": 0.261,
+      "R": 0.473,
+      "E": 0.17,
+      "capacity": "task",
+      "capacity_reason": "ctx=262k; 可持续配额(200 req/hr/IP, no monthly cap)",
+      "context_window": 262144,
+      "latency": null,
+      "upstream_sources": [
+        "official:kilo"
+      ],
+      "upstream_status": "live",
+      "match_rule": "exact:gemma431b"
+    },
+    {
       "provider": "nvidia",
       "auth_type": "free_account",
       "model_id": "google/gemma-4-31b-it",
@@ -6117,8 +6057,8 @@
       "R": 0.473,
       "E": 0.17,
       "capacity": "task",
-      "capacity_reason": "ctx=131k(需压缩); 可持续配额(Ultra-fast RDU inference, free tier RP)",
-      "context_window": 131072,
+      "capacity_reason": "ctx=262k; 可持续配额(Ultra-fast RDU inference, free tier RP)",
+      "context_window": 262144,
       "latency": null,
       "upstream_sources": [
         "official:sambanova"
@@ -6256,15 +6196,36 @@
       "match_rule": "exact:nemotron3ultra"
     },
     {
+      "provider": "opencode",
+      "auth_type": "free_account",
+      "model_id": "flint-40b-free",
+      "plane_key": "flint",
+      "display_name": "Flint",
+      "tier": "M4",
+      "S_plan": 0.436,
+      "S_exec": 0.206,
+      "R": 0.608,
+      "E": 0.034,
+      "capacity": "task",
+      "capacity_reason": "ctx=unknown; 可持续配额(Dynamic daily quota (~800 RPD empirica)",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "official:opencode"
+      ],
+      "upstream_status": "live",
+      "match_rule": "exact:flint"
+    },
+    {
       "provider": "nvidia",
       "auth_type": "free_account",
       "model_id": "meta/muse-glimmer-30b",
       "plane_key": "museglimmer30b",
       "display_name": "Muse Glimmer 30B",
       "tier": "M4",
-      "S_plan": 0.428,
-      "S_exec": 0.19,
-      "R": 0.606,
+      "S_plan": 0.409,
+      "S_exec": 0.182,
+      "R": 0.58,
       "E": 0.012,
       "capacity": "task",
       "capacity_reason": "ctx=unknown; 可持续配额(40 RPM/key, multi-key stackable, no mo)",
@@ -6283,9 +6244,9 @@
       "plane_key": "museglimmer30b",
       "display_name": "Muse Glimmer 30B",
       "tier": "M4",
-      "S_plan": 0.428,
-      "S_exec": 0.19,
-      "R": 0.606,
+      "S_plan": 0.409,
+      "S_exec": 0.182,
+      "R": 0.58,
       "E": 0.012,
       "capacity": "task",
       "capacity_reason": "ctx=unknown; RPD=200",
@@ -6304,9 +6265,9 @@
       "plane_key": "museglimmer30b",
       "display_name": "Muse Glimmer 30B",
       "tier": "M4",
-      "S_plan": 0.428,
-      "S_exec": 0.19,
-      "R": 0.606,
+      "S_plan": 0.409,
+      "S_exec": 0.182,
+      "R": 0.58,
       "E": 0.012,
       "capacity": "task",
       "capacity_reason": "ctx=unknown; RPD=200",
@@ -6979,15 +6940,36 @@
       "match_rule": "exact:nemotron3.5supervl"
     },
     {
+      "provider": "freeinference",
+      "auth_type": "free_account",
+      "model_id": "qwen3.6-35b",
+      "plane_key": "qwen3.6",
+      "display_name": "Qwen 3.6",
+      "tier": "M4",
+      "S_plan": 0.379,
+      "S_exec": 0.322,
+      "R": 0.421,
+      "E": 0.28,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "prefix:qwen3.6"
+    },
+    {
       "provider": "nous-portal",
       "auth_type": "free_account",
       "model_id": "stepfun/step-3.7-flash:free",
       "plane_key": "step3.7flash",
       "display_name": "Step 3.7 Flash",
       "tier": "M4",
-      "S_plan": 0.496,
-      "S_exec": 0.305,
-      "R": 0.64,
+      "S_plan": 0.481,
+      "S_exec": 0.298,
+      "R": 0.618,
       "E": 0.161,
       "capacity": "burst",
       "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
@@ -7509,27 +7491,6 @@
       "match_rule": "exact:minimaxm2"
     },
     {
-      "provider": "huggingface",
-      "auth_type": "free_account",
-      "model_id": "meta-models/Muse-Glimmer-30B",
-      "plane_key": "museglimmer30b",
-      "display_name": "Muse Glimmer 30B",
-      "tier": "M4",
-      "S_plan": 0.428,
-      "S_exec": 0.19,
-      "R": 0.606,
-      "E": 0.012,
-      "capacity": "burst",
-      "capacity_reason": "ctx=unknown; 月度免费额度(适合突发/轻任务)",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "official:huggingface"
-      ],
-      "upstream_status": "live",
-      "match_rule": "exact:museglimmer30b"
-    },
-    {
       "provider": "regolo",
       "auth_type": "free_account",
       "model_id": "qwen3.5-122b",
@@ -7549,6 +7510,27 @@
       ],
       "upstream_status": "radar_verified",
       "match_rule": "prefix:qwen3.5"
+    },
+    {
+      "provider": "huggingface",
+      "auth_type": "free_account",
+      "model_id": "meta-models/Muse-Glimmer-30B",
+      "plane_key": "museglimmer30b",
+      "display_name": "Muse Glimmer 30B",
+      "tier": "M4",
+      "S_plan": 0.409,
+      "S_exec": 0.182,
+      "R": 0.58,
+      "E": 0.012,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 月度免费额度(适合突发/轻任务)",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "official:huggingface"
+      ],
+      "upstream_status": "live",
+      "match_rule": "exact:museglimmer30b"
     },
     {
       "provider": "huggingface",
@@ -8289,27 +8271,6 @@
       "match_rule": "exact:gptoss20b"
     },
     {
-      "provider": "pollinations",
-      "auth_type": "free_account",
-      "model_id": "gpt-oss-20b",
-      "plane_key": "gptoss20b",
-      "display_name": "gpt-oss-20b",
-      "tier": "M4",
-      "S_plan": 0.058,
-      "S_exec": -0.155,
-      "R": 0.217,
-      "E": -0.315,
-      "capacity": "burst",
-      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "radar:awesome-free-ai-coding"
-      ],
-      "upstream_status": "radar_verified",
-      "match_rule": "exact:gptoss20b"
-    },
-    {
       "provider": "regolo",
       "auth_type": "free_account",
       "model_id": "gpt-oss-20b",
@@ -8844,9 +8805,9 @@
       "plane_key": "ling3.0flashsante",
       "display_name": "Ling 3.0 Flash Sante",
       "tier": "仅R",
-      "S_plan": 0.835,
+      "S_plan": 0.658,
       "S_exec": "",
-      "R": 0.835,
+      "R": 0.658,
       "E": "",
       "capacity": "burst",
       "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
@@ -9029,27 +8990,6 @@
     {
       "provider": "huggingface",
       "auth_type": "free_account",
-      "model_id": "google/gemma-3-27b-it",
-      "plane_key": "gemma327b",
-      "display_name": "Gemma 3 27B",
-      "tier": "仅R",
-      "S_plan": 0.168,
-      "S_exec": "",
-      "R": 0.168,
-      "E": "",
-      "capacity": "burst",
-      "capacity_reason": "ctx=unknown; 月度免费额度(适合突发/轻任务)",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "official:huggingface"
-      ],
-      "upstream_status": "live",
-      "match_rule": "exact:gemma327b"
-    },
-    {
-      "provider": "huggingface",
-      "auth_type": "free_account",
       "model_id": "Qwen/Qwen3-32B",
       "plane_key": "qwen332b",
       "display_name": "Qwen3 32B",
@@ -9134,6 +9074,27 @@
     {
       "provider": "huggingface",
       "auth_type": "free_account",
+      "model_id": "google/gemma-3-27b-it",
+      "plane_key": "gemma327b",
+      "display_name": "Gemma 3 27B",
+      "tier": "仅R",
+      "S_plan": 0.168,
+      "S_exec": "",
+      "R": 0.168,
+      "E": "",
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 月度免费额度(适合突发/轻任务)",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "official:huggingface"
+      ],
+      "upstream_status": "live",
+      "match_rule": "exact:gemma327b"
+    },
+    {
+      "provider": "huggingface",
+      "auth_type": "free_account",
       "model_id": "meta-llama/Llama-3.1-70B-Instruct",
       "plane_key": "llama3.170b",
       "display_name": "Llama 3.1 70B",
@@ -9193,6 +9154,27 @@
       ],
       "upstream_status": "live",
       "match_rule": "exact:qwen330ba3b"
+    },
+    {
+      "provider": "huggingface",
+      "auth_type": "free_account",
+      "model_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "plane_key": "qwen330ba3binstruct2507",
+      "display_name": "Qwen3 30B A3B Instruct 2507",
+      "tier": "仅R",
+      "S_plan": -0.245,
+      "S_exec": "",
+      "R": -0.245,
+      "E": "",
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 月度免费额度(适合突发/轻任务)",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "official:huggingface"
+      ],
+      "upstream_status": "live",
+      "match_rule": "exact:qwen330ba3binstruct2507"
     },
     {
       "provider": "inception-labs",
@@ -11461,20 +11443,6 @@
       "capacity": "burst",
       "capacity_reason": "ctx=20k (<128k)",
       "context_window": 20000,
-      "upstream_sources": [
-        "radar:awesome-free-ai-coding"
-      ],
-      "upstream_status": "radar_verified"
-    },
-    {
-      "provider": "llmtr",
-      "auth_type": "free_account",
-      "model_id": "saanora/mark-1x-27b-free",
-      "raw_name": "saanora/mark-1x-27b-free (until 2026-12-08)",
-      "tier": "UNRATED",
-      "capacity": "burst",
-      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
-      "context_window": null,
       "upstream_sources": [
         "radar:awesome-free-ai-coding"
       ],

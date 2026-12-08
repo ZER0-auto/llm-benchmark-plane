@@ -856,6 +856,28 @@ FAMILY_CAP = {
     "E": {"vals": 0.72, "zhizhi": 0.35, "shishan": 0.30, "aa": 0.15},
 }
 
+# v3.11 continuous empirical-Bayes anti-inflation: a sparse-evidence axis is
+# pulled toward the multi-org median prior with pseudo-count EB_TAU. EB_FULL is
+# the weight above which an axis counts as fully covered.
+EB_TAU = 0.035
+EB_FULL = 0.07
+
+
+def _all_public(sids):
+    """True when every backing board is public.
+
+    Local SOURCES stores string flags ("public"/"private"), but bool True is
+    accepted too; bool("private") would be True, so strings must be compared.
+    """
+    if not sids:
+        return False
+    return all((SOURCES[s]["public"] is True) or (SOURCES[s]["public"] == "public") for s in sids)
+
+
+def _sparse_evidence(n_orgs, w_sum, all_pub):
+    """An axis is sparse when its total weight is thin for its org/board shape."""
+    return (w_sum < EB_FULL) or (n_orgs == 1 and w_sum < 0.12) or (all_pub and w_sum < 0.08)
+
 def publisher_of(sid):
     return SOURCES.get(sid, {}).get("org", ORG_MAP_CORE.get(sid, "other"))
 
@@ -1427,16 +1449,24 @@ def main():
             idx = st - 1
         return sorted(cuts, reverse=True)
 
-    def snap_local_max_gap(vals, cut, radius=0.05):
-        """在 Fisher-Jenks 切点的 ±radius 邻域内，吸附到最宽相邻空白带，兼顾类内方差与视觉断层。"""
+    def snap_local_max_gap(vals, cut, frac=0.09):
+        """在 Fisher-Jenks 切点的自适应邻域内吸附到最宽相邻空白带。
+
+        半径随分数跨度缩放（夹在 0.02~0.047），并用 0.08*d 惩罚远处略宽的缝隙，
+        避免切点被远离当前分界的孤立空白带拉漂。
+        """
         vs = sorted(vals, reverse=True)
-        best_mid, best_gap = cut, -1.0
+        if len(vs) < 2:
+            return round(cut, 3)
+        radius = min(0.047, max(0.02, frac * (vs[0] - vs[-1])))
+        best_mid, best_score = cut, -1.0
         for i in range(len(vs) - 1):
             mid = (vs[i] + vs[i + 1]) / 2.0
-            if abs(mid - cut) <= radius:
-                gap = vs[i] - vs[i + 1]
-                if gap > best_gap:
-                    best_gap, best_mid = gap, mid
+            d = abs(mid - cut)
+            if d <= radius:
+                score = (vs[i] - vs[i + 1]) - 0.08 * d
+                if score > best_score:
+                    best_score, best_mid = score, mid
         return round(best_mid, 3)
 
     raw_R_base = {k: list(v) for k, v in raw_R.items()}
@@ -1483,6 +1513,7 @@ def main():
         prior_E = statistics.median(_multi_E) if _multi_E else 0.50
 
         p_rows = []
+        cut_rows = []
         for k in all_keys:
             pR = [(w_R[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_R.get(k, []) if s in w_R]
             pE = [(w_E[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_E.get(k, []) if s in w_E]
@@ -1508,11 +1539,11 @@ def main():
                     if R_sh < R_raw - 1e-4 or E_sh < E_raw - 1e-4:
                         R, E = R_sh, E_sh
                         shrink_note = f"单机构防虚高收缩(R {R_raw:.2f}→{R:.2f}, E {E_raw:.2f}→{E:.2f})"
-                elif n_oR == 1 and (n_oE >= 2 or wR_sum < 0.02):
+                elif n_oR == 1 and (n_oE >= 2 or wR_sum < 0.02) and not (wE_sum < 0.03 and E_raw > prior_E and E_raw > R_raw):
                     k_sh = 0.02 / max(wR_sum, 1e-4) if wR_sum < 0.02 else 1.5
                     R = (1.0 * R_raw + k_sh * E_raw) / (1.0 + k_sh)
                     shrink_note = f"R单源收缩({R_raw:.2f}→{R:.2f})"
-                elif n_oE == 1 and (n_oR >= 2 or wE_sum < 0.02):
+                elif n_oE == 1 and (n_oR >= 2 or wE_sum < 0.02) and not (wR_sum < 0.03 and R_raw > prior_R and R_raw > E_raw):
                     k_sh = 0.02 / max(wE_sum, 1e-4) if wE_sum < 0.02 else 1.5
                     E = (1.0 * E_raw + k_sh * R_raw) / (1.0 + k_sh)
                     shrink_note = f"E单源收缩({E_raw:.2f}→{E:.2f})"
@@ -1547,6 +1578,48 @@ def main():
                     R = 0.5 * (R_raw + prior_R)
                     shrink_note = f"R单机构防虚高收缩({R_raw:.2f}→{R:.2f})"
 
+            # v3.11: continuous empirical-Bayes downward anti-inflation, layered on top of the
+            # discrete guards. Only axes above the multi-org median prior are touched, so low
+            # M3/M4 models are never moved. R_pre/E_pre feed the cut placement below: cuts are
+            # a population-frontier property and must not be reshaped by shrinking a handful
+            # of sparse outliers, while tiers use the corrected scores.
+            R_pre, E_pre = R, E
+            if R is not None and E is not None and len(orgs_all) > 1:
+                sparse_R = _sparse_evidence(n_oR, wR_sum, _all_public([s for _, _, s in pR]))
+                sparse_E = _sparse_evidence(n_oE, wE_sum, _all_public([s for _, _, s in pE]))
+                if sparse_R and R > prior_R:
+                    tgt_R = prior_R
+                    if wE_sum >= 0.03 and wE_sum > wR_sum * 1.2:
+                        tgt_R = max(prior_R, E)
+                    if R > tgt_R + 0.02:
+                        R_eb = (wR_sum * R + EB_TAU * tgt_R) / (wR_sum + EB_TAU)
+                        if R - R_eb > 0.01:
+                            shrink_note = (shrink_note + "; " if shrink_note else "") + f"R低覆盖收缩({R:.2f}→{R_eb:.2f})"
+                            R = R_eb
+                if sparse_E and E > prior_E:
+                    tgt_E = prior_E
+                    if wR_sum >= 0.03 and wR_sum > wE_sum * 1.2:
+                        tgt_E = max(prior_E, R)
+                    if E > tgt_E + 0.02:
+                        E_eb = (wE_sum * E + EB_TAU * tgt_E) / (wE_sum + EB_TAU)
+                        if E - E_eb > 0.01:
+                            shrink_note = (shrink_note + "; " if shrink_note else "") + f"E低覆盖收缩({E:.2f}→{E_eb:.2f})"
+                            E = E_eb
+            elif R is None and E is not None:
+                if _sparse_evidence(n_oE, wE_sum, _all_public([s for _, _, s in pE])) and E_raw > prior_E:
+                    tau_eff = 0.02 if (n_oE == 1 and wE_sum < 0.01) else EB_TAU
+                    E_eb = (wE_sum * E_raw + tau_eff * prior_E) / (wE_sum + tau_eff)
+                    if E - E_eb > 0.01:
+                        E = E_eb
+                        shrink_note = (shrink_note + "; " if shrink_note else "") + f"E低覆盖收缩({E_raw:.2f}→{E_eb:.2f})"
+            elif E is None and R is not None:
+                if _sparse_evidence(n_oR, wR_sum, _all_public([s for _, _, s in pR])) and R_raw > prior_R:
+                    tau_eff = 0.02 if (n_oR == 1 and wR_sum < 0.01) else EB_TAU
+                    R_eb = (wR_sum * R_raw + tau_eff * prior_R) / (wR_sum + tau_eff)
+                    if R - R_eb > 0.01:
+                        R = R_eb
+                        shrink_note = (shrink_note + "; " if shrink_note else "") + f"R低覆盖收缩({R_raw:.2f}→{R_eb:.2f})"
+
             if R is not None and E is not None:
                 s_plan = 0.70 * R + 0.30 * E
                 s_exec = 0.30 * R + 0.70 * E
@@ -1555,6 +1628,22 @@ def main():
                 s_plan, s_exec, avail = R, None, "仅推理"
             else:
                 s_plan, s_exec, avail = None, E, "仅执行"
+
+            # Pre-EB composites: the cut pools below are fitted on these so sparse-model
+            # anti-inflation cannot drag the population boundaries.
+            if R_pre is not None and E_pre is not None:
+                s_plan_pre = 0.70 * R_pre + 0.30 * E_pre
+                s_exec_pre = 0.30 * R_pre + 0.70 * E_pre
+            elif R_pre is not None:
+                s_plan_pre, s_exec_pre = R_pre, None
+            else:
+                s_plan_pre, s_exec_pre = None, E_pre
+            cut_rows.append({
+                "avail": avail, "effort": effort_of[k], "n_total": len(pR) + len(pE),
+                "S_plan": round(s_plan_pre, 3) if s_plan_pre is not None else "",
+                "S_exec": round(s_exec_pre, 3) if s_exec_pre is not None else "",
+                "E": round(E_pre, 3) if E_pre is not None else "",
+            })
 
             tags = sorted(t for t in effort_tags[k] if t and t != "default")
             base_k = k.split("@")[0]
@@ -1618,11 +1707,11 @@ def main():
         # 五档级联精确 Fisher-Jenks 动态规划（完全数据驱动，零硬编码区间与模型名）
         # 头尾解耦：M0/M1 切点改在「上中位数子空间」内拟合，使头部切点对低分 M4 模型
         # 数量膨胀免疫（不再被海量长尾拖塌）。rem_e_pos 仍保持 k=3 不变。
-        main_dual = [r for r in p_rows if r["avail"] == "双池" and r["effort"] == "default" and r["n_total"] >= 3]
+        main_dual = [r for r in cut_rows if r["avail"] == "双池" and r["effort"] == "default" and r["n_total"] >= 3]
         dual_plan_pos = [float(r["S_plan"]) for r in main_dual if r["S_plan"] != "" and float(r["S_plan"]) >= 0.0]
         med_plan = statistics.median(dual_plan_pos) if dual_plan_pos else 0.0
         upper_plan = [x for x in dual_plan_pos if x >= med_plan]
-        m0_cut = snap_local_max_gap(upper_plan, exact_jenks_dp(upper_plan, 6)[0], radius=0.05)
+        m0_cut = snap_local_max_gap(upper_plan, exact_jenks_dp(upper_plan, 6)[0])
 
         non_m0_exec = [
             float(r["S_exec"]) for r in main_dual
@@ -1630,7 +1719,7 @@ def main():
         ]
         med_exec = statistics.median(non_m0_exec) if non_m0_exec else 0.0
         upper_exec = [x for x in non_m0_exec if x >= med_exec]
-        m1_cut = snap_local_max_gap(upper_exec, exact_jenks_dp(upper_exec, 3)[0], radius=0.05)
+        m1_cut = snap_local_max_gap(upper_exec, exact_jenks_dp(upper_exec, 3)[0])
 
         rem_e_pos = [
             float(r["E"]) for r in main_dual
@@ -1638,8 +1727,8 @@ def main():
             and float(r["S_plan"]) < m0_cut and float(r["S_exec"]) < m1_cut
         ]
         m23 = exact_jenks_dp(rem_e_pos, 3)
-        m2_cut = snap_local_max_gap(rem_e_pos, m23[0], radius=0.05)
-        m3_cut = snap_local_max_gap(rem_e_pos, m23[1], radius=0.05)
+        m2_cut = snap_local_max_gap(rem_e_pos, m23[0])
+        m3_cut = snap_local_max_gap(rem_e_pos, m23[1])
 
         for r in p_rows:
             sp, se, ev = r["S_plan"], r["S_exec"], r["E"]

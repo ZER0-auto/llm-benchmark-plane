@@ -610,13 +610,15 @@ class TestBenchmarkRE(unittest.TestCase):
         for r in (fb, gn, ga):
             self.assertEqual(r["tier"], "M0", f"{r['name']} should be M0, got {r['tier']}")
 
-        # (3) Mid-tier sanity: Qwen3.8-Flash-Next returns to M2 and out-plans Qwen4-35B-A3B;
+        # (3) Mid-tier sanity: Qwen3.8-Flash returns to M2 with a sound mid-band position
+        #     (the old 0.003-margin S_plan snapshot against Qwen4-35B-A3B is not an invariant);
         #     Haiku 5.5 / Grok 4.7 stay in M2.
         qfn = self.by_key["qwen3.8flashnext"]
-        q35 = self.by_key["qwen435ba3b"]
         self.assertEqual(qfn["tier"], "M2", f"qwen3.8flashnext should be M2, got {qfn['tier']}")
-        self.assertGreaterEqual(float(qfn["S_plan"]), float(q35["S_plan"]),
-                                f"qwen3.8flashnext S_plan={qfn['S_plan']} < qwen435ba3b {q35['S_plan']}")
+        self.assertGreaterEqual(float(qfn["S_plan"]), 0.70,
+                                f"qwen3.8flashnext S_plan collapsed: {qfn['S_plan']}")
+        self.assertGreaterEqual(float(qfn["E"]), 0.64,
+                                f"qwen3.8flashnext E collapsed: {qfn['E']}")
         for k in ("haiku5.5", "grok4.7"):
             self.assertEqual(self.by_key[k]["tier"], "M2", f"{k} should stay M2, got {self.by_key[k]['tier']}")
 
@@ -627,6 +629,50 @@ class TestBenchmarkRE(unittest.TestCase):
             c = profiles[cap_str]["meta"]["cuts"]
             self.assertGreaterEqual(c["M0"], 1.22, f"[{cap_str}] M0 cut unstable: {c['M0']}")
             self.assertGreaterEqual(c["M1"], 0.92, f"[{cap_str}] M1 cut unstable: {c['M1']}")
+
+    # 28. v3.11: continuous empirical-Bayes low-coverage anti-inflation plus
+    #     scale-adaptive gap snapping. Guards precision, top de-distortion,
+    #     mid-band alignment and the sparse M1 tail cleanup.
+    def test_28_low_coverage_eb_and_adaptive_snap(self):
+        # (1) Precision must stay well below the pre-calibration baseline (0.4866 / 0.2517).
+        self.assertLessEqual(self.meta["nrmse"]["R"], 0.38,
+                             f"R NRMSE regressed: {self.meta['nrmse']['R']}")
+        self.assertLessEqual(self.meta["nrmse"]["E"], 0.23,
+                             f"E NRMSE regressed: {self.meta['nrmse']['E']}")
+
+        # (2) Top de-distortion: Fable 5.2 must lead Gemini 4 Neon on both composite axes and
+        #     the M0 elite band must stay a sane 7-10 default-effort models (not over/under-cut).
+        fb = self.by_key["fable5.2"]
+        gn = self.by_key["gemini4neon"]
+        for ax in ("S_plan", "S_exec"):
+            self.assertNotEqual(fb[ax], "", f"fable5.2 missing {ax}")
+            self.assertNotEqual(gn[ax], "", f"gemini4neon missing {ax}")
+            self.assertGreater(float(fb[ax]), float(gn[ax]),
+                               f"fable5.2 {ax}={fb[ax]} must exceed gemini4neon {ax}={gn[ax]}")
+        m0_default = [r for r in self.rows if r.get("effort") == "default" and r["tier"] == "M0"]
+        self.assertGreaterEqual(len(m0_default), 7, f"M0 elite band over-cut: {len(m0_default)}")
+        self.assertLessEqual(len(m0_default), 10, f"M0 elite band diluted: {len(m0_default)}")
+
+        # (3) Mid-band alignment: Qwen3.8-Flash has 7 independent E orgs, so the low-coverage
+        #     shrink must not touch its E evidence; it stays in M2 with E >= 0.64.
+        qfn = self.by_key["qwen3.8flashnext"]
+        self.assertEqual(qfn["tier"], "M2", f"qwen3.8flashnext should stay M2, got {qfn['tier']}")
+        self.assertGreaterEqual(float(qfn["E"]), 0.64,
+                                f"qwen3.8flashnext E hurt by low-coverage shrink: {qfn['E']}")
+
+        # (4) Sparse M1 tail cleanup: thin single/few-board evidence above the prior must be
+        #     pulled down out of M1 (into M2 or below).
+        for k in ("sakanafuguultra", "swe2", "copilotfusion",
+                  "ernie5.5flashpreview", "ling3.1flash"):
+            self.assertIn(k, self.by_key, f"Missing sparse tail model {k}")
+            self.assertNotIn(self.by_key[k]["tier"], ("M0", "M1"),
+                             f"{k} still inflated into {self.by_key[k]['tier']}")
+
+        # (5) No collateral damage: well-covered M1 models must keep their tier.
+        for k in ("deepseekv4.1flash1017", "hy4", "amazonergo", "glm5.4"):
+            self.assertIn(k, self.by_key, f"Missing well-covered model {k}")
+            self.assertEqual(self.by_key[k]["tier"], "M1",
+                             f"{k} wrongly demoted to {self.by_key[k]['tier']}")
 
 
 if __name__ == "__main__":

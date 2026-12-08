@@ -24,11 +24,9 @@
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | **M0** | Fable 5.2 | 1.441 | 1.516 | 1.385 | 1.571 | — |
 | **M0** | Gemini 4 Neon | 1.410 | 1.464 | 1.369 | 1.504 | — |
-| **M0** | Fable 5.2 [medium] | 1.392 | 1.400 | 1.385 | 1.407 | — |
 | **M0** | GPT-6.2 Astra | 1.391 | 1.447 | 1.348 | 1.490 | — |
 | **M0** | Gemini 4 Carbon | 1.361 | 1.393 | 1.337 | 1.417 | — |
 | **M0** | GPT-6 Astra | 1.332 | 1.355 | 1.315 | 1.372 | — |
-| **M0** | Gemini 4 Carbon [medium] | 1.307 | 1.275 | 1.332 | 1.251 | — |
 | **M0** | Opus 5.5 | 1.304 | 1.351 | 1.270 | 1.386 | — |
 | **M0** | GPT-6.2 Sol | 1.288 | 1.312 | 1.271 | 1.329 | — |
 | **M0** | GPT-6 Astra [medium] | 1.279 | 1.262 | 1.292 | 1.249 | — |
@@ -37,31 +35,25 @@
 | **M1** | Sonnet 5.5 | 1.201 | 1.244 | 1.169 | 1.277 | — |
 | **M1** | Gemini 4 Hydrogen | 1.236 | 1.238 | 1.235 | 1.239 | google-ai-studio(task) |
 | **M1** | Gemini 4 Argon | 1.222 | 1.224 | 1.220 | 1.225 | — |
-| **M1** | Gemini 4 Argon [medium] | 1.220 | 1.220 | 1.220 | 1.220 | — |
 | **M1** | GPT-6.1 Terra | 1.160 | 1.151 | 1.167 | 1.144 | — |
 | **M1** | Opus 5 | 1.160 | 1.143 | 1.174 | 1.129 | — |
-| **M1** | Muse Wonder Full | 1.196 | 1.127 | 1.248 | 1.075 | — |
+| **M1** | Gemini 4 Carbon [medium] | 1.132 | 1.135 | 1.129 | 1.138 | — |
 | **M1** | GPT-6 Sol | 1.138 | 1.121 | 1.151 | 1.108 | — |
 | **M1** | MiniMax-M4 | 1.067 | 1.095 | 1.046 | 1.115 | — |
+| **M1** | Muse Wonder Full | 1.105 | 1.088 | 1.118 | 1.075 | — |
 | **M1** | Qwen4-Max | 1.050 | 1.080 | 1.027 | 1.103 | chutes(task) |
-| **M1** | GPT-6.1 Sol [medium] | 1.064 | 1.078 | 1.054 | 1.088 | — |
 | **M1** | Fable 5 | 1.121 | 1.075 | 1.155 | 1.040 | — |
-| **M1** | Mythos 5 | 1.038 | 1.058 | 1.022 | 1.074 | — |
-| **M1** | GPT-6.1 Terra [medium] | — | 1.052 | — | 1.052 | — |
+| **M1** | Fable 5.2 [medium] | 1.064 | 1.075 | 1.057 | 1.083 | — |
 | **M1** | Kimi-K3.1-Pro | 1.052 | 1.040 | 1.061 | 1.031 | huggingface(burst), llmtr(burst), modelscope(task), nvidia(task), wallaby(burst) |
 | **M1** | Muse Wonder 1.0 | 1.072 | 1.030 | 1.103 | 0.999 | — |
 | **M1** | GPT-5.6 Sol | 1.086 | 1.028 | 1.129 | 0.985 | — |
-| **M1** | Sakana Fugu-Ultra | 1.006 | 1.022 | 0.994 | 1.034 | — |
 | **M1** | DeepSeek V4.1 Flash 1017 | 1.000 | 1.000 | 1.000 | 1.000 | cheapllm-shop(burst), chutes(task), huggingface(burst), modelscope(task), navy(burst), ovh(burst) |
-| **M1** | SWE-2 | — | 0.995 | — | 0.995 | — |
-| **M1** | ERNIE-5.5-Flash-Preview | 0.917 | 0.988 | 0.863 | 1.041 | aihubmix(burst), kilo(task), openrouter(burst) |
 | **M1** | Hy4 | — | 0.986 | — | 0.986 | huggingface(burst) |
-| **M1** | Copilot Fusion | — | 0.984 | — | 0.984 | — |
+| **M1** | Gemini 4 Argon [medium] | 0.971 | 0.979 | 0.965 | 0.984 | — |
 | **M1** | Amazon Ergo | 0.941 | 0.977 | 0.914 | 1.005 | chutes(task), huggingface(burst) |
 | **M1** | GLM-5.4 | 0.958 | 0.961 | 0.957 | 0.963 | aihubmix(burst) |
-| **M1** | Ling-3.1-flash | 0.919 | 0.956 | 0.891 | 0.984 | requesty(task) |
 
-### M1 / M2 长任务免费渠道（共 46 条 `task` 级，完整 86 渠道见 [`out/free_channels.csv`](out/free_channels.csv)）
+### M1 / M2 长任务免费渠道（共 43 条 `task` 级，完整 86 渠道见 [`out/free_channels.csv`](out/free_channels.csv)）
 
 | 档位 | 模型 | 渠道 | Model ID | 执行 E |
 | --- | --- | --- | --- | ---: |
@@ -71,9 +63,9 @@
 | **M1** | Kimi-K3.1-Pro | `nvidia` | `moonshotai/kimi-k3.1-pro` | 1.031 |
 | **M1** | DeepSeek V4.1 Flash 1017 | `chutes` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | 1.000 |
 | **M1** | DeepSeek V4.1 Flash 1017 | `modelscope` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | 1.000 |
-| **M1** | ERNIE-5.5-Flash-Preview | `kilo` | `baidu/ernie-5.5-flash-preview:free` | 1.041 |
 | **M1** | Amazon Ergo | `chutes` | `Amazon-FMR/Ergo-TEE` | 1.005 |
-| **M1** | Ling-3.1-flash | `requesty` | `novita/ling-3.1-flash` | 0.984 |
+| **M2** | ERNIE-5.5-Flash-Preview | `kilo` | `baidu/ernie-5.5-flash-preview:free` | 0.962 |
+| **M2** | Ling-3.1-flash | `requesty` | `novita/ling-3.1-flash` | 0.928 |
 | **M2** | GLM-5.3 | `alibaba-model-studio` | `glm-5.3` | 0.859 |
 | **M2** | GLM-5.3 | `chutes` | `zai-org/GLM-5.3` | 0.859 |
 | **M2** | GLM-5.3 | `sambanova` | `GLM-5.3` | 0.859 |

@@ -5,9 +5,7 @@ M1,Kimi-K3.1-Pro,kimik3.1pro,1.052,1.04,1.031,modelscope,free_account,moonshotai
 M1,Kimi-K3.1-Pro,kimik3.1pro,1.052,1.04,1.031,nvidia,free_account,moonshotai/kimi-k3.1-pro,task,1048576,"ctx=1048k; 可持续配额(40 RPM/key, multi-key stackable, no mo)",live,exact:kimik3.1pro
 M1,DeepSeek V4.1 Flash 1017,deepseekv4.1flash1017,1.0,1.0,1.0,chutes,free_account,deepseek-ai/DeepSeek-V4.1-Flash-1017,task,1000000,"ctx=1000k; 可持续配额(Community decentralized inference, ~20)",live,exact:deepseekv4.1flash1017
 M1,DeepSeek V4.1 Flash 1017,deepseekv4.1flash1017,1.0,1.0,1.0,modelscope,free_account,deepseek-ai/DeepSeek-V4.1-Flash-1017,task,,ctx=unknown; 可持续配额(2000 RPD free tier; avoid high-frequen),live,exact:deepseekv4.1flash1017
-M1,ERNIE-5.5-Flash-Preview,ernie5.5flashpreview,0.917,0.988,1.041,kilo,free_account,baidu/ernie-5.5-flash-preview:free,task,1024000,"ctx=1024k; 可持续配额(200 req/hr/IP, no monthly cap)",radar_verified,exact:ernie5.5flashpreview
 M1,Amazon Ergo,amazonergo,0.941,0.977,1.005,chutes,free_account,Amazon-FMR/Ergo-TEE,task,1048576,"ctx=1048k; 可持续配额(Community decentralized inference, ~20)",live,exact:amazonergo
-M1,Ling-3.1-flash,ling3.1flash,0.919,0.956,0.984,requesty,free_account,novita/ling-3.1-flash,task,,ctx=unknown; RPD=200,radar_verified,exact:ling3.1flash
 M1,Kimi-K3.1-Pro,kimik3.1pro,1.052,1.04,1.031,huggingface,free_account,moonshotai/Kimi-K3.1-Pro,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:kimik3.1pro
 M1,Kimi-K3.1-Pro,kimik3.1pro,1.052,1.04,1.031,llmtr,free_account,moonshot/kimi-k3.1-pro-free,burst,1048576,ctx=1048k; 限额未知/保守归burst,radar_verified,exact:kimik3.1pro
 M1,Kimi-K3.1-Pro,kimik3.1pro,1.052,1.04,1.031,wallaby,free_account,kimi-k3.1-pro,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:kimik3.1pro
@@ -16,14 +14,14 @@ M1,DeepSeek V4.1 Flash 1017,deepseekv4.1flash1017,1.0,1.0,1.0,cheapllm-shop,free
 M1,DeepSeek V4.1 Flash 1017,deepseekv4.1flash1017,1.0,1.0,1.0,huggingface,free_account,deepseek-ai/DeepSeek-V4.1-Flash-1017,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:deepseekv4.1flash1017
 M1,DeepSeek V4.1 Flash 1017,deepseekv4.1flash1017,1.0,1.0,1.0,navy,free_account,deepseek-v4.1-flash-1017,burst,1048576,ctx=1048k; TPD=150K (<2M长任务门槛),live,exact:deepseekv4.1flash1017
 M1,DeepSeek V4.1 Flash 1017,deepseekv4.1flash1017,1.0,1.0,1.0,ovh,keyless,DeepSeek-V4.1-Flash-1017,burst,1048576,ctx=1048k; 2RPM+2MB payload上限,live,exact:deepseekv4.1flash1017
-M1,ERNIE-5.5-Flash-Preview,ernie5.5flashpreview,0.917,0.988,1.041,aihubmix,free_account,ernie-5.5-flash-preview-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:ernie5.5flashpreview
-M1,ERNIE-5.5-Flash-Preview,ernie5.5flashpreview,0.917,0.988,1.041,openrouter,free_account,baidu/ernie-5.5-flash-preview:free,burst,1024000,ctx=1024k; RPD=50 (<100安全线),radar_verified,exact:ernie5.5flashpreview
 M1,Hy4,hy4,,0.986,0.986,huggingface,free_account,tencent/Hy4,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:hy4
 M1,Amazon Ergo,amazonergo,0.941,0.977,1.005,huggingface,free_account,Amazon-FMR/Ergo,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:amazonergo
 M1,GLM-5.4,glm5.4,0.958,0.961,0.963,aihubmix,free_account,coding-glm-5.4-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:glm5.4
+M2,ERNIE-5.5-Flash-Preview,ernie5.5flashpreview,0.893,0.933,0.962,kilo,free_account,baidu/ernie-5.5-flash-preview:free,task,1024000,"ctx=1024k; 可持续配额(200 req/hr/IP, no monthly cap)",radar_verified,exact:ernie5.5flashpreview
+M2,Ling-3.1-flash,ling3.1flash,0.902,0.917,0.928,requesty,free_account,novita/ling-3.1-flash,task,,ctx=unknown; RPD=200,radar_verified,exact:ling3.1flash
 M2,GLM-5.3,glm5.3,0.875,0.866,0.859,alibaba-model-studio,free_account,glm-5.3,task,,ctx=unknown; 可持续配额(1M free tokens per model quota on inte),radar_verified,exact:glm5.3
 M2,GLM-5.3,glm5.3,0.875,0.866,0.859,chutes,free_account,zai-org/GLM-5.3,task,1048576,"ctx=1048k; 可持续配额(Community decentralized inference, ~20)",live,exact:glm5.3
-M2,GLM-5.3,glm5.3,0.875,0.866,0.859,sambanova,free_account,GLM-5.3,task,1048576,"ctx=1048k; 可持续配额(Ultra-fast RDU inference, free tier RP)",live,exact:glm5.3
+M2,GLM-5.3,glm5.3,0.875,0.866,0.859,sambanova,free_account,GLM-5.3,task,131072,"ctx=131k(需压缩); 可持续配额(Ultra-fast RDU inference, free tier RP)",live,exact:glm5.3
 M2,Kimi-K3,kimik3,0.912,0.856,0.814,chutes,free_account,moonshotai/Kimi-K3-TEE,task,1048576,"ctx=1048k; 可持续配额(Community decentralized inference, ~20)",live,exact:kimik3
 M2,Inkling 2 Small,inkling2small,0.92,0.854,0.804,nvidia,free_account,thinkingmachines/inkling-2-small,task,,"ctx=unknown; 可持续配额(40 RPM/key, multi-key stackable, no mo)",live,exact:inkling2small
 M2,Qwen3.8-Max,qwen3.8max,0.89,0.839,0.8,alibaba-model-studio,free_account,qwen3.8-max,task,,ctx=unknown; 可持续配额(1M free tokens per model quota on inte),radar_verified,exact:qwen3.8max
@@ -51,13 +49,12 @@ M2,Step 5 Preview,step5preview,0.806,0.752,0.711,nvidia,free_account,stepfun-ai/
 M2,GLM-5.3-Flash,glm5.3flash,0.75,0.751,0.752,amd-token-factory,free_account,GLM-5.3-Flash,task,,ctx=unknown; 可持续配额(AMD CN dev portal free inference),radar_verified,exact:glm5.3flash
 M2,GLM-5.3-Flash,glm5.3flash,0.75,0.751,0.752,nvidia,free_account,z-ai/glm-5.3-flash,task,,"ctx=unknown; 可持续配额(40 RPM/key, multi-key stackable, no mo)",live,exact:glm5.3flash
 M2,Mistral Large 4,mistrallarge4,0.742,0.745,0.748,nvidia,free_account,mistralai/mistral-large-4-1t-a52b,task,,"ctx=unknown; 可持续配额(40 RPM/key, multi-key stackable, no mo)",live,prefix:mistrallarge4
-M2,Hy4-Flash,hy4flash,,0.719,0.719,amd-token-factory,free_account,Hy4-flash,task,,ctx=unknown; 可持续配额(AMD CN dev portal free inference),radar_verified,exact:hy4flash
-M2,Hy4-Flash,hy4flash,,0.719,0.719,opencode,free_account,hy4-flash-free,task,,ctx=unknown; 可持续配额(Dynamic daily quota (~800 RPD empirica),live,exact:hy4flash
-M2,Qwen3.8-Flash,qwen3.8flashnext,0.766,0.708,0.665,alibaba-model-studio,free_account,qwen3.8-flash,task,,ctx=unknown; 可持续配额(1M free tokens per model quota on inte),radar_verified,exact:qwen3.8flashnext
-M2,Qwen3.8-Flash,qwen3.8flashnext,0.766,0.708,0.665,amd-token-factory,free_account,Qwen3.8-Flash-Next,task,,ctx=unknown; 可持续配额(AMD CN dev portal free inference),radar_verified,exact:qwen3.8flashnext
-M2,Qwen3.8-Flash,qwen3.8flashnext,0.766,0.708,0.665,modelscope,free_account,Qwen/Qwen3.8-Flash-Next,task,,ctx=unknown; 可持续配额(2000 RPD free tier; avoid high-frequen),live,exact:qwen3.8flashnext
-M2,Step 3.5 Flash,step3.5flash,0.625,0.687,0.733,modelscope,free_account,stepfun-ai/Step-3.5-Flash,task,,ctx=unknown; 可持续配额(2000 RPD free tier; avoid high-frequen),live,exact:step3.5flash
+M2,Qwen3.8-Flash,qwen3.8flashnext,0.725,0.691,0.665,alibaba-model-studio,free_account,qwen3.8-flash,task,,ctx=unknown; 可持续配额(1M free tokens per model quota on inte),radar_verified,exact:qwen3.8flashnext
+M2,Qwen3.8-Flash,qwen3.8flashnext,0.725,0.691,0.665,amd-token-factory,free_account,Qwen3.8-Flash-Next,task,,ctx=unknown; 可持续配额(AMD CN dev portal free inference),radar_verified,exact:qwen3.8flashnext
+M2,Qwen3.8-Flash,qwen3.8flashnext,0.725,0.691,0.665,modelscope,free_account,Qwen/Qwen3.8-Flash-Next,task,,ctx=unknown; 可持续配额(2000 RPD free tier; avoid high-frequen),live,exact:qwen3.8flashnext
 M2,Gemini 3.6 Flash,gemini3.6flash,0.721,0.675,0.64,google-ai-studio,free_account,gemini-3.6-flash,task,,"ctx=unknown; 可持续配额(1M context, 15 RPM / up to 1500 RPD on)",radar_verified,exact:gemini3.6flash
+M2,ERNIE-5.5-Flash-Preview,ernie5.5flashpreview,0.893,0.933,0.962,aihubmix,free_account,ernie-5.5-flash-preview-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:ernie5.5flashpreview
+M2,ERNIE-5.5-Flash-Preview,ernie5.5flashpreview,0.893,0.933,0.962,openrouter,free_account,baidu/ernie-5.5-flash-preview:free,burst,1024000,ctx=1024k; RPD=50 (<100安全线),radar_verified,exact:ernie5.5flashpreview
 M2,GLM-5.3,glm5.3,0.875,0.866,0.859,aihubmix,free_account,coding-glm-5.3-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:glm5.3
 M2,GLM-5.3,glm5.3,0.875,0.866,0.859,fireworks-ai,free_account,accounts/fireworks/models/glm-5p3,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:glm5.3
 M2,GLM-5.3,glm5.3,0.875,0.866,0.859,huggingface,free_account,zai-org/GLM-5.3,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:glm5.3
@@ -108,14 +105,11 @@ M2,GLM-5.3-Flash,glm5.3flash,0.75,0.751,0.752,routerplex,free_account,glm-5.3-fl
 M2,GLM-5.3-Flash,glm5.3flash,0.75,0.751,0.752,sail-research,free_account,zai-org/GLM-5.3-Flash,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:glm5.3flash
 M2,Mistral Large 4,mistrallarge4,0.742,0.745,0.748,huggingface,free_account,mistralai/Mistral-Large-4-1T-A52B,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,prefix:mistrallarge4
 M2,Mistral Large 4,mistrallarge4,0.742,0.745,0.748,navy,free_account,mistral-large-4,burst,524288,ctx=524k; TPD=150K (<2M长任务门槛),live,exact:mistrallarge4
-M2,Hy4-Flash,hy4flash,,0.719,0.719,beatapi,free_account,hy4-flash-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:hy4flash
-M2,Hy4-Flash,hy4flash,,0.719,0.719,huggingface,free_account,tencent/Hy4-flash,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:hy4flash
-M2,Hy4-Flash,hy4flash,,0.719,0.719,nous-portal,free_account,tencent/hy4-flash:free,burst,1048576,ctx=1048k; 限额未知/保守归burst,radar_verified,exact:hy4flash
-M3,Flint,flint,0.753,0.653,0.578,opencode,free_account,flint-40b-free,task,,ctx=unknown; 可持续配额(Dynamic daily quota (~800 RPD empirica),live,exact:flint
 M3,GLM 5.2,glm5.2,0.67,0.634,0.606,alibaba-model-studio,free_account,glm-5.2,task,,ctx=unknown; 可持续配额(1M free tokens per model quota on inte),radar_verified,exact:glm5.2
 M3,GLM 5.2,glm5.2,0.67,0.634,0.606,chutes,free_account,zai-org/GLM-5.2-TEE,task,1048576,"ctx=1048k; 可持续配额(Community decentralized inference, ~20)",live,exact:glm5.2
 M3,GLM 5.2,glm5.2,0.67,0.634,0.606,chutes,free_account,zai-org/GLM-5.2-Fast,task,1048576,"ctx=1048k; 可持续配额(Community decentralized inference, ~20)",live,exact:glm5.2
 M3,GLM 5.2,glm5.2,0.67,0.634,0.606,modelscope,free_account,ZhipuAI/GLM-5.2,task,,ctx=unknown; 可持续配额(2000 RPD free tier; avoid high-frequen),live,exact:glm5.2
+M3,Step 3.5 Flash,step3.5flash,0.59,0.604,0.614,modelscope,free_account,stepfun-ai/Step-3.5-Flash,task,,ctx=unknown; 可持续配额(2000 RPD free tier; avoid high-frequen),live,exact:step3.5flash
 M3,inkling-2-mini,inkling2mini,0.65,0.603,0.567,amd-token-factory,free_account,Inkling-2-Mini,task,,ctx=unknown; 可持续配额(AMD CN dev portal free inference),radar_verified,exact:inkling2mini
 M3,inkling-2-mini,inkling2mini,0.65,0.603,0.567,chutes,free_account,thinkingmachines/Inkling-2-Mini-TEE,task,262144,"ctx=262k; 可持续配额(Community decentralized inference, ~20)",live,exact:inkling2mini
 M3,Qwen3.8-27B,qwen3.827b,0.639,0.587,0.548,alibaba-model-studio,free_account,qwen3.8-27b,task,,ctx=unknown; 可持续配额(1M free tokens per model quota on inte),radar_verified,exact:qwen3.827b
@@ -126,6 +120,8 @@ M3,DeepSeek V4 Flash 0731,deepseekv4flash0731,0.697,0.579,0.49,alibaba-model-stu
 M3,DeepSeek V4 Flash 0731,deepseekv4flash0731,0.697,0.579,0.49,chutes,free_account,deepseek-ai/DeepSeek-V4-Flash-0731-TEE,task,1048576,"ctx=1048k; 可持续配额(Community decentralized inference, ~20)",live,exact:deepseekv4flash0731
 M3,DeepSeek V4 Flash 0731,deepseekv4flash0731,0.697,0.579,0.49,modelscope,free_account,deepseek-ai/DeepSeek-V4-Flash-0731,task,,ctx=unknown; 可持续配额(2000 RPD free tier; avoid high-frequen),live,exact:deepseekv4flash0731
 M3,Qwen3.7,qwen3.7max,0.704,0.577,0.481,alibaba-model-studio,free_account,qwen3.7-max,task,,ctx=unknown; 可持续配额(1M free tokens per model quota on inte),radar_verified,exact:qwen3.7max
+M3,Hy4-Flash,hy4flash,,0.549,0.549,amd-token-factory,free_account,Hy4-flash,task,,ctx=unknown; 可持续配额(AMD CN dev portal free inference),radar_verified,exact:hy4flash
+M3,Hy4-Flash,hy4flash,,0.549,0.549,opencode,free_account,hy4-flash-free,task,,ctx=unknown; 可持续配额(Dynamic daily quota (~800 RPD empirica),live,exact:hy4flash
 M3,DeepSeek V4 Pro,deepseekv4pro,0.605,0.507,0.434,alibaba-model-studio,free_account,deepseek-v4-pro,task,,ctx=unknown; 可持续配额(1M free tokens per model quota on inte),radar_verified,exact:deepseekv4pro
 M3,DeepSeek V4 Pro,deepseekv4pro,0.605,0.507,0.434,modelscope,free_account,deepseek-ai/DeepSeek-V4-Pro,task,,ctx=unknown; 可持续配额(2000 RPD free tier; avoid high-frequen),live,exact:deepseekv4pro
 M3,Kimi K2.6,kimik2.6,0.607,0.491,0.404,chutes,free_account,moonshotai/Kimi-K2.6-TEE,task,262144,"ctx=262k; 可持续配额(Community decentralized inference, ~20)",live,exact:kimik2.6
@@ -137,7 +133,6 @@ M3,GLM 5.1,glm5.1,0.49,0.408,0.348,alibaba-model-studio,free_account,glm-5.1,tas
 M3,GLM 5.1,glm5.1,0.49,0.408,0.348,chutes,free_account,zai-org/GLM-5.1-TEE,task,202752,"ctx=202k; 可持续配额(Community decentralized inference, ~20)",live,exact:glm5.1
 M3,Gemma 4 26B A4B,gemma426ba4b,0.324,0.316,0.311,chutes,free_account,google/gemma-4-26B-A4B-it-TEE,task,262144,"ctx=262k; 可持续配额(Community decentralized inference, ~20)",live,exact:gemma426ba4b
 M3,Gemma 4 26B A4B,gemma426ba4b,0.324,0.316,0.311,google-ai-studio,free_account,gemma-4-26b-a4b-it,task,,"ctx=unknown; 可持续配额(1M context, 15 RPM / up to 1500 RPD on)",radar_verified,exact:gemma426ba4b
-M3,Atria Dawn Preview,atriadawnpreview,0.894,0.722,0.593,infron,free_account,internlm/atria-dawn-preview:free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:atriadawnpreview
 M3,Muse Spark 1.2,musespark1.2,0.764,0.647,0.56,huggingface,free_account,meta-models/Muse-Spark-Open-816B-A42B,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:musespark1.2
 M3,GLM 5.2,glm5.2,0.67,0.634,0.606,aihubmix,free_account,coding-glm-5.2-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:glm5.2
 M3,GLM 5.2,glm5.2,0.67,0.634,0.606,huggingface,free_account,zai-org/GLM-5.2,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:glm5.2
@@ -163,6 +158,10 @@ M3,DeepSeek V4 Flash 0731,deepseekv4flash0731,0.697,0.579,0.49,huggingface,free_
 M3,DeepSeek V4 Flash 0731,deepseekv4flash0731,0.697,0.579,0.49,moark,free_account,deepseek-v4-flash-0731,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:deepseekv4flash0731
 M3,DeepSeek V4 Flash 0731,deepseekv4flash0731,0.697,0.579,0.49,navy,free_account,deepseek-v4-flash-0731,burst,1048576,ctx=1048k; TPD=150K (<2M长任务门槛),live,exact:deepseekv4flash0731
 M3,DeepSeek V4 Flash 0731,deepseekv4flash0731,0.697,0.579,0.49,sail-research,free_account,deepseek-ai/DeepSeek-V4-Flash-0731,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:deepseekv4flash0731
+M3,Atria Dawn Preview,atriadawnpreview,0.703,0.556,0.447,infron,free_account,internlm/atria-dawn-preview:free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:atriadawnpreview
+M3,Hy4-Flash,hy4flash,,0.549,0.549,beatapi,free_account,hy4-flash-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:hy4flash
+M3,Hy4-Flash,hy4flash,,0.549,0.549,huggingface,free_account,tencent/Hy4-flash,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:hy4flash
+M3,Hy4-Flash,hy4flash,,0.549,0.549,nous-portal,free_account,tencent/hy4-flash:free,burst,1048576,ctx=1048k; 限额未知/保守归burst,radar_verified,exact:hy4flash
 M3,DeepSeek V4 Pro,deepseekv4pro,0.605,0.507,0.434,huggingface,free_account,deepseek-ai/DeepSeek-V4-Pro,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:deepseekv4pro
 M3,DeepSeek V4 Pro,deepseekv4pro,0.605,0.507,0.434,navy,free_account,deepseek-v4-pro,burst,1048576,ctx=1048k; TPD=150K (<2M长任务门槛),live,exact:deepseekv4pro
 M3,Kimi K2.6,kimik2.6,0.607,0.491,0.404,huggingface,free_account,moonshotai/Kimi-K2.6,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:kimik2.6
@@ -177,13 +176,10 @@ M3,DeepSeek-v4-Flash,deepseekv4flash,0.514,0.486,0.465,routerplex,free_account,d
 M3,Kimi K2.7 Code,kimik2.7code,0.561,0.477,0.414,hpc-ai,free_account,moonshotai/kimi-k2.7-code,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:kimik2.7code
 M3,Kimi K2.7 Code,kimik2.7code,0.561,0.477,0.414,huggingface,free_account,moonshotai/Kimi-K2.7-Code,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:kimik2.7code
 M3,Kimi K2.7 Code,kimik2.7code,0.561,0.477,0.414,navy,free_account,kimi-k2.7-code,burst,262144,ctx=262k; TPD=150K (<2M长任务门槛),live,exact:kimik2.7code
-M3,Hy3,hy3,0.568,0.477,0.41,tencent-tokenhub,free_account,hy3,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:hy3
-M3,MiMo-V2-Flash,mimov2flash,0.399,0.466,0.517,aihubmix,free_account,mimo-v2-flash-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:mimov2flash
+M3,Hy3,hy3,0.552,0.47,0.41,tencent-tokenhub,free_account,hy3,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:hy3
 M3,DeepSeek V4 Flash Vision Exp,deepseekv4flashvisionexp,,0.464,0.464,huggingface,free_account,deepseek-ai/DeepSeek-V4-Flash-Vision-Exp,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:deepseekv4flashvisionexp
-M3,Laguna S 2.1,lagunas2.1,,0.434,0.434,vercel-ai-gateway,free_account,poolside/laguna-s-2.1-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:lagunas2.1
 M3,MiniMax-M3,minimaxm3,0.468,0.411,0.368,aihubmix,free_account,coding-minimax-m3-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:minimaxm3
 M3,MiniMax-M3,minimaxm3,0.468,0.411,0.368,fireworks-ai,free_account,accounts/fireworks/models/minimax-m3,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:minimaxm3
-M3,MiniMax-M3,minimaxm3,0.468,0.411,0.368,freeinference,free_account,minimax-m3,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:minimaxm3
 M3,MiniMax-M3,minimaxm3,0.468,0.411,0.368,hpc-ai,free_account,minimax/minimax-m3,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:minimaxm3
 M3,MiniMax-M3,minimaxm3,0.468,0.411,0.368,huggingface,free_account,MiniMaxAI/MiniMax-M3,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:minimaxm3
 M3,MiniMax-M3,minimaxm3,0.468,0.411,0.368,navy,free_account,minimax-m3,burst,1048576,ctx=1048k; TPD=150K (<2M长任务门槛),live,exact:minimaxm3
@@ -191,8 +187,9 @@ M3,MiniMax-M3,minimaxm3,0.468,0.411,0.368,tencent-tokenhub,free_account,minimax-
 M3,Inkling Small,inklingsmall,0.53,0.409,0.318,huggingface,free_account,thinkingmachines/Inkling-Small,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:inklingsmall
 M3,GLM 5.1,glm5.1,0.49,0.408,0.348,aihubmix,free_account,coding-glm-5.1-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:glm5.1
 M3,GLM 5.1,glm5.1,0.49,0.408,0.348,navy,free_account,glm-5.1,burst,204800,ctx=204k; TPD=150K (<2M长任务门槛),live,exact:glm5.1
+M3,MiMo-V2-Flash,mimov2flash,0.368,0.394,0.413,aihubmix,free_account,mimo-v2-flash-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:mimov2flash
 M3,Inkling,inkling,0.504,0.387,0.298,huggingface,free_account,thinkingmachines/Inkling,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:inkling
-M3,Qwen 3.6,qwen3.6,0.385,0.337,0.301,freeinference,free_account,qwen3.6-35b,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,prefix:qwen3.6
+M3,Laguna S 2.1,lagunas2.1,,0.335,0.335,vercel-ai-gateway,free_account,poolside/laguna-s-2.1-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:lagunas2.1
 M3,Gemma 4 26B A4B,gemma426ba4b,0.324,0.316,0.311,aihubmix,free_account,gemma-4-26b-a4b-it-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:gemma426ba4b
 M3,Gemma 4 26B A4B,gemma426ba4b,0.324,0.316,0.311,huggingface,free_account,google/gemma-4-26B-A4B-it,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:gemma426ba4b
 M3,Gemma 4 26B A4B,gemma426ba4b,0.324,0.316,0.311,navy,free_account,gemma-4-26b-a4b-it,burst,262144,ctx=262k; TPD=150K (<2M长任务门槛),live,exact:gemma426ba4b
@@ -204,22 +201,24 @@ M4,Nemotron 3.5 Super VL,nemotron3.5supervl,0.512,0.36,0.246,opencode,free_accou
 M4,Qwen3.7 Plus,qwen3.7plus,0.461,0.348,0.263,alibaba-model-studio,free_account,qwen3.7-plus,task,,ctx=unknown; 可持续配额(1M free tokens per model quota on inte),radar_verified,exact:qwen3.7plus
 M4,Qwen3.6 Plus,qwen3.6plus,0.431,0.331,0.256,alibaba-model-studio,free_account,qwen3.6-plus,task,,ctx=unknown; 可持续配额(1M free tokens per model quota on inte),radar_verified,exact:qwen3.6plus
 M4,Gemini 3.5 Flash Lite,gemini3.5flashlite,0.409,0.323,0.258,google-ai-studio,free_account,gemini-3.5-flash-lite,task,,"ctx=unknown; 可持续配额(1M context, 15 RPM / up to 1500 RPD on)",radar_verified,exact:gemini3.5flashlite
-M4,Step 3.7 Flash,step3.7flash,0.496,0.305,0.161,modelscope,free_account,stepfun-ai/Step-3.7-Flash,task,,ctx=unknown; 可持续配额(2000 RPD free tier; avoid high-frequen),live,exact:step3.7flash
+M4,Step 3.7 Flash,step3.7flash,0.481,0.298,0.161,modelscope,free_account,stepfun-ai/Step-3.7-Flash,task,,ctx=unknown; 可持续配额(2000 RPD free tier; avoid high-frequen),live,exact:step3.7flash
 M4,Gemini 3 Flash Preview,gemini3flash,0.514,0.263,0.074,google-ai-studio,free_account,gemini-3-flash-preview,task,,"ctx=unknown; 可持续配额(1M context, 15 RPM / up to 1500 RPD on)",radar_verified,exact:gemini3flash
 M4,gemma-4-31b,gemma431b,0.382,0.261,0.17,amd-token-factory,free_account,Gemma-4-31B-IT,task,,ctx=unknown; 可持续配额(AMD CN dev portal free inference),radar_verified,exact:gemma431b
 M4,gemma-4-31b,gemma431b,0.382,0.261,0.17,google-ai-studio,free_account,gemma-4-31b-it,task,,"ctx=unknown; 可持续配额(1M context, 15 RPM / up to 1500 RPD on)",radar_verified,exact:gemma431b
+M4,gemma-4-31b,gemma431b,0.382,0.261,0.17,kilo,free_account,google/gemma-4-31b-it:free,task,262144,"ctx=262k; 可持续配额(200 req/hr/IP, no monthly cap)",live,exact:gemma431b
 M4,gemma-4-31b,gemma431b,0.382,0.261,0.17,nvidia,free_account,google/gemma-4-31b-it,task,,"ctx=unknown; 可持续配额(40 RPM/key, multi-key stackable, no mo)",radar_verified,exact:gemma431b
 M4,gemma-4-31b,gemma431b,0.382,0.261,0.17,requesty,free_account,google/gemma-4-31b-it,task,262144,ctx=262k; RPD=200,live,exact:gemma431b
-M4,gemma-4-31b,gemma431b,0.382,0.261,0.17,sambanova,free_account,gemma-4-31B-it,task,131072,"ctx=131k(需压缩); 可持续配额(Ultra-fast RDU inference, free tier RP)",live,exact:gemma431b
+M4,gemma-4-31b,gemma431b,0.382,0.261,0.17,sambanova,free_account,gemma-4-31B-it,task,262144,"ctx=262k; 可持续配额(Ultra-fast RDU inference, free tier RP)",live,exact:gemma431b
 M4,Qwen3.6 Flash,qwen3.6flash,0.308,0.225,0.162,alibaba-model-studio,free_account,qwen3.6-flash,task,,ctx=unknown; 可持续配额(1M free tokens per model quota on inte),radar_verified,exact:qwen3.6flash
 M4,Qwen3.6 27B,qwen3.627b,0.336,0.22,0.133,alibaba-model-studio,free_account,qwen3.6-27b,task,,ctx=unknown; 可持续配额(1M free tokens per model quota on inte),radar_verified,exact:qwen3.627b
 M4,Qwen3.6 27B,qwen3.627b,0.336,0.22,0.133,chutes,free_account,Qwen/Qwen3.6-27B-TEE,task,262144,"ctx=262k; 可持续配额(Community decentralized inference, ~20)",live,exact:qwen3.627b
 M4,Nemotron 3 Ultra,nemotron3ultra,0.355,0.216,0.112,kilo,free_account,nvidia/nemotron-3-ultra-550b-a55b:free,task,1000000,"ctx=1000k; 可持续配额(200 req/hr/IP, no monthly cap)",live,exact:nemotron3ultra
 M4,Nemotron 3 Ultra,nemotron3ultra,0.355,0.216,0.112,nvidia,free_account,nvidia/nemotron-3-ultra-550b-a55b,task,,"ctx=unknown; 可持续配额(40 RPM/key, multi-key stackable, no mo)",live,exact:nemotron3ultra
 M4,Nemotron 3 Ultra,nemotron3ultra,0.355,0.216,0.112,requesty,free_account,nvidia/nemotron-3-ultra-550b-a55b,task,1048576,ctx=1048k; RPD=200,live,exact:nemotron3ultra
-M4,Muse Glimmer 30B,museglimmer30b,0.428,0.19,0.012,nvidia,free_account,meta/muse-glimmer-30b,task,,"ctx=unknown; 可持续配额(40 RPM/key, multi-key stackable, no mo)",radar_verified,exact:museglimmer30b
-M4,Muse Glimmer 30B,museglimmer30b,0.428,0.19,0.012,requesty,free_account,nvidia/muse-glimmer-30b,task,,ctx=unknown; RPD=200,radar_verified,exact:museglimmer30b
-M4,Muse Glimmer 30B,museglimmer30b,0.428,0.19,0.012,routeway,free_account,muse-glimmer-30b:free,task,,ctx=unknown; RPD=200,radar_verified,exact:museglimmer30b
+M4,Flint,flint,0.436,0.206,0.034,opencode,free_account,flint-40b-free,task,,ctx=unknown; 可持续配额(Dynamic daily quota (~800 RPD empirica),live,exact:flint
+M4,Muse Glimmer 30B,museglimmer30b,0.409,0.182,0.012,nvidia,free_account,meta/muse-glimmer-30b,task,,"ctx=unknown; 可持续配额(40 RPM/key, multi-key stackable, no mo)",radar_verified,exact:museglimmer30b
+M4,Muse Glimmer 30B,museglimmer30b,0.409,0.182,0.012,requesty,free_account,nvidia/muse-glimmer-30b,task,,ctx=unknown; RPD=200,radar_verified,exact:museglimmer30b
+M4,Muse Glimmer 30B,museglimmer30b,0.409,0.182,0.012,routeway,free_account,muse-glimmer-30b:free,task,,ctx=unknown; RPD=200,radar_verified,exact:museglimmer30b
 M4,Qwen3.5 397B A17B,qwen3.5397ba17b,0.354,0.166,0.026,alibaba-model-studio,free_account,qwen3.5-397b-a17b,task,,ctx=unknown; 可持续配额(1M free tokens per model quota on inte),radar_verified,exact:qwen3.5397ba17b
 M4,Qwen3.5 397B A17B,qwen3.5397ba17b,0.354,0.166,0.026,chutes,free_account,Qwen/Qwen3.5-397B-A17B-TEE,task,262144,"ctx=262k; 可持续配额(Community decentralized inference, ~20)",live,exact:qwen3.5397ba17b
 M4,Qwen3.5 397B A17B,qwen3.5397ba17b,0.354,0.166,0.026,modelscope,free_account,Qwen/Qwen3.5-397B-A17B,task,,ctx=unknown; 可持续配额(2000 RPD free tier; avoid high-frequen),live,exact:qwen3.5397ba17b
@@ -251,7 +250,8 @@ M4,Gemini 2.5 Flash-Lite,gemini2.5flashlite,-1.523,-1.856,-2.106,google-ai-studi
 M4,Nemotron 3.5 Super VL,nemotron3.5supervl,0.512,0.36,0.246,aihubmix,free_account,nemotron-3.5-super-vl-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:nemotron3.5supervl
 M4,Nemotron 3.5 Super VL,nemotron3.5supervl,0.512,0.36,0.246,llmtr,free_account,nvidia/nemotron-3.5-super-vl-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:nemotron3.5supervl
 M4,Nemotron 3.5 Super VL,nemotron3.5supervl,0.512,0.36,0.246,openrouter,free_account,nvidia/nemotron-3.5-super-vl:free,burst,1000000,ctx=1000k; RPD=50 (<100安全线),live,exact:nemotron3.5supervl
-M4,Step 3.7 Flash,step3.7flash,0.496,0.305,0.161,nous-portal,free_account,stepfun/step-3.7-flash:free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:step3.7flash
+M4,Qwen 3.6,qwen3.6,0.379,0.322,0.28,freeinference,free_account,qwen3.6-35b,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,prefix:qwen3.6
+M4,Step 3.7 Flash,step3.7flash,0.481,0.298,0.161,nous-portal,free_account,stepfun/step-3.7-flash:free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:step3.7flash
 M4,GLM 5,glm5,0.392,0.284,0.202,aihubmix,free_account,coding-glm-5-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:glm5
 M4,GLM 5,glm5,0.392,0.284,0.202,huggingface,free_account,zai-org/GLM-5,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:glm5
 M4,Ling-3.0-flash,ling3.0flash,0.339,0.274,0.225,huggingface,free_account,inclusionAI/Ling-3.0-flash,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:ling3.0flash
@@ -276,8 +276,8 @@ M4,MiniMax M2.7,minimaxm2.7,0.275,0.212,0.164,dahl-inference,free_account,MiniMa
 M4,MiniMax M2.7,minimaxm2.7,0.275,0.212,0.164,gonka-broker,free_account,MiniMaxAI/MiniMax-M2.7,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:minimaxm2.7
 M4,MiniMax M2.7,minimaxm2.7,0.275,0.212,0.164,huggingface,free_account,MiniMaxAI/MiniMax-M2.7,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:minimaxm2.7
 M4,MiniMax M2,minimaxm2,,0.199,0.199,aihubmix,free_account,coding-minimax-m2-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:minimaxm2
-M4,Muse Glimmer 30B,museglimmer30b,0.428,0.19,0.012,huggingface,free_account,meta-models/Muse-Glimmer-30B,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:museglimmer30b
 M4,Qwen3.5,qwen3.5,,0.19,0.19,regolo,free_account,qwen3.5-122b,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,prefix:qwen3.5
+M4,Muse Glimmer 30B,museglimmer30b,0.409,0.182,0.012,huggingface,free_account,meta-models/Muse-Glimmer-30B,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:museglimmer30b
 M4,Qwen3.5 397B A17B,qwen3.5397ba17b,0.354,0.166,0.026,huggingface,free_account,Qwen/Qwen3.5-397B-A17B,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen3.5397ba17b
 M4,Qwen3.5 397B A17B,qwen3.5397ba17b,0.354,0.166,0.026,ovh,keyless,Qwen3.5-397B-A17B,burst,262144,ctx=262k; 2RPM+2MB payload上限,live,exact:qwen3.5397ba17b
 M4,DeepSeek-v3.1,deepseekv3.1,0.246,0.159,0.094,huggingface,free_account,deepseek-ai/DeepSeek-V3.1,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:deepseekv3.1
@@ -313,7 +313,6 @@ M4,GLM 4.7 Flash,glm4.7flash,-0.282,-0.104,0.03,zai-glm,free_account,glm-4.7-fla
 M4,gpt-oss-20b,gptoss20b,0.058,-0.155,-0.315,huggingface,free_account,openai/gpt-oss-20b,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:gptoss20b
 M4,gpt-oss-20b,gptoss20b,0.058,-0.155,-0.315,navy,free_account,gpt-oss-20b,burst,131072,ctx=131k(需压缩); TPD=150K (<2M长任务门槛),live,exact:gptoss20b
 M4,gpt-oss-20b,gptoss20b,0.058,-0.155,-0.315,ovh,keyless,gpt-oss-20b,burst,131072,ctx=131k(需压缩); 2RPM+2MB payload上限,live,exact:gptoss20b
-M4,gpt-oss-20b,gptoss20b,0.058,-0.155,-0.315,pollinations,free_account,gpt-oss-20b,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:gptoss20b
 M4,gpt-oss-20b,gptoss20b,0.058,-0.155,-0.315,regolo,free_account,gpt-oss-20b,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:gptoss20b
 M4,Qwen3 Coder 480B A35B,qwen3coder,-0.026,-0.167,-0.273,huggingface,free_account,Qwen/Qwen3-Coder-30B-A3B-Instruct,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen3coder
 M4,Qwen3 Coder 480B A35B,qwen3coder,-0.026,-0.167,-0.273,huggingface,free_account,Qwen/Qwen3-Coder-480B-A35B-Instruct,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen3coder
@@ -339,7 +338,7 @@ M4,LFM2.5-2.6B,lfm2.52.6b,-2.733,-2.804,-2.856,aihubmix,free_account,lfm-2.5-2.6
 仅R,Qwen3.5-4B,qwen3.54b,0.291,,,siliconflow-cn,free_account,Qwen/Qwen3.5-4B,task,,"ctx=unknown; 可持续配额(CN-direct free open models, ~1000 RPD)",radar_verified,exact:qwen3.54b
 仅R,Agents-A1,agentsa1,0.552,,,aihubmix,free_account,agents-a1-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:agentsa1
 仅R,minimax-m2.1,minimaxm2.1,0.398,,,aihubmix,free_account,coding-minimax-m2.1-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:minimaxm2.1
-仅R,Ling 3.0 Flash Sante,ling3.0flashsante,0.835,,,anyapi,free_account,inclusionai/ling-3.0-flash-sante:free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:ling3.0flashsante
+仅R,Ling 3.0 Flash Sante,ling3.0flashsante,0.658,,,anyapi,free_account,inclusionai/ling-3.0-flash-sante:free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:ling3.0flashsante
 仅R,Qwen3 4B,qwen34b,0.258,,,bytez,free_account,Qwen/Qwen3-4B,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:qwen34b
 仅R,Qwen3.5-9B,qwen3.59b,-0.068,,,huggingface,free_account,Qwen/Qwen3.5-9B,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen3.59b
 仅R,Llama 3.2 3B,llama3.23b,-0.231,,,huggingface,free_account,meta-llama/Llama-3.2-3B-Instruct,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:llama3.23b
@@ -348,14 +347,15 @@ M4,LFM2.5-2.6B,lfm2.52.6b,-2.733,-2.804,-2.856,aihubmix,free_account,lfm-2.5-2.6
 仅R,Gemma 3 12B,gemma312b,0.057,,,huggingface,free_account,google/gemma-3-12b-it,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:gemma312b
 仅R,Qwen3 14B,qwen314b,0.017,,,huggingface,free_account,Qwen/Qwen3-14B,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen314b
 仅R,Llama 3.3 70B,llama3.370b,0.422,,,huggingface,free_account,meta-llama/Llama-3.3-70B-Instruct,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:llama3.370b
-仅R,Gemma 3 27B,gemma327b,0.168,,,huggingface,free_account,google/gemma-3-27b-it,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:gemma327b
 仅R,Qwen3 32B,qwen332b,0.076,,,huggingface,free_account,Qwen/Qwen3-32B,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen332b
 仅R,Qwen3 235B A22B Instruct 2507,qwen3235ba22binstruct2507,0.453,,,huggingface,free_account,Qwen/Qwen3-235B-A22B-Instruct-2507,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen3235ba22binstruct2507
 仅R,Qwen3 Next 80B A3B Instruct,qwen3next80ba3binstruct,0.492,,,huggingface,free_account,Qwen/Qwen3-Next-80B-A3B-Instruct,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen3next80ba3binstruct
 仅R,Qwen3 VL 235B A22B Instruct,qwen3vl235ba22binstruct,0.518,,,huggingface,free_account,Qwen/Qwen3-VL-235B-A22B-Instruct,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen3vl235ba22binstruct
+仅R,Gemma 3 27B,gemma327b,0.168,,,huggingface,free_account,google/gemma-3-27b-it,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:gemma327b
 仅R,Llama 3.1 70B,llama3.170b,0.17,,,huggingface,free_account,meta-llama/Llama-3.1-70B-Instruct,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:llama3.170b
 仅R,DeepSeek-V3-03-24,deepseekv30324,0.127,,,huggingface,free_account,deepseek-ai/DeepSeek-V3-0324,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:deepseekv30324
 仅R,Qwen3-30B-A3B,qwen330ba3b,0.203,,,huggingface,free_account,Qwen/Qwen3-30B-A3B,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen330ba3b
+仅R,Qwen3 30B A3B Instruct 2507,qwen330ba3binstruct2507,-0.245,,,huggingface,free_account,Qwen/Qwen3-30B-A3B-Instruct-2507,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen330ba3binstruct2507
 仅R,Mercury 3,mercury3,0.585,,,inception-labs,free_account,mercury-3,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:mercury3
 仅R,Llama 3.1 8B,llama3.18b,-0.169,,,kiosapi-id,free_account,meta/llama-3.1-8b,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:llama3.18b
 仅R,Qwen3.5-4B,qwen3.54b,0.291,,,mixlayer,free_account,qwen/qwen3.5-4b-free,burst,,ctx=unknown; 限额未知/保守归burst,radar_verified,exact:qwen3.54b
