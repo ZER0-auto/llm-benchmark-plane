@@ -8,3 +8,7 @@ dist/
 data/
 # 部署平台（妙搭 / Qoder site）在现场生成的元数据，含内部 deploymentId，不该进仓库
 *.qoder.site
+# 本地工具目录与临时包，不属于仓库内容
+.opencode/
+workspace-files/
+*.zip

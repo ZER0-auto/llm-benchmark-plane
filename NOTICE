@@ -1,10 +1,10 @@
 数据说明
 
-本仓库中的代码（scripts/、run_all.py）以 MIT 许可发布，见 LICENSE。
+本仓库中的代码（scripts/）以 MIT 许可发布，见 LICENSE。
 
 **本仓库不附带第三方数据快照。** data/ 目录不入库（见 .gitignore），需要的人自行运行
 scripts/fetch_*.py 抓取，抓取结果留在他自己的机器上。仓库里随代码发布的只有：
-  - sources.csv / sources_bl_candidates.csv：来源注册表（人工维护的元数据，不含逐模型成绩）；
+  - sources.csv：来源注册表（人工维护的元数据，不含逐模型成绩）；
   - out/：由上述数据算出的归一化产物（坐标、权重、区间、图表）。
 
 这些数据的版权归各来源所有，不在 MIT 许可范围内：

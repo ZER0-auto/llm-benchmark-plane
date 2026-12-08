@@ -1,13 +1,10 @@
 # -*- coding: utf-8 -*-
-"""抓取用的 HTTP 客户端：带重试的 GET（四个 fetch_*.py 共用）。
+"""抓取用的 HTTP 客户端：带重试的 GET（五个 fetch_*.py 共用）。
 
 为什么单独抽出来：2026-10-28 第一次真实周抓取，致知第 2 个文件撞上 TLS 握手超时
 （`ssl.c:1063: The handshake operation timed out`），一次失败就让整个源丢掉一周的数据。
-周任务必须分清两件事：**这周榜单没变化**（是观测）与**这周没抓成**（是缺失）。
-重试解决前者被误报成后者的概率；后者由 `fetch_week.py` 的 `fetch_status` 记录。
-
-`fetch_bl.py` 不用这里：它自带线程池与 `--workers/--timeout` 参数，重试写在抓取循环里
-（理由是 BL 站点单源 200 KB+、约 8 KB/s，超时要比别的源长得多）。
+抓取必须分清两件事：**榜单没变化**（是观测）与**没抓成**（是缺失），重试正是为了
+压低前者被误报成后者的概率；抓取失败的标记由调用方记录。
 """
 import http.client, socket, time, urllib.error, urllib.request
 

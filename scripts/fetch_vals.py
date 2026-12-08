@@ -64,7 +64,7 @@ for slug in SLUGS:
 
 # 解析失败的榜要**保住旧行**：整表是重写的，失败的一页直接消失就等于把这个榜的证据删了，
 # 而流水线只会在下轮把该源当成"榜上没这些模型"，不会报错。所以先补回旧行，再非零退出
-# （好让 fetch_week 把它标 stale：这一周不是完整观测）。
+# （这一周不是完整观测，归档时应标记 stale）。
 if failed and os.path.exists(OUT):
     keep = [r for r in csv.DictReader(open(OUT, encoding="utf-8-sig")) if r["slug"] in failed]
     print(f"  警告：{len(failed)} 个榜解析失败（{'、'.join(failed)}），沿用旧行 {len(keep)} 条")

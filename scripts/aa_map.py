@@ -36,7 +36,7 @@ AA_MAP = {
     "qwen3-8-max":              "qwen3.8max0902",   # display name = "Qwen3.8 Max (0902)"
     "mimo-v2-6-pro":            "mimov2.6pro",
     "mistral-large-4":          "mistrallarge4",    # display name = "Mistral Large 4 Preview"
-    # —— 只有 AA 证据的模型（DECISIONS 2026-10-26：按既有"非填充"口径处理，不单独设规则）——
+    # —— 只有 AA 证据的模型（按既有“非填充”口径处理，不单独设规则）——
     #    key 取 display name 的 norm 写法，这样别处（致知 / Vals）以后出现同一模型时能自动并上
     "inkling":                  "inkling",           # "Inkling (Xhigh)"
     "reflection-beam":          "beam1.0",           # "Beam 1.0"

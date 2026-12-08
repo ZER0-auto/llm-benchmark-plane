@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 LLM Benchmark Clean R/E Pipeline v2 (2026-12-04)
-- 纯推理池 R (7 源) 与纯执行/代码池 E (9 源) 各自独立做 1D 留一残差校准，单源池内占比硬上限 <= 25%
+- 纯推理池 R 与纯执行/代码池 E 各自独立做 1D 留一残差校准，单源池内占比硬上限 <= 22%
   （彻底根治旧 27 源 weight_cal 让 code-migration 占 43% 的扭曲）
 - 单源收缩护栏（按独立机构数：单源向另一池温和收缩 k=1.5；全库单机构模型按多机构中位先验 1:1 防虚高收缩）
 - 内置 R-vs-E 异常审计器：自动列出所有 |R - E| >= 0.35 或跨档反常模型及其逐源明细，区分“真偏科”与“数据/权重异常”
@@ -24,8 +24,8 @@ ZERO_KEY = "minimaxm3"
 ZERO_OK_MAX = 0.50
 ZERO_APPLY_MAX = 0.75
 MIN_MODELS_PER_VERSION = 5
-SINGLE_POOL_CAP = 0.22   # 单源在各自池内权重占比上限 22% (DECISIONS.md/METHOD.md 铁律)
-PUBLIC_POOL_CAP = 0.20   # 公开源在各自池内总权重占比上限 20% (DECISIONS.md/METHOD.md 铁律)
+SINGLE_POOL_CAP = 0.22   # 单源在各自池内权重占比上限 22%（硬上限，任何来源不得突破）
+PUBLIC_POOL_CAP = 0.20   # 公开源在各自池内总权重占比上限 20%（默认档，页面可切换）
 PUBLIC_CAP_OPTIONS = (0.2, 0.3, 0.4, 0.5)  # 页面可切换公开榜总权重上限档位（默认 0.2）
 ORG_POOL_CAP = 0.38      # 单独立机构多子榜合计占比上限 38%
 
@@ -1060,7 +1060,7 @@ def calibrate_pool_weights(pool_parts, pool_sids, pool_name="R", single_cap=SING
             for k in list(v):
                 if v[k] > single_cap + 1e-9:
                     v[k] = single_cap; changed = True
-            # 2. Public sources total cap <= 0.20 (founding DECISIONS.md / METHOD.md rule)
+            # 2. Public sources total cap <= 0.20 (public-source hard cap)
             if pub_keys:
                 psum = sum(v[k] for k in pub_keys)
                 if psum > public_cap + 1e-9:
