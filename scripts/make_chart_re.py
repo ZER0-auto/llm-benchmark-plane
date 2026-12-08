@@ -169,6 +169,29 @@ def build_static_svg(meta_obj, row_list):
     parts.append("</svg>")
     return "\n".join(parts)
 
+def sync_readme_cuts(txt, cuts):
+    """把 README 顶部分档口径里的切点数值同步为 cuts（3 位小数）；幂等，只动代码段内的阈值。"""
+    def fmt(v):
+        return f"{v:.3f}"
+
+    def sync_line(line):
+        m = re.match(r"^(- \*\*(M[0-4])\*\*（[^`]*`)([^`]*)(`.*)$", line)
+        if not m:
+            return line
+        head, tier, code, tail = m.groups()
+        if "≤" in code:  # M3：`<M3> ≤ E < <M2>`
+            code = re.sub(r"\d+(?:\.\d+)?(?=\s*≤)", fmt(cuts["M3"]), code)
+            code = re.sub(r"(<)\s*\d+(?:\.\d+)?", lambda mm: f"{mm.group(1)} {fmt(cuts['M2'])}", code)
+        elif "≥" in code:  # M0/M1/M2：`... ≥ <cut>`
+            if tier in ("M0", "M1", "M2"):
+                code = re.sub(r"(≥)\s*\d+(?:\.\d+)?", lambda mm: f"{mm.group(1)} {fmt(cuts[tier])}", code)
+        elif "<" in code:  # M4：`E < <M3>`
+            code = re.sub(r"(<)\s*\d+(?:\.\d+)?", lambda mm: f"{mm.group(1)} {fmt(cuts['M3'])}", code)
+        return head + code + tail
+
+    return "\n".join(sync_line(line) for line in txt.split("\n"))
+
+
 def update_readme_tables(meta_obj, row_list):
     """自动更新 README.md 中 <!-- AUTO-TABLE-START --> 与 <!-- AUTO-TABLE-END --> 之间的速查表。"""
     readme_path = BASE / "README.md"
@@ -203,9 +226,11 @@ def update_readme_tables(meta_obj, row_list):
             fc_data = json.load(f)
         task_m12 = [e for e in fc_data.get("entries", []) if e["tier"] in ("M1", "M2") and e["capacity"] == "task"]
         if task_m12:
+            provider_count = ((fc_data.get("summary") or {}).get("providers_total")
+                               or len(fc_data.get("providers") or {}))
             lines += [
                 "",
-                f"### M1 / M2 长任务免费渠道（共 {len(task_m12)} 条 `task` 级，完整 86 渠道见 [`out/free_channels.csv`](out/free_channels.csv)）",
+                f"### M1 / M2 长任务免费渠道（共 {len(task_m12)} 条 `task` 级，完整 {provider_count} 渠道见 [`out/free_channels.csv`](out/free_channels.csv)）",
                 "",
                 "| 档位 | 模型 | 渠道 | Model ID | 执行 E |",
                 "| --- | --- | --- | --- | ---: |",
@@ -217,6 +242,7 @@ def update_readme_tables(meta_obj, row_list):
     lines += ["", end_tag]
     new_block = "\n".join(lines)
     txt_new = re.sub(re.escape(start_tag) + r".*?" + re.escape(end_tag), new_block, txt, flags=re.S)
+    txt_new = sync_readme_cuts(txt_new, meta_obj["cuts"])
     readme_path.write_text(txt_new, encoding="utf-8")
 
 HTML = r"""<!DOCTYPE html>

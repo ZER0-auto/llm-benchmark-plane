@@ -420,10 +420,12 @@ def main():
 
     print(f"\n{'SOURCE_ID':<24} | {'ORG':<16} | {'QUAD':<6} | {'N':>4} | {'SAMPLE_TOP'}")
     print("-" * 95)
+    fresh_ok = 0
     for sid, org, pool, is_pub, note, sc, err in results:
         q = f"{'pub' if is_pub else 'priv'}_{pool}"
+        out_path = OUT_DIR / f"{sid}.json"
         if len(sc) >= 5:
-            out_path = OUT_DIR / f"{sid}.json"
+            fresh_ok += 1
             with open(out_path, "w") as f:
                 json.dump({"id": sid, "org": org, "pool": pool, "public": is_pub, "note": note, "scores": sc}, f, indent=2, ensure_ascii=False)
             quad_orgs[(pool, is_pub)].add(org)
@@ -431,8 +433,33 @@ def main():
             top_s = ", ".join(f"{k}:{v}" for k, v in top)
             print(f"{sid:<24} | {org:<16} | {q:<6} | {len(sc):>4} | {top_s[:50]}")
             manifest.append({"id": sid, "org": org, "pool": pool, "public": is_pub, "note": note, "count": len(sc)})
+            continue
+        # Unattended-run tolerance: a transient single-board outage must not drop a
+        # source that already has a usable on-disk cache. Never rewrite the cached file.
+        cached_n = 0
+        if out_path.exists():
+            try:
+                with open(out_path, encoding="utf-8") as f:
+                    old_doc = json.load(f)
+                old_scores = old_doc.get("scores") or {}
+                cached_n = len(old_scores) if isinstance(old_scores, dict) else 0
+            except Exception as e:
+                print(f"{sid}: cached file unreadable ({e})")
+        if cached_n >= 5:
+            quad_orgs[(pool, is_pub)].add(org)
+            manifest.append({"id": sid, "org": org, "pool": pool, "public": is_pub, "note": note,
+                             "count": cached_n, "status": "KEEP-CACHED"})
+            print(f"{sid:<24} | {org:<16} | {q:<6} | {cached_n:>4} | KEEP-CACHED (fresh {len(sc)}; err: {err})")
         else:
             print(f"{sid:<24} | {org:<16} | {q:<6} | {len(sc):>4} | SKIP/ERR: {err}")
+
+    # Circuit breaker: mass upstream failure must abort loudly instead of silently
+    # shrinking the board. Cached-only sources do not count as fresh.
+    if fresh_ok < int(len(EXPANDED_REGISTRY) * 0.80):
+        raise SystemExit(
+            f"CIRCUIT BREAKER: only {fresh_ok}/{len(EXPANDED_REGISTRY)} expanded sources fetched fresh "
+            f"(< 80%); upstream outage suspected, aborting without rewriting _manifest.json"
+        )
 
     with open(OUT_DIR / "_manifest.json", "w") as f:
         json.dump(manifest, f, indent=2, ensure_ascii=False)

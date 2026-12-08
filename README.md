@@ -49,7 +49,7 @@
 | **M1** | Muse Wonder Full | 0.844 | 0.976 | 0.745 | 1.075 | — |
 | **M1** | GLM-5.4 | 0.958 | 0.961 | 0.957 | 0.963 | aihubmix(burst) |
 
-### M1 / M2 长任务免费渠道（共 37 条 `task` 级，完整 86 渠道见 [`out/free_channels.csv`](out/free_channels.csv)）
+### M1 / M2 长任务免费渠道（共 37 条 `task` 级，完整 85 渠道见 [`out/free_channels.csv`](out/free_channels.csv)）
 
 | 档位 | 模型 | 渠道 | Model ID | 执行 E |
 | --- | --- | --- | --- | ---: |

@@ -4,6 +4,7 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -23,6 +24,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # daily-update.yml 通过 workflow_call 复用本流程时，github.sha 仍指向调用方
+          # 触发时的旧提交（新提交是在同一次 run 内推送的）。按 github.ref 取分支最新
+          # 提交，确保部署的是刚推送的新产物；push / dispatch 触发时行为不变。
+          ref: ${{ github.ref }}
 
       - name: Prepare Pages artifact
         run: |
@@ -40,6 +46,10 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: "_site"
+
+      # 缓解偶发 Pages artifact 元数据可见性竞态
+      - name: Wait for artifact visibility
+        run: sleep 5
 
       - name: Deploy to GitHub Pages
         id: deployment

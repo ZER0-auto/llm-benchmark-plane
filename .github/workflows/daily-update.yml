@@ -1,0 +1,153 @@
+name: Daily Benchmark Update
+
+on:
+  schedule:
+    # UTC 22:00 = 北京时间次日 06:00，避开 UTC 00:00 的调度拥堵高峰
+    - cron: '0 22 * * *'
+  workflow_dispatch:
+    inputs:
+      skip_fetch:
+        description: 'Skip upstream fetching and only recompute from the existing data/ cache'
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: "daily-benchmark-update"
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # ---- Upstream fetch (fail-closed; skipped when skip_fetch=true) ----
+      - name: Fetch zhizhi
+        if: ${{ inputs.skip_fetch != true }}
+        run: python scripts/fetch_zhizhi.py
+
+      - name: Fetch vals
+        if: ${{ inputs.skip_fetch != true }}
+        run: python scripts/fetch_vals.py
+
+      - name: Fetch aa
+        if: ${{ inputs.skip_fetch != true }}
+        run: python scripts/fetch_aa.py
+
+      - name: Fetch shishan
+        if: ${{ inputs.skip_fetch != true }}
+        run: python scripts/fetch_shishan.py
+
+      - name: Fetch expanded
+        if: ${{ inputs.skip_fetch != true }}
+        run: python scripts/fetch_expanded.py
+
+      # ---- Recompute: free-channel mapping needs a first pass, then re-tier ----
+      - name: Recompute tiers (1/2)
+        run: python scripts/pipeline_re.py
+
+      - name: Map free channels
+        run: python scripts/fetch_free_channels.py
+
+      - name: Recompute tiers (2/2)
+        run: python scripts/pipeline_re.py
+
+      - name: Render chart / SVG / README
+        run: python scripts/make_chart_re.py
+
+      # ---- Hard quality gates: never commit polluted output ----
+      - name: Gate - unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Gate - inline HTML script syntax
+        run: |
+          set -euo pipefail
+          python - "$RUNNER_TEMP/benchmark_re_inline.js" <<'PY'
+          import pathlib
+          import re
+          import sys
+
+          html = pathlib.Path("out/benchmark_re.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+          if not scripts:
+              raise SystemExit("no inline <script> found in out/benchmark_re.html")
+          pathlib.Path(sys.argv[1]).write_text("\n".join(scripts), encoding="utf-8")
+          PY
+          node --check "$RUNNER_TEMP/benchmark_re_inline.js"
+
+      - name: Gate - release artifacts present and non-empty
+        run: |
+          set -euo pipefail
+          for f in out/benchmark_re.json out/benchmark_re.html out/benchmark_re.svg out/free_channels.json out/thinking_levels.json; do
+            test -s "$f" || { echo "::error::missing or empty artifact: $f"; exit 1; }
+            echo "OK $(wc -c < "$f") bytes  $f"
+          done
+
+      - name: Daily health summary
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          import pathlib
+
+          meta = json.loads(pathlib.Path("out/benchmark_re.json").read_text(encoding="utf-8"))["meta"]
+          fc = json.loads(pathlib.Path("out/free_channels.json").read_text(encoding="utf-8"))
+          cuts, nrmse = meta["cuts"], meta["nrmse"]
+          lines = [
+              "## Daily benchmark health",
+              "",
+              f"- cuts: M0 {cuts['M0']:.3f} / M1 {cuts['M1']:.3f} / M2 {cuts['M2']:.3f} / M3 {cuts['M3']:.3f}",
+              f"- NRMSE: R {nrmse['R']:.4f} / E {nrmse['E']:.4f}",
+              f"- active sources: R {len(meta['r_sources'])} / E {len(meta['e_sources'])}",
+              "- quadrant orgs: " + " · ".join(f"{k} {len(v)}" for k, v in (meta.get("quadrant_orgs") or {}).items()),
+              f"- tier_audit.flagged_models: {(meta.get('tier_audit') or {}).get('flagged_models')}",
+              f"- version_audit.inversions_count: {(meta.get('version_audit') or {}).get('inversions_count')}",
+              f"- free channels: matched {fc['summary']['matched_count']} / providers {fc['summary']['providers_total']}",
+          ]
+          print("\n".join(lines))
+          PY
+
+      # ---- Commit & push only when something really changed ----
+      - name: Commit and push if changed
+        id: commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add out/ README.md
+          git add -u data/expanded/
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No changes to commit."
+            exit 0
+          fi
+          SUMMARY=$(python -c "import json;m=json.load(open('out/benchmark_re.json',encoding='utf-8'))['meta'];c=m['cuts'];print('cuts M0 %.3f / M1 %.3f / M2 %.3f / M3 %.3f; NRMSE R %.4f / E %.4f' % (c['M0'],c['M1'],c['M2'],c['M3'],m['nrmse']['R'],m['nrmse']['E']))")
+          git commit -m "chore(daily): auto-update benchmarks & free channels ($(date -u +%F))" -m "$SUMMARY"
+          git pull --rebase origin main
+          git push origin main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: update
+    if: needs.update.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

@@ -773,6 +773,37 @@ class TestBenchmarkRE(unittest.TestCase):
         _, ver_k = pre.series_version("LongCat-128k")
         self.assertIsNone(ver_k)
 
+    # 31. Daily scheduled update workflow + README cut sync gate
+    def test_31_daily_workflow_and_readme_sync(self):
+        wf_path = BASE / ".github/workflows/daily-update.yml"
+        self.assertTrue(wf_path.exists(), "Missing .github/workflows/daily-update.yml")
+        wf = wf_path.read_text(encoding="utf-8")
+        for needle in (
+            "schedule:", "cron:", "workflow_dispatch:",
+            "fetch_zhizhi.py", "fetch_vals.py", "fetch_aa.py", "fetch_shishan.py", "fetch_expanded.py",
+            "fetch_free_channels.py", "pipeline_re.py", "make_chart_re.py",
+            "unittest", "node --check", "uses: ./.github/workflows/pages.yml",
+        ):
+            self.assertIn(needle, wf, f"daily-update.yml missing {needle!r}")
+
+        pages = (BASE / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+        self.assertIn("workflow_call:", pages, "pages.yml must be reusable via workflow_call")
+
+        readme = (BASE / "README.md").read_text(encoding="utf-8")
+        md_lines = {}
+        for line in readme.splitlines():
+            for t in ("M0", "M1", "M2", "M3", "M4"):
+                if line.startswith(f"- **{t}**"):
+                    md_lines[t] = line
+        for t in ("M0", "M1", "M2", "M3"):
+            self.assertIn(t, md_lines, f"README missing top-level cut line for {t}")
+            self.assertIn(f"{self.cuts[t]:.3f}", md_lines[t],
+                          f"README {t} cut out of sync with meta.cuts: {md_lines[t]!r}")
+        # M3 band shows both bounds and M4 shows the lower bound
+        self.assertIn(f"{self.cuts['M2']:.3f}", md_lines["M3"], "README M3 upper bound out of sync")
+        self.assertIn(f"{self.cuts['M3']:.3f}", md_lines["M3"], "README M3 lower bound out of sync")
+        self.assertIn(f"{self.cuts['M3']:.3f}", md_lines["M4"], "README M4 bound out of sync")
+
 
 if __name__ == "__main__":
     unittest.main()
