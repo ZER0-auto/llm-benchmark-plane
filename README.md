@@ -29,7 +29,6 @@
 | **M0** | GPT-6 Astra | 1.332 | 1.355 | 1.315 | 1.372 | — |
 | **M0** | Opus 5.5 | 1.304 | 1.351 | 1.270 | 1.386 | — |
 | **M0** | GPT-6.2 Sol | 1.288 | 1.312 | 1.271 | 1.329 | — |
-| **M0** | GPT-6 Astra [medium] | 1.279 | 1.262 | 1.292 | 1.249 | — |
 | **M0** | GPT-6.1 Sol | 1.276 | 1.251 | 1.294 | 1.233 | — |
 | **M1** | Fable 5.1 | 1.237 | 1.244 | 1.233 | 1.248 | — |
 | **M1** | Sonnet 5.5 | 1.201 | 1.244 | 1.169 | 1.277 | — |
@@ -37,23 +36,20 @@
 | **M1** | Gemini 4 Argon | 1.222 | 1.224 | 1.220 | 1.225 | — |
 | **M1** | GPT-6.1 Terra | 1.160 | 1.151 | 1.167 | 1.144 | — |
 | **M1** | Opus 5 | 1.160 | 1.143 | 1.174 | 1.129 | — |
-| **M1** | Gemini 4 Carbon [medium] | 1.132 | 1.135 | 1.129 | 1.138 | — |
 | **M1** | GPT-6 Sol | 1.138 | 1.121 | 1.151 | 1.108 | — |
 | **M1** | MiniMax-M4 | 1.067 | 1.095 | 1.046 | 1.115 | — |
-| **M1** | Muse Wonder Full | 1.105 | 1.088 | 1.118 | 1.075 | — |
 | **M1** | Qwen4-Max | 1.050 | 1.080 | 1.027 | 1.103 | chutes(task) |
 | **M1** | Fable 5 | 1.121 | 1.075 | 1.155 | 1.040 | — |
-| **M1** | Fable 5.2 [medium] | 1.064 | 1.075 | 1.057 | 1.083 | — |
 | **M1** | Kimi-K3.1-Pro | 1.052 | 1.040 | 1.061 | 1.031 | huggingface(burst), llmtr(burst), modelscope(task), nvidia(task), wallaby(burst) |
 | **M1** | Muse Wonder 1.0 | 1.072 | 1.030 | 1.103 | 0.999 | — |
 | **M1** | GPT-5.6 Sol | 1.086 | 1.028 | 1.129 | 0.985 | — |
 | **M1** | DeepSeek V4.1 Flash 1017 | 1.000 | 1.000 | 1.000 | 1.000 | cheapllm-shop(burst), chutes(task), huggingface(burst), modelscope(task), navy(burst), ovh(burst) |
 | **M1** | Hy4 | — | 0.986 | — | 0.986 | huggingface(burst) |
-| **M1** | Gemini 4 Argon [medium] | 0.971 | 0.979 | 0.965 | 0.984 | — |
 | **M1** | Amazon Ergo | 0.941 | 0.977 | 0.914 | 1.005 | chutes(task), huggingface(burst) |
+| **M1** | Muse Wonder Full | 0.844 | 0.976 | 0.745 | 1.075 | — |
 | **M1** | GLM-5.4 | 0.958 | 0.961 | 0.957 | 0.963 | aihubmix(burst) |
 
-### M1 / M2 长任务免费渠道（共 43 条 `task` 级，完整 86 渠道见 [`out/free_channels.csv`](out/free_channels.csv)）
+### M1 / M2 长任务免费渠道（共 37 条 `task` 级，完整 86 渠道见 [`out/free_channels.csv`](out/free_channels.csv)）
 
 | 档位 | 模型 | 渠道 | Model ID | 执行 E |
 | --- | --- | --- | --- | ---: |
@@ -64,8 +60,6 @@
 | **M1** | DeepSeek V4.1 Flash 1017 | `chutes` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | 1.000 |
 | **M1** | DeepSeek V4.1 Flash 1017 | `modelscope` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | 1.000 |
 | **M1** | Amazon Ergo | `chutes` | `Amazon-FMR/Ergo-TEE` | 1.005 |
-| **M2** | ERNIE-5.5-Flash-Preview | `kilo` | `baidu/ernie-5.5-flash-preview:free` | 0.962 |
-| **M2** | Ling-3.1-flash | `requesty` | `novita/ling-3.1-flash` | 0.928 |
 | **M2** | GLM-5.3 | `alibaba-model-studio` | `glm-5.3` | 0.859 |
 | **M2** | GLM-5.3 | `chutes` | `zai-org/GLM-5.3` | 0.859 |
 | **M2** | GLM-5.3 | `sambanova` | `GLM-5.3` | 0.859 |
@@ -77,6 +71,8 @@
 | **M2** | Qwen3.8-Max | `chutes` | `Qwen/Qwen3.8-Max-0902` | 0.800 |
 | **M2** | DeepSeek V4.1 Flash | `alibaba-model-studio` | `deepseek-v4.1-flash` | 0.798 |
 | **M2** | DeepSeek V4.1 Flash | `amd-token-factory` | `DeepSeek-V4.1-Flash` | 0.798 |
+| **M2** | DeepSeek V4.1 Flash | `modelscope` | `deepseek-ai/DeepSeek-V4.1-Flash` | 0.798 |
+| **M2** | DeepSeek V4.1 Flash | `nvidia` | `deepseek-ai/deepseek-v4.1-flash` | 0.798 |
 
 <!-- AUTO-TABLE-END -->
 

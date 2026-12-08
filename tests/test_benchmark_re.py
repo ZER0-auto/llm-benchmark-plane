@@ -614,7 +614,9 @@ class TestBenchmarkRE(unittest.TestCase):
         #     (the old 0.003-margin S_plan snapshot against Qwen4-35B-A3B is not an invariant);
         #     Haiku 5.5 / Grok 4.7 stay in M2.
         qfn = self.by_key["qwen3.8flashnext"]
-        self.assertEqual(qfn["tier"], "M2", f"qwen3.8flashnext should be M2, got {qfn['tier']}")
+        # v3.12: the decoupled M2 floor rose to 0.702, so Qwen3.8-Flash-Next (E=0.665)
+        # legitimately sits in M3; keep the score guards instead of pinning the tier.
+        self.assertIn(qfn["tier"], ("M2", "M3"), f"qwen3.8flashnext tier drift: {qfn['tier']}")
         self.assertGreaterEqual(float(qfn["S_plan"]), 0.70,
                                 f"qwen3.8flashnext S_plan collapsed: {qfn['S_plan']}")
         self.assertGreaterEqual(float(qfn["E"]), 0.64,
@@ -654,9 +656,10 @@ class TestBenchmarkRE(unittest.TestCase):
         self.assertLessEqual(len(m0_default), 10, f"M0 elite band diluted: {len(m0_default)}")
 
         # (3) Mid-band alignment: Qwen3.8-Flash has 7 independent E orgs, so the low-coverage
-        #     shrink must not touch its E evidence; it stays in M2 with E >= 0.64.
+        #     shrink must not touch its E evidence; the decoupled M2 floor is now 0.702, so it
+        #     may legitimately sit in M3, but E must keep its >= 0.64 guard.
         qfn = self.by_key["qwen3.8flashnext"]
-        self.assertEqual(qfn["tier"], "M2", f"qwen3.8flashnext should stay M2, got {qfn['tier']}")
+        self.assertIn(qfn["tier"], ("M2", "M3"), f"qwen3.8flashnext tier drift: {qfn['tier']}")
         self.assertGreaterEqual(float(qfn["E"]), 0.64,
                                 f"qwen3.8flashnext E hurt by low-coverage shrink: {qfn['E']}")
 
@@ -673,6 +676,60 @@ class TestBenchmarkRE(unittest.TestCase):
             self.assertIn(k, self.by_key, f"Missing well-covered model {k}")
             self.assertEqual(self.by_key[k]["tier"], "M1",
                              f"{k} wrongly demoted to {self.by_key[k]['tier']}")
+
+
+    # 29. v3.12: M2/M3 head/tail decoupling, plotted-gap cut centering and the
+    #     tightened double-pool empirical-Bayes target min(prior, other axis).
+    def test_29_m23_decoupled_and_plotted_cut_centering(self):
+        cuts = self.cuts
+        # (1) M2/M3 must be fitted on the upper median, immune to the M4 long tail;
+        #     M0/M1 keep their decoupled head floors.
+        self.assertGreaterEqual(cuts["M2"], 0.66, f"M2 cut collapsed by M4 long tail: {cuts['M2']}")
+        self.assertGreaterEqual(cuts["M3"], 0.45, f"M3 cut collapsed by M4 long tail: {cuts['M3']}")
+        self.assertGreaterEqual(cuts["M0"], 1.24, f"M0 cut collapsed: {cuts['M0']}")
+        self.assertGreaterEqual(cuts["M1"], 0.93, f"M1 cut collapsed: {cuts['M1']}")
+
+        # (2) Every cut line must sit exactly midway between the adjacent plotted
+        #     scatter points of its own axis point set (no off-by-a-point lines).
+        def pos(field, pred):
+            return [float(r[field]) for r in self.rows
+                    if pred(r) and r[field] != "" and float(r[field]) >= 0.0]
+        is_default = lambda r: r["effort"] == "default"
+        vis_plan = pos("S_plan", lambda r: is_default(r) and r["avail"] == "双池")
+        vis_exec = pos("S_exec", is_default)
+        vis_e = pos("E", is_default)
+        for lbl, vals in (("M0", vis_plan), ("M1", vis_exec), ("M2", vis_e), ("M3", vis_e)):
+            cut = cuts[lbl]
+            above = [v for v in vals if v >= cut]
+            below = [v for v in vals if v < cut]
+            self.assertTrue(above and below, f"{lbl} cut {cut} has no points on one side")
+            mid = (min(above) + max(below)) / 2.0
+            self.assertLessEqual(
+                abs(cut - mid), 0.002,
+                f"{lbl} cut {cut} not centered in plotted gap (midpoint {round(mid, 3)})")
+
+        # (3) Tightened double-pool EB: sparse inflated axes converge below M1.
+        for k in ("ernie5.5flashpreview", "ling3.1flash", "sakanafuguultra"):
+            self.assertIn(k, self.by_key, f"Missing sparse model {k}")
+            self.assertNotIn(self.by_key[k]["tier"], ("M0", "M1"),
+                             f"{k} still inflated into {self.by_key[k]['tier']}")
+        for k in ("ernie5.5flashpreview", "ling3.1flash"):
+            self.assertLess(float(self.by_key[k]["S_exec"]), 0.80,
+                            f"{k} S_exec not tightened: {self.by_key[k]['S_exec']}")
+
+        # (4) No collateral damage.
+        for k in ("deepseekv4.1flash1017", "hy4", "amazonergo", "glm5.4"):
+            self.assertIn(k, self.by_key, f"Missing well-covered model {k}")
+            self.assertEqual(self.by_key[k]["tier"], "M1",
+                             f"{k} wrongly demoted to {self.by_key[k]['tier']}")
+        fb, gn = self.by_key["fable5.2"], self.by_key["gemini4neon"]
+        for ax in ("S_plan", "S_exec"):
+            self.assertGreater(float(fb[ax]), float(gn[ax]),
+                               f"fable5.2 {ax}={fb[ax]} must exceed gemini4neon {ax}={gn[ax]}")
+        self.assertLessEqual(self.meta["nrmse"]["R"], 0.38,
+                             f"R NRMSE regressed: {self.meta['nrmse']['R']}")
+        self.assertLessEqual(self.meta["nrmse"]["E"], 0.23,
+                             f"E NRMSE regressed: {self.meta['nrmse']['E']}")
 
 
 if __name__ == "__main__":

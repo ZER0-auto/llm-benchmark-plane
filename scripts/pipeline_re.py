@@ -1449,7 +1449,7 @@ def main():
             idx = st - 1
         return sorted(cuts, reverse=True)
 
-    def snap_local_max_gap(vals, cut, frac=0.09):
+    def snap_local_max_gap(vals, cut, frac=0.055):
         """在 Fisher-Jenks 切点的自适应邻域内吸附到最宽相邻空白带。
 
         半径随分数跨度缩放（夹在 0.02~0.047），并用 0.08*d 惩罚远处略宽的缝隙，
@@ -1513,7 +1513,7 @@ def main():
         prior_E = statistics.median(_multi_E) if _multi_E else 0.50
 
         p_rows = []
-        cut_rows = []
+        head_rows = []  # pre-EB scores, used only to fit the M0/M1 head cuts (v3.11 path)
         for k in all_keys:
             pR = [(w_R[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_R.get(k, []) if s in w_R]
             pE = [(w_E[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_E.get(k, []) if s in w_E]
@@ -1580,26 +1580,25 @@ def main():
 
             # v3.11: continuous empirical-Bayes downward anti-inflation, layered on top of the
             # discrete guards. Only axes above the multi-org median prior are touched, so low
-            # M3/M4 models are never moved. R_pre/E_pre feed the cut placement below: cuts are
-            # a population-frontier property and must not be reshaped by shrinking a handful
-            # of sparse outliers, while tiers use the corrected scores.
+            # M3/M4 models are never moved.
+            # v3.12: the sparse-axis target is tightened to min(prior, opposite axis) so a thin
+            # axis can never be propped up by an equally thin opposite axis (pure-public /
+            # single-org inflation converges instead of being mutually reinforced).
+            # R_pre/E_pre are kept for the head cut fit only (Option A): the M0/M1 boundary is a
+            # population-frontier property and keeps its v3.11 pre-EB fit source.
             R_pre, E_pre = R, E
             if R is not None and E is not None and len(orgs_all) > 1:
                 sparse_R = _sparse_evidence(n_oR, wR_sum, _all_public([s for _, _, s in pR]))
                 sparse_E = _sparse_evidence(n_oE, wE_sum, _all_public([s for _, _, s in pE]))
                 if sparse_R and R > prior_R:
-                    tgt_R = prior_R
-                    if wE_sum >= 0.03 and wE_sum > wR_sum * 1.2:
-                        tgt_R = max(prior_R, E)
+                    tgt_R = min(prior_R, E)
                     if R > tgt_R + 0.02:
                         R_eb = (wR_sum * R + EB_TAU * tgt_R) / (wR_sum + EB_TAU)
                         if R - R_eb > 0.01:
                             shrink_note = (shrink_note + "; " if shrink_note else "") + f"R低覆盖收缩({R:.2f}→{R_eb:.2f})"
                             R = R_eb
                 if sparse_E and E > prior_E:
-                    tgt_E = prior_E
-                    if wR_sum >= 0.03 and wR_sum > wE_sum * 1.2:
-                        tgt_E = max(prior_E, R)
+                    tgt_E = min(prior_E, R)
                     if E > tgt_E + 0.02:
                         E_eb = (wE_sum * E + EB_TAU * tgt_E) / (wE_sum + EB_TAU)
                         if E - E_eb > 0.01:
@@ -1629,22 +1628,6 @@ def main():
             else:
                 s_plan, s_exec, avail = None, E, "仅执行"
 
-            # Pre-EB composites: the cut pools below are fitted on these so sparse-model
-            # anti-inflation cannot drag the population boundaries.
-            if R_pre is not None and E_pre is not None:
-                s_plan_pre = 0.70 * R_pre + 0.30 * E_pre
-                s_exec_pre = 0.30 * R_pre + 0.70 * E_pre
-            elif R_pre is not None:
-                s_plan_pre, s_exec_pre = R_pre, None
-            else:
-                s_plan_pre, s_exec_pre = None, E_pre
-            cut_rows.append({
-                "avail": avail, "effort": effort_of[k], "n_total": len(pR) + len(pE),
-                "S_plan": round(s_plan_pre, 3) if s_plan_pre is not None else "",
-                "S_exec": round(s_exec_pre, 3) if s_exec_pre is not None else "",
-                "E": round(E_pre, 3) if E_pre is not None else "",
-            })
-
             tags = sorted(t for t in effort_tags[k] if t and t != "default")
             base_k = k.split("@")[0]
             fc_list = sorted(set(free_map.get(base_k, []))) if effort_of[k] == "default" else []
@@ -1660,6 +1643,19 @@ def main():
                     is_new = (_date(2026, 12, 5) - _date(y1, m1, d1)).days <= 14
                 except Exception:
                     pass
+            # Pre-EB composite kept only for the M0/M1 head cut fit (Option A, v3.11 source).
+            if R_pre is not None and E_pre is not None:
+                s_plan_pre = 0.70 * R_pre + 0.30 * E_pre
+                s_exec_pre = 0.30 * R_pre + 0.70 * E_pre
+            elif R_pre is not None:
+                s_plan_pre, s_exec_pre = R_pre, None
+            else:
+                s_plan_pre, s_exec_pre = None, E_pre
+            head_rows.append({
+                "avail": avail, "effort": effort_of[k], "n_total": len(pR) + len(pE),
+                "S_plan": round(s_plan_pre, 3) if s_plan_pre is not None else "",
+                "S_exec": round(s_exec_pre, 3) if s_exec_pre is not None else "",
+            })
             p_rows.append({
                 "name": names[k], "key": k, "vendor": infer_vendor(k, names[k]), "effort": effort_of[k],
                 "effort_tags": "/".join(tags) if tags else "default",
@@ -1705,30 +1701,66 @@ def main():
                 r["shrink_note"] = (r["shrink_note"] + "; " if r["shrink_note"] else "") + "思考档约束(" + ",".join(clamped) + ")"
 
         # 五档级联精确 Fisher-Jenks 动态规划（完全数据驱动，零硬编码区间与模型名）
-        # 头尾解耦：M0/M1 切点改在「上中位数子空间」内拟合，使头部切点对低分 M4 模型
-        # 数量膨胀免疫（不再被海量长尾拖塌）。rem_e_pos 仍保持 k=3 不变。
-        main_dual = [r for r in cut_rows if r["avail"] == "双池" and r["effort"] == "default" and r["n_total"] >= 3]
-        dual_plan_pos = [float(r["S_plan"]) for r in main_dual if r["S_plan"] != "" and float(r["S_plan"]) >= 0.0]
+        # v3.12 Option A: M0/M1 的拟合源沿用 v3.11 的收缩前分值（头部边界是人口前沿属性，
+        # 不被稀疏模型防虚高收缩重塑）；M2/M3 用最终 p_rows 做上中位数头尾解耦 + 断层吸附，
+        # 最后四条切线统一做视觉居中对齐（不改变任何模型档位归属）。
+        vis_plan = [float(r["S_plan"]) for r in p_rows
+                    if r["effort"] == "default" and r["avail"] == "双池"
+                    and r["S_plan"] != "" and float(r["S_plan"]) >= 0.0]
+        vis_exec = [float(r["S_exec"]) for r in p_rows
+                    if r["effort"] == "default" and r["S_exec"] != "" and float(r["S_exec"]) >= 0.0]
+        vis_e = [float(r["E"]) for r in p_rows
+                 if r["effort"] == "default" and r["E"] != "" and float(r["E"]) >= 0.0]
+
+        main_dual_pre = [r for r in head_rows
+                         if r["avail"] == "双池" and r["effort"] == "default" and r["n_total"] >= 3]
+        dual_plan_pos = [float(r["S_plan"]) for r in main_dual_pre if r["S_plan"] != "" and float(r["S_plan"]) >= 0.0]
         med_plan = statistics.median(dual_plan_pos) if dual_plan_pos else 0.0
         upper_plan = [x for x in dual_plan_pos if x >= med_plan]
         m0_cut = snap_local_max_gap(upper_plan, exact_jenks_dp(upper_plan, 6)[0])
 
         non_m0_exec = [
-            float(r["S_exec"]) for r in main_dual
+            float(r["S_exec"]) for r in main_dual_pre
             if r["S_exec"] != "" and float(r["S_exec"]) >= 0.0 and float(r["S_plan"]) < m0_cut
         ]
         med_exec = statistics.median(non_m0_exec) if non_m0_exec else 0.0
         upper_exec = [x for x in non_m0_exec if x >= med_exec]
         m1_cut = snap_local_max_gap(upper_exec, exact_jenks_dp(upper_exec, 3)[0])
 
+        # E 轴 M2/M3 头尾解耦：只用最终 p_rows 的上中位数子空间拟合 k=3，再在全部 rem_e_pos 上吸附。
+        main_dual = [r for r in p_rows if r["avail"] == "双池" and r["effort"] == "default" and r["n_total"] >= 3]
         rem_e_pos = [
             float(r["E"]) for r in main_dual
             if r["E"] != "" and float(r["E"]) >= 0.0
             and float(r["S_plan"]) < m0_cut and float(r["S_exec"]) < m1_cut
         ]
-        m23 = exact_jenks_dp(rem_e_pos, 3)
-        m2_cut = snap_local_max_gap(rem_e_pos, m23[0])
-        m3_cut = snap_local_max_gap(rem_e_pos, m23[1])
+        med_e = statistics.median(rem_e_pos) if rem_e_pos else 0.0
+        upper_e = [x for x in rem_e_pos if x >= med_e]
+        cuts_e = exact_jenks_dp(upper_e, 3)
+        m2_cut = snap_local_max_gap(rem_e_pos, cuts_e[0])
+        m3_cut = snap_local_max_gap(rem_e_pos, cuts_e[1])
+
+        # v3.12: 切线视觉居中对齐——把虚线移到上下相邻实测散点的正中。由于新切点仍落在
+        # 同一对相邻点之间，任何模型的档位归属都严格不变（纯视觉修正）。
+        def center_cut_in_plotted_gap(cut_val, vals, lo=None, hi=None):
+            above = [v for v in vals if v >= cut_val]
+            below = [v for v in vals if v < cut_val]
+            if not above or not below:
+                return cut_val
+            lo_a, hi_b = min(above), max(below)
+            mid = round((lo_a + hi_b) / 2.0, 3)
+            if hi_b < mid <= lo_a and (lo is None or mid > lo) and (hi is None or mid < hi):
+                return mid
+            return cut_val
+
+        for _ in range(4):  # M3 迭代收敛（最多 4 轮），再依次对齐 M2 / M1 / M0
+            _m3 = center_cut_in_plotted_gap(m3_cut, vis_e, lo=0.0, hi=m2_cut)
+            if _m3 == m3_cut:
+                break
+            m3_cut = _m3
+        m2_cut = center_cut_in_plotted_gap(m2_cut, vis_e, lo=m3_cut, hi=m1_cut)
+        m1_cut = center_cut_in_plotted_gap(m1_cut, vis_exec, lo=m2_cut, hi=m0_cut)
+        m0_cut = center_cut_in_plotted_gap(m0_cut, vis_plan, lo=m1_cut)
 
         for r in p_rows:
             sp, se, ev = r["S_plan"], r["S_exec"], r["E"]
