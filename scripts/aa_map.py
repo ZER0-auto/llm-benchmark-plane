@@ -56,7 +56,7 @@ AA_MAP = {
 
 # 刻意不映射的 slug。写出来是为了让 load_aa 的自检能区分"漏了"和"故意不要"：
 #   muse-wonder / muse-wonder-full / muse-spark-open：Muse 系列变体名有歧义，无法确认是哪份权重
-#   omniscience*：分数跨度太大，暂缓（见 README 已知限制 7）
+#   omniscience*：分数跨度太大，暂缓
 #   ling-3-1-flash-1019：display name 是 "Ling 3.1 Flash 1019"，带日期；平面里的 `ling3.1flash`
 #     来自致知 2026-10 的 "Ling-3.1-flash (xhigh)"，没有日期。两者是不是同一份权重无法确认，
 #     并进来会把两个快照混成一个（1017 与不带日期的 V4.1 Flash 就是这么分开的），宁可不并。
@@ -66,7 +66,7 @@ AA_MAP = {
 # 按既有口径处理即可（缺哪轴就不填、覆盖度低、图上标虚线白心环），不需要单独设规则。
 # 2026-10-28：glm-5-3-flash 在 AA 上消失（不是改名，见 fetch 差异）。映射先留着——
 # "永不命中"的告警既可能是 slug 写法漂移，也可能是榜单真的下架了模型，两者的区分证据在
-# data/weekly/observations.csv 与当轮的 aa_rows.csv，不靠删表。
+# 当轮的 aa_rows.csv 与抓取差异里，不靠删表。
 AA_UNMAPPED = {
     "muse-wonder", "muse-wonder-full", "muse-spark-open",
     "ling-3-1-flash-1019",
