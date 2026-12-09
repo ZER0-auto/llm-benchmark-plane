@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-09T08:30:11Z",
+  "generated_at": "2026-12-09T08:34:34Z",
   "benchmark_ref": {
     "generated_at": "2026-12-05",
     "cuts": {
@@ -1972,7 +1972,7 @@
       "source": "radar:awesome-free-ai-coding",
       "url": "https://raw.githubusercontent.com/mvalentsev/awesome-free-ai-coding/main/configs/opencode.json",
       "status": 200,
-      "ms": 1234,
+      "ms": 163,
       "free_count": 330,
       "error": null
     },
@@ -1980,7 +1980,7 @@
       "source": "radar:awesome-freellm-apis",
       "url": "https://raw.githubusercontent.com/open-free-llm-api/awesome-freellm-apis/main/status.json",
       "status": 200,
-      "ms": 564,
+      "ms": 121,
       "providers_enriched": 22,
       "error": null
     },
@@ -1988,7 +1988,7 @@
       "source": "radar:ClawLabsAI/free-ai-models",
       "url": "https://raw.githubusercontent.com/ClawLabsAI/free-ai-models/main/data/models.json",
       "status": 200,
-      "ms": 642,
+      "ms": 131,
       "free_count": 15,
       "error": null
     },
@@ -1996,7 +1996,7 @@
       "source": "official:nvidia",
       "url": "https://integrate.api.nvidia.com/v1/models",
       "status": 200,
-      "ms": 596,
+      "ms": 122,
       "free_count": 24,
       "error": null
     },
@@ -2004,7 +2004,7 @@
       "source": "official:modelscope",
       "url": "https://api-inference.modelscope.cn/v1/models",
       "status": 200,
-      "ms": 103,
+      "ms": 1223,
       "free_count": 42,
       "error": null
     },
@@ -2012,7 +2012,7 @@
       "source": "official:huggingface",
       "url": "https://router.huggingface.co/v1/models",
       "status": 200,
-      "ms": 1283,
+      "ms": 207,
       "free_count": 100,
       "error": null
     },
@@ -2020,7 +2020,7 @@
       "source": "official:chutes",
       "url": "https://llm.chutes.ai/v1/models",
       "status": 200,
-      "ms": 572,
+      "ms": 197,
       "free_count": 26,
       "error": null
     },
@@ -2028,7 +2028,7 @@
       "source": "official:sambanova",
       "url": "https://api.sambanova.ai/v1/models",
       "status": 200,
-      "ms": 526,
+      "ms": 592,
       "free_count": 4,
       "error": null
     },
@@ -2036,7 +2036,7 @@
       "source": "official:opencode",
       "url": "https://opencode.ai/zen/v1/models",
       "status": 200,
-      "ms": 1743,
+      "ms": 143,
       "free_count": 11,
       "error": null
     },
@@ -2044,7 +2044,7 @@
       "source": "official:kilo",
       "url": "https://api.kilo.ai/api/openrouter/models",
       "status": 200,
-      "ms": 1206,
+      "ms": 593,
       "free_count": 20,
       "error": null
     },
@@ -2052,7 +2052,7 @@
       "source": "official:requesty",
       "url": "https://router.requesty.ai/v1/models",
       "status": 200,
-      "ms": 1831,
+      "ms": 556,
       "free_count": 4,
       "error": null
     },
@@ -2060,7 +2060,7 @@
       "source": "official:openrouter",
       "url": "https://openrouter.ai/api/v1/models",
       "status": 200,
-      "ms": 897,
+      "ms": 93,
       "free_count": 15,
       "error": null
     },
@@ -2068,7 +2068,7 @@
       "source": "official:navy",
       "url": "https://api.navy/v1/models",
       "status": 200,
-      "ms": 607,
+      "ms": 697,
       "free_count": 76,
       "error": null
     },
@@ -2076,7 +2076,7 @@
       "source": "official:ovh",
       "url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models",
       "status": 200,
-      "ms": 1120,
+      "ms": 754,
       "free_count": 22,
       "error": null
     },
@@ -2084,7 +2084,7 @@
       "source": "official:routeway",
       "url": "https://api.routeway.ai/v1/models",
       "status": 200,
-      "ms": 686,
+      "ms": 141,
       "free_count": 6,
       "error": null
     },
@@ -2092,7 +2092,7 @@
       "source": "official:fireworks-ai",
       "url": "https://api.fireworks.ai/inference/v1/models",
       "status": 401,
-      "ms": 522,
+      "ms": 106,
       "free_count": 0,
       "error": "HTTP 401"
     },
@@ -2100,7 +2100,7 @@
       "source": "official:aihubmix",
       "url": "https://aihubmix.com/v1/models",
       "status": 200,
-      "ms": 621,
+      "ms": 202,
       "free_count": 0,
       "error": null
     }
