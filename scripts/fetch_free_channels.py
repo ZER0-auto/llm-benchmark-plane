@@ -38,6 +38,18 @@ PROVIDER_ALIAS = {
     "z-ai-zhipu-ai": "zai-glm",
     "chutes-ai": "chutes",
 }
+# 渠道级精确别名：(provider, 上游 model_id 小写) -> benchmark_re 规范键。
+# 只在目标键真实存在时命中，绝不凭空造模型。
+PROVIDER_MODEL_ALIASES = {
+    ("opencode", "deepseek-v4.1-flash-free"): "deepseekv4.1flash1017",
+}
+# 免费渠道目录的正交元数据缺省值（供动态发现、未在 providers_meta.json 登记的渠道兜底）。
+CHANNEL_FIELD_DEFAULTS = {
+    "trust_tier": "L4",
+    "access_mode": "api_key",
+    "free_type": "rotating_free",
+    "quota_scope": "per_channel",
+}
 NON_CHAT_KEYWORDS = (
     "embed", "rerank", "guard", "shield", "whisper", "tts", "flux", "sdxl",
     "bge-", "nv-embed", "cosmos-predict", "deplot", "paligemma", "parse",
@@ -79,7 +91,14 @@ def norm_key(s):
     s = re.sub(r"\(free\)$", "", s).strip()
     return re.sub(r"[^a-z0-9.]+", "", s)
 
-def match_benchmark(raw_model_id, raw_name, plane_by_key):
+def match_benchmark(raw_model_id, raw_name, plane_by_key, provider=None):
+    # 渠道级精确别名优先：OpenCode Zen 的 deepseek-v4.1-flash-free 是 M1 级 1017 快照。
+    if provider:
+        for raw in (raw_model_id, raw_name):
+            target = PROVIDER_MODEL_ALIASES.get((provider, (raw or "").strip().lower()))
+            if target and target in plane_by_key:
+                return plane_by_key[target], f"provider_alias:{target}"
+
     candidates = []
     for raw in (raw_model_id, raw_name):
         k = norm_key(raw)
@@ -298,7 +317,7 @@ def main():
     # --- Join with benchmark_re.json ---
     entries, unrated = [], []
     for rec in merged.values():
-        brow, rule = match_benchmark(rec["model_id"], rec["raw_name"], plane_by_key)
+        brow, rule = match_benchmark(rec["model_id"], rec["raw_name"], plane_by_key, rec["provider"])
         cap, cap_reason = classify_capacity(rec["provider"], rec["context_window"], providers_meta)
         pmeta = providers_meta.get(rec["provider"], {})
         if brow:
@@ -309,6 +328,10 @@ def main():
                 "plane_key": brow["key"],
                 "display_name": brow["name"],
                 "tier": brow["tier"],
+                "trust_tier": pmeta.get("trust_tier", "L4"),
+                "access_mode": pmeta.get("access_mode", "api_key"),
+                "free_type": pmeta.get("free_type", "rotating_free"),
+                "quota_scope": pmeta.get("quota_scope", "per_channel"),
                 "S_plan": brow["S_plan"],
                 "S_exec": brow["S_exec"],
                 "R": brow["R"],
@@ -343,6 +366,15 @@ def main():
         r["provider"],
     ))
     unrated.sort(key=lambda r: (0 if r["capacity"] == "task" else 1, r["provider"], r["model_id"]))
+
+    # --- 输出前补齐渠道正交元数据：静态 25 家与社区雷达动态发现的渠道一视同仁 ---
+    for pid, cfg in providers_meta.items():
+        for fld, default in CHANNEL_FIELD_DEFAULTS.items():
+            cfg.setdefault(fld, default)
+        if not (cfg.get("constraints") or "").strip():
+            note = ((cfg.get("quota") or {}).get("note") or "").strip()
+            cfg["constraints"] = (f"社区雷达发现，配额以官方页面为准（{note[:60]}）" if note
+                                  else "社区雷达发现，配额与稳定性以官方页面为准，适合轻量任务")
 
     summary = {
         "providers_total": len(providers_meta),

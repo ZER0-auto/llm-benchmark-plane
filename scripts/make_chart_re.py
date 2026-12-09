@@ -327,8 +327,42 @@ tr.is-m4{color:#94a3b8}
 .src-foot{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mut);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .src-foot a{color:#475569;text-decoration:none;background:#f8fafc;border:1px solid var(--line);border-radius:6px;padding:2px 7px}
 .src-foot a:hover{border-color:#94a3b8;color:#0f172a}
+.page-nav{display:flex;gap:6px;margin:0 0 14px;border-bottom:1px solid var(--line);padding-bottom:9px}
+.nav-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;border-radius:8px;padding:5px 12px;font-size:12.5px;font-weight:600;color:var(--mut);text-decoration:none}
+.nav-btn:hover{color:var(--ink);background:#f1f5f9}
+.nav-btn.on{color:#fff;background:#0f172a;border-color:#0f172a}
+.nav-badge{display:inline-block;min-width:18px;text-align:center;border-radius:9px;padding:0 5px;font-size:10.5px;line-height:16px;background:#e2e8f0;color:#334155;font-variant-numeric:tabular-nums}
+.nav-btn.on .nav-badge{background:#38bdf8;color:#082f49}
+[hidden]{display:none!important}
+.page-title{font-size:16px;margin:2px 0 6px}
+.muted{color:var(--mut);font-weight:500}
+.free-controls .seg{flex-wrap:wrap}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(370px,1fr));gap:12px}
+.fc-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fc-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fc-head b{font-size:13px}
+.fc-head code{font-size:11px;color:var(--mut);background:#f8fafc;border:1px solid var(--line);border-radius:5px;padding:0 5px}
+.trust-badge{display:inline-block;border-radius:5px;padding:1px 6px;font-size:10.5px;font-weight:700;letter-spacing:.3px}
+.trust-L1{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+.trust-L2{background:#ffedd5;color:#9a3412;border:1px solid #fdba74}
+.trust-L3{background:#e0f2fe;color:#075985;border:1px solid #7dd3fc}
+.trust-L4{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1}
+.fc-constraints{font-size:11.5px;color:var(--mut);margin:7px 0 9px;line-height:1.55}
+.fc-models{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fc-model{border:1px solid var(--line);background:#f8fafc;border-radius:7px;padding:2px 7px;font-size:11.5px;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;gap:5px}
+.fc-model:hover{border-color:#94a3b8;background:#fff}
+.fc-model .badge{margin-left:0}
+.fc-mid{font-size:10.5px;color:var(--mut)}
+.fc-elim{margin-top:12px;padding:8px 12px;border:1px dashed var(--line);border-radius:9px;background:#fff;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc-empty{padding:18px;border:1px dashed var(--line);border-radius:10px;color:var(--mut);background:#fff;font-size:12.5px}
+@media(max-width:860px){.fc-grid{grid-template-columns:1fr}}
 </style></head><body><div class="wrap">
 <div class="hdr-row"><h1>LLM 能力分档</h1><a class="gh-link" href="https://github.com/ZER0-auto/llm-benchmark-plane" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a></div>
+<nav class="page-nav" id="page-nav">
+  <a class="nav-btn on" href="#models" data-page="models">模型能力分档</a>
+  <a class="nav-btn" href="#free-channels" data-page="free">免费渠道目录 (L1–L4)<span class="nav-badge" id="free-nav-badge">0</span></a>
+</nav>
+<div id="page-models" class="page">
 <div class="sub" id="subline"></div>
 <div class="refbar" id="refbar"></div>
 <div class="legend" id="legend"></div>
@@ -378,12 +412,57 @@ tr.is-m4{color:#94a3b8}
   </div>
 </div>
 <div class="src-card" id="sources-card"></div>
+</div>
+
+<div id="page-free" class="page" hidden>
+  <h2 id="free-channels" class="page-title">免费渠道目录 <span class="muted">L1–L4</span></h2>
+  <div class="sub" id="free-subline"></div>
+  <div class="controls free-controls">
+    <input type="search" id="fq" placeholder="搜索渠道 / 模型…">
+    <span class="ctrl-sep"></span>
+    <span class="ctrl-lbl">渠道层级</span>
+    <div class="seg" id="ftier-seg">
+      <button class="cap-btn" data-ftier="l1">仅 L1</button>
+      <button class="cap-btn on" data-ftier="l1l2">L1 + L2</button>
+      <button class="cap-btn" data-ftier="all">全部 L1–L4</button>
+      <button class="cap-btn" data-ftier="l3">L3</button>
+      <button class="cap-btn" data-ftier="l4">L4</button>
+    </div>
+    <span class="ctrl-sep"></span>
+    <span class="ctrl-lbl">接入形态</span>
+    <div class="seg" id="facc-seg">
+      <button class="cap-btn on" data-facc="all">全部</button>
+      <button class="cap-btn" data-facc="cli_harness">CLI 底座</button>
+      <button class="cap-btn" data-facc="api_key">API Key</button>
+    </div>
+    <span class="ctrl-sep"></span>
+    <span class="ctrl-lbl">免费类型</span>
+    <div class="seg" id="ftype-seg">
+      <button class="cap-btn on" data-ftype="all">全部</button>
+      <button class="cap-btn" data-ftype="daily_reset">每日重置</button>
+      <button class="cap-btn" data-ftype="rotating_free">高频轮换</button>
+      <button class="cap-btn" data-ftype="daily_checkin">签到积分</button>
+      <button class="cap-btn" data-ftype="one_time_trial">一次性赠金</button>
+    </div>
+    <span class="ctrl-sep"></span>
+    <span class="ctrl-lbl">模型档位</span>
+    <div class="seg" id="fmtier-seg">
+      <button class="cap-btn on" data-fmtier="all">全部</button>
+      <button class="cap-btn" data-fmtier="m0m3">M0–M3</button>
+      <button class="cap-btn" data-fmtier="m1m2">M1–M2</button>
+      <button class="cap-btn" data-fmtier="m1">仅 M1</button>
+    </div>
+    <span class="sub" style="margin:0 0 0 auto" id="fcnt"></span>
+  </div>
+  <div id="free-dir"></div>
+</div>
 <div class="tip" id="tip"></div>
 </div>
 
 <script>
 const META = __META__;
 const PROFILES = __PROFILES__;
+const FREE_CHANNELS = __FREE_CHANNELS__;
 const TCOL = { M0: "#b45309", M1: "#1d4ed8", M2: "#15803d", M3: "#475569", M4: "#94a3b8", "仅R": "#cbd5e1" };
 let activeCap = META.public_cap_default || "0.2";
 
@@ -428,7 +507,7 @@ function getFiltered(){
     if(filter === "dual" && r.effort !== "default") return false;
     if(filter === "dual" && r.avail !== "双池" && !r.is_new && !(r.avail === "仅执行" && r.tier !== "M4")) return false;
     if(filter === "low" && r.effort === "default") return false;
-    if(filter === "free" && !r.free_channels) return false;
+    if(filter === "free" && (!r.free_channels || r.tier === "M4")) return false;
     if(query){
       const hay = (r.name + " " + r.key + " " + (r.vendor || "") + " " + r.tier + " " + r.free_channels + " " + r.effort_tags).toLowerCase();
       if(!hay.includes(query)) return false;
@@ -626,7 +705,7 @@ function renderTable(list){
     const effCls = r.effort === "default" ? "b-eff" : "b-low";
     const rowCls = [r.effort !== "default" ? "is-low" : "", r.tier === "M4" ? "is-m4" : ""].filter(Boolean).join(" ");
     const shrHtml = r.shrink_note ? `<span class="badge b-shr">${r.shrink_note}</span>` : `<span style="color:#cbd5e1">—</span>`;
-    const freeHtml = r.free_channels ? r.free_channels.split(", ").map(x=>`<span class="badge b-free">${x}</span>`).join(" ") : `<span style="color:#cbd5e1">—</span>`;
+    const freeHtml = r.free_channels ? r.free_channels.split(", ").map(x=>`<span class="badge b-free fc-link" data-model="${r.name.replace(/"/g, "&quot;")}" title="在免费渠道目录中定位该模型">${x}</span>`).join(" ") : `<span style="color:#cbd5e1">—</span>`;
     return `<tr class="${rowCls}">
       <td class="num" style="color:var(--mut)">${r.rank}</td>
       <td><span class="badge ${tCls}">${r.tier}</span></td>
@@ -704,13 +783,170 @@ function renderSources(){
       `<span>+ 12 家官方公开 /v1/models（NVIDIA · ModelScope · HuggingFace · Chutes · SambaNova · OpenRouter · OpenCode · Kilo · Requesty · Navy · OVH · RouteWay）</span></div>`;
   }
 }
-update();
+/* ===== 免费渠道目录（L1–L4）独立视图 ===== */
+const FC_PROVIDERS = FREE_CHANNELS.providers || {};
+const FC_ENTRIES = FREE_CHANNELS.entries || [];
+const FC_BY_PROVIDER = {};
+FC_ENTRIES.forEach(e => { (FC_BY_PROVIDER[e.provider] = FC_BY_PROVIDER[e.provider] || []).push(e); });
+
+const freeState = { tier: "l1l2", access: "all", freeType: "all", modelTier: "all", q: "" };
+const ACCESS_LABEL = { api_key: "API Key", cli_harness: "CLI 底座" };
+const FREE_TYPE_LABEL = { daily_reset: "每日重置", monthly_credit: "月度额度", daily_checkin: "签到积分", rotating_free: "高频轮换", one_time_trial: "一次性赠金" };
+const SCOPE_LABEL = { per_model: "单模型池", per_channel: "渠道共享池", hybrid: "总池+子上限" };
+const TIER_GROUP = { l1: ["L1"], l1l2: ["L1", "L2"], all: ["L1", "L2", "L3", "L4"], l3: ["L3"], l4: ["L4"] };
+
+function tierInRange(tier) {
+  if (freeState.modelTier === "all") return true;
+  if (freeState.modelTier === "m0m3") return ["M0", "M1", "M2", "M3"].includes(tier);
+  if (freeState.modelTier === "m1m2") return tier === "M1" || tier === "M2";
+  return tier === "M1";
+}
+
+function providerKept(pid, cfg) {
+  return (FC_BY_PROVIDER[pid] || []).length > 0 || (cfg.trust_tier === "L1" && cfg.access_mode === "cli_harness");
+}
+
+function renderFreeDir() {
+  const groups = TIER_GROUP[freeState.tier] || TIER_GROUP.l1l2;
+  const cards = [], eliminated = [];
+  Object.keys(FC_PROVIDERS).sort().forEach(pid => {
+    const cfg = FC_PROVIDERS[pid];
+    if (!groups.includes(cfg.trust_tier)) return;
+    if (freeState.access !== "all" && cfg.access_mode !== freeState.access) return;
+    if (freeState.freeType !== "all" && cfg.free_type !== freeState.freeType) return;
+    const ents = (FC_BY_PROVIDER[pid] || []).filter(e => tierInRange(e.tier));
+    const hay = [pid, cfg.display_name || "", cfg.constraints || "",
+                 ...ents.flatMap(e => [e.model_id, e.plane_key, e.display_name])].join(" ").toLowerCase();
+    if (freeState.q && !hay.includes(freeState.q)) return;
+    if (ents.length === 0 && !(cfg.trust_tier === "L1" && cfg.access_mode === "cli_harness")) {
+      eliminated.push(pid); return;
+    }
+    cards.push({ pid, cfg, ents });
+  });
+
+  const keptCount = Object.keys(FC_PROVIDERS).filter(pid => providerKept(pid, FC_PROVIDERS[pid])).length;
+  document.getElementById("free-nav-badge").textContent = keptCount;
+  document.getElementById("fcnt").textContent = `${cards.length} 家展示 / ${eliminated.length} 家淘汰`;
+  document.getElementById("free-subline").textContent =
+    `${FC_ENTRIES.length} 条 M0–M3 免费模型映射 · ${keptCount} 家有效渠道 · 基准 ${(FREE_CHANNELS.benchmark_ref || {}).generated_at || "—"} · 数据 ${FREE_CHANNELS.generated_at || "—"}`;
+
+  const cardHtml = cards.map(({ pid, cfg, ents }) => {
+    const byPlane = {};
+    ents.forEach(e => {
+      const rec = byPlane[e.plane_key] = byPlane[e.plane_key] || { tier: e.tier, name: e.display_name, ids: [] };
+      if (!rec.ids.includes(e.model_id)) rec.ids.push(e.model_id);
+    });
+    const tags = Object.keys(byPlane).map(pk => {
+      const m = byPlane[pk];
+      return `<button class="fc-model" data-model="${m.name.replace(/"/g, "&quot;")}" title="${m.ids.join(" · ")}"><span class="badge t-${m.tier}">${m.tier}</span>${m.name}<span class="fc-mid">${m.ids.length > 1 ? " ×" + m.ids.length : ""}</span></button>`;
+    }).join("");
+    const empty = ents.length === 0
+      ? `<span class="fc-mid">无公开 /v1/models 枚举 · CLI 底座直调，模型清单以客户端为准</span>` : "";
+    return `<div class="fc-card" data-provider="${pid}">
+      <div class="fc-head">
+        <span class="trust-badge trust-${cfg.trust_tier}">${cfg.trust_tier}</span>
+        <b>${cfg.display_name || pid}</b>
+        <code>${pid}</code>
+        <span class="badge b-eff">${ACCESS_LABEL[cfg.access_mode] || cfg.access_mode}</span>
+        <span class="badge b-free">${FREE_TYPE_LABEL[cfg.free_type] || cfg.free_type}</span>
+        <span class="badge b-shr">${SCOPE_LABEL[cfg.quota_scope] || cfg.quota_scope}</span>
+      </div>
+      <div class="fc-constraints">${cfg.constraints || ""}</div>
+      <div class="fc-models">${tags}${empty}</div>
+    </div>`;
+  }).join("");
+
+  const elimHtml = eliminated.length
+    ? `<div class="fc-elim" title="${eliminated.join(" · ")}"><b>淘汰区</b>（无 M0–M3 免费模型，${eliminated.length} 家）：${eliminated.join(" · ")}</div>`
+    : "";
+  document.getElementById("free-dir").innerHTML =
+    (cardHtml ? `<div class="fc-grid">${cardHtml}</div>` : `<div class="fc-empty">当前筛选下没有渠道。</div>`) + elimHtml;
+}
+
+function setFreeTier(tier) {
+  freeState.tier = tier;
+  document.querySelectorAll("#ftier-seg .cap-btn").forEach(x => x.classList.toggle("on", x.dataset.ftier === tier));
+}
+
+document.querySelectorAll("#ftier-seg .cap-btn").forEach(b => b.addEventListener("click", () => {
+  setFreeTier(b.dataset.ftier);
+  renderFreeDir();
+}));
+document.querySelectorAll("#facc-seg .cap-btn").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#facc-seg .cap-btn").forEach(x => x.classList.remove("on"));
+  b.classList.add("on");
+  freeState.access = b.dataset.facc;
+  renderFreeDir();
+}));
+document.querySelectorAll("#ftype-seg .cap-btn").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#ftype-seg .cap-btn").forEach(x => x.classList.remove("on"));
+  b.classList.add("on");
+  freeState.freeType = b.dataset.ftype;
+  renderFreeDir();
+}));
+document.querySelectorAll("#fmtier-seg .cap-btn").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#fmtier-seg .cap-btn").forEach(x => x.classList.remove("on"));
+  b.classList.add("on");
+  freeState.modelTier = b.dataset.fmtier;
+  renderFreeDir();
+}));
+document.getElementById("fq").addEventListener("input", e => {
+  freeState.q = e.target.value.trim().toLowerCase();
+  renderFreeDir();
+});
+document.getElementById("free-dir").addEventListener("click", e => {
+  const b = e.target.closest(".fc-model");
+  if (b) gotoModel(b.dataset.model);
+});
+document.getElementById("tb").addEventListener("click", e => {
+  const b = e.target.closest(".fc-link");
+  if (!b) return;
+  document.getElementById("fq").value = b.dataset.model;
+  freeState.q = b.dataset.model.toLowerCase();
+  setFreeTier("all");
+  location.hash = "#free-channels";
+  renderFreeDir();
+});
+
+function gotoModel(name) {
+  document.getElementById("q").value = name;
+  query = name.toLowerCase();
+  location.hash = "#models";
+  route();
+}
+
+const pageModels = document.querySelector("#page-models");
+const pageFree = document.querySelector("#page-free");
+function route() {
+  const isFree = location.hash.replace(/^#/, "").startsWith("free-channels");
+  pageModels.hidden = isFree;
+  pageFree.hidden = !isFree;
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("on", (b.dataset.page === "free") === isFree));
+  if (isFree) renderFreeDir(); else update();
+}
+window.addEventListener("hashchange", route);
+route();
 </script></body></html>
 """
+
+free_payload = {"generated_at": None, "benchmark_ref": {}, "providers": {}, "summary": {}, "entries": []}
+fc_path = OUT / "free_channels.json"
+if fc_path.exists():
+    with open(fc_path, encoding="utf-8") as f:
+        fc = json.load(f)
+    free_payload = {
+        "generated_at": fc.get("generated_at"),
+        "benchmark_ref": fc.get("benchmark_ref", {}),
+        "providers": fc.get("providers", {}),
+        "summary": fc.get("summary", {}),
+        # 红线：嵌入式免费渠道目录永不携带 M4（仅保留 M0–M3）
+        "entries": [e for e in fc.get("entries", []) if e.get("tier") in ("M0", "M1", "M2", "M3")],
+    }
 
 html_str = (
     HTML.replace("__META__", json.dumps(meta, ensure_ascii=False, separators=(",", ":")))
     .replace("__PROFILES__", json.dumps(profiles, ensure_ascii=False, separators=(",", ":")))
+    .replace("__FREE_CHANNELS__", json.dumps(free_payload, ensure_ascii=False, separators=(",", ":")))
 )
 out_html = OUT / "benchmark_re.html"
 out_html.write_text(html_str, encoding="utf-8")

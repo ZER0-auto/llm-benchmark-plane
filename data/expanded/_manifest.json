@@ -5,7 +5,7 @@
     "pool": "R",
     "public": false,
     "note": "LiveBench 2.0 Reasoning",
-    "count": 45
+    "count": 46
   },
   {
     "id": "lb2_research",
@@ -13,7 +13,7 @@
     "pool": "R",
     "public": false,
     "note": "LiveBench 2.0 Research",
-    "count": 45
+    "count": 46
   },
   {
     "id": "lb2_data_analysis",
@@ -21,7 +21,7 @@
     "pool": "R",
     "public": false,
     "note": "LiveBench 2.0 Data Analysis",
-    "count": 45
+    "count": 46
   },
   {
     "id": "lb2_coding",
@@ -29,7 +29,7 @@
     "pool": "E",
     "public": false,
     "note": "LiveBench 2.0 Coding",
-    "count": 45
+    "count": 46
   },
   {
     "id": "lb2_agentic",
@@ -37,7 +37,7 @@
     "pool": "E",
     "public": false,
     "note": "LiveBench 2.0 Agentic",
-    "count": 45
+    "count": 46
   },
   {
     "id": "lb2_design",
@@ -45,7 +45,7 @@
     "pool": "E",
     "public": false,
     "note": "LiveBench 2.0 Design",
-    "count": 45
+    "count": 46
   },
   {
     "id": "scale_hle_diamond",
@@ -277,7 +277,7 @@
     "pool": "E",
     "public": false,
     "note": "LMArena Agent",
-    "count": 78
+    "count": 76
   },
   {
     "id": "ppbench",
@@ -349,7 +349,7 @@
     "pool": "E",
     "public": false,
     "note": "AA AutomationBench",
-    "count": 27
+    "count": 26
   },
   {
     "id": "bl_aa_cwebench",
