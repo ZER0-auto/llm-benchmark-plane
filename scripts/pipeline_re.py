@@ -1833,8 +1833,11 @@ def main():
         upper_plan = [x for x in dual_plan_pos if x >= med_plan]
         m0_cut = snap_local_max_gap(upper_plan, exact_jenks_dp(upper_plan, 6)[0])
 
+        # M1/M2/M3 统一在最终收缩后的 main_dual 上拟合，避免未收缩稀疏幽灵点（0.96~1.06）
+        # 填平 M1 真实断层引发 M1/M2 链式上跳；m0_cut 仍基于 main_dual_pre（v3.12 方案 A）。
+        main_dual = [r for r in p_rows if r["avail"] == "双池" and r["effort"] == "default" and r["n_total"] >= 3]
         non_m0_exec = [
-            float(r["S_exec"]) for r in main_dual_pre
+            float(r["S_exec"]) for r in main_dual
             if r["S_exec"] != "" and float(r["S_exec"]) >= 0.0 and float(r["S_plan"]) < m0_cut
         ]
         med_exec = statistics.median(non_m0_exec) if non_m0_exec else 0.0
@@ -1842,7 +1845,6 @@ def main():
         m1_cut = snap_local_max_gap(upper_exec, exact_jenks_dp(upper_exec, 3)[0])
 
         # E 轴 M2/M3 头尾解耦：只用最终 p_rows 的上中位数子空间拟合 k=3，再在全部 rem_e_pos 上吸附。
-        main_dual = [r for r in p_rows if r["avail"] == "双池" and r["effort"] == "default" and r["n_total"] >= 3]
         rem_e_pos = [
             float(r["E"]) for r in main_dual
             if r["E"] != "" and float(r["E"]) >= 0.0

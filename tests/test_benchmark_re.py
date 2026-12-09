@@ -882,6 +882,42 @@ class TestBenchmarkRE(unittest.TestCase):
         self.assertIn("minimax-code-cli", embedded["providers"])
         self.assertEqual(embedded["providers"]["minimax-code-cli"]["access_mode"], "cli_harness")
 
+    # 33. AA multi-page RSC parser (single-board "score" + legacy fallback) and M1 post-shrink guard
+    def test_33_aa_multipage_parser_and_m1_post_shrink_guard(self):
+        sys.path.insert(0, str(SCRIPTS))
+        import fetch_aa
+
+        ids = [s[0] for s in fetch_aa.EVAL_SOURCES]
+        self.assertEqual(
+            ids, ["aa_hle", "aa_lcr", "aa_critpt", "aa_scicode", "aa_omniscience", "aa_automation"],
+            f"EVAL_SOURCES must cover the six AA sub-scores, got {ids}")
+
+        # 新版单榜结构：每页只有本榜 "score"；重复 slug 保留首条；支持负分与小数
+        page = ('{"slug":"dup","name":"First","shortName":"F","score":-0.125},'
+                '{"slug":"dup","name":"Second","shortName":"S","score":0.9},'
+                '{"slug":"pos","name":"Pos","shortName":"P","score":0.5}')
+        rows = fetch_aa.parse_eval_page(page, "aa_hle", "hle")
+        self.assertEqual([(r["model_slug"], r["score"]) for r in rows],
+                         [("dup", -0.125), ("pos", 0.5)],
+                         "single-board parser must dedupe by slug (first wins) and keep negative decimals")
+        self.assertEqual(rows[0]["model_name"], "First")
+
+        # 兼容回退：旧版命名字段
+        legacy = '{"slug":"old","name":"Old","shortName":"O","hle":0.42}'
+        rows = fetch_aa.parse_eval_page(legacy, "aa_hle", "hle")
+        self.assertEqual([(r["model_slug"], r["score"]) for r in rows], [("old", 0.42)])
+
+        # M1 切点必须落在锚点 1.000 之下，锚点留在 M1，且 M2 不被链式上跳挤空
+        self.assertLess(self.cuts["M1"], 1.000,
+                        f"M1 cut {self.cuts['M1']} crossed the 1.000 anchor: sparse pre-shrink "
+                        f"ghosts filled the real M1 gap")
+        anc = self.by_key["deepseekv4.1flash1017"]
+        self.assertEqual(anc["tier"], "M1",
+                         f"anchor DeepSeek V4.1 Flash 1017 must stay in M1, got {anc['tier']}")
+        m2_default = [r for r in self.rows if r["tier"] == "M2" and r["effort"] == "default"]
+        self.assertGreaterEqual(len(m2_default), 20,
+                                f"M2 collapsed to {len(m2_default)} default-effort models (chain jump)")
+
 
 if __name__ == "__main__":
     unittest.main()
