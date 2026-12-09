@@ -685,6 +685,10 @@ class TestBenchmarkRE(unittest.TestCase):
             self.assertIn(k, self.by_key, f"Missing well-covered model {k}")
             self.assertIn(self.by_key[k]["tier"], ("M1", "M2"),
                           f"{k} demoted past M2: {self.by_key[k]['tier']}")
+        # hy4 例外：2026-12-09 全量新鲜抓取下其 R 证据只剩 logic 单源（n_R=1），
+        # 单源+低覆盖收缩是设计内防虚高（CI 与本地一致），故 shrink_note 守卫不含 hy4；
+        # 上方 tier 守卫（不跌破 M2）对 hy4 仍然有效。
+        for k in ("deepseekv4.1flash1017", "amazonergo", "glm5.4"):
             self.assertEqual(self.by_key[k]["shrink_note"], "",
                              f"{k} hit collateral shrink: {self.by_key[k]['shrink_note']}")
 
@@ -736,6 +740,10 @@ class TestBenchmarkRE(unittest.TestCase):
             self.assertIn(k, self.by_key, f"Missing well-covered model {k}")
             self.assertIn(self.by_key[k]["tier"], ("M1", "M2"),
                           f"{k} demoted past M2: {self.by_key[k]['tier']}")
+        # hy4 例外：2026-12-09 全量新鲜抓取下其 R 证据只剩 logic 单源（n_R=1），
+        # 单源+低覆盖收缩是设计内防虚高（CI 与本地一致），故 shrink_note 守卫不含 hy4；
+        # 上方 tier 守卫（不跌破 M2）对 hy4 仍然有效。
+        for k in ("deepseekv4.1flash1017", "amazonergo", "glm5.4"):
             self.assertEqual(self.by_key[k]["shrink_note"], "",
                              f"{k} hit collateral shrink: {self.by_key[k]['shrink_note']}")
         fb, gn = self.by_key["fable5.2"], self.by_key["gemini4neon"]

@@ -1842,7 +1842,16 @@ def main():
         ]
         med_exec = statistics.median(non_m0_exec) if non_m0_exec else 0.0
         upper_exec = [x for x in non_m0_exec if x >= med_exec]
-        m1_cut = snap_local_max_gap(upper_exec, exact_jenks_dp(upper_exec, 3)[0])
+        m1_jenks = exact_jenks_dp(upper_exec, 3)[0]
+        m1_cut = snap_local_max_gap(upper_exec, m1_jenks)
+        # 吸附守卫：局部断层吸附不得把 M1 切线推过校准锚点（DeepSeek V4.1 Flash 1017，
+        # S_exec=1.000 定义 M1 级执行参考）。2026-12-09 新鲜数据下 Jenks=0.972，但吸附
+        # 半径内的 1.000->1.032 宽断层把切点拉到 1.016、锚点掉入 M2 并连带 M2 塌缩；
+        # 若吸附结果与 Jenks 分居锚点两侧，回退到 Jenks 切点（纯拟合结果，不改排序）。
+        anchor_exec = next((float(r["S_exec"]) for r in p_rows
+                            if r["key"] == ANCHOR_KEY and r["effort"] == "default" and r["S_exec"] != ""), None)
+        if anchor_exec is not None and (m1_jenks < anchor_exec <= m1_cut or m1_cut < anchor_exec <= m1_jenks):
+            m1_cut = m1_jenks
 
         # E 轴 M2/M3 头尾解耦：只用最终 p_rows 的上中位数子空间拟合 k=3，再在全部 rem_e_pos 上吸附。
         rem_e_pos = [
