@@ -359,7 +359,6 @@ M4,LFM2.5-2.6B,lfm2.52.6b,-2.763,-2.836,-2.891,aihubmix,free_account,lfm-2.5-2.6
 仅R,Qwen3 14B,qwen314b,0.039,,,huggingface,free_account,Qwen/Qwen3-14B,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen314b
 仅R,Gemma 3 27B,gemma327b,0.186,,,huggingface,free_account,google/gemma-3-27b-it,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:gemma327b
 仅R,Qwen3 Next 80B A3B Instruct,qwen3next80ba3binstruct,0.504,,,huggingface,free_account,Qwen/Qwen3-Next-80B-A3B-Instruct,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen3next80ba3binstruct
-仅R,Qwen3 VL 235B A22B Instruct,qwen3vl235ba22binstruct,0.529,,,huggingface,free_account,Qwen/Qwen3-VL-235B-A22B-Instruct,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen3vl235ba22binstruct
 仅R,Qwen3 32B,qwen332b,0.1,,,huggingface,free_account,Qwen/Qwen3-32B,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen332b
 仅R,Qwen3 235B A22B Instruct 2507,qwen3235ba22binstruct2507,0.461,,,huggingface,free_account,Qwen/Qwen3-235B-A22B-Instruct-2507,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:qwen3235ba22binstruct2507
 仅R,Llama 3.1 70B,llama3.170b,0.191,,,huggingface,free_account,meta-llama/Llama-3.1-70B-Instruct,burst,,ctx=unknown; 月度免费额度(适合突发/轻任务),live,exact:llama3.170b

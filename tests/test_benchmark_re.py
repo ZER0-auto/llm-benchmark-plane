@@ -1068,6 +1068,25 @@ class TestBenchmarkRE(unittest.TestCase):
             self.assertFalse(inv["older_name"] == "Step 5 Preview" and inv["newer_name"] == "Step 5",
                              f"Step 5 Preview -> Step 5 inversion present: {inv}")
 
+    # 37. v3.18: generalized lineage EB prior across same-vendor model families
+    def test_37_lineage_eb_prior_monotonicity(self):
+        ling_new = self.by_key["ling3.2flash"]
+        ling_old = self.by_key["ling3.1flash"]
+        self.assertGreaterEqual(float(ling_new["E"]), float(ling_old["E"]),
+                                f"Ling 3.2 Flash E {ling_new['E']} fell below Ling 3.1 Flash {ling_old['E']}")
+        self.assertNotIn(ling_new["tier"], ("M0", "M1"),
+                         f"Ling 3.2 Flash over-promoted to {ling_new['tier']}")
+
+        self.assertGreaterEqual(float(self.by_key["qwen4maxpreview"]["E"]),
+                                float(self.by_key["qwen3.8max"]["E"]),
+                                "Qwen4-Max-Preview E fell below Qwen3.8-Max")
+        self.assertGreaterEqual(float(self.by_key["kimik2.7"]["E"]),
+                                float(self.by_key["kimik2.6"]["E"]),
+                                "Kimi K2.7 E fell below Kimi K2.6")
+        if "swe2.1" in self.by_key:
+            self.assertNotIn(self.by_key["swe2.1"]["tier"], ("M0", "M1"),
+                             f"SWE-2.1 over-promoted to {self.by_key['swe2.1']['tier']}")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1618,27 +1618,33 @@ def main():
         prior_R = statistics.median(_multi_R) if _multi_R else 0.50
         prior_E = statistics.median(_multi_E) if _multi_E else 0.50
 
-        # v3.17: preview-backed EB prior. When a preview sibling has solid evidence
-        # (>= 3 boards, >= 2 independent orgs on the axis), its fitted score becomes a
-        # floor for the formal model's prior so the formal can never be over-shrunk below it.
-        preview_prior_R, preview_prior_E = {}, {}
-        for pk in all_keys:
-            if effort_of.get(pk) != "default" or not pk.endswith("preview"):
+        # v3.18: generalized lineage EB prior across same-vendor model families.
+        # Every default model gets a topological slot inside its (vendor, family)
+        # lineage; older versions (and same-version previews) run first so a
+        # well-evidenced predecessor can only raise, never lower, the next prior.
+        key_lineage = {}
+        for lk in all_keys:
+            if effort_of.get(lk) != "default":
                 continue
-            base_formal = pk[:-7]
-            _pR = [(w_R[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_R.get(pk, []) if s in w_R]
-            _pE = [(w_E[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_E.get(pk, []) if s in w_E]
-            if len(_pR) >= 3 and len({SOURCES[s]["org"] for _, _, s in _pR}) >= 2:
-                _r0 = fit_1d_robust(cap_per_model_org_items(_pR))
-                if _r0 is not None:
-                    preview_prior_R[base_formal] = _r0
-            if len(_pE) >= 3 and len({SOURCES[s]["org"] for _, _, s in _pE}) >= 2:
-                _e0 = fit_1d_robust(cap_per_model_org_items(_pE))
-                if _e0 is not None:
-                    preview_prior_E[base_formal] = _e0
+            _nm = names.get(lk, lk)
+            _skel, _ver = series_version(_nm)
+            if _ver is None:
+                continue
+            _is_prev = bool(re.search(r"\bpreview\b", _nm, re.I))
+            _fam = re.sub(r"\s+", " ", re.sub(r"\bpreview\b", "", _skel)).strip()
+            _vend = infer_vendor(lk, _nm)
+            key_lineage[lk] = ((_vend, _fam), (_ver, 0 if _is_prev else 1))
+
+        ordered_keys = sorted(
+            all_keys,
+            key=lambda lk: (0 if lk in key_lineage else 1,
+                            key_lineage[lk][1] if lk in key_lineage else (9999.0, 9),
+                            lk),
+        )
+        lineage_final_R, lineage_final_E = {}, {}
 
         p_rows = []
-        for k in all_keys:
+        for k in ordered_keys:
             pR = [(w_R[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_R.get(k, []) if s in w_R]
             pE = [(w_E[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_E.get(k, []) if s in w_E]
             R_raw = fit_1d_robust(cap_per_model_org_items(pR)) if pR else None
@@ -1646,8 +1652,15 @@ def main():
             if R_raw is None and E_raw is None:
                 continue
 
-            eff_prior_R = max(prior_R, preview_prior_R.get(k, prior_R)) if effort_of[k] == "default" else prior_R
-            eff_prior_E = max(prior_E, preview_prior_E.get(k, prior_E)) if effort_of[k] == "default" else prior_E
+            eff_prior_R, eff_prior_E = prior_R, prior_E
+            if k in key_lineage:
+                _fam_key, _ord_k = key_lineage[k]
+                _prev_R = [v for po, v in lineage_final_R.get(_fam_key, []) if po < _ord_k]
+                _prev_E = [v for po, v in lineage_final_E.get(_fam_key, []) if po < _ord_k]
+                if _prev_R:
+                    eff_prior_R = max(eff_prior_R, max(_prev_R))
+                if _prev_E:
+                    eff_prior_E = max(eff_prior_E, max(_prev_E))
             shrink_note = ""
             R, E = R_raw, E_raw
             wR_sum = sum(w for w, _, _ in pR)
@@ -1687,21 +1700,21 @@ def main():
             elif R_raw is None and E_raw is not None:
                 # 仅执行单池：单机构 + 极低权重(<0.01) + 高于先验 -> 向多机构中位先验保守收缩，
                 # 防单个 E 子榜把纯执行模型虚抬到双池上游水平。
-                if n_oE == 1 and wE_sum < 0.01 and E_raw > prior_E:
-                    E = (wE_sum * E_raw + 0.02 * prior_E) / (wE_sum + 0.02)
+                if n_oE == 1 and wE_sum < 0.01 and E_raw > eff_prior_E:
+                    E = (wE_sum * E_raw + 0.02 * eff_prior_E) / (wE_sum + 0.02)
                     shrink_note = f"E低权重单源收缩({E_raw:.2f}→{E:.2f})"
-                elif n_oE == 1 and E_raw > prior_E:
+                elif n_oE == 1 and E_raw > eff_prior_E:
                     # 单机构防虚高：唯一 E 子榜权重已不低(>=0.01)却仍高于多机构中位先验，
                     # 用 1:1 保守下向收缩到 (raw+prior)/2，防纯执行模型压过 M0 顶层。
-                    E = 0.5 * (E_raw + prior_E)
+                    E = 0.5 * (E_raw + eff_prior_E)
                     shrink_note = f"E单机构防虚高收缩({E_raw:.2f}→{E:.2f})"
             elif E_raw is None and R_raw is not None:
                 # 仅推理单池：对称处理
-                if n_oR == 1 and wR_sum < 0.01 and R_raw > prior_R:
-                    R = (wR_sum * R_raw + 0.02 * prior_R) / (wR_sum + 0.02)
+                if n_oR == 1 and wR_sum < 0.01 and R_raw > eff_prior_R:
+                    R = (wR_sum * R_raw + 0.02 * eff_prior_R) / (wR_sum + 0.02)
                     shrink_note = f"R低权重单源收缩({R_raw:.2f}→{R:.2f})"
-                elif n_oR == 1 and R_raw > prior_R:
-                    R = 0.5 * (R_raw + prior_R)
+                elif n_oR == 1 and R_raw > eff_prior_R:
+                    R = 0.5 * (R_raw + eff_prior_R)
                     shrink_note = f"R单机构防虚高收缩({R_raw:.2f}→{R:.2f})"
 
             # v3.11: continuous empirical-Bayes downward anti-inflation, layered on top of the
@@ -1741,6 +1754,16 @@ def main():
                     if R - R_eb > 0.01:
                         R = R_eb
                         shrink_note = (shrink_note + "; " if shrink_note else "") + f"R低覆盖收缩({R_raw:.2f}→{R_eb:.2f})"
+
+            # v3.18: register a predecessor anchor only when the axis is backed by
+            # >= 3 boards from >= 2 independent orgs (a single board must never seed
+            # the lineage prior and self-promote into M1/M0).
+            if k in key_lineage and R is not None and E is not None:
+                _fam_key, _ord_k = key_lineage[k]
+                if len(pR) >= 3 and n_oR >= 2:
+                    lineage_final_R.setdefault(_fam_key, []).append((_ord_k, R))
+                if len(pE) >= 3 and n_oE >= 2:
+                    lineage_final_E.setdefault(_fam_key, []).append((_ord_k, E))
 
             if R is not None and E is not None:
                 s_plan = 0.70 * R + 0.30 * E

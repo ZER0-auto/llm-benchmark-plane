@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-11T08:43:31Z",
+  "generated_at": "2026-12-11T09:13:32Z",
   "benchmark_ref": {
     "generated_at": "2026-12-11",
     "cuts": {
       "M0": 1.256,
       "M1": 0.944,
       "M2": 0.691,
-      "M3": 0.491
+      "M3": 0.494
     },
     "nrmse": {
       "R": 0.3453,
@@ -1928,7 +1928,7 @@
       "source": "radar:awesome-free-ai-coding",
       "url": "https://raw.githubusercontent.com/mvalentsev/awesome-free-ai-coding/main/configs/opencode.json",
       "status": 200,
-      "ms": 1949,
+      "ms": 20170,
       "free_count": 341,
       "error": null
     },
@@ -1936,7 +1936,7 @@
       "source": "radar:awesome-freellm-apis",
       "url": "https://raw.githubusercontent.com/open-free-llm-api/awesome-freellm-apis/main/status.json",
       "status": 200,
-      "ms": 883,
+      "ms": 863,
       "providers_enriched": 22,
       "error": null
     },
@@ -1944,7 +1944,7 @@
       "source": "radar:ClawLabsAI/free-ai-models",
       "url": "https://raw.githubusercontent.com/ClawLabsAI/free-ai-models/main/data/models.json",
       "status": 200,
-      "ms": 1918,
+      "ms": 1562,
       "free_count": 14,
       "error": null
     },
@@ -1952,7 +1952,7 @@
       "source": "official:nvidia",
       "url": "https://integrate.api.nvidia.com/v1/models",
       "status": 200,
-      "ms": 1064,
+      "ms": 1128,
       "free_count": 24,
       "error": null
     },
@@ -1960,7 +1960,7 @@
       "source": "official:modelscope",
       "url": "https://api-inference.modelscope.cn/v1/models",
       "status": 200,
-      "ms": 86,
+      "ms": 111,
       "free_count": 42,
       "error": null
     },
@@ -1968,15 +1968,15 @@
       "source": "official:huggingface",
       "url": "https://router.huggingface.co/v1/models",
       "status": 200,
-      "ms": 3274,
-      "free_count": 102,
+      "ms": 2880,
+      "free_count": 101,
       "error": null
     },
     {
       "source": "official:chutes",
       "url": "https://llm.chutes.ai/v1/models",
       "status": 200,
-      "ms": 2307,
+      "ms": 1587,
       "free_count": 27,
       "error": null
     },
@@ -1984,7 +1984,7 @@
       "source": "official:sambanova",
       "url": "https://api.sambanova.ai/v1/models",
       "status": 200,
-      "ms": 2124,
+      "ms": 1610,
       "free_count": 4,
       "error": null
     },
@@ -1992,7 +1992,7 @@
       "source": "official:opencode",
       "url": "https://opencode.ai/zen/v1/models",
       "status": 200,
-      "ms": 1026,
+      "ms": 973,
       "free_count": 11,
       "error": null
     },
@@ -2000,7 +2000,7 @@
       "source": "official:kilo",
       "url": "https://api.kilo.ai/api/openrouter/models",
       "status": 200,
-      "ms": 2904,
+      "ms": 4028,
       "free_count": 19,
       "error": null
     },
@@ -2008,7 +2008,7 @@
       "source": "official:requesty",
       "url": "https://router.requesty.ai/v1/models",
       "status": 200,
-      "ms": 3140,
+      "ms": 3597,
       "free_count": 4,
       "error": null
     },
@@ -2016,7 +2016,7 @@
       "source": "official:openrouter",
       "url": "https://openrouter.ai/api/v1/models",
       "status": 200,
-      "ms": 2424,
+      "ms": 1677,
       "free_count": 14,
       "error": null
     },
@@ -2024,7 +2024,7 @@
       "source": "official:navy",
       "url": "https://api.navy/v1/models",
       "status": 200,
-      "ms": 2853,
+      "ms": 2124,
       "free_count": 77,
       "error": null
     },
@@ -2032,7 +2032,7 @@
       "source": "official:ovh",
       "url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models",
       "status": 200,
-      "ms": 2853,
+      "ms": 1822,
       "free_count": 22,
       "error": null
     },
@@ -2040,7 +2040,7 @@
       "source": "official:routeway",
       "url": "https://api.routeway.ai/v1/models",
       "status": 200,
-      "ms": 3081,
+      "ms": 2382,
       "free_count": 6,
       "error": null
     },
@@ -2048,7 +2048,7 @@
       "source": "official:fireworks-ai",
       "url": "https://api.fireworks.ai/inference/v1/models",
       "status": 401,
-      "ms": 888,
+      "ms": 1567,
       "free_count": 0,
       "error": "HTTP 401"
     },
@@ -2056,7 +2056,7 @@
       "source": "official:aihubmix",
       "url": "https://aihubmix.com/v1/models",
       "status": 200,
-      "ms": 2266,
+      "ms": 3976,
       "free_count": 0,
       "error": null
     }
@@ -2064,8 +2064,8 @@
   "summary": {
     "providers_total": 86,
     "providers_with_matched_models": 58,
-    "total_discovered_unique": 648,
-    "matched_count": 372,
+    "total_discovered_unique": 647,
+    "matched_count": 371,
     "unrated_count": 276,
     "by_tier": {
       "M0": 0,
@@ -2073,7 +2073,7 @@
       "M2": 79,
       "M3": 41,
       "M4": 196,
-      "仅R": 31
+      "仅R": 30
     },
     "task_capable_by_tier": {
       "M0": 0,
@@ -11125,31 +11125,6 @@
       ],
       "upstream_status": "live",
       "match_rule": "exact:qwen3next80ba3binstruct"
-    },
-    {
-      "provider": "huggingface",
-      "auth_type": "free_account",
-      "model_id": "Qwen/Qwen3-VL-235B-A22B-Instruct",
-      "plane_key": "qwen3vl235ba22binstruct",
-      "display_name": "Qwen3 VL 235B A22B Instruct",
-      "tier": "仅R",
-      "trust_tier": "L2",
-      "access_mode": "api_key",
-      "free_type": "monthly_credit",
-      "quota_scope": "per_channel",
-      "S_plan": 0.529,
-      "S_exec": "",
-      "R": 0.529,
-      "E": "",
-      "capacity": "burst",
-      "capacity_reason": "ctx=unknown; 月度免费额度(适合突发/轻任务)",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "official:huggingface"
-      ],
-      "upstream_status": "live",
-      "match_rule": "exact:qwen3vl235ba22binstruct"
     },
     {
       "provider": "huggingface",
