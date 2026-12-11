@@ -551,10 +551,9 @@ class TestBenchmarkRE(unittest.TestCase):
     def test_26_head_tail_decoupled_cuts_and_neighbor_audit(self):
         # (1) Upper-median head/tail decoupled Fisher-Jenks: the M0/M1 cuts must no longer be
         # dragged down by the huge low-scoring M4 long tail (old: 1.107 / 0.894).
-        # v3.15: M0 floor is 1.18 for the continuous FCM cuts (stable 1.204-1.210 across the four
-        # pub_cap profiles), still far above the diluted pre-v3.12 1.107; M1 floor stays 0.92.
-        self.assertGreaterEqual(self.cuts["M0"], 1.18,
-                                f"M0 cut collapsed by long-tail dilution: {self.cuts['M0']}")
+        # v3.16: two-stage FCM must keep the M0 elite above 1.25; M1 floor stays 0.92.
+        self.assertGreater(self.cuts["M0"], 1.25,
+                           f"M0 cut too low (must be > 1.25): {self.cuts['M0']}")
         self.assertGreaterEqual(self.cuts["M1"], 0.92,
                                 f"M1 cut collapsed by long-tail dilution: {self.cuts['M1']}")
         # Head models must be restored to their true tier (not diluted into a lower one).
@@ -637,7 +636,7 @@ class TestBenchmarkRE(unittest.TestCase):
         for cap_str in ("0.2", "0.3", "0.4", "0.5"):
             self.assertIn(cap_str, profiles, f"missing profile {cap_str}")
             c = profiles[cap_str]["meta"]["cuts"]
-            self.assertGreaterEqual(c["M0"], 1.18, f"[{cap_str}] M0 cut unstable: {c['M0']}")
+            self.assertGreaterEqual(c["M0"], 1.24, f"[{cap_str}] M0 cut unstable: {c['M0']}")
             self.assertGreaterEqual(c["M1"], 0.92, f"[{cap_str}] M1 cut unstable: {c['M1']}")
 
     # 28. v3.11: continuous empirical-Bayes low-coverage anti-inflation plus
@@ -662,7 +661,7 @@ class TestBenchmarkRE(unittest.TestCase):
                                f"fable5.2 {ax}={fb[ax]} must exceed gemini4neon {ax}={gn[ax]}")
         m0_default = [r for r in self.rows if r.get("effort") == "default" and r["tier"] == "M0"]
         self.assertGreaterEqual(len(m0_default), 7, f"M0 elite band over-cut: {len(m0_default)}")
-        self.assertLessEqual(len(m0_default), 12, f"M0 elite band diluted: {len(m0_default)}")
+        self.assertLessEqual(len(m0_default), 10, f"M0 elite band diluted: {len(m0_default)}")
 
         # (3) Mid-band alignment: Qwen3.8-Flash has 7 independent E orgs, so the low-coverage
         #     shrink must not touch its E evidence; the decoupled M2 floor is now 0.702, so it
@@ -703,8 +702,8 @@ class TestBenchmarkRE(unittest.TestCase):
         #     M0/M1 keep their decoupled head floors.
         self.assertGreaterEqual(cuts["M2"], 0.66, f"M2 cut collapsed by M4 long tail: {cuts['M2']}")
         self.assertGreaterEqual(cuts["M3"], 0.45, f"M3 cut collapsed by M4 long tail: {cuts['M3']}")
-        # Unified anti-collapse floors (see test_26): M0 1.18 / M1 0.92, far above 1.107 / 0.894.
-        self.assertGreaterEqual(cuts["M0"], 1.18, f"M0 cut collapsed: {cuts['M0']}")
+        # v3.16: two-stage FCM keeps M0 above 1.25; M1 floor stays 0.92.
+        self.assertGreater(cuts["M0"], 1.25, f"M0 cut too low (must be > 1.25): {cuts['M0']}")
         self.assertGreaterEqual(cuts["M1"], 0.92, f"M1 cut collapsed: {cuts['M1']}")
 
         # (2) Every cut line must sit exactly midway between the adjacent plotted
@@ -713,9 +712,13 @@ class TestBenchmarkRE(unittest.TestCase):
             return [float(r[field]) for r in self.rows
                     if pred(r) and r[field] != "" and float(r[field]) >= 0.0]
         is_default = lambda r: r["effort"] == "default"
+        is_plotted = lambda r: (
+            is_default(r)
+            and (r["avail"] == "双池" or r.get("is_new") or (r["avail"] == "仅执行" and r["tier"] != "M4"))
+        )
         vis_plan = pos("S_plan", lambda r: is_default(r) and r["avail"] == "双池")
-        vis_exec = pos("S_exec", is_default)
-        vis_e = pos("E", is_default)
+        vis_exec = pos("S_exec", is_plotted)
+        vis_e = pos("E", is_plotted)
         for lbl, vals in (("M0", vis_plan), ("M1", vis_exec), ("M2", vis_e), ("M3", vis_e)):
             cut = cuts[lbl]
             above = [v for v in vals if v >= cut]
@@ -948,11 +951,14 @@ class TestBenchmarkRE(unittest.TestCase):
             m0_n = sum(1 for r in prows if r["effort"] == "default" and r["tier"] == "M0")
             m2_n = sum(1 for r in prows if r["effort"] == "default" and r["tier"] == "M2")
             self.assertGreaterEqual(m0_n, 7, f"[{cap_str}] M0 over-cut: {m0_n}")
-            self.assertLessEqual(m0_n, 12, f"[{cap_str}] M0 diluted: {m0_n}")
+            self.assertLessEqual(m0_n, 10, f"[{cap_str}] M0 diluted: {m0_n}")
             self.assertGreaterEqual(m2_n, 20, f"[{cap_str}] M2 collapsed: {m2_n}")
         m0_default = [r for r in self.rows if r["effort"] == "default" and r["tier"] == "M0"]
         self.assertGreaterEqual(len(m0_default), 7, f"M0 elite band over-cut: {len(m0_default)}")
-        self.assertLessEqual(len(m0_default), 12, f"M0 elite band diluted: {len(m0_default)}")
+        self.assertLessEqual(len(m0_default), 10, f"M0 elite band diluted: {len(m0_default)}")
+        # v3.16: M1 is strictly decoupled from M0 and must stay in its own band.
+        self.assertGreaterEqual(self.cuts["M1"], 0.93, f"M1 cut drifted low: {self.cuts['M1']}")
+        self.assertLessEqual(self.cuts["M1"], 0.95, f"M1 cut drifted high: {self.cuts['M1']}")
 
         # (3) Leave-one-out continuity on the real main_dual population: deleting any single
         #     point near a boundary must move that cut by <= 0.03 (discrete Jenks flipped).
@@ -962,33 +968,38 @@ class TestBenchmarkRE(unittest.TestCase):
                          if r["S_plan"] != "" and float(r["S_plan"]) >= 0.0]
         med_plan = _st.median(dual_plan_pos)
         upper_plan = [x for x in dual_plan_pos if x >= med_plan]
-        m0_cut = pre.fcm_1d_cuts(upper_plan, 5)[0]
 
-        non_m0_exec = [float(r["S_exec"]) for r in main_dual
-                       if r["S_exec"] != "" and float(r["S_exec"]) >= 0.0
-                       and float(r["S_plan"]) < m0_cut]
-        med_exec = _st.median(non_m0_exec)
-        upper_exec = [x for x in non_m0_exec if x >= med_exec]
-        m1_cut = pre.fcm_1d_cuts(upper_exec, 3)[0]
+        # v3.16: 2-stage continuous FCM for M0 (frontier k=3, then bisect k=2).
+        def _m0_two_stage(vals):
+            frontier_cut = pre.fcm_1d_cuts(vals, 3)[0]
+            frontier = [x for x in vals if x >= frontier_cut]
+            return pre.fcm_1d_cuts(frontier, 2)[0] if len(frontier) >= 3 else frontier_cut
+
+        # v3.16: M1 strictly decoupled from M0 (k=4 on all upper_exec, 2nd cut).
+        dual_exec_pos = [float(r["S_exec"]) for r in main_dual
+                         if r["S_exec"] != "" and float(r["S_exec"]) >= 0.0]
+        med_exec = _st.median(dual_exec_pos)
+        upper_exec = [x for x in dual_exec_pos if x >= med_exec]
+        m1_cut = pre.fcm_1d_cuts(upper_exec, 4)[1]
 
         rem_e_pos = [float(r["E"]) for r in main_dual
                      if r["E"] != "" and float(r["E"]) >= 0.0
-                     and float(r["S_plan"]) < m0_cut and float(r["S_exec"]) < m1_cut]
+                     and float(r["S_exec"]) < m1_cut]
         med_e = _st.median(rem_e_pos)
         upper_e = [x for x in rem_e_pos if x >= med_e]
-        cuts_e = pre.fcm_1d_cuts(upper_e, 3)
 
-        for lbl, pool, k, idx, cut in (
-            ("M0", upper_plan, 5, 0, m0_cut),
-            ("M1", upper_exec, 3, 0, m1_cut),
-            ("M2", upper_e, 3, 0, cuts_e[0]),
+        for lbl, pool, fn in (
+            ("M0", upper_plan, _m0_two_stage),
+            ("M1", upper_exec, lambda v: pre.fcm_1d_cuts(v, 4)[1]),
+            ("M2", upper_e, lambda v: pre.fcm_1d_cuts(v, 3)[0]),
         ):
+            cut = fn(pool)
             near = sorted(pool, key=lambda x: abs(x - cut))[:5]
             self.assertTrue(near, f"{lbl}: empty fitting pool")
             for x in near:
                 rest = list(pool)
                 rest.remove(x)
-                moved = abs(pre.fcm_1d_cuts(rest, k)[idx] - cut)
+                moved = abs(fn(rest) - cut)
                 self.assertLessEqual(
                     moved, 0.03,
                     f"{lbl} cut unstable under single-point deletion of {x}: moved {moved}")

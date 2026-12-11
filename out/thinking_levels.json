@@ -151,6 +151,23 @@
       ],
       "default_thinking_level": "max"
     },
+    "sonnet5.5": {
+      "name": "Sonnet 5.5",
+      "aliases": [
+        "sonnet5.5",
+        "sonnet-5.5",
+        "sonnet-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "thinking_levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_thinking_level": "max"
+    },
     "gemini4hydrogen": {
       "name": "Gemini 4 Hydrogen",
       "aliases": [
@@ -175,23 +192,6 @@
         "high"
       ],
       "default_thinking_level": "high"
-    },
-    "sonnet5.5": {
-      "name": "Sonnet 5.5",
-      "aliases": [
-        "sonnet5.5",
-        "sonnet-5.5",
-        "sonnet-5-5",
-        "claude-sonnet-5-5"
-      ],
-      "thinking_levels": [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max"
-      ],
-      "default_thinking_level": "max"
     },
     "opus5": {
       "name": "Opus 5",

@@ -1775,43 +1775,44 @@ def main():
                 r["shrink_note"] = (r["shrink_note"] + "; " if r["shrink_note"] else "") + "思考档约束(" + ",".join(clamped) + ")"
 
         # 五档级联 1D Fuzzy C-Means 软聚类切点（连续平滑，完全数据驱动，零硬编码区间与模型名）。
-        # v3.15: 离散 Fisher-Jenks 在双稳态相变处会塌缩（2026-12-10 定时更新 M0 8→5、M2 34→10），
-        # 现统一改为连续 FCM 并删除全部历史切点补丁：四条切线都直接在最终收缩后的 main_dual 上
-        # 拟合（不再有收缩前 M0/M1 特例与锚点跨越守卫），最后只保留纯视觉的断层居中对齐。
-        vis_plan = [float(r["S_plan"]) for r in p_rows
-                    if r["effort"] == "default" and r["avail"] == "双池"
-                    and r["S_plan"] != "" and float(r["S_plan"]) >= 0.0]
-        vis_exec = [float(r["S_exec"]) for r in p_rows
-                    if r["effort"] == "default" and r["S_exec"] != "" and float(r["S_exec"]) >= 0.0]
-        vis_e = [float(r["E"]) for r in p_rows
-                 if r["effort"] == "default" and r["E"] != "" and float(r["E"]) >= 0.0]
-
+        # v3.16: M0 改为二阶段连续 FCM（先 k=3 取上 frontier，再 k=2 二分出真正的 M0 精英带），
+        # M1 与 M0 严格解耦（在全部 upper_exec 上 k=4 取第 2 条切线），M2/M3 在 rem_e_pos 上中位池
+        # 拟合 k=3；最后只保留与绘图一致的纯视觉断层居中对齐。
         main_dual = [r for r in p_rows if r["avail"] == "双池" and r["effort"] == "default" and r["n_total"] >= 3]
         dual_plan_pos = [float(r["S_plan"]) for r in main_dual if r["S_plan"] != "" and float(r["S_plan"]) >= 0.0]
         med_plan = statistics.median(dual_plan_pos) if dual_plan_pos else 0.0
         upper_plan = [x for x in dual_plan_pos if x >= med_plan]
-        m0_cut = fcm_1d_cuts(upper_plan, 5)[0]
+        # v3.16: 2-stage continuous FCM — first isolate the upper frontier (k=3),
+        # then bisect that frontier (k=2) into true M0 elite vs upper-M1.
+        frontier_cut = fcm_1d_cuts(upper_plan, 3)[0]
+        frontier_plan = [x for x in upper_plan if x >= frontier_cut]
+        m0_cut = fcm_1d_cuts(frontier_plan, 2)[0] if len(frontier_plan) >= 3 else frontier_cut
 
-        non_m0_exec = [
-            float(r["S_exec"]) for r in main_dual
-            if r["S_exec"] != "" and float(r["S_exec"]) >= 0.0 and float(r["S_plan"]) < m0_cut
-        ]
-        med_exec = statistics.median(non_m0_exec) if non_m0_exec else 0.0
-        upper_exec = [x for x in non_m0_exec if x >= med_exec]
-        m1_cut = fcm_1d_cuts(upper_exec, 3)[0]
+        # v3.16: M1 is strictly decoupled from M0 — fitted directly on all upper_exec
+        # (k=4, 2nd cut separates M1 from M2) so moving M0 never drags M1.
+        dual_exec_pos = [float(r["S_exec"]) for r in main_dual if r["S_exec"] != "" and float(r["S_exec"]) >= 0.0]
+        med_exec = statistics.median(dual_exec_pos) if dual_exec_pos else 0.0
+        upper_exec = [x for x in dual_exec_pos if x >= med_exec]
+        m1_cut = fcm_1d_cuts(upper_exec, 4)[1]
 
         rem_e_pos = [
             float(r["E"]) for r in main_dual
-            if r["E"] != "" and float(r["E"]) >= 0.0
-            and float(r["S_plan"]) < m0_cut and float(r["S_exec"]) < m1_cut
+            if r["E"] != "" and float(r["E"]) >= 0.0 and float(r["S_exec"]) < m1_cut
         ]
         med_e = statistics.median(rem_e_pos) if rem_e_pos else 0.0
         upper_e = [x for x in rem_e_pos if x >= med_e]
         cuts_e = fcm_1d_cuts(upper_e, 3)
         m2_cut, m3_cut = cuts_e[0], cuts_e[1]
 
-        # v3.12: 切线视觉居中对齐——把虚线移到上下相邻实测散点的正中。由于新切点仍落在
-        # 同一对相邻点之间，任何模型的档位归属都严格不变（纯视觉修正）。
+        # v3.16: 切线视觉居中对齐——严格使用与 make_chart_re.py 相同的可见散点过滤条件
+        # （排除未绘制的 仅执行+M4 隐藏点），把虚线精准移到图上相邻可见散点的正中。
+        def _is_plotted(r, cur_m3):
+            if r["effort"] != "default":
+                return False
+            if r["avail"] == "双池" or r.get("is_new"):
+                return True
+            return r["avail"] == "仅执行" and r["E"] != "" and float(r["E"]) >= cur_m3
+
         def center_cut_in_plotted_gap(cut_val, vals, lo=None, hi=None):
             above = [v for v in vals if v >= cut_val]
             below = [v for v in vals if v < cut_val]
@@ -1823,11 +1824,20 @@ def main():
                 return mid
             return cut_val
 
-        for _ in range(4):  # M3 迭代收敛（最多 4 轮），再依次对齐 M2 / M1 / M0
+        vis_plan = [float(r["S_plan"]) for r in p_rows
+                    if r["effort"] == "default" and r["avail"] == "双池"
+                    and r["S_plan"] != "" and float(r["S_plan"]) >= 0.0]
+        for _ in range(4):  # M3 迭代收敛（最多 4 轮），同步刷新可见散点集
+            vis_e = [float(r["E"]) for r in p_rows
+                     if _is_plotted(r, m3_cut) and r["E"] != "" and float(r["E"]) >= 0.0]
             _m3 = center_cut_in_plotted_gap(m3_cut, vis_e, lo=0.0, hi=m2_cut)
             if _m3 == m3_cut:
                 break
             m3_cut = _m3
+        vis_e = [float(r["E"]) for r in p_rows
+                 if _is_plotted(r, m3_cut) and r["E"] != "" and float(r["E"]) >= 0.0]
+        vis_exec = [float(r["S_exec"]) for r in p_rows
+                    if _is_plotted(r, m3_cut) and r["S_exec"] != "" and float(r["S_exec"]) >= 0.0]
         m2_cut = center_cut_in_plotted_gap(m2_cut, vis_e, lo=m3_cut, hi=m1_cut)
         m1_cut = center_cut_in_plotted_gap(m1_cut, vis_exec, lo=m2_cut, hi=m0_cut)
         m0_cut = center_cut_in_plotted_gap(m0_cut, vis_plan, lo=m1_cut)

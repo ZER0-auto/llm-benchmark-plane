@@ -2325,14 +2325,14 @@
       "E": 0.2033
     },
     "cuts": {
-      "M0": 1.21,
+      "M0": 1.256,
       "M1": 0.938,
       "M2": 0.691,
       "M3": 0.491
     },
     "tier_counts": {
-      "M0": 11,
-      "M1": 16,
+      "M0": 8,
+      "M1": 19,
       "M2": 30,
       "M3": 29,
       "M4": 210,
@@ -2344,28 +2344,28 @@
     "tier_audit": {
       "boards_scanned": 106,
       "flagged_models": 33,
-      "total_severe_board_alarms": 645,
+      "total_severe_board_alarms": 610,
       "models_with_neighbors": 276,
       "top_flags": [
         {
-          "key": "gemini4argon",
-          "name": "Gemini 4 Argon",
-          "own_tier": "M0",
-          "median_neighbor_tier": 1.0,
-          "deviation": 1.0,
-          "total_boards": 61,
-          "alarm_boards": 15,
-          "alarm_ratio": 0.246
-        },
-        {
-          "key": "fable5.1",
-          "name": "Fable 5.1",
+          "key": "gpt6.1sol",
+          "name": "GPT-6.1 Sol",
           "own_tier": "M0",
           "median_neighbor_tier": 1,
           "deviation": 1,
-          "total_boards": 59,
-          "alarm_boards": 15,
-          "alarm_ratio": 0.254
+          "total_boards": 60,
+          "alarm_boards": 21,
+          "alarm_ratio": 0.35
+        },
+        {
+          "key": "opus5.5",
+          "name": "Opus 5.5",
+          "own_tier": "M0",
+          "median_neighbor_tier": 1,
+          "deviation": 1,
+          "total_boards": 69,
+          "alarm_boards": 17,
+          "alarm_ratio": 0.246
         },
         {
           "key": "deepseekv4.1flash1017",
@@ -2458,6 +2458,16 @@
           "alarm_ratio": 0.4
         },
         {
+          "key": "fable5.2",
+          "name": "Fable 5.2",
+          "own_tier": "M0",
+          "median_neighbor_tier": 1.0,
+          "deviation": 1.0,
+          "total_boards": 30,
+          "alarm_boards": 7,
+          "alarm_ratio": 0.233
+        },
+        {
           "key": "gpt5.6sol",
           "name": "GPT-5.6 Sol",
           "own_tier": "M1",
@@ -2536,16 +2546,6 @@
           "total_boards": 34,
           "alarm_boards": 13,
           "alarm_ratio": 0.382
-        },
-        {
-          "key": "grok4.5",
-          "name": "Grok 4.5",
-          "own_tier": "M2",
-          "median_neighbor_tier": 3.0,
-          "deviation": 1.0,
-          "total_boards": 20,
-          "alarm_boards": 4,
-          "alarm_ratio": 0.2
         }
       ]
     },
@@ -3219,10 +3219,44 @@
       "free_channels": "",
       "sources_R": "logic+aa_hle+aa_lcr+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+aime_pub+matharena+bl_frontierphysics+bl_lisanbench+proof_bench+mysterymechanism+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text+bl_draco",
       "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+bl_aa_cwebench+bl_aa_cybergym+bl_frontiercode+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+bl_vulcanbench+skillsbench+ioi+swebench-multimodal+scale_hil+scale_rli+pydantic_sql+bl_deepswe11+bl_scale_swe_atlas+programbench+srebench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2+sierra_tau_bench+designarena_webdev+andon_vending2+toolathlon+bl_frontierswev2+bl_officeqapro+bl_seniorswebench+bl_swebench_multilingual+bl_swebench_pro",
-      "tier": "M0",
+      "tier": "M1",
       "rank": 9,
       "thinking_levels": [
         "low",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_thinking_level": "max"
+    },
+    {
+      "name": "Sonnet 5.5",
+      "key": "sonnet5.5",
+      "vendor": "Anthropic",
+      "effort": "default",
+      "effort_tags": "high/max/xhigh",
+      "avail": "双池",
+      "is_preview": false,
+      "is_new": false,
+      "release_date": "2026-09-28",
+      "shrink_note": "",
+      "S_plan": 1.197,
+      "S_exec": 1.238,
+      "R": 1.167,
+      "E": 1.269,
+      "err_R": 0.047,
+      "err_E": 0.043,
+      "n_R": 28,
+      "n_E": 37,
+      "n_total": 65,
+      "free_channels": "",
+      "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+bl_facts_search+bl_frontierphysics+bl_lisanbench+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text+bl_arcagi3+bl_draco",
+      "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+bl_aa_automation+bl_bughunt+bl_cwebench+bl_frontiercode+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+bl_vulcanbench+ioi+swebench-multimodal+scale_rsi_bench+pydantic_sql+bl_deepswe11+bl_scale_swe_atlas+programbench+srebench+terminal-bench-science+scale_cooperation+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon+bl_cursorbench+bl_frontierswev2+bl_officeqapro+bl_swebench_multilingual+bl_swebench_pro",
+      "tier": "M1",
+      "rank": 10,
+      "thinking_levels": [
+        "low",
+        "medium",
         "high",
         "xhigh",
         "max"
@@ -3252,8 +3286,8 @@
       "free_channels": "google-ai-studio(task)",
       "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+bl_facts_search+bl_frontiermemory+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+bl_scale_multichallenge+lmarena_text",
       "sources_E": "code_v3+vibe-code+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+bl_aa_automation+bl_bughunt+bl_cwebench+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+scale_hil+scale_rli+pydantic_sql+bl_scale_swe_atlas+scale_cooperation+designarena_webdev+andon_vending2+bl_cursorbench+bl_frontierswev2",
-      "tier": "M0",
-      "rank": 10,
+      "tier": "M1",
+      "rank": 11,
       "thinking_levels": [
         "high",
         "xhigh"
@@ -3283,48 +3317,14 @@
       "free_channels": "",
       "sources_R": "logic+aa_hle+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench+bl_facts_search+bl_frontiermemory+bl_frontierphysics+bl_lisanbench+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+bl_scale_multichallenge+lmarena_text",
       "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+bl_aa_automation+bl_agentslastexam+bl_bughunt+bl_cwebench+bl_frontiercode+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+ioi+swebench-multimodal+scale_rli+pydantic_sql+bl_scale_swe_atlas+programbench+srebench+terminal-bench-science+scale_cooperation+scale_mcp_atlas+scale_swe_pro_v2+designarena_webdev+andon_vending2+bl_agenticrl+bl_cursorbench+bl_frontierrsi+bl_frontierswev2+bl_posttrainbench+bl_seniorswebench",
-      "tier": "M0",
-      "rank": 11,
+      "tier": "M1",
+      "rank": 12,
       "thinking_levels": [
         "low",
         "medium",
         "high"
       ],
       "default_thinking_level": "high"
-    },
-    {
-      "name": "Sonnet 5.5",
-      "key": "sonnet5.5",
-      "vendor": "Anthropic",
-      "effort": "default",
-      "effort_tags": "high/max/xhigh",
-      "avail": "双池",
-      "is_preview": false,
-      "is_new": false,
-      "release_date": "2026-09-28",
-      "shrink_note": "",
-      "S_plan": 1.197,
-      "S_exec": 1.238,
-      "R": 1.167,
-      "E": 1.269,
-      "err_R": 0.047,
-      "err_E": 0.043,
-      "n_R": 28,
-      "n_E": 37,
-      "n_total": 65,
-      "free_channels": "",
-      "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+bl_facts_search+bl_frontierphysics+bl_lisanbench+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text+bl_arcagi3+bl_draco",
-      "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+bl_aa_automation+bl_bughunt+bl_cwebench+bl_frontiercode+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+bl_vulcanbench+ioi+swebench-multimodal+scale_rsi_bench+pydantic_sql+bl_deepswe11+bl_scale_swe_atlas+programbench+srebench+terminal-bench-science+scale_cooperation+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon+bl_cursorbench+bl_frontierswev2+bl_officeqapro+bl_swebench_multilingual+bl_swebench_pro",
-      "tier": "M1",
-      "rank": 12,
-      "thinking_levels": [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max"
-      ],
-      "default_thinking_level": "max"
     },
     {
       "name": "Opus 5",
@@ -19055,14 +19055,14 @@
           "E": 0.2033
         },
         "cuts": {
-          "M0": 1.21,
+          "M0": 1.256,
           "M1": 0.938,
           "M2": 0.691,
           "M3": 0.491
         },
         "tier_counts": {
-          "M0": 11,
-          "M1": 16,
+          "M0": 8,
+          "M1": 19,
           "M2": 30,
           "M3": 29,
           "M4": 210,
@@ -19363,10 +19363,44 @@
           "free_channels": "",
           "sources_R": "logic+aa_hle+aa_lcr+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+aime_pub+matharena+bl_frontierphysics+bl_lisanbench+proof_bench+mysterymechanism+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text+bl_draco",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+bl_aa_cwebench+bl_aa_cybergym+bl_frontiercode+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+bl_vulcanbench+skillsbench+ioi+swebench-multimodal+scale_hil+scale_rli+pydantic_sql+bl_deepswe11+bl_scale_swe_atlas+programbench+srebench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2+sierra_tau_bench+designarena_webdev+andon_vending2+toolathlon+bl_frontierswev2+bl_officeqapro+bl_seniorswebench+bl_swebench_multilingual+bl_swebench_pro",
-          "tier": "M0",
+          "tier": "M1",
           "rank": 9,
           "thinking_levels": [
             "low",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default_thinking_level": "max"
+        },
+        {
+          "name": "Sonnet 5.5",
+          "key": "sonnet5.5",
+          "vendor": "Anthropic",
+          "effort": "default",
+          "effort_tags": "high/max/xhigh",
+          "avail": "双池",
+          "is_preview": false,
+          "is_new": false,
+          "release_date": "2026-09-28",
+          "shrink_note": "",
+          "S_plan": 1.197,
+          "S_exec": 1.238,
+          "R": 1.167,
+          "E": 1.269,
+          "err_R": 0.047,
+          "err_E": 0.043,
+          "n_R": 28,
+          "n_E": 37,
+          "n_total": 65,
+          "free_channels": "",
+          "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+bl_facts_search+bl_frontierphysics+bl_lisanbench+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text+bl_arcagi3+bl_draco",
+          "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+bl_aa_automation+bl_bughunt+bl_cwebench+bl_frontiercode+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+bl_vulcanbench+ioi+swebench-multimodal+scale_rsi_bench+pydantic_sql+bl_deepswe11+bl_scale_swe_atlas+programbench+srebench+terminal-bench-science+scale_cooperation+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon+bl_cursorbench+bl_frontierswev2+bl_officeqapro+bl_swebench_multilingual+bl_swebench_pro",
+          "tier": "M1",
+          "rank": 10,
+          "thinking_levels": [
+            "low",
+            "medium",
             "high",
             "xhigh",
             "max"
@@ -19396,8 +19430,8 @@
           "free_channels": "google-ai-studio(task)",
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+bl_facts_search+bl_frontiermemory+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+bl_scale_multichallenge+lmarena_text",
           "sources_E": "code_v3+vibe-code+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+bl_aa_automation+bl_bughunt+bl_cwebench+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+scale_hil+scale_rli+pydantic_sql+bl_scale_swe_atlas+scale_cooperation+designarena_webdev+andon_vending2+bl_cursorbench+bl_frontierswev2",
-          "tier": "M0",
-          "rank": 10,
+          "tier": "M1",
+          "rank": 11,
           "thinking_levels": [
             "high",
             "xhigh"
@@ -19427,48 +19461,14 @@
           "free_channels": "",
           "sources_R": "logic+aa_hle+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench+bl_facts_search+bl_frontiermemory+bl_frontierphysics+bl_lisanbench+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+bl_scale_multichallenge+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+bl_aa_automation+bl_agentslastexam+bl_bughunt+bl_cwebench+bl_frontiercode+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+ioi+swebench-multimodal+scale_rli+pydantic_sql+bl_scale_swe_atlas+programbench+srebench+terminal-bench-science+scale_cooperation+scale_mcp_atlas+scale_swe_pro_v2+designarena_webdev+andon_vending2+bl_agenticrl+bl_cursorbench+bl_frontierrsi+bl_frontierswev2+bl_posttrainbench+bl_seniorswebench",
-          "tier": "M0",
-          "rank": 11,
+          "tier": "M1",
+          "rank": 12,
           "thinking_levels": [
             "low",
             "medium",
             "high"
           ],
           "default_thinking_level": "high"
-        },
-        {
-          "name": "Sonnet 5.5",
-          "key": "sonnet5.5",
-          "vendor": "Anthropic",
-          "effort": "default",
-          "effort_tags": "high/max/xhigh",
-          "avail": "双池",
-          "is_preview": false,
-          "is_new": false,
-          "release_date": "2026-09-28",
-          "shrink_note": "",
-          "S_plan": 1.197,
-          "S_exec": 1.238,
-          "R": 1.167,
-          "E": 1.269,
-          "err_R": 0.047,
-          "err_E": 0.043,
-          "n_R": 28,
-          "n_E": 37,
-          "n_total": 65,
-          "free_channels": "",
-          "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+bl_facts_search+bl_frontierphysics+bl_lisanbench+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text+bl_arcagi3+bl_draco",
-          "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+bl_aa_automation+bl_bughunt+bl_cwebench+bl_frontiercode+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+bl_vulcanbench+ioi+swebench-multimodal+scale_rsi_bench+pydantic_sql+bl_deepswe11+bl_scale_swe_atlas+programbench+srebench+terminal-bench-science+scale_cooperation+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon+bl_cursorbench+bl_frontierswev2+bl_officeqapro+bl_swebench_multilingual+bl_swebench_pro",
-          "tier": "M1",
-          "rank": 12,
-          "thinking_levels": [
-            "low",
-            "medium",
-            "high",
-            "xhigh",
-            "max"
-          ],
-          "default_thinking_level": "max"
         },
         {
           "name": "Opus 5",
@@ -35199,16 +35199,16 @@
           "E": 0.2085
         },
         "cuts": {
-          "M0": 1.208,
-          "M1": 0.946,
-          "M2": 0.7,
+          "M0": 1.251,
+          "M1": 0.921,
+          "M2": 0.681,
           "M3": 0.516
         },
         "tier_counts": {
-          "M0": 11,
-          "M1": 16,
-          "M2": 32,
-          "M3": 20,
+          "M0": 8,
+          "M1": 20,
+          "M2": 33,
+          "M3": 18,
           "M4": 217,
           "仅R": 204
         },
@@ -35507,10 +35507,44 @@
           "free_channels": "",
           "sources_R": "logic+aa_hle+aa_lcr+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+aime_pub+matharena+bl_frontierphysics+bl_lisanbench+proof_bench+mysterymechanism+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text+bl_draco",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+bl_aa_cwebench+bl_aa_cybergym+bl_frontiercode+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+bl_vulcanbench+skillsbench+ioi+swebench-multimodal+scale_hil+scale_rli+pydantic_sql+bl_deepswe11+bl_scale_swe_atlas+programbench+srebench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2+sierra_tau_bench+designarena_webdev+andon_vending2+toolathlon+bl_frontierswev2+bl_officeqapro+bl_seniorswebench+bl_swebench_multilingual+bl_swebench_pro",
-          "tier": "M0",
+          "tier": "M1",
           "rank": 9,
           "thinking_levels": [
             "low",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default_thinking_level": "max"
+        },
+        {
+          "name": "Sonnet 5.5",
+          "key": "sonnet5.5",
+          "vendor": "Anthropic",
+          "effort": "default",
+          "effort_tags": "high/max/xhigh",
+          "avail": "双池",
+          "is_preview": false,
+          "is_new": false,
+          "release_date": "2026-09-28",
+          "shrink_note": "",
+          "S_plan": 1.199,
+          "S_exec": 1.252,
+          "R": 1.159,
+          "E": 1.292,
+          "err_R": 0.046,
+          "err_E": 0.044,
+          "n_R": 28,
+          "n_E": 37,
+          "n_total": 65,
+          "free_channels": "",
+          "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+bl_facts_search+bl_frontierphysics+bl_lisanbench+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text+bl_arcagi3+bl_draco",
+          "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+bl_aa_automation+bl_bughunt+bl_cwebench+bl_frontiercode+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+bl_vulcanbench+ioi+swebench-multimodal+scale_rsi_bench+pydantic_sql+bl_deepswe11+bl_scale_swe_atlas+programbench+srebench+terminal-bench-science+scale_cooperation+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon+bl_cursorbench+bl_frontierswev2+bl_officeqapro+bl_swebench_multilingual+bl_swebench_pro",
+          "tier": "M1",
+          "rank": 10,
+          "thinking_levels": [
+            "low",
+            "medium",
             "high",
             "xhigh",
             "max"
@@ -35540,8 +35574,8 @@
           "free_channels": "google-ai-studio(task)",
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+bl_facts_search+bl_frontiermemory+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+bl_scale_multichallenge+lmarena_text",
           "sources_E": "code_v3+vibe-code+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+bl_aa_automation+bl_bughunt+bl_cwebench+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+scale_hil+scale_rli+pydantic_sql+bl_scale_swe_atlas+scale_cooperation+designarena_webdev+andon_vending2+bl_cursorbench+bl_frontierswev2",
-          "tier": "M0",
-          "rank": 10,
+          "tier": "M1",
+          "rank": 11,
           "thinking_levels": [
             "high",
             "xhigh"
@@ -35571,48 +35605,14 @@
           "free_channels": "",
           "sources_R": "logic+aa_hle+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench+bl_facts_search+bl_frontiermemory+bl_frontierphysics+bl_lisanbench+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+bl_scale_multichallenge+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+bl_aa_automation+bl_agentslastexam+bl_bughunt+bl_cwebench+bl_frontiercode+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+ioi+swebench-multimodal+scale_rli+pydantic_sql+bl_scale_swe_atlas+programbench+srebench+terminal-bench-science+scale_cooperation+scale_mcp_atlas+scale_swe_pro_v2+designarena_webdev+andon_vending2+bl_agenticrl+bl_cursorbench+bl_frontierrsi+bl_frontierswev2+bl_posttrainbench+bl_seniorswebench",
-          "tier": "M0",
-          "rank": 11,
+          "tier": "M1",
+          "rank": 12,
           "thinking_levels": [
             "low",
             "medium",
             "high"
           ],
           "default_thinking_level": "high"
-        },
-        {
-          "name": "Sonnet 5.5",
-          "key": "sonnet5.5",
-          "vendor": "Anthropic",
-          "effort": "default",
-          "effort_tags": "high/max/xhigh",
-          "avail": "双池",
-          "is_preview": false,
-          "is_new": false,
-          "release_date": "2026-09-28",
-          "shrink_note": "",
-          "S_plan": 1.199,
-          "S_exec": 1.252,
-          "R": 1.159,
-          "E": 1.292,
-          "err_R": 0.046,
-          "err_E": 0.044,
-          "n_R": 28,
-          "n_E": 37,
-          "n_total": 65,
-          "free_channels": "",
-          "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+bl_facts_search+bl_frontierphysics+bl_lisanbench+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text+bl_arcagi3+bl_draco",
-          "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+bl_aa_automation+bl_bughunt+bl_cwebench+bl_frontiercode+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+bl_vulcanbench+ioi+swebench-multimodal+scale_rsi_bench+pydantic_sql+bl_deepswe11+bl_scale_swe_atlas+programbench+srebench+terminal-bench-science+scale_cooperation+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon+bl_cursorbench+bl_frontierswev2+bl_officeqapro+bl_swebench_multilingual+bl_swebench_pro",
-          "tier": "M1",
-          "rank": 12,
-          "thinking_levels": [
-            "low",
-            "medium",
-            "high",
-            "xhigh",
-            "max"
-          ],
-          "default_thinking_level": "max"
         },
         {
           "name": "Opus 5",
@@ -36094,6 +36094,38 @@
           "default_thinking_level": "max"
         },
         {
+          "name": "Haiku 5.5",
+          "key": "haiku5.5",
+          "vendor": "Anthropic",
+          "effort": "default",
+          "effort_tags": "high/max/xhigh",
+          "avail": "双池",
+          "is_preview": false,
+          "is_new": false,
+          "release_date": "2026-10-07",
+          "shrink_note": "",
+          "S_plan": 0.929,
+          "S_exec": 0.927,
+          "R": 0.93,
+          "E": 0.926,
+          "err_R": 0.044,
+          "err_E": 0.042,
+          "n_R": 29,
+          "n_E": 29,
+          "n_total": 58,
+          "free_channels": "",
+          "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+bl_facts_search+bl_frontiermemory+bl_frontierphysics+bl_lisanbench+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+bl_scale_multichallenge+lmarena_text+bl_arcagi3",
+          "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+bl_aa_automation+bl_bughunt+bl_frontiercode+bl_frontiercode2+bl_terminal_bench+bl_vulcanbench+ioi+swebench-multimodal+pydantic_sql+bl_deepswe11+bl_scale_swe_atlas+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2+bl_cursorbench+bl_frontierswev2",
+          "tier": "M1",
+          "rank": 28,
+          "thinking_levels": [
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default_thinking_level": "max"
+        },
+        {
           "name": "Grok 4.7",
           "key": "grok4.7",
           "vendor": "xAI",
@@ -36117,7 +36149,7 @@
           "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+bl_facts_search+bl_frontiermemory+bl_frontierphysics+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+pydantic_research+lmarena_text+bl_arcagi3",
           "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+bl_aa_automation+bl_aa_cwebench+bl_aa_cybergym+bl_cwebench+bl_frontiercode+bl_frontiercode2+bl_terminal_bench+bl_vulcanbench+ioi+swebench-multimodal+scale_rsi_bench+scale_hil+pydantic_sql+bl_deepswe11+bl_scale_swe_atlas+programbench+srebench+terminal-bench-science+scale_cooperation+designarena_webdev+andon_vending2+bl_cursorbench+bl_frontierrsi+bl_frontierswev2",
           "tier": "M2",
-          "rank": 28,
+          "rank": 29,
           "thinking_levels": [
             "low",
             "medium",
@@ -36125,38 +36157,6 @@
             "xhigh"
           ],
           "default_thinking_level": "xhigh"
-        },
-        {
-          "name": "Haiku 5.5",
-          "key": "haiku5.5",
-          "vendor": "Anthropic",
-          "effort": "default",
-          "effort_tags": "high/max/xhigh",
-          "avail": "双池",
-          "is_preview": false,
-          "is_new": false,
-          "release_date": "2026-10-07",
-          "shrink_note": "",
-          "S_plan": 0.929,
-          "S_exec": 0.927,
-          "R": 0.93,
-          "E": 0.926,
-          "err_R": 0.044,
-          "err_E": 0.042,
-          "n_R": 29,
-          "n_E": 29,
-          "n_total": 58,
-          "free_channels": "",
-          "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+bl_facts_search+bl_frontiermemory+bl_frontierphysics+bl_lisanbench+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+bl_scale_multichallenge+lmarena_text+bl_arcagi3",
-          "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+bl_aa_automation+bl_bughunt+bl_frontiercode+bl_frontiercode2+bl_terminal_bench+bl_vulcanbench+ioi+swebench-multimodal+pydantic_sql+bl_deepswe11+bl_scale_swe_atlas+programbench+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2+bl_cursorbench+bl_frontierswev2",
-          "tier": "M2",
-          "rank": 29,
-          "thinking_levels": [
-            "high",
-            "xhigh",
-            "max"
-          ],
-          "default_thinking_level": "max"
         },
         {
           "name": "Copilot Fusion",
@@ -37105,7 +37105,7 @@
           "free_channels": "",
           "sources_R": "epoch_frontiermath+epoch_frontiermath_t4+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+bl_lisanbench+proof_bench+simplebench+pydantic_research+lmarena_text+bl_browsecomp",
           "sources_E": "terminal-bench-4+sakana_ale_bench+lmarena_agent+bl_frontiercode+bl_terminal_bench+skillsbench+ioi+pydantic_sql+bl_deepswe11+srebench+terminal-bench-science+scale_swe_pro_v2+designarena_webdev+andon_vending2+hku_osworld+bl_aa_enterpriseops+bl_seniorswebench+bl_swebench_multilingual+bl_swebench_pro+bl_swebench_verified",
-          "tier": "M3",
+          "tier": "M2",
           "rank": 60,
           "thinking_levels": [
             "high",
@@ -37137,7 +37137,7 @@
           "free_channels": "alibaba-model-studio(task), amd-token-factory(task), huggingface(burst), modelscope(task)",
           "sources_R": "logic+bl_ifbench",
           "sources_E": "lmarena_agent+bl_agentslastexam+bl_nl2repo+toolathlon+bl_jobbench+bl_swebench_multilingual+bl_swebench_pro",
-          "tier": "M3",
+          "tier": "M2",
           "rank": 61,
           "thinking_levels": [
             "xhigh"
@@ -51343,14 +51343,14 @@
           "E": 0.211
         },
         "cuts": {
-          "M0": 1.204,
+          "M0": 1.245,
           "M1": 0.947,
           "M2": 0.712,
-          "M3": 0.537
+          "M3": 0.532
         },
         "tier_counts": {
-          "M0": 11,
-          "M1": 17,
+          "M0": 8,
+          "M1": 20,
           "M2": 30,
           "M3": 18,
           "M4": 220,
@@ -51629,6 +51629,40 @@
           "default_thinking_level": "max"
         },
         {
+          "name": "Sonnet 5.5",
+          "key": "sonnet5.5",
+          "vendor": "Anthropic",
+          "effort": "default",
+          "effort_tags": "high/max/xhigh",
+          "avail": "双池",
+          "is_preview": false,
+          "is_new": false,
+          "release_date": "2026-09-28",
+          "shrink_note": "",
+          "S_plan": 1.199,
+          "S_exec": 1.259,
+          "R": 1.155,
+          "E": 1.304,
+          "err_R": 0.045,
+          "err_E": 0.044,
+          "n_R": 28,
+          "n_E": 37,
+          "n_total": 65,
+          "free_channels": "",
+          "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+bl_facts_search+bl_frontierphysics+bl_lisanbench+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text+bl_arcagi3+bl_draco",
+          "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+bl_aa_automation+bl_bughunt+bl_cwebench+bl_frontiercode+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+bl_vulcanbench+ioi+swebench-multimodal+scale_rsi_bench+pydantic_sql+bl_deepswe11+bl_scale_swe_atlas+programbench+srebench+terminal-bench-science+scale_cooperation+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon+bl_cursorbench+bl_frontierswev2+bl_officeqapro+bl_swebench_multilingual+bl_swebench_pro",
+          "tier": "M1",
+          "rank": 9,
+          "thinking_levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default_thinking_level": "max"
+        },
+        {
           "name": "Fable 5.1",
           "key": "fable5.1",
           "vendor": "Fable",
@@ -51651,8 +51685,8 @@
           "free_channels": "",
           "sources_R": "logic+aa_hle+aa_lcr+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+aime_pub+matharena+bl_frontierphysics+bl_lisanbench+proof_bench+mysterymechanism+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text+bl_draco",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+bl_aa_cwebench+bl_aa_cybergym+bl_frontiercode+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+bl_vulcanbench+skillsbench+ioi+swebench-multimodal+scale_hil+scale_rli+pydantic_sql+bl_deepswe11+bl_scale_swe_atlas+programbench+srebench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2+sierra_tau_bench+designarena_webdev+andon_vending2+toolathlon+bl_frontierswev2+bl_officeqapro+bl_seniorswebench+bl_swebench_multilingual+bl_swebench_pro",
-          "tier": "M0",
-          "rank": 9,
+          "tier": "M1",
+          "rank": 10,
           "thinking_levels": [
             "low",
             "high",
@@ -51684,8 +51718,8 @@
           "free_channels": "google-ai-studio(task)",
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+bl_facts_search+bl_frontiermemory+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+bl_scale_multichallenge+lmarena_text",
           "sources_E": "code_v3+vibe-code+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+bl_aa_automation+bl_bughunt+bl_cwebench+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+scale_hil+scale_rli+pydantic_sql+bl_scale_swe_atlas+scale_cooperation+designarena_webdev+andon_vending2+bl_cursorbench+bl_frontierswev2",
-          "tier": "M0",
-          "rank": 10,
+          "tier": "M1",
+          "rank": 11,
           "thinking_levels": [
             "high",
             "xhigh"
@@ -51715,48 +51749,14 @@
           "free_channels": "",
           "sources_R": "logic+aa_hle+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench+bl_facts_search+bl_frontiermemory+bl_frontierphysics+bl_lisanbench+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+bl_scale_multichallenge+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+bl_aa_automation+bl_agentslastexam+bl_bughunt+bl_cwebench+bl_frontiercode+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+ioi+swebench-multimodal+scale_rli+pydantic_sql+bl_scale_swe_atlas+programbench+srebench+terminal-bench-science+scale_cooperation+scale_mcp_atlas+scale_swe_pro_v2+designarena_webdev+andon_vending2+bl_agenticrl+bl_cursorbench+bl_frontierrsi+bl_frontierswev2+bl_posttrainbench+bl_seniorswebench",
-          "tier": "M0",
-          "rank": 11,
+          "tier": "M1",
+          "rank": 12,
           "thinking_levels": [
             "low",
             "medium",
             "high"
           ],
           "default_thinking_level": "high"
-        },
-        {
-          "name": "Sonnet 5.5",
-          "key": "sonnet5.5",
-          "vendor": "Anthropic",
-          "effort": "default",
-          "effort_tags": "high/max/xhigh",
-          "avail": "双池",
-          "is_preview": false,
-          "is_new": false,
-          "release_date": "2026-09-28",
-          "shrink_note": "",
-          "S_plan": 1.199,
-          "S_exec": 1.259,
-          "R": 1.155,
-          "E": 1.304,
-          "err_R": 0.045,
-          "err_E": 0.044,
-          "n_R": 28,
-          "n_E": 37,
-          "n_total": 65,
-          "free_channels": "",
-          "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+bl_facts_search+bl_frontierphysics+bl_lisanbench+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text+bl_arcagi3+bl_draco",
-          "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+bl_aa_automation+bl_bughunt+bl_cwebench+bl_frontiercode+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+bl_vulcanbench+ioi+swebench-multimodal+scale_rsi_bench+pydantic_sql+bl_deepswe11+bl_scale_swe_atlas+programbench+srebench+terminal-bench-science+scale_cooperation+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon+bl_cursorbench+bl_frontierswev2+bl_officeqapro+bl_swebench_multilingual+bl_swebench_pro",
-          "tier": "M1",
-          "rank": 12,
-          "thinking_levels": [
-            "low",
-            "medium",
-            "high",
-            "xhigh",
-            "max"
-          ],
-          "default_thinking_level": "max"
         },
         {
           "name": "Opus 5",
@@ -67487,14 +67487,14 @@
           "E": 0.211
         },
         "cuts": {
-          "M0": 1.204,
+          "M0": 1.245,
           "M1": 0.947,
           "M2": 0.712,
-          "M3": 0.537
+          "M3": 0.532
         },
         "tier_counts": {
-          "M0": 11,
-          "M1": 17,
+          "M0": 8,
+          "M1": 20,
           "M2": 30,
           "M3": 18,
           "M4": 220,
@@ -67773,6 +67773,40 @@
           "default_thinking_level": "max"
         },
         {
+          "name": "Sonnet 5.5",
+          "key": "sonnet5.5",
+          "vendor": "Anthropic",
+          "effort": "default",
+          "effort_tags": "high/max/xhigh",
+          "avail": "双池",
+          "is_preview": false,
+          "is_new": false,
+          "release_date": "2026-09-28",
+          "shrink_note": "",
+          "S_plan": 1.199,
+          "S_exec": 1.259,
+          "R": 1.155,
+          "E": 1.304,
+          "err_R": 0.045,
+          "err_E": 0.044,
+          "n_R": 28,
+          "n_E": 37,
+          "n_total": 65,
+          "free_channels": "",
+          "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+bl_facts_search+bl_frontierphysics+bl_lisanbench+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text+bl_arcagi3+bl_draco",
+          "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+bl_aa_automation+bl_bughunt+bl_cwebench+bl_frontiercode+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+bl_vulcanbench+ioi+swebench-multimodal+scale_rsi_bench+pydantic_sql+bl_deepswe11+bl_scale_swe_atlas+programbench+srebench+terminal-bench-science+scale_cooperation+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon+bl_cursorbench+bl_frontierswev2+bl_officeqapro+bl_swebench_multilingual+bl_swebench_pro",
+          "tier": "M1",
+          "rank": 9,
+          "thinking_levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default_thinking_level": "max"
+        },
+        {
           "name": "Fable 5.1",
           "key": "fable5.1",
           "vendor": "Fable",
@@ -67795,8 +67829,8 @@
           "free_channels": "",
           "sources_R": "logic+aa_hle+aa_lcr+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+aime_pub+matharena+bl_frontierphysics+bl_lisanbench+proof_bench+mysterymechanism+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text+bl_draco",
           "sources_E": "vibe-code+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+bl_aa_cwebench+bl_aa_cybergym+bl_frontiercode+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+bl_vulcanbench+skillsbench+ioi+swebench-multimodal+scale_hil+scale_rli+pydantic_sql+bl_deepswe11+bl_scale_swe_atlas+programbench+srebench+terminal-bench-science+scale_mcp_atlas+scale_swe_pro_v2+sierra_tau_bench+designarena_webdev+andon_vending2+toolathlon+bl_frontierswev2+bl_officeqapro+bl_seniorswebench+bl_swebench_multilingual+bl_swebench_pro",
-          "tier": "M0",
-          "rank": 9,
+          "tier": "M1",
+          "rank": 10,
           "thinking_levels": [
             "low",
             "high",
@@ -67828,8 +67862,8 @@
           "free_channels": "google-ai-studio(task)",
           "sources_R": "logic+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+bl_facts_search+bl_frontiermemory+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+bl_scale_multichallenge+lmarena_text",
           "sources_E": "code_v3+vibe-code+terminal-bench-4+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+bl_aa_automation+bl_bughunt+bl_cwebench+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+scale_hil+scale_rli+pydantic_sql+bl_scale_swe_atlas+scale_cooperation+designarena_webdev+andon_vending2+bl_cursorbench+bl_frontierswev2",
-          "tier": "M0",
-          "rank": 10,
+          "tier": "M1",
+          "rank": 11,
           "thinking_levels": [
             "high",
             "xhigh"
@@ -67859,48 +67893,14 @@
           "free_channels": "",
           "sources_R": "logic+aa_hle+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+matharena+stembench+bl_facts_search+bl_frontiermemory+bl_frontierphysics+bl_lisanbench+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+bl_scale_multichallenge+lmarena_text",
           "sources_E": "code_v3+vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+sakana_ale_bench+lmarena_agent+bl_aa_automation+bl_agentslastexam+bl_bughunt+bl_cwebench+bl_frontiercode+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+ioi+swebench-multimodal+scale_rli+pydantic_sql+bl_scale_swe_atlas+programbench+srebench+terminal-bench-science+scale_cooperation+scale_mcp_atlas+scale_swe_pro_v2+designarena_webdev+andon_vending2+bl_agenticrl+bl_cursorbench+bl_frontierrsi+bl_frontierswev2+bl_posttrainbench+bl_seniorswebench",
-          "tier": "M0",
-          "rank": 11,
+          "tier": "M1",
+          "rank": 12,
           "thinking_levels": [
             "low",
             "medium",
             "high"
           ],
           "default_thinking_level": "high"
-        },
-        {
-          "name": "Sonnet 5.5",
-          "key": "sonnet5.5",
-          "vendor": "Anthropic",
-          "effort": "default",
-          "effort_tags": "high/max/xhigh",
-          "avail": "双池",
-          "is_preview": false,
-          "is_new": false,
-          "release_date": "2026-09-28",
-          "shrink_note": "",
-          "S_plan": 1.199,
-          "S_exec": 1.259,
-          "R": 1.155,
-          "E": 1.304,
-          "err_R": 0.045,
-          "err_E": 0.044,
-          "n_R": 28,
-          "n_E": 37,
-          "n_total": 65,
-          "free_channels": "",
-          "sources_R": "logic+aa_hle+aa_lcr+aa_critpt+lb2_reasoning+lb2_research+lb2_data_analysis+epoch_frontiermath+epoch_frontiermath_t4+arc_agi_2+kaggle_chess+kaggle_mystery+gpqa_diamond+aime_pub+bl_facts_search+bl_frontierphysics+bl_lisanbench+proof_bench+mysterymechanism+sage+biomysterybench+scale_hle_diamond+scale_prbench+simplebench+pydantic_research+lmarena_text+bl_arcagi3+bl_draco",
-          "sources_E": "vibe-code+code-migration-v1-1+terminal-bench-4+aa_scicode+lb2_coding+lb2_agentic+lb2_design+pydantic_browser+sakana_ale_bench+lmarena_agent+bl_aa_automation+bl_bughunt+bl_cwebench+bl_frontiercode+bl_frontiercode2+bl_frontiercs2+bl_terminal_bench+bl_vulcanbench+ioi+swebench-multimodal+scale_rsi_bench+pydantic_sql+bl_deepswe11+bl_scale_swe_atlas+programbench+srebench+terminal-bench-science+scale_cooperation+scale_swe_pro_v2+designarena_webdev+andon_vending2+toolathlon+bl_cursorbench+bl_frontierswev2+bl_officeqapro+bl_swebench_multilingual+bl_swebench_pro",
-          "tier": "M1",
-          "rank": 12,
-          "thinking_levels": [
-            "low",
-            "medium",
-            "high",
-            "xhigh",
-            "max"
-          ],
-          "default_thinking_level": "max"
         },
         {
           "name": "Opus 5",

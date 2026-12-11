@@ -2,7 +2,7 @@
 <style>text{font-family:-apple-system,"Segoe UI","Noto Sans SC",sans-serif}.title{font-size:16px;font-weight:700;fill:#0f172a}.sub{font-size:12px;fill:#64748b}.ax-t{font-size:14.5px;font-weight:700}.ax-s{font-size:11.5px;fill:#64748b}.tk{font-size:11.5px;fill:#94a3b8}.lbl{font-size:12px}</style>
 <rect width="1120" height="1737" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
 <text x="20" y="28" class="title">LLM 能力分档（2026-12-05）</text>
-<text x="20" y="47" class="sub">基准 DeepSeek V4.1 Flash 1017 = 1.000 · M0 11 / M1 16 / M2 30 / M3 29 / M4 210 · ★ 免费可用</text>
+<text x="20" y="47" class="sub">基准 DeepSeek V4.1 Flash 1017 = 1.000 · M0 8 / M1 19 / M2 30 / M3 29 / M4 210 · ★ 免费可用</text>
 <line x1="38" y1="1697.0" x2="1106" y2="1697.0" stroke="#eef2f6" stroke-width="1"/>
 <text x="33" y="1701.0" class="tk" text-anchor="end">0.0</text>
 <line x1="38" y1="1502.0" x2="1106" y2="1502.0" stroke="#eef2f6" stroke-width="1"/>
@@ -24,8 +24,8 @@
 <text x="205" y="66" class="ax-t" fill="#b45309" text-anchor="middle">M0 规划决策</text>
 <text x="205" y="81" class="ax-s" text-anchor="middle">0.7R + 0.3E</text>
 <line x1="205" y1="88" x2="205" y2="1697" stroke="#cbd5e1" stroke-width="2"/>
-<line x1="80" y1="517.1" x2="330" y2="517.1" stroke="#b45309" stroke-width="1.6" stroke-dasharray="5 3" opacity="0.85"/>
-<text x="333" y="521.1" class="tk" fill="#b45309" font-weight="700">M0 1.21</text>
+<line x1="80" y1="472.2" x2="330" y2="472.2" stroke="#b45309" stroke-width="1.6" stroke-dasharray="5 3" opacity="0.85"/>
+<text x="333" y="476.2" class="tk" fill="#b45309" font-weight="700">M0 1.26</text>
 <circle cx="205" cy="299.6" r="4.2" fill="#b45309" stroke="#b45309" stroke-width="1" opacity="1"/>
 <line x1="205" y1="299.6" x2="215" y2="299.6" stroke="#b45309" stroke-width="0.8" opacity="0.4"/>
 <text x="217" y="303.6" class="lbl" fill="#b45309" opacity="1" text-anchor="start">Fable 5.2 1.43</text>
@@ -38,12 +38,12 @@
 <circle cx="205" cy="444.9" r="4.2" fill="#b45309" stroke="#b45309" stroke-width="1" opacity="1"/>
 <line x1="205" y1="444.9" x2="215" y2="444.9" stroke="#b45309" stroke-width="0.8" opacity="0.4"/>
 <text x="217" y="448.9" class="lbl" fill="#b45309" opacity="1" text-anchor="start">GPT-6.2 Sol 1.28</text>
-<circle cx="205" cy="490.7" r="4.2" fill="#b45309" stroke="#b45309" stroke-width="1" opacity="1"/>
-<line x1="205" y1="490.7" x2="215" y2="490.7" stroke="#b45309" stroke-width="0.8" opacity="0.4"/>
-<text x="217" y="494.7" class="lbl" fill="#b45309" opacity="1" text-anchor="start">Fable 5.1 1.24</text>
-<circle cx="205" cy="505.4" r="4.2" fill="#b45309" stroke="#b45309" stroke-width="1" opacity="1"/>
-<line x1="205" y1="505.4" x2="215" y2="505.4" stroke="#b45309" stroke-width="0.8" opacity="0.4"/>
-<text x="217" y="509.4" class="lbl" fill="#b45309" opacity="1" text-anchor="start">Gemini 4 Argon 1.22</text>
+<circle cx="205" cy="490.7" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1" opacity="1"/>
+<line x1="205" y1="490.7" x2="215" y2="490.7" stroke="#1d4ed8" stroke-width="0.8" opacity="0.4"/>
+<text x="217" y="494.7" class="lbl" fill="#1d4ed8" opacity="1" text-anchor="start" font-weight="600">Fable 5.1 1.24</text>
+<circle cx="205" cy="505.4" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1" opacity="1"/>
+<line x1="205" y1="505.4" x2="215" y2="505.4" stroke="#1d4ed8" stroke-width="0.8" opacity="0.4"/>
+<text x="217" y="509.4" class="lbl" fill="#1d4ed8" opacity="1" text-anchor="start" font-weight="600">Gemini 4 Argon 1.22</text>
 <circle cx="205" cy="563.9" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1" opacity="1"/>
 <line x1="205" y1="563.9" x2="215" y2="563.9" stroke="#1d4ed8" stroke-width="0.8" opacity="0.4"/>
 <text x="217" y="567.9" class="lbl" fill="#1d4ed8" opacity="1" text-anchor="start" font-weight="600">Opus 5 1.16</text>
@@ -275,9 +275,9 @@
 <circle cx="205" cy="452.7" r="4.2" fill="#b45309" stroke="#b45309" stroke-width="1" opacity="1"/>
 <line x1="205" y1="452.7" x2="195" y2="452.7" stroke="#b45309" stroke-width="0.8" opacity="0.4"/>
 <text x="193" y="456.7" class="lbl" fill="#b45309" opacity="1" text-anchor="end">1.28 GPT-6.1 Sol</text>
-<circle cx="205" cy="495.6" r="4.2" fill="#b45309" stroke="#b45309" stroke-width="1" opacity="1"/>
-<line x1="205" y1="495.6" x2="195" y2="495.6" stroke="#b45309" stroke-width="0.8" opacity="0.4"/>
-<text x="193" y="499.6" class="lbl" fill="#b45309" opacity="1" text-anchor="end">1.23 ★Gemini 4 Hydro…</text>
+<circle cx="205" cy="495.6" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1" opacity="1"/>
+<line x1="205" y1="495.6" x2="195" y2="495.6" stroke="#1d4ed8" stroke-width="0.8" opacity="0.4"/>
+<text x="193" y="499.6" class="lbl" fill="#1d4ed8" opacity="1" text-anchor="end" font-weight="600">1.23 ★Gemini 4 Hydro…</text>
 <circle cx="205" cy="529.7" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1" opacity="1"/>
 <line x1="205" y1="529.7" x2="195" y2="529.7" stroke="#1d4ed8" stroke-width="0.8" opacity="0.4"/>
 <text x="193" y="533.7" class="lbl" fill="#1d4ed8" opacity="1" text-anchor="end" font-weight="600">1.20 Sonnet 5.5</text>
@@ -517,12 +517,12 @@
 <circle cx="560" cy="427.4" r="4.2" fill="#b45309" stroke="#b45309" stroke-width="1" opacity="1"/>
 <line x1="560" y1="427.4" x2="570" y2="427.4" stroke="#b45309" stroke-width="0.8" opacity="0.4"/>
 <text x="572" y="431.4" class="lbl" fill="#b45309" opacity="1" text-anchor="start">GPT-6.2 Sol 1.30</text>
-<circle cx="560" cy="484.9" r="4.2" fill="#b45309" stroke="#b45309" stroke-width="1" opacity="1"/>
-<line x1="560" y1="484.9" x2="570" y2="483.5" stroke="#b45309" stroke-width="0.8" opacity="0.4"/>
-<text x="572" y="487.5" class="lbl" fill="#b45309" opacity="1" text-anchor="start">Fable 5.1 1.24</text>
-<circle cx="560" cy="496.6" r="4.2" fill="#b45309" stroke="#b45309" stroke-width="1" opacity="1"/>
-<line x1="560" y1="496.6" x2="570" y2="498.0" stroke="#b45309" stroke-width="0.8" opacity="0.4"/>
-<text x="572" y="502.0" class="lbl" fill="#b45309" opacity="1" text-anchor="start">★Gemini 4 Hydro… 1.23</text>
+<circle cx="560" cy="484.9" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1" opacity="1"/>
+<line x1="560" y1="484.9" x2="570" y2="483.5" stroke="#1d4ed8" stroke-width="0.8" opacity="0.4"/>
+<text x="572" y="487.5" class="lbl" fill="#1d4ed8" opacity="1" text-anchor="start" font-weight="600">Fable 5.1 1.24</text>
+<circle cx="560" cy="496.6" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1" opacity="1"/>
+<line x1="560" y1="496.6" x2="570" y2="498.0" stroke="#1d4ed8" stroke-width="0.8" opacity="0.4"/>
+<text x="572" y="502.0" class="lbl" fill="#1d4ed8" opacity="1" text-anchor="start" font-weight="600">★Gemini 4 Hydro… 1.23</text>
 <circle cx="560" cy="581.4" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1" opacity="1"/>
 <line x1="560" y1="581.4" x2="570" y2="581.4" stroke="#1d4ed8" stroke-width="0.8" opacity="0.4"/>
 <text x="572" y="585.4" class="lbl" fill="#1d4ed8" opacity="1" text-anchor="start" font-weight="600">Opus 5 1.14</text>
@@ -742,9 +742,9 @@
 <circle cx="560" cy="489.8" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1" opacity="1"/>
 <line x1="560" y1="489.8" x2="550" y2="491.2" stroke="#1d4ed8" stroke-width="0.8" opacity="0.4"/>
 <text x="548" y="495.2" class="lbl" fill="#1d4ed8" opacity="1" text-anchor="end" font-weight="600">1.24 Sonnet 5.5</text>
-<circle cx="560" cy="506.3" r="4.2" fill="#b45309" stroke="#b45309" stroke-width="1" opacity="1"/>
-<line x1="560" y1="506.3" x2="550" y2="506.3" stroke="#b45309" stroke-width="0.8" opacity="0.4"/>
-<text x="548" y="510.3" class="lbl" fill="#b45309" opacity="1" text-anchor="end">1.22 Gemini 4 Argon</text>
+<circle cx="560" cy="506.3" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1" opacity="1"/>
+<line x1="560" y1="506.3" x2="550" y2="506.3" stroke="#1d4ed8" stroke-width="0.8" opacity="0.4"/>
+<text x="548" y="510.3" class="lbl" fill="#1d4ed8" opacity="1" text-anchor="end" font-weight="600">1.22 Gemini 4 Argon</text>
 <circle cx="560" cy="582.4" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1" opacity="1"/>
 <line x1="560" y1="582.4" x2="550" y2="582.4" stroke="#1d4ed8" stroke-width="0.8" opacity="0.4"/>
 <text x="548" y="586.4" class="lbl" fill="#1d4ed8" opacity="1" text-anchor="end" font-weight="600">1.14 GPT-6.1 Terra</text>
@@ -965,12 +965,12 @@
 <circle cx="915" cy="414.7" r="4.2" fill="#b45309" stroke="#b45309" stroke-width="1" opacity="1"/>
 <line x1="915" y1="414.7" x2="925" y2="414.7" stroke="#b45309" stroke-width="0.8" opacity="0.4"/>
 <text x="927" y="418.7" class="lbl" fill="#b45309" opacity="1" text-anchor="start">GPT-6.2 Sol 1.31</text>
-<circle cx="915" cy="481.0" r="4.2" fill="#b45309" stroke="#b45309" stroke-width="1" opacity="1"/>
-<line x1="915" y1="481.0" x2="925" y2="481.0" stroke="#b45309" stroke-width="0.8" opacity="0.4"/>
-<text x="927" y="485.0" class="lbl" fill="#b45309" opacity="1" text-anchor="start">Fable 5.1 1.25</text>
-<circle cx="915" cy="497.6" r="4.2" fill="#b45309" stroke="#b45309" stroke-width="1" opacity="1"/>
-<line x1="915" y1="497.6" x2="925" y2="497.6" stroke="#b45309" stroke-width="0.8" opacity="0.4"/>
-<text x="927" y="501.6" class="lbl" fill="#b45309" opacity="1" text-anchor="start">★Gemini 4 Hydro… 1.23</text>
+<circle cx="915" cy="481.0" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1" opacity="1"/>
+<line x1="915" y1="481.0" x2="925" y2="481.0" stroke="#1d4ed8" stroke-width="0.8" opacity="0.4"/>
+<text x="927" y="485.0" class="lbl" fill="#1d4ed8" opacity="1" text-anchor="start" font-weight="600">Fable 5.1 1.25</text>
+<circle cx="915" cy="497.6" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1" opacity="1"/>
+<line x1="915" y1="497.6" x2="925" y2="497.6" stroke="#1d4ed8" stroke-width="0.8" opacity="0.4"/>
+<text x="927" y="501.6" class="lbl" fill="#1d4ed8" opacity="1" text-anchor="start" font-weight="600">★Gemini 4 Hydro… 1.23</text>
 <circle cx="915" cy="593.1" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1" opacity="1"/>
 <line x1="915" y1="593.1" x2="925" y2="593.1" stroke="#1d4ed8" stroke-width="0.8" opacity="0.4"/>
 <text x="927" y="597.1" class="lbl" fill="#1d4ed8" opacity="1" text-anchor="start" font-weight="600">GPT-6.1 Terra 1.13</text>
@@ -1182,9 +1182,9 @@
 <circle cx="915" cy="497.6" r="4.2" fill="#b45309" stroke="#b45309" stroke-width="1" opacity="1"/>
 <line x1="915" y1="497.6" x2="905" y2="494.7" stroke="#b45309" stroke-width="0.8" opacity="0.4"/>
 <text x="903" y="498.7" class="lbl" fill="#b45309" opacity="1" text-anchor="end">1.23 GPT-6.1 Sol</text>
-<circle cx="915" cy="506.3" r="4.2" fill="#b45309" stroke="#b45309" stroke-width="1" opacity="1"/>
-<line x1="915" y1="506.3" x2="905" y2="509.2" stroke="#b45309" stroke-width="0.8" opacity="0.4"/>
-<text x="903" y="513.2" class="lbl" fill="#b45309" opacity="1" text-anchor="end">1.22 Gemini 4 Argon</text>
+<circle cx="915" cy="506.3" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1" opacity="1"/>
+<line x1="915" y1="506.3" x2="905" y2="509.2" stroke="#1d4ed8" stroke-width="0.8" opacity="0.4"/>
+<text x="903" y="513.2" class="lbl" fill="#1d4ed8" opacity="1" text-anchor="end" font-weight="600">1.22 Gemini 4 Argon</text>
 <circle cx="915" cy="595.1" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1" opacity="1"/>
 <line x1="915" y1="595.1" x2="905" y2="595.1" stroke="#1d4ed8" stroke-width="0.8" opacity="0.4"/>
 <text x="903" y="599.1" class="lbl" fill="#1d4ed8" opacity="1" text-anchor="end" font-weight="600">1.13 Opus 5</text>

@@ -14,7 +14,7 @@
 
 所有分数以 `DeepSeek V4.1 Flash 1017 = 1.000` 为基准，在 R 与 E 两个源池内分别做留一法交叉验证与相关性门控 RMA 校准，按自然空档切分为五档：
 
-- **M0**（规划，`0.7R + 0.3E ≥ 1.210`）：复杂方案设计、架构拆解与跨模块审查
+- **M0**（规划，`0.7R + 0.3E ≥ 1.256`）：复杂方案设计、架构拆解与跨模块审查
 - **M1**（执行，`0.3R + 0.7E ≥ 0.938`）：常规编码与工具调用主力
 - **M2**（细则执行，`E ≥ 0.691`）：有明确规范时的批量实现与改写
 - **M3**（轻量，`0.491 ≤ E < 0.691`）：简单格式化、摘要与兜底
@@ -34,10 +34,10 @@
 | **M0** | Opus 5.5 | 1.300 | 1.344 | 1.268 | 1.376 | — |
 | **M0** | GPT-6.2 Sol | 1.284 | 1.302 | 1.271 | 1.315 | — |
 | **M0** | GPT-6.1 Sol | 1.276 | 1.250 | 1.295 | 1.230 | — |
-| **M0** | Fable 5.1 | 1.237 | 1.243 | 1.233 | 1.247 | — |
-| **M0** | Gemini 4 Hydrogen | 1.232 | 1.231 | 1.233 | 1.230 | google-ai-studio(task) |
-| **M0** | Gemini 4 Argon | 1.222 | 1.221 | 1.222 | 1.221 | — |
+| **M1** | Fable 5.1 | 1.237 | 1.243 | 1.233 | 1.247 | — |
 | **M1** | Sonnet 5.5 | 1.197 | 1.238 | 1.167 | 1.269 | — |
+| **M1** | Gemini 4 Hydrogen | 1.232 | 1.231 | 1.233 | 1.230 | google-ai-studio(task) |
+| **M1** | Gemini 4 Argon | 1.222 | 1.221 | 1.222 | 1.221 | — |
 | **M1** | Opus 5 | 1.162 | 1.144 | 1.176 | 1.130 | — |
 | **M1** | GPT-6.1 Terra | 1.157 | 1.143 | 1.168 | 1.132 | — |
 | **M1** | GPT-6 Sol | 1.140 | 1.121 | 1.154 | 1.106 | — |
@@ -54,10 +54,11 @@
 | **M1** | GLM-5.4 | 0.952 | 0.960 | 0.946 | 0.966 | aihubmix(burst), navy(burst) |
 | **M1** | Hy4 | 0.893 | 0.948 | 0.852 | 0.989 | huggingface(burst) |
 
-### M1 / M2 长任务免费渠道（共 39 条 `task` 级，完整 85 渠道见 [`out/free_channels.csv`](out/free_channels.csv)）
+### M1 / M2 长任务免费渠道（共 40 条 `task` 级，完整 85 渠道见 [`out/free_channels.csv`](out/free_channels.csv)）
 
 | 档位 | 模型 | 渠道 | Model ID | 执行 E |
 | --- | --- | --- | --- | ---: |
+| **M1** | Gemini 4 Hydrogen | `google-ai-studio` | `gemini-4-hydrogen` | 1.230 |
 | **M1** | Qwen4-Max | `chutes` | `Qwen/Qwen4-Max` | 1.098 |
 | **M1** | Kimi-K3.1-Pro | `modelscope` | `moonshotai/Kimi-K3.1-Pro` | 1.035 |
 | **M1** | Kimi-K3.1-Pro | `nvidia` | `moonshotai/kimi-k3.1-pro` | 1.035 |
@@ -77,7 +78,6 @@
 | **M2** | Qwen3.8-Max | `alibaba-model-studio` | `qwen3.8-2.4t-a95b` | 0.806 |
 | **M2** | Qwen3.8-Max | `chutes` | `Qwen/Qwen3.8-2.4T-A95B` | 0.806 |
 | **M2** | Qwen3.8-Max | `chutes` | `Qwen/Qwen3.8-Max-0902` | 0.806 |
-| **M2** | DeepSeek V4.1 Flash | `alibaba-model-studio` | `deepseek-v4.1-flash` | 0.804 |
 
 <!-- AUTO-TABLE-END -->
 
