@@ -20,8 +20,11 @@
     "Claude Opus 5.5": 69.5,
     "GLM-5.4": 69.4,
     "Amazon Ergo": 69.0,
+    "DeepSeek V4.1 Flash 1017": 66.6,
+    "Hy4": 65.6,
     "Grok 4.7": 65.6,
-    "Step 5": 65.5,
+    "Ling 3.2 Flash": 64.4,
+    "Solar Mini 4.5": 63.7,
     "GPT-6.1 Terra": 60.2,
     "Qwen4-35B-A3B": 57.9,
     "Mistral Large 4": 57.8,
@@ -30,6 +33,7 @@
     "Inkling 2 Small": 45.6,
     "Muse Wonder Full": 45.4,
     "Muse Wonder": 39.1,
-    "Claude Haiku 5.5": 35.4
+    "Claude Haiku 5.5": 35.4,
+    "Nemotron 3.5 Super VL 120B A12B": 14.8
   }
 }

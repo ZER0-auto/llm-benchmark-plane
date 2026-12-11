@@ -851,6 +851,40 @@ def jenks_cuts(values, k=4):
     groups = [g for g in groups if g]
     return sorted([(groups[i][-1] + groups[i + 1][0]) / 2 for i in range(len(groups) - 1)], reverse=True)
 
+def fcm_1d_cuts(vals, k, m=2.0, iters=120):
+    """连续 1D Fuzzy C-Means 软聚类切点（零硬编码区间与模型名）。
+
+    在 Winsorized [p02, p98] 区间上均匀初始化 k 个质心，按标准 FCM 隶属度迭代
+    （模糊指数 m、收敛阈值 1e-7），返回相邻质心的中点（降序、3 位小数）。
+    连续隶属度使切点对单点增减不敏感，根治离散 Fisher-Jenks 的双稳态相变塌缩。
+    """
+    xs = sorted(vals)
+    if len(xs) <= k:
+        return sorted(xs, reverse=True)[:max(0, k - 1)]
+    lo, hi = quantile(xs, 0.02), quantile(xs, 0.98)
+    if hi <= lo:  # 退化（全体几乎同分）时回退到极值区间
+        lo, hi = xs[0], xs[-1]
+    centers = [lo + (hi - lo) * (c + 0.5) / k for c in range(k)]
+    exp_p = 2.0 / (m - 1.0)
+    for _ in range(iters):
+        num = [0.0] * k
+        den = [0.0] * k
+        for x in xs:
+            dists = [max(abs(x - mu), 1e-6) for mu in centers]
+            inv = [dd ** (-exp_p) for dd in dists]
+            inv_sum = sum(inv)
+            for c in range(k):
+                u_m = (inv[c] / inv_sum) ** m
+                num[c] += u_m * x
+                den[c] += u_m
+        new_c = [num[c] / den[c] if den[c] > 1e-12 else centers[c] for c in range(k)]
+        delta = max(abs(new_c[c] - centers[c]) for c in range(k))
+        centers = new_c
+        if delta < 1e-7:
+            break
+    centers.sort(reverse=True)
+    return [round((centers[c] + centers[c + 1]) / 2.0, 3) for c in range(k - 1)]
+
 FAMILY_CAP = {
     "R": {"aa": 0.45, "vals": 0.50, "zhizhi": 0.35},
     "E": {"vals": 0.72, "zhizhi": 0.35, "shishan": 0.30, "aa": 0.15},
@@ -1526,63 +1560,6 @@ def main():
             if bk and (bk not in release_dates_map or dt > release_dates_map[bk]):
                 release_dates_map[bk] = dt
 
-    def exact_jenks_dp(vals, k):
-        """全局最优 1D Fisher-Jenks 动态规划自然断裂点（零硬编码分数区间与模型名）。"""
-        vs = sorted(vals)
-        n = len(vs)
-        if n <= k:
-            return sorted(vs, reverse=True)[:max(0, k - 1)]
-        ps = [0.0] * (n + 1)
-        ps2 = [0.0] * (n + 1)
-        for i, x in enumerate(vs, 1):
-            ps[i] = ps[i - 1] + x
-            ps2[i] = ps2[i - 1] + x * x
-        def sse(i, j):
-            cnt = j - i + 1
-            s = ps[j + 1] - ps[i]
-            s2 = ps2[j + 1] - ps2[i]
-            return max(0.0, s2 - (s * s) / cnt)
-        INF = float("inf")
-        dp = [[INF] * n for _ in range(k + 1)]
-        back = [[0] * n for _ in range(k + 1)]
-        for j in range(n):
-            dp[1][j] = sse(0, j)
-        for c in range(2, k + 1):
-            for j in range(c - 1, n):
-                bv, bi = INF, c - 1
-                for i in range(c - 1, j + 1):
-                    cand = dp[c - 1][i - 1] + sse(i, j)
-                    if cand < bv:
-                        bv, bi = cand, i
-                dp[c][j], back[c][j] = bv, bi
-        cuts = []
-        idx = n - 1
-        for c in range(k, 1, -1):
-            st = back[c][idx]
-            cuts.append(round((vs[st - 1] + vs[st]) / 2.0, 3))
-            idx = st - 1
-        return sorted(cuts, reverse=True)
-
-    def snap_local_max_gap(vals, cut, frac=0.055):
-        """在 Fisher-Jenks 切点的自适应邻域内吸附到最宽相邻空白带。
-
-        半径随分数跨度缩放（夹在 0.02~0.047），并用 0.08*d 惩罚远处略宽的缝隙，
-        避免切点被远离当前分界的孤立空白带拉漂。
-        """
-        vs = sorted(vals, reverse=True)
-        if len(vs) < 2:
-            return round(cut, 3)
-        radius = min(0.047, max(0.02, frac * (vs[0] - vs[-1])))
-        best_mid, best_score = cut, -1.0
-        for i in range(len(vs) - 1):
-            mid = (vs[i] + vs[i + 1]) / 2.0
-            d = abs(mid - cut)
-            if d <= radius:
-                score = (vs[i] - vs[i + 1]) - 0.08 * d
-                if score > best_score:
-                    best_score, best_mid = score, mid
-        return round(best_mid, 3)
-
     raw_R_base = {k: list(v) for k, v in raw_R.items()}
     raw_E_base = {k: list(v) for k, v in raw_E.items()}
     all_keys = sorted(set(raw_R_base) | set(raw_E_base))
@@ -1627,7 +1604,6 @@ def main():
         prior_E = statistics.median(_multi_E) if _multi_E else 0.50
 
         p_rows = []
-        head_rows = []  # pre-EB scores, used only to fit the M0/M1 head cuts (v3.11 path)
         for k in all_keys:
             pR = [(w_R[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_R.get(k, []) if s in w_R]
             pE = [(w_E[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_E.get(k, []) if s in w_E]
@@ -1698,9 +1674,6 @@ def main():
             # v3.12: the sparse-axis target is tightened to min(prior, opposite axis) so a thin
             # axis can never be propped up by an equally thin opposite axis (pure-public /
             # single-org inflation converges instead of being mutually reinforced).
-            # R_pre/E_pre are kept for the head cut fit only (Option A): the M0/M1 boundary is a
-            # population-frontier property and keeps its v3.11 pre-EB fit source.
-            R_pre, E_pre = R, E
             if R is not None and E is not None and len(orgs_all) > 1:
                 sparse_R = _sparse_evidence(n_oR, wR_sum, _all_public([s for _, _, s in pR]))
                 sparse_E = _sparse_evidence(n_oE, wE_sum, _all_public([s for _, _, s in pE]))
@@ -1757,19 +1730,6 @@ def main():
                     is_new = (_date(2026, 12, 5) - _date(y1, m1, d1)).days <= 14
                 except Exception:
                     pass
-            # Pre-EB composite kept only for the M0/M1 head cut fit (Option A, v3.11 source).
-            if R_pre is not None and E_pre is not None:
-                s_plan_pre = 0.70 * R_pre + 0.30 * E_pre
-                s_exec_pre = 0.30 * R_pre + 0.70 * E_pre
-            elif R_pre is not None:
-                s_plan_pre, s_exec_pre = R_pre, None
-            else:
-                s_plan_pre, s_exec_pre = None, E_pre
-            head_rows.append({
-                "avail": avail, "effort": effort_of[k], "n_total": len(pR) + len(pE),
-                "S_plan": round(s_plan_pre, 3) if s_plan_pre is not None else "",
-                "S_exec": round(s_exec_pre, 3) if s_exec_pre is not None else "",
-            })
             p_rows.append({
                 "name": names[k], "key": k, "vendor": infer_vendor(k, names[k]), "effort": effort_of[k],
                 "effort_tags": "/".join(tags) if tags else "default",
@@ -1814,10 +1774,10 @@ def main():
                     r["S_exec"] = base["S_exec"]
                 r["shrink_note"] = (r["shrink_note"] + "; " if r["shrink_note"] else "") + "思考档约束(" + ",".join(clamped) + ")"
 
-        # 五档级联精确 Fisher-Jenks 动态规划（完全数据驱动，零硬编码区间与模型名）
-        # v3.12 Option A: M0/M1 的拟合源沿用 v3.11 的收缩前分值（头部边界是人口前沿属性，
-        # 不被稀疏模型防虚高收缩重塑）；M2/M3 用最终 p_rows 做上中位数头尾解耦 + 断层吸附，
-        # 最后四条切线统一做视觉居中对齐（不改变任何模型档位归属）。
+        # 五档级联 1D Fuzzy C-Means 软聚类切点（连续平滑，完全数据驱动，零硬编码区间与模型名）。
+        # v3.15: 离散 Fisher-Jenks 在双稳态相变处会塌缩（2026-12-10 定时更新 M0 8→5、M2 34→10），
+        # 现统一改为连续 FCM 并删除全部历史切点补丁：四条切线都直接在最终收缩后的 main_dual 上
+        # 拟合（不再有收缩前 M0/M1 特例与锚点跨越守卫），最后只保留纯视觉的断层居中对齐。
         vis_plan = [float(r["S_plan"]) for r in p_rows
                     if r["effort"] == "default" and r["avail"] == "双池"
                     and r["S_plan"] != "" and float(r["S_plan"]) >= 0.0]
@@ -1826,34 +1786,20 @@ def main():
         vis_e = [float(r["E"]) for r in p_rows
                  if r["effort"] == "default" and r["E"] != "" and float(r["E"]) >= 0.0]
 
-        main_dual_pre = [r for r in head_rows
-                         if r["avail"] == "双池" and r["effort"] == "default" and r["n_total"] >= 3]
-        dual_plan_pos = [float(r["S_plan"]) for r in main_dual_pre if r["S_plan"] != "" and float(r["S_plan"]) >= 0.0]
+        main_dual = [r for r in p_rows if r["avail"] == "双池" and r["effort"] == "default" and r["n_total"] >= 3]
+        dual_plan_pos = [float(r["S_plan"]) for r in main_dual if r["S_plan"] != "" and float(r["S_plan"]) >= 0.0]
         med_plan = statistics.median(dual_plan_pos) if dual_plan_pos else 0.0
         upper_plan = [x for x in dual_plan_pos if x >= med_plan]
-        m0_cut = snap_local_max_gap(upper_plan, exact_jenks_dp(upper_plan, 6)[0])
+        m0_cut = fcm_1d_cuts(upper_plan, 5)[0]
 
-        # M1/M2/M3 统一在最终收缩后的 main_dual 上拟合，避免未收缩稀疏幽灵点（0.96~1.06）
-        # 填平 M1 真实断层引发 M1/M2 链式上跳；m0_cut 仍基于 main_dual_pre（v3.12 方案 A）。
-        main_dual = [r for r in p_rows if r["avail"] == "双池" and r["effort"] == "default" and r["n_total"] >= 3]
         non_m0_exec = [
             float(r["S_exec"]) for r in main_dual
             if r["S_exec"] != "" and float(r["S_exec"]) >= 0.0 and float(r["S_plan"]) < m0_cut
         ]
         med_exec = statistics.median(non_m0_exec) if non_m0_exec else 0.0
         upper_exec = [x for x in non_m0_exec if x >= med_exec]
-        m1_jenks = exact_jenks_dp(upper_exec, 3)[0]
-        m1_cut = snap_local_max_gap(upper_exec, m1_jenks)
-        # 吸附守卫：局部断层吸附不得把 M1 切线推过校准锚点（DeepSeek V4.1 Flash 1017，
-        # S_exec=1.000 定义 M1 级执行参考）。2026-12-09 新鲜数据下 Jenks=0.972，但吸附
-        # 半径内的 1.000->1.032 宽断层把切点拉到 1.016、锚点掉入 M2 并连带 M2 塌缩；
-        # 若吸附结果与 Jenks 分居锚点两侧，回退到 Jenks 切点（纯拟合结果，不改排序）。
-        anchor_exec = next((float(r["S_exec"]) for r in p_rows
-                            if r["key"] == ANCHOR_KEY and r["effort"] == "default" and r["S_exec"] != ""), None)
-        if anchor_exec is not None and (m1_jenks < anchor_exec <= m1_cut or m1_cut < anchor_exec <= m1_jenks):
-            m1_cut = m1_jenks
+        m1_cut = fcm_1d_cuts(upper_exec, 3)[0]
 
-        # E 轴 M2/M3 头尾解耦：只用最终 p_rows 的上中位数子空间拟合 k=3，再在全部 rem_e_pos 上吸附。
         rem_e_pos = [
             float(r["E"]) for r in main_dual
             if r["E"] != "" and float(r["E"]) >= 0.0
@@ -1861,9 +1807,8 @@ def main():
         ]
         med_e = statistics.median(rem_e_pos) if rem_e_pos else 0.0
         upper_e = [x for x in rem_e_pos if x >= med_e]
-        cuts_e = exact_jenks_dp(upper_e, 3)
-        m2_cut = snap_local_max_gap(rem_e_pos, cuts_e[0])
-        m3_cut = snap_local_max_gap(rem_e_pos, cuts_e[1])
+        cuts_e = fcm_1d_cuts(upper_e, 3)
+        m2_cut, m3_cut = cuts_e[0], cuts_e[1]
 
         # v3.12: 切线视觉居中对齐——把虚线移到上下相邻实测散点的正中。由于新切点仍落在
         # 同一对相邻点之间，任何模型的档位归属都严格不变（纯视觉修正）。

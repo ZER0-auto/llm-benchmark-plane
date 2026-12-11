@@ -78,19 +78,19 @@
     "Qwen3.6 Plus": 38.2,
     "GLM 5.1": 36.8,
     "Qwen3.6 27B": 35.1,
-    "Claude Opus 4.5": 34.4,
+    "Claude Opus 4.5 (32k)": 34.4,
     "Qwen3.7 Plus (none)": 34.4,
     "Inkling (xhigh)": 33.3,
     "Qwen3.5 397B A17B (none)": 31.2,
     "Gemini 3.1 Flash Lite (high)": 27.7,
     "Gemini 3.5 Flash Lite (high)": 26.0,
     "Gemini 2.5 Pro": 24.6,
-    "Claude Sonnet 4.5": 23.9,
+    "Claude Sonnet 4.5 (32k)": 23.9,
     "Qwen3.6 Flash (none)": 22.5,
     "Qwen3.6 35B A3B (none)": 20.4,
     "GPT-5 Nano (high)": 20.0,
     "Qwen3.7 Flash (none)": 19.3,
     "Qwen3.5-Flash (none)": 18.2,
-    "Claude Opus 4.1": 12.6
+    "Claude Opus 4.1 (32k)": 12.6
   }
 }

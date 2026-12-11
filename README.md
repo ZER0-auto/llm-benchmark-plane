@@ -14,11 +14,11 @@
 
 所有分数以 `DeepSeek V4.1 Flash 1017 = 1.000` 为基准，在 R 与 E 两个源池内分别做留一法交叉验证与相关性门控 RMA 校准，按自然空档切分为五档：
 
-- **M0**（规划，`0.7R + 0.3E ≥ 1.258`）：复杂方案设计、架构拆解与跨模块审查
-- **M1**（执行，`0.3R + 0.7E ≥ 0.972`）：常规编码与工具调用主力
-- **M2**（细则执行，`E ≥ 0.694`）：有明确规范时的批量实现与改写
-- **M3**（轻量，`0.518 ≤ E < 0.694`）：简单格式化、摘要与兜底
-- **M4**（`E < 0.518`）：非必要不考虑
+- **M0**（规划，`0.7R + 0.3E ≥ 1.210`）：复杂方案设计、架构拆解与跨模块审查
+- **M1**（执行，`0.3R + 0.7E ≥ 0.938`）：常规编码与工具调用主力
+- **M2**（细则执行，`E ≥ 0.691`）：有明确规范时的批量实现与改写
+- **M3**（轻量，`0.491 ≤ E < 0.691`）：简单格式化、摘要与兜底
+- **M4**（`E < 0.491`）：非必要不考虑
 
 <!-- AUTO-TABLE-START -->
 
@@ -26,56 +26,58 @@
 
 | 档位 | 模型 | M0 规划 | M1 执行 | R | E | 免费渠道 |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| **M0** | Fable 5.2 | 1.442 | 1.518 | 1.384 | 1.576 | — |
-| **M0** | Gemini 4 Neon | 1.410 | 1.464 | 1.370 | 1.504 | — |
-| **M0** | GPT-6.2 Astra | 1.391 | 1.448 | 1.348 | 1.492 | — |
-| **M0** | Gemini 4 Carbon | 1.362 | 1.395 | 1.337 | 1.420 | — |
-| **M0** | GPT-6 Astra | 1.335 | 1.360 | 1.316 | 1.379 | — |
-| **M0** | Opus 5.5 | 1.306 | 1.357 | 1.267 | 1.396 | — |
-| **M0** | GPT-6.2 Sol | 1.292 | 1.320 | 1.272 | 1.340 | — |
-| **M0** | GPT-6.1 Sol | 1.277 | 1.255 | 1.293 | 1.238 | — |
-| **M1** | Fable 5.1 | 1.239 | 1.249 | 1.231 | 1.256 | — |
-| **M1** | Sonnet 5.5 | 1.201 | 1.248 | 1.165 | 1.283 | — |
-| **M1** | Gemini 4 Hydrogen | 1.236 | 1.240 | 1.233 | 1.243 | google-ai-studio(task) |
-| **M1** | Gemini 4 Argon | 1.223 | 1.226 | 1.221 | 1.228 | — |
-| **M1** | GPT-6.1 Terra | 1.163 | 1.157 | 1.167 | 1.153 | — |
-| **M1** | Opus 5 | 1.164 | 1.147 | 1.176 | 1.135 | — |
-| **M1** | GPT-6 Sol | 1.141 | 1.126 | 1.153 | 1.115 | — |
-| **M1** | Qwen4-Max | 1.050 | 1.083 | 1.025 | 1.108 | chutes(task) |
-| **M1** | Fable 5 | 1.125 | 1.080 | 1.158 | 1.047 | — |
-| **M1** | MiniMax-M4 | 1.049 | 1.075 | 1.030 | 1.095 | — |
-| **M1** | Muse Ember 1.1 | 1.097 | 1.074 | 1.115 | 1.056 | kilo(task), opencode(task), openrouter(burst) |
-| **M1** | Kimi-K3.1-Pro | 1.056 | 1.047 | 1.063 | 1.041 | huggingface(burst), llmtr(burst), modelscope(task), nvidia(task), wallaby(burst) |
-| **M1** | Muse Wonder 1.0 | 1.075 | 1.035 | 1.104 | 1.006 | — |
-| **M1** | GPT-5.6 Sol | 1.088 | 1.032 | 1.130 | 0.990 | — |
+| **M0** | Fable 5.2 | 1.433 | 1.500 | 1.382 | 1.551 | — |
+| **M0** | Gemini 4 Neon | 1.402 | 1.451 | 1.366 | 1.487 | — |
+| **M0** | GPT-6.2 Astra | 1.385 | 1.434 | 1.347 | 1.472 | — |
+| **M0** | Gemini 4 Carbon | 1.358 | 1.384 | 1.338 | 1.403 | — |
+| **M0** | GPT-6 Astra | 1.333 | 1.353 | 1.319 | 1.367 | — |
+| **M0** | Opus 5.5 | 1.300 | 1.344 | 1.268 | 1.376 | — |
+| **M0** | GPT-6.2 Sol | 1.284 | 1.302 | 1.271 | 1.315 | — |
+| **M0** | GPT-6.1 Sol | 1.276 | 1.250 | 1.295 | 1.230 | — |
+| **M0** | Fable 5.1 | 1.237 | 1.243 | 1.233 | 1.247 | — |
+| **M0** | Gemini 4 Hydrogen | 1.232 | 1.231 | 1.233 | 1.230 | google-ai-studio(task) |
+| **M0** | Gemini 4 Argon | 1.222 | 1.221 | 1.222 | 1.221 | — |
+| **M1** | Sonnet 5.5 | 1.197 | 1.238 | 1.167 | 1.269 | — |
+| **M1** | Opus 5 | 1.162 | 1.144 | 1.176 | 1.130 | — |
+| **M1** | GPT-6.1 Terra | 1.157 | 1.143 | 1.168 | 1.132 | — |
+| **M1** | GPT-6 Sol | 1.140 | 1.121 | 1.154 | 1.106 | — |
+| **M1** | Qwen4-Max | 1.049 | 1.077 | 1.028 | 1.098 | chutes(task) |
+| **M1** | Fable 5 | 1.123 | 1.076 | 1.159 | 1.040 | — |
+| **M1** | MiniMax-M4 | 1.046 | 1.065 | 1.032 | 1.080 | — |
+| **M1** | Kimi-K3.1-Pro | 1.053 | 1.042 | 1.060 | 1.035 | huggingface(burst), llmtr(burst), modelscope(task), nvidia(task), wallaby(burst) |
+| **M1** | Muse Ember 1.1 | 1.080 | 1.031 | 1.116 | 0.995 | aihubmix(burst), kilo(task), opencode(task), openrouter(burst) |
+| **M1** | Muse Wonder 1.0 | 1.073 | 1.030 | 1.104 | 0.999 | — |
+| **M1** | GPT-5.6 Sol | 1.086 | 1.028 | 1.129 | 0.984 | — |
 | **M1** | DeepSeek V4.1 Flash 1017 | 1.000 | 1.000 | 1.000 | 1.000 | cheapllm-shop(burst), chutes(task), huggingface(burst), modelscope(task), navy(burst), opencode(task), ovh(burst) |
-| **M1** | Amazon Ergo | 0.950 | 0.987 | 0.922 | 1.014 | chutes(task), huggingface(burst) |
-| **M1** | Muse Wonder Full | 0.849 | 0.980 | 0.750 | 1.079 | — |
+| **M1** | Muse Wonder Full | 0.860 | 0.979 | 0.770 | 1.069 | — |
+| **M1** | Amazon Ergo | 0.948 | 0.978 | 0.926 | 1.001 | chutes(task), huggingface(burst) |
+| **M1** | GLM-5.4 | 0.952 | 0.960 | 0.946 | 0.966 | aihubmix(burst), navy(burst) |
+| **M1** | Hy4 | 0.893 | 0.948 | 0.852 | 0.989 | huggingface(burst) |
 
-### M1 / M2 长任务免费渠道（共 40 条 `task` 级，完整 88 渠道见 [`out/free_channels.csv`](out/free_channels.csv)）
+### M1 / M2 长任务免费渠道（共 39 条 `task` 级，完整 85 渠道见 [`out/free_channels.csv`](out/free_channels.csv)）
 
 | 档位 | 模型 | 渠道 | Model ID | 执行 E |
 | --- | --- | --- | --- | ---: |
-| **M1** | Gemini 4 Hydrogen | `google-ai-studio` | `gemini-4-hydrogen` | 1.243 |
-| **M1** | Qwen4-Max | `chutes` | `Qwen/Qwen4-Max` | 1.108 |
-| **M1** | Muse Ember 1.1 | `kilo` | `meta/muse-ember-1.1:free` | 1.056 |
-| **M1** | Muse Ember 1.1 | `kilo` | `meta/muse-ember-1.1` | 1.056 |
-| **M1** | Muse Ember 1.1 | `opencode` | `muse-ember-1.1-free` | 1.056 |
-| **M1** | Kimi-K3.1-Pro | `modelscope` | `moonshotai/Kimi-K3.1-Pro` | 1.041 |
-| **M1** | Kimi-K3.1-Pro | `nvidia` | `moonshotai/kimi-k3.1-pro` | 1.041 |
+| **M1** | Qwen4-Max | `chutes` | `Qwen/Qwen4-Max` | 1.098 |
+| **M1** | Kimi-K3.1-Pro | `modelscope` | `moonshotai/Kimi-K3.1-Pro` | 1.035 |
+| **M1** | Kimi-K3.1-Pro | `nvidia` | `moonshotai/kimi-k3.1-pro` | 1.035 |
+| **M1** | Muse Ember 1.1 | `kilo` | `meta/muse-ember-1.1:free` | 0.995 |
+| **M1** | Muse Ember 1.1 | `kilo` | `meta/muse-ember-1.1` | 0.995 |
+| **M1** | Muse Ember 1.1 | `opencode` | `muse-ember-1.1-free` | 0.995 |
 | **M1** | DeepSeek V4.1 Flash 1017 | `chutes` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | 1.000 |
 | **M1** | DeepSeek V4.1 Flash 1017 | `modelscope` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | 1.000 |
 | **M1** | DeepSeek V4.1 Flash 1017 | `opencode` | `deepseek-v4.1-flash-free` | 1.000 |
-| **M1** | Amazon Ergo | `chutes` | `Amazon-FMR/Ergo-TEE` | 1.014 |
-| **M2** | GLM-5.3 | `alibaba-model-studio` | `glm-5.3` | 0.866 |
-| **M2** | GLM-5.3 | `chutes` | `zai-org/GLM-5.3` | 0.866 |
-| **M2** | GLM-5.3 | `sambanova` | `GLM-5.3` | 0.866 |
-| **M2** | Kimi-K3 | `chutes` | `moonshotai/Kimi-K3-TEE` | 0.820 |
-| **M2** | Inkling 2 Small | `nvidia` | `thinkingmachines/inkling-2-small` | 0.808 |
-| **M2** | Qwen3.8-Max | `alibaba-model-studio` | `qwen3.8-max` | 0.805 |
-| **M2** | Qwen3.8-Max | `alibaba-model-studio` | `qwen3.8-2.4t-a95b` | 0.805 |
-| **M2** | DeepSeek V4.1 Flash | `alibaba-model-studio` | `deepseek-v4.1-flash` | 0.806 |
-| **M2** | DeepSeek V4.1 Flash | `amd-token-factory` | `DeepSeek-V4.1-Flash` | 0.806 |
+| **M1** | Amazon Ergo | `chutes` | `Amazon-FMR/Ergo-TEE` | 1.001 |
+| **M2** | GLM-5.3 | `alibaba-model-studio` | `glm-5.3` | 0.862 |
+| **M2** | GLM-5.3 | `chutes` | `zai-org/GLM-5.3` | 0.862 |
+| **M2** | GLM-5.3 | `sambanova` | `GLM-5.3` | 0.862 |
+| **M2** | Inkling 2 Small | `nvidia` | `thinkingmachines/inkling-2-small` | 0.813 |
+| **M2** | Kimi-K3 | `chutes` | `moonshotai/Kimi-K3-TEE` | 0.816 |
+| **M2** | Qwen3.8-Max | `alibaba-model-studio` | `qwen3.8-max` | 0.806 |
+| **M2** | Qwen3.8-Max | `alibaba-model-studio` | `qwen3.8-2.4t-a95b` | 0.806 |
+| **M2** | Qwen3.8-Max | `chutes` | `Qwen/Qwen3.8-2.4T-A95B` | 0.806 |
+| **M2** | Qwen3.8-Max | `chutes` | `Qwen/Qwen3.8-Max-0902` | 0.806 |
+| **M2** | DeepSeek V4.1 Flash | `alibaba-model-studio` | `deepseek-v4.1-flash` | 0.804 |
 
 <!-- AUTO-TABLE-END -->
 

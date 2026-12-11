@@ -141,7 +141,8 @@
     "pool": "R",
     "public": false,
     "note": "ARC-AGI-2",
-    "count": 72
+    "count": 72,
+    "status": "KEEP-CACHED"
   },
   {
     "id": "lmarena_text",
@@ -157,7 +158,7 @@
     "pool": "R",
     "public": false,
     "note": "Kaggle Chess Puzzles",
-    "count": 85
+    "count": 86
   },
   {
     "id": "kaggle_mystery",
@@ -237,7 +238,7 @@
     "pool": "R",
     "public": false,
     "note": "ETH MathArena",
-    "count": 123
+    "count": 124
   },
   {
     "id": "sierra_tau_bench",
@@ -253,7 +254,7 @@
     "pool": "E",
     "public": false,
     "note": "Design Arena Overall",
-    "count": 57
+    "count": 58
   },
   {
     "id": "andon_vending2",
@@ -349,7 +350,7 @@
     "pool": "E",
     "public": false,
     "note": "AA AutomationBench",
-    "count": 26
+    "count": 30
   },
   {
     "id": "bl_aa_cwebench",
@@ -357,7 +358,7 @@
     "pool": "E",
     "public": false,
     "note": "AA CWE-Bench",
-    "count": 21
+    "count": 22
   },
   {
     "id": "bl_aa_cybergym",
@@ -365,7 +366,7 @@
     "pool": "E",
     "public": false,
     "note": "AA CyberGym E2E",
-    "count": 22
+    "count": 23
   },
   {
     "id": "bl_aa_enterpriseops",
@@ -373,7 +374,7 @@
     "pool": "E",
     "public": false,
     "note": "AA EnterpriseOps-Gym",
-    "count": 23
+    "count": 24
   },
   {
     "id": "bl_aalivecodebench",
@@ -381,7 +382,7 @@
     "pool": "E",
     "public": true,
     "note": "AA LiveCodeBench",
-    "count": 13
+    "count": 14
   },
   {
     "id": "bl_agenticrl",
@@ -445,7 +446,7 @@
     "pool": "E",
     "public": false,
     "note": "CursorBench",
-    "count": 17
+    "count": 18
   },
   {
     "id": "bl_cwebench",
@@ -533,7 +534,7 @@
     "pool": "R",
     "public": false,
     "note": "FrontierPhysics",
-    "count": 28
+    "count": 29
   },
   {
     "id": "bl_frontierrsi",
@@ -693,7 +694,7 @@
     "pool": "E",
     "public": true,
     "note": "SWE-bench Multilingual",
-    "count": 62
+    "count": 64
   },
   {
     "id": "bl_swebench_pro",
@@ -709,7 +710,7 @@
     "pool": "E",
     "public": true,
     "note": "SWE-bench Verified",
-    "count": 117
+    "count": 119
   },
   {
     "id": "bl_swemarathon",
@@ -733,7 +734,7 @@
     "pool": "E",
     "public": false,
     "note": "VulcanBench",
-    "count": 21
+    "count": 22
   },
   {
     "id": "bl_wideresearch",

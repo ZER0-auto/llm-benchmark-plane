@@ -5,7 +5,8 @@
   "public": false,
   "note": "AA CWE-Bench",
   "scores": {
-    "DeepSeek V4.1 Flash 1017": 68.3,
+    "Hy4": 75.8,
+    "DeepSeek V4.1 Flash 1017": 69.2,
     "Grok 4.7": 68.3,
     "GPT-6.2 Astra": 65.0,
     "GPT-6 Sol": 64.2,

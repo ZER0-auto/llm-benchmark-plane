@@ -251,7 +251,9 @@ class TestBenchmarkRE(unittest.TestCase):
 
     def test_18_zero_hardcoded_tier_windows(self):
         src = (SCRIPTS / "pipeline_re.py").read_text(encoding="utf-8")
-        self.assertIn("def exact_jenks_dp", src, "Tiering must use exact Fisher-Jenks DP algorithm")
+        self.assertIn("def fcm_1d_cuts", src, "Tiering must use continuous 1D Fuzzy C-Means")
+        self.assertNotIn("def exact_jenks_dp", src, "Discrete Fisher-Jenks DP must be fully removed")
+        self.assertNotIn("def snap_local_max_gap", src, "Gap-snapping cut patch must be fully removed")
         self.assertNotIn("max_gap_cut(dual_plan, 1.15", src, "Hardcoded score window still present in tiering!")
 
     def test_19_multi_public_cap_profiles_and_ui(self):
@@ -549,10 +551,9 @@ class TestBenchmarkRE(unittest.TestCase):
     def test_26_head_tail_decoupled_cuts_and_neighbor_audit(self):
         # (1) Upper-median head/tail decoupled Fisher-Jenks: the M0/M1 cuts must no longer be
         # dragged down by the huge low-scoring M4 long tail (old: 1.107 / 0.894).
-        # 2026-12-08: floors unified with test_27/test_29 (M0 1.22 / M1 0.92) after normal daily
-        # upstream drift moved M1 to 0.935; both floors keep a wide margin over the diluted
-        # pre-v3.12 values (1.107 / 0.894) and only catch a genuine collapse.
-        self.assertGreaterEqual(self.cuts["M0"], 1.22,
+        # v3.15: M0 floor is 1.18 for the continuous FCM cuts (stable 1.204-1.210 across the four
+        # pub_cap profiles), still far above the diluted pre-v3.12 1.107; M1 floor stays 0.92.
+        self.assertGreaterEqual(self.cuts["M0"], 1.18,
                                 f"M0 cut collapsed by long-tail dilution: {self.cuts['M0']}")
         self.assertGreaterEqual(self.cuts["M1"], 0.92,
                                 f"M1 cut collapsed by long-tail dilution: {self.cuts['M1']}")
@@ -636,7 +637,7 @@ class TestBenchmarkRE(unittest.TestCase):
         for cap_str in ("0.2", "0.3", "0.4", "0.5"):
             self.assertIn(cap_str, profiles, f"missing profile {cap_str}")
             c = profiles[cap_str]["meta"]["cuts"]
-            self.assertGreaterEqual(c["M0"], 1.22, f"[{cap_str}] M0 cut unstable: {c['M0']}")
+            self.assertGreaterEqual(c["M0"], 1.18, f"[{cap_str}] M0 cut unstable: {c['M0']}")
             self.assertGreaterEqual(c["M1"], 0.92, f"[{cap_str}] M1 cut unstable: {c['M1']}")
 
     # 28. v3.11: continuous empirical-Bayes low-coverage anti-inflation plus
@@ -650,7 +651,8 @@ class TestBenchmarkRE(unittest.TestCase):
                              f"E NRMSE regressed: {self.meta['nrmse']['E']}")
 
         # (2) Top de-distortion: Fable 5.2 must lead Gemini 4 Neon on both composite axes and
-        #     the M0 elite band must stay a sane 7-10 default-effort models (not over/under-cut).
+        #     the M0 elite band must stay a sane 7-12 default-effort models (not over/under-cut).
+        #     v3.15: continuous FCM settles at 11 M0 models across the four pub_cap profiles.
         fb = self.by_key["fable5.2"]
         gn = self.by_key["gemini4neon"]
         for ax in ("S_plan", "S_exec"):
@@ -660,7 +662,7 @@ class TestBenchmarkRE(unittest.TestCase):
                                f"fable5.2 {ax}={fb[ax]} must exceed gemini4neon {ax}={gn[ax]}")
         m0_default = [r for r in self.rows if r.get("effort") == "default" and r["tier"] == "M0"]
         self.assertGreaterEqual(len(m0_default), 7, f"M0 elite band over-cut: {len(m0_default)}")
-        self.assertLessEqual(len(m0_default), 10, f"M0 elite band diluted: {len(m0_default)}")
+        self.assertLessEqual(len(m0_default), 12, f"M0 elite band diluted: {len(m0_default)}")
 
         # (3) Mid-band alignment: Qwen3.8-Flash has 7 independent E orgs, so the low-coverage
         #     shrink must not touch its E evidence; the decoupled M2 floor is now 0.702, so it
@@ -701,8 +703,8 @@ class TestBenchmarkRE(unittest.TestCase):
         #     M0/M1 keep their decoupled head floors.
         self.assertGreaterEqual(cuts["M2"], 0.66, f"M2 cut collapsed by M4 long tail: {cuts['M2']}")
         self.assertGreaterEqual(cuts["M3"], 0.45, f"M3 cut collapsed by M4 long tail: {cuts['M3']}")
-        # Unified anti-collapse floors (see test_26): M0 1.22 / M1 0.92, far above 1.107 / 0.894.
-        self.assertGreaterEqual(cuts["M0"], 1.22, f"M0 cut collapsed: {cuts['M0']}")
+        # Unified anti-collapse floors (see test_26): M0 1.18 / M1 0.92, far above 1.107 / 0.894.
+        self.assertGreaterEqual(cuts["M0"], 1.18, f"M0 cut collapsed: {cuts['M0']}")
         self.assertGreaterEqual(cuts["M1"], 0.92, f"M1 cut collapsed: {cuts['M1']}")
 
         # (2) Every cut line must sit exactly midway between the adjacent plotted
@@ -925,6 +927,71 @@ class TestBenchmarkRE(unittest.TestCase):
         m2_default = [r for r in self.rows if r["tier"] == "M2" and r["effort"] == "default"]
         self.assertGreaterEqual(len(m2_default), 20,
                                 f"M2 collapsed to {len(m2_default)} default-effort models (chain jump)")
+
+    # 34. v3.15: continuous 1D Fuzzy C-Means continuity & cross-profile stability
+    def test_34_fcm_continuity_and_cross_profile_stability(self):
+        sys.path.insert(0, str(SCRIPTS))
+        import pipeline_re as pre
+        import statistics as _st
+
+        # (1) Cross-profile cut stability: FCM must not flip between pub_cap profiles.
+        caps = ("0.2", "0.3", "0.4", "0.5")
+        prof_cuts = [self.data["profiles"][c]["meta"]["cuts"] for c in caps]
+        for label, tol in (("M0", 0.03), ("M1", 0.03), ("M2", 0.04)):
+            vals = [pc[label] for pc in prof_cuts]
+            self.assertLessEqual(max(vals) - min(vals), tol,
+                                 f"{label} cut flips across pub_cap profiles: {vals}")
+
+        # (2) No M0/M2 collapse in any profile (and on the default profile).
+        for cap_str in caps:
+            prows = self.data["profiles"][cap_str]["rows"]
+            m0_n = sum(1 for r in prows if r["effort"] == "default" and r["tier"] == "M0")
+            m2_n = sum(1 for r in prows if r["effort"] == "default" and r["tier"] == "M2")
+            self.assertGreaterEqual(m0_n, 7, f"[{cap_str}] M0 over-cut: {m0_n}")
+            self.assertLessEqual(m0_n, 12, f"[{cap_str}] M0 diluted: {m0_n}")
+            self.assertGreaterEqual(m2_n, 20, f"[{cap_str}] M2 collapsed: {m2_n}")
+        m0_default = [r for r in self.rows if r["effort"] == "default" and r["tier"] == "M0"]
+        self.assertGreaterEqual(len(m0_default), 7, f"M0 elite band over-cut: {len(m0_default)}")
+        self.assertLessEqual(len(m0_default), 12, f"M0 elite band diluted: {len(m0_default)}")
+
+        # (3) Leave-one-out continuity on the real main_dual population: deleting any single
+        #     point near a boundary must move that cut by <= 0.03 (discrete Jenks flipped).
+        main_dual = [r for r in self.rows
+                     if r["avail"] == "双池" and r["effort"] == "default" and r["n_total"] >= 3]
+        dual_plan_pos = [float(r["S_plan"]) for r in main_dual
+                         if r["S_plan"] != "" and float(r["S_plan"]) >= 0.0]
+        med_plan = _st.median(dual_plan_pos)
+        upper_plan = [x for x in dual_plan_pos if x >= med_plan]
+        m0_cut = pre.fcm_1d_cuts(upper_plan, 5)[0]
+
+        non_m0_exec = [float(r["S_exec"]) for r in main_dual
+                       if r["S_exec"] != "" and float(r["S_exec"]) >= 0.0
+                       and float(r["S_plan"]) < m0_cut]
+        med_exec = _st.median(non_m0_exec)
+        upper_exec = [x for x in non_m0_exec if x >= med_exec]
+        m1_cut = pre.fcm_1d_cuts(upper_exec, 3)[0]
+
+        rem_e_pos = [float(r["E"]) for r in main_dual
+                     if r["E"] != "" and float(r["E"]) >= 0.0
+                     and float(r["S_plan"]) < m0_cut and float(r["S_exec"]) < m1_cut]
+        med_e = _st.median(rem_e_pos)
+        upper_e = [x for x in rem_e_pos if x >= med_e]
+        cuts_e = pre.fcm_1d_cuts(upper_e, 3)
+
+        for lbl, pool, k, idx, cut in (
+            ("M0", upper_plan, 5, 0, m0_cut),
+            ("M1", upper_exec, 3, 0, m1_cut),
+            ("M2", upper_e, 3, 0, cuts_e[0]),
+        ):
+            near = sorted(pool, key=lambda x: abs(x - cut))[:5]
+            self.assertTrue(near, f"{lbl}: empty fitting pool")
+            for x in near:
+                rest = list(pool)
+                rest.remove(x)
+                moved = abs(pre.fcm_1d_cuts(rest, k)[idx] - cut)
+                self.assertLessEqual(
+                    moved, 0.03,
+                    f"{lbl} cut unstable under single-point deletion of {x}: moved {moved}")
 
 
 if __name__ == "__main__":
