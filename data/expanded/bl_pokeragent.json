@@ -1,0 +1,26 @@
+{
+  "id": "bl_pokeragent",
+  "org": "vals",
+  "pool": "R",
+  "public": false,
+  "note": "Poker Agent Bench",
+  "scores": {
+    "GPT-5.2": 1131.832739,
+    "GPT-5": 1103.175045,
+    "Gemini 3 Flash Preview": 1100.21252,
+    "DeepSeek V3p2 Thinking": 1090.304238,
+    "Grok 4.1 Fast (Reasoning)": 1079.215411,
+    "Gemini 3 Pro Preview": 1078.904605,
+    "DeepSeek V3p1": 1058.232521,
+    "Claude Sonnet 4.5": 1055.504459,
+    "GPT-5.1": 1038.592559,
+    "Grok 4 Fast (Reasoning)": 1034.299831,
+    "Claude Opus 4.5": 1033.378902,
+    "Gemini 2.5 Pro": 1032.59621,
+    "GPT-OSS 120B": 1015.331105,
+    "Kimi K2 Thinking": 1011.633898,
+    "Qwen3 Max Preview": 994.511599,
+    "GLM-4.6": 945.755829,
+    "Llama4 Maverick Instruct Basic": 890.503775
+  }
+}

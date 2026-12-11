@@ -65,7 +65,7 @@ def build_static_svg(meta_obj, row_list):
     def py(v):
         return BOT - ((v - ymin) / (ymax - ymin)) * (BOT - TOP)
 
-    def relax_y(arr, min_gap=14.5):
+    def relax_y(arr, min_gap=14.5, cut_ys=()):
         if not arr:
             return
         arr.sort(key=lambda p: p["y"])
@@ -82,6 +82,17 @@ def build_static_svg(meta_obj, row_list):
                     moved = True
             for p in arr:
                 p["ly"] = max(TOP + 6, min(BOT - 4, p["ly"]))
+            # v3.20: cut-line hard barrier - a label never crosses or presses a dashed
+            # cut line: keep 7.5px clearance on the side of the underlying point.
+            for p in arr:
+                for cy_b in cut_ys:
+                    if p["y"] < cy_b:
+                        if p["ly"] > cy_b - 7.5:
+                            p["ly"] = cy_b - 7.5
+                            moved = True
+                    elif p["ly"] < cy_b + 7.5:
+                        p["ly"] = cy_b + 7.5
+                        moved = True
             if not moved:
                 break
         last_shown_y = -1e9
@@ -146,8 +157,9 @@ def build_static_svg(meta_obj, row_list):
         pts.sort(key=lambda p: -p["v"])
         right_side = [p for i, p in enumerate(pts) if i % 2 == 0]
         left_side = [p for i, p in enumerate(pts) if i % 2 == 1]
-        relax_y(right_side)
-        relax_y(left_side)
+        cut_ys = [cy] + ([cy2] if "cut2" in ax else [])
+        relax_y(right_side, cut_ys=cut_ys)
+        relax_y(left_side, cut_ys=cut_ys)
 
         for arr, d in ((right_side, 1), (left_side, -1)):
             for p in arr:
@@ -583,7 +595,7 @@ function drawChart(list){
     const leftSide = [], rightSide = [];
     pts.forEach((p, i) => (i % 2 === 0 ? rightSide : leftSide).push(p));
 
-    function relaxY(arr, minGap){
+    function relaxY(arr, minGap, cutYs){
       if(!arr.length) return;
       arr.sort((a, b) => a.y - b.y);
       arr.forEach(p => { p.ly = p.y; });
@@ -599,6 +611,16 @@ function drawChart(list){
           }
         }
         arr.forEach(p => { p.ly = Math.max(TOP + 6, Math.min(BOT - 4, p.ly)); });
+        // v3.20: cut-line hard barrier (7.5px clearance, side of the point).
+        arr.forEach(p => {
+          (cutYs || []).forEach(cyB => {
+            if(p.y < cyB){
+              if(p.ly > cyB - 7.5){ p.ly = cyB - 7.5; moved = true; }
+            } else if(p.ly < cyB + 7.5){
+              p.ly = cyB + 7.5; moved = true;
+            }
+          });
+        });
         if(!moved) break;
       }
       let lastShownY = -1e9;
@@ -611,8 +633,9 @@ function drawChart(list){
         }
       }
     }
-    relaxY(rightSide, 14.5);
-    relaxY(leftSide, 14.5);
+    const cutYs = ax.cut2 !== undefined ? [py(ax.cut), py(ax.cut2)] : [py(ax.cut)];
+    relaxY(rightSide, 14.5, cutYs);
+    relaxY(leftSide, 14.5, cutYs);
 
     const drawSide = (arr, dir) => {
       arr.forEach(p => {

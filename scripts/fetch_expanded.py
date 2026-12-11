@@ -52,7 +52,6 @@ EXPANDED_REGISTRY = [
 
     # --- Scale Labs (private hidden-test & public pro) ---
     ("scale_hle_diamond", "scale", "R", False, "scale", "hle-diamond", "Scale HLE Diamond"),
-    ("scale_prbench", "scale", "R", False, "scale", "prbench", "Scale Professional Reasoning"),
     ("scale_rsi_bench", "scale", "E", False, "scale", "rsi-bench", "Scale RSI Bench"),
     ("scale_cooperation", "scale", "E", False, "scale", "cooperation-bench", "Scale Cooperation Bench"),
     ("scale_mcp_atlas", "scale", "E", False, "scale", "mcp_atlas", "Scale MCP Atlas"),
@@ -102,8 +101,6 @@ EXPANDED_REGISTRY = [
     # --- BenchLM Batch-1 Channel Doubling (50 pure R/E independent boards) ---
     ("bl_aa_automation", "aa", "E", False, "benchlm", "aaautomationbench", "AA AutomationBench"),
     ("bl_aa_cwebench", "aa", "E", False, "benchlm", "aacwebench", "AA CWE-Bench"),
-    ("bl_aa_cybergym", "aa", "E", False, "benchlm", "aacybergyme2e", "AA CyberGym E2E"),
-    ("bl_aa_enterpriseops", "aa", "E", False, "benchlm", "aaenterpriseopsgym", "AA EnterpriseOps-Gym"),
     ("bl_aalivecodebench", "livecodebench", "E", True, "benchlm", "aalivecodebench", "AA LiveCodeBench"),
     ("bl_agenticrl", "agenticrl", "E", True, "benchlm", "agenticrl-bench", "AgenticRL Bench"),
     ("bl_agentslastexam", "agentslastexam", "E", True, "benchlm", "agentslastexam", "Agents Last Exam"),
@@ -150,6 +147,44 @@ EXPANDED_REGISTRY = [
     ("bl_terminal_bench", "tbench", "E", True, "benchlm", "terminal-bench", "Terminal-Bench 2.1"),
     ("bl_vulcanbench", "vulcanbench", "E", False, "benchlm", "vulcanbench", "VulcanBench"),
     ("bl_wideresearch", "wideresearch", "R", False, "benchlm", "wideresearch", "WideResearch"),
+
+    # --- Batch-2 pure R/E expansion (vertical boards permanently excluded, see
+    # data/expanded/_excluded_sources.md). 24 private + 7 public, net +28 active. ---
+    # Private E (13)
+    ("bl_mirrorcode", "epoch", "E", False, "benchlm", "mirrorcode", "MirrorCode"),
+    ("bl_openhandsindex", "openhands", "E", False, "benchlm", "openhandsindex", "OpenHands Index"),
+    ("bl_valsreverseeng", "vals", "E", False, "benchlm", "valsreverseengbench", "Vals Reverse Engineering Bench"),
+    ("bl_compilebench", "compilebench", "E", False, "benchlm", "compilebench", "CompileBench"),
+    ("bl_mercor_apex_swe", "mercor", "E", False, "benchlm", "mercorapexsweinspect", "Mercor APEX SWE Inspect"),
+    ("bl_designarena_website", "designarena", "E", False, "benchlm", "designarenawebsite", "Design Arena Website"),
+    ("pydantic_structured_output", "pydantic_evals", "E", False, "pydantic", "structured_output", "Pydantic Structured Output"),
+    ("bl_yc_bench", "yc_bench", "E", False, "benchlm", "yc-bench", "YC Bench"),
+    ("bl_pinchbench", "pinchbench", "E", False, "benchlm", "pinchbench", "PinchBench"),
+    ("steel_osworld_2", "osworld", "E", False, "steel_table", "https://leaderboard.steel.dev/leaderboards/osworld-2/", "OSWorld 2"),
+    ("bl_exploitgym", "exploitgym", "E", False, "benchlm", "exploitgym", "ExploitGym"),
+    ("bl_secbenchpro", "secbenchpro", "E", False, "benchlm", "secbenchpro", "SecBench Pro"),
+    ("bl_aa_itbench", "aa", "E", False, "benchlm", "aaitbench", "AA ITBench"),
+    # Private R (11)
+    ("bl_game_arena", "kaggle_game", "R", False, "benchlm", "game-arena", "Game Arena"),
+    ("bl_ebr_bench", "epoch", "R", False, "benchlm", "ebr-bench", "EBR Bench"),
+    ("bl_babaisbench", "babaisbench", "R", False, "benchlm", "babaisbench", "Baba Is Bench"),
+    ("bl_weirdml", "weirdml", "R", False, "benchlm", "weirdml", "WeirdML"),
+    ("bl_aa_omniscience", "aa", "R", False, "benchlm", "aaomniscienceindex", "AA Omniscience Index"),
+    ("bl_facts_grounding", "google_facts", "R", False, "benchlm", "facts-grounding", "Google FACTS Grounding"),
+    ("bl_facts", "google_facts", "R", False, "benchlm", "facts", "Google FACTS"),
+    ("bl_mercor_deepresearch2", "mercor", "R", False, "benchlm", "mercordeepresearchbench2", "Mercor DeepResearch Bench 2"),
+    ("bl_mercor_superchem", "mercor", "R", False, "benchlm", "mercor-superchem", "Mercor SuperChem"),
+    ("bl_frontierbioml", "frontierbioml", "R", False, "benchlm", "frontierbioml", "Frontier BioML"),
+    ("bl_pokeragent", "vals", "R", False, "benchlm", "pokeragent", "Poker Agent Bench"),
+    # Public E (2)
+    ("bl_tau2_bench", "sierra", "E", True, "benchlm", "tau2-bench", "Tau2 Bench"),
+    ("bl_livecodebench_v6", "livecodebench", "E", True, "benchlm", "livecodebench-v6", "LiveCodeBench v6"),
+    # Public R (5)
+    ("pydantic_simpleqa", "simpleqa", "R", True, "pydantic", "simpleqa", "SimpleQA"),
+    ("bl_mmlu_pro", "mmlu_pro", "R", True, "benchlm", "mmlu-pro", "MMLU Pro"),
+    ("bl_math_500", "math500", "R", True, "benchlm", "math-500", "MATH-500"),
+    ("bl_global_mmlu_lite", "mmlu", "R", True, "benchlm", "global-mmlu-lite", "Global MMLU Lite"),
+    ("bl_imoanswerbench", "imo", "R", True, "benchlm", "imoanswerbench", "IMO Answer Bench"),
 ]
 
 

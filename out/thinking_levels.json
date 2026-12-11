@@ -134,6 +134,18 @@
       ],
       "default_thinking_level": "max"
     },
+    "gemini4hydrogen": {
+      "name": "Gemini 4 Hydrogen",
+      "aliases": [
+        "gemini4hydrogen",
+        "gemini-4-hydrogen"
+      ],
+      "thinking_levels": [
+        "high",
+        "xhigh"
+      ],
+      "default_thinking_level": "xhigh"
+    },
     "fable5.1": {
       "name": "Fable 5.1",
       "aliases": [
@@ -150,6 +162,19 @@
         "max"
       ],
       "default_thinking_level": "max"
+    },
+    "gemini4argon": {
+      "name": "Gemini 4 Argon",
+      "aliases": [
+        "gemini4argon",
+        "gemini-4-argon"
+      ],
+      "thinking_levels": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "default_thinking_level": "high"
     },
     "sonnet5.5": {
       "name": "Sonnet 5.5",
@@ -168,45 +193,6 @@
       ],
       "default_thinking_level": "max"
     },
-    "gemini4hydrogen": {
-      "name": "Gemini 4 Hydrogen",
-      "aliases": [
-        "gemini4hydrogen",
-        "gemini-4-hydrogen"
-      ],
-      "thinking_levels": [
-        "high",
-        "xhigh"
-      ],
-      "default_thinking_level": "xhigh"
-    },
-    "gemini4argon": {
-      "name": "Gemini 4 Argon",
-      "aliases": [
-        "gemini4argon",
-        "gemini-4-argon"
-      ],
-      "thinking_levels": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "default_thinking_level": "high"
-    },
-    "opus5": {
-      "name": "Opus 5",
-      "aliases": [
-        "opus5",
-        "opus-5",
-        "claude-opus-5"
-      ],
-      "thinking_levels": [
-        "high",
-        "xhigh",
-        "max"
-      ],
-      "default_thinking_level": "max"
-    },
     "gpt6.1terra": {
       "name": "GPT-6.1 Terra",
       "aliases": [
@@ -216,6 +202,20 @@
       ],
       "thinking_levels": [
         "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_thinking_level": "max"
+    },
+    "opus5": {
+      "name": "Opus 5",
+      "aliases": [
+        "opus5",
+        "opus-5",
+        "claude-opus-5"
+      ],
+      "thinking_levels": [
         "high",
         "xhigh",
         "max"
@@ -246,6 +246,7 @@
       ],
       "thinking_levels": [
         "high",
+        "xhigh",
         "max"
       ],
       "default_thinking_level": "max"
@@ -263,18 +264,6 @@
       ],
       "default_thinking_level": "max"
     },
-    "minimaxm4": {
-      "name": "MiniMax-M4",
-      "aliases": [
-        "minimaxm4",
-        "minimax-m4"
-      ],
-      "thinking_levels": [
-        "high",
-        "max"
-      ],
-      "default_thinking_level": "max"
-    },
     "kimik3.1pro": {
       "name": "Kimi-K3.1-Pro",
       "aliases": [
@@ -288,6 +277,35 @@
       ],
       "thinking_levels": [
         "low",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_thinking_level": "max"
+    },
+    "minimaxm4": {
+      "name": "MiniMax-M4",
+      "aliases": [
+        "minimaxm4",
+        "minimax-m4"
+      ],
+      "thinking_levels": [
+        "high",
+        "max"
+      ],
+      "default_thinking_level": "max"
+    },
+    "gpt5.6sol": {
+      "name": "GPT-5.6 Sol",
+      "aliases": [
+        "gpt5.6sol",
+        "gpt-5.6-sol",
+        "gpt-5-6-sol"
+      ],
+      "thinking_levels": [
+        "off",
+        "low",
+        "medium",
         "high",
         "xhigh",
         "max"
@@ -327,22 +345,6 @@
       ],
       "default_thinking_level": "max"
     },
-    "gpt5.6sol": {
-      "name": "GPT-5.6 Sol",
-      "aliases": [
-        "gpt5.6sol",
-        "gpt-5.6-sol",
-        "gpt-5-6-sol"
-      ],
-      "thinking_levels": [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max"
-      ],
-      "default_thinking_level": "max"
-    },
     "deepseekv4.1flash1017": {
       "name": "DeepSeek V4.1 Flash 1017",
       "aliases": [
@@ -355,18 +357,21 @@
       ],
       "thinking_levels": [
         "low",
+        "high",
         "max"
       ],
       "default_thinking_level": "max"
     },
-    "hy4": {
-      "name": "Hy4",
+    "amazonergo": {
+      "name": "Amazon Ergo",
       "aliases": [
-        "hy4",
-        "tencent/Hy4"
+        "amazonergo",
+        "amazon-ergo",
+        "ergo",
+        "Amazon-FMR/Ergo",
+        "Amazon-FMR/Ergo-TEE"
       ],
       "thinking_levels": [
-        "high",
         "max"
       ],
       "default_thinking_level": "max"
@@ -384,16 +389,14 @@
       ],
       "default_thinking_level": "max"
     },
-    "amazonergo": {
-      "name": "Amazon Ergo",
+    "hy4": {
+      "name": "Hy4",
       "aliases": [
-        "amazonergo",
-        "amazon-ergo",
-        "ergo",
-        "Amazon-FMR/Ergo",
-        "Amazon-FMR/Ergo-TEE"
+        "hy4",
+        "tencent/Hy4"
       ],
       "thinking_levels": [
+        "high",
         "max"
       ],
       "default_thinking_level": "max"
@@ -443,34 +446,32 @@
       ],
       "default_thinking_level": "max"
     },
-    "museember": {
-      "name": "Muse Ember",
+    "gpt6cyber": {
+      "name": "GPT-6 Cyber",
       "aliases": [
-        "museember",
-        "muse-ember"
+        "gpt6cyber",
+        "gpt-6-cyber"
       ],
-      "thinking_levels": [
-        "high",
-        "xhigh",
-        "max"
-      ],
-      "default_thinking_level": "max"
+      "thinking_levels": [],
+      "default_thinking_level": null
     },
-    "glm5.3": {
-      "name": "GLM-5.3",
+    "mythos5.2": {
+      "name": "Mythos 5.2",
       "aliases": [
-        "glm5.3",
-        "glm-5.3",
-        "glm-5-3",
-        "GLM-5.3",
-        "accounts/fireworks/models/glm-5p3",
-        "coding-glm-5.3-free",
-        "zai-org/GLM-5.3"
+        "mythos5.2",
+        "mythos-5.2",
+        "mythos-5-2"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "step5": {
+      "name": "Step 5",
+      "aliases": [
+        "step5",
+        "step-5"
       ],
       "thinking_levels": [
-        "low",
-        "high",
-        "xhigh",
         "max"
       ],
       "default_thinking_level": "max"
@@ -488,13 +489,19 @@
       ],
       "default_thinking_level": "xhigh"
     },
-    "qwen4maxpreview": {
-      "name": "Qwen4-Max-Preview",
+    "glm5.3": {
+      "name": "GLM-5.3",
       "aliases": [
-        "qwen4maxpreview",
-        "qwen4-max-preview"
+        "glm5.3",
+        "glm-5.3",
+        "glm-5-3",
+        "GLM-5.3",
+        "accounts/fireworks/models/glm-5p3",
+        "coding-glm-5.3-free",
+        "zai-org/GLM-5.3"
       ],
       "thinking_levels": [
+        "low",
         "high",
         "max"
       ],
@@ -516,6 +523,67 @@
       ],
       "default_thinking_level": "max"
     },
+    "qwen4maxpreview": {
+      "name": "Qwen4-Max-Preview",
+      "aliases": [
+        "qwen4maxpreview",
+        "qwen4-max-preview"
+      ],
+      "thinking_levels": [
+        "high",
+        "max"
+      ],
+      "default_thinking_level": "max"
+    },
+    "opus4.8": {
+      "name": "Claude Opus 4.8",
+      "aliases": [
+        "opus4.8",
+        "claude-opus-4.8",
+        "claude-opus-4-8"
+      ],
+      "thinking_levels": [
+        "high",
+        "max"
+      ],
+      "default_thinking_level": "max"
+    },
+    "deepseekv4.1flash": {
+      "name": "DeepSeek V4.1 Flash",
+      "aliases": [
+        "deepseekv4.1flash",
+        "deepseek-v4.1-flash",
+        "deepseek-v4-1-flash",
+        "deepseekflash",
+        "DeepSeek-V4.1-Flash",
+        "accounts/fireworks/models/deepseek-v4p1-flash",
+        "deepseek-ai/DeepSeek-V4.1-Flash",
+        "deepseek-ai/deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-fast",
+        "deepseek-v4.1-flash-free",
+        "deepseek-v4.1-flash:free",
+        "deepseek/deepseek-v4.1-flash",
+        "deepseek/deepseek-v4.1-flash-free"
+      ],
+      "thinking_levels": [
+        "low",
+        "high",
+        "max"
+      ],
+      "default_thinking_level": "max"
+    },
+    "mimov2.6pro": {
+      "name": "MiMo-V2.6-Pro",
+      "aliases": [
+        "mimov2.6pro",
+        "mimo-v2.6-pro",
+        "mimo-v2-6-pro"
+      ],
+      "thinking_levels": [
+        "high"
+      ],
+      "default_thinking_level": "high"
+    },
     "kimik3": {
       "name": "Kimi-K3",
       "aliases": [
@@ -525,33 +593,6 @@
         "coding-kimi-k3-free",
         "moonshotai/Kimi-K3",
         "moonshotai/Kimi-K3-TEE"
-      ],
-      "thinking_levels": [
-        "high",
-        "max"
-      ],
-      "default_thinking_level": "max"
-    },
-    "inkling2small": {
-      "name": "Inkling 2 Small",
-      "aliases": [
-        "inkling2small",
-        "inkling-2-small",
-        "thinkingmachines/Inkling-2-Small",
-        "thinkingmachines/inkling-2-small"
-      ],
-      "thinking_levels": [
-        "high",
-        "xhigh"
-      ],
-      "default_thinking_level": "xhigh"
-    },
-    "opus4.8": {
-      "name": "Claude Opus 4.8",
-      "aliases": [
-        "opus4.8",
-        "claude-opus-4.8",
-        "claude-opus-4-8"
       ],
       "thinking_levels": [
         "high",
@@ -578,51 +619,19 @@
       ],
       "default_thinking_level": "max"
     },
-    "deepseekv4.1flash": {
-      "name": "DeepSeek V4.1 Flash",
+    "inkling2small": {
+      "name": "Inkling 2 Small",
       "aliases": [
-        "deepseekv4.1flash",
-        "deepseek-v4.1-flash",
-        "deepseek-v4-1-flash",
-        "deepseekflash",
-        "DeepSeek-V4.1-Flash",
-        "accounts/fireworks/models/deepseek-v4p1-flash",
-        "deepseek-ai/DeepSeek-V4.1-Flash",
-        "deepseek-ai/deepseek-v4.1-flash",
-        "deepseek-v4.1-flash-fast",
-        "deepseek-v4.1-flash-free",
-        "deepseek-v4.1-flash:free",
-        "deepseek/deepseek-v4.1-flash",
-        "deepseek/deepseek-v4.1-flash-free"
+        "inkling2small",
+        "inkling-2-small",
+        "thinkingmachines/Inkling-2-Small",
+        "thinkingmachines/inkling-2-small"
       ],
       "thinking_levels": [
-        "low",
-        "max"
+        "high",
+        "xhigh"
       ],
-      "default_thinking_level": "max"
-    },
-    "step5": {
-      "name": "Step 5",
-      "aliases": [
-        "step5",
-        "step-5"
-      ],
-      "thinking_levels": [
-        "max"
-      ],
-      "default_thinking_level": "max"
-    },
-    "mimov2.6pro": {
-      "name": "MiMo-V2.6-Pro",
-      "aliases": [
-        "mimov2.6pro",
-        "mimo-v2.6-pro",
-        "mimo-v2-6-pro"
-      ],
-      "thinking_levels": [
-        "high"
-      ],
-      "default_thinking_level": "high"
+      "default_thinking_level": "xhigh"
     },
     "gpt5.6terra": {
       "name": "GPT-5.6 Terra",
@@ -639,6 +648,16 @@
       ],
       "default_thinking_level": "max"
     },
+    "mythos5.1": {
+      "name": "Mythos 5.1",
+      "aliases": [
+        "mythos5.1",
+        "mythos-5.1",
+        "mythos-5-1"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
     "hy4preview": {
       "name": "Hy4 preview",
       "aliases": [
@@ -650,20 +669,33 @@
       ],
       "default_thinking_level": "high"
     },
-    "gpt6luna": {
-      "name": "GPT-6 Luna",
+    "gemini3.7flash": {
+      "name": "Gemini 3.7 Flash",
       "aliases": [
-        "gpt6luna",
-        "gpt-6-luna"
+        "gemini3.7flash",
+        "gemini-3.7-flash",
+        "gemini-3-7-flash",
+        "gemini-3-7-flash-medium"
+      ],
+      "thinking_levels": [
+        "medium",
+        "high"
+      ],
+      "default_thinking_level": "high"
+    },
+    "grok4.5": {
+      "name": "Grok 4.5",
+      "aliases": [
+        "grok4.5",
+        "grok-4.5",
+        "grok-4-5"
       ],
       "thinking_levels": [
         "low",
         "medium",
-        "high",
-        "xhigh",
-        "max"
+        "high"
       ],
-      "default_thinking_level": "max"
+      "default_thinking_level": "high"
     },
     "minimaxm3.1flash": {
       "name": "MiniMax-M3.1-Flash",
@@ -684,28 +716,6 @@
       ],
       "default_thinking_level": "max"
     },
-    "deepseekv4pro0813": {
-      "name": "DeepSeek V4 Pro 0813",
-      "aliases": [
-        "deepseekv4pro0813",
-        "deepseek-v4-pro-0813",
-        "deepseek-ai/DeepSeek-V4-Pro-0813"
-      ],
-      "thinking_levels": [
-        "max"
-      ],
-      "default_thinking_level": "max"
-    },
-    "swe2.1": {
-      "name": "SWE-2.1",
-      "aliases": [
-        "swe2.1",
-        "swe-2.1",
-        "swe-2-1"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
     "gemini3.8flash": {
       "name": "Gemini 3.8 Flash",
       "aliases": [
@@ -720,6 +730,18 @@
         "high"
       ],
       "default_thinking_level": "high"
+    },
+    "deepseekv4pro0813": {
+      "name": "DeepSeek V4 Pro 0813",
+      "aliases": [
+        "deepseekv4pro0813",
+        "deepseek-v4-pro-0813",
+        "deepseek-ai/DeepSeek-V4-Pro-0813"
+      ],
+      "thinking_levels": [
+        "max"
+      ],
+      "default_thinking_level": "max"
     },
     "glm5.3flash": {
       "name": "GLM-5.3-Flash",
@@ -739,24 +761,24 @@
       ],
       "thinking_levels": [
         "high",
-        "xhigh",
         "max"
       ],
       "default_thinking_level": "max"
     },
-    "gemini3.7flash": {
-      "name": "Gemini 3.7 Flash",
+    "gpt6luna": {
+      "name": "GPT-6 Luna",
       "aliases": [
-        "gemini3.7flash",
-        "gemini-3.7-flash",
-        "gemini-3-7-flash",
-        "gemini-3-7-flash-medium"
+        "gpt6luna",
+        "gpt-6-luna"
       ],
       "thinking_levels": [
+        "low",
         "medium",
-        "high"
+        "high",
+        "xhigh",
+        "max"
       ],
-      "default_thinking_level": "high"
+      "default_thinking_level": "max"
     },
     "mistrallarge4": {
       "name": "Mistral Large 4",
@@ -773,19 +795,18 @@
       ],
       "default_thinking_level": "max"
     },
-    "grok4.5": {
-      "name": "Grok 4.5",
+    "sonnet5": {
+      "name": "Sonnet 5",
       "aliases": [
-        "grok4.5",
-        "grok-4.5",
-        "grok-4-5"
+        "sonnet5",
+        "sonnet-5"
       ],
       "thinking_levels": [
-        "low",
-        "medium",
-        "high"
+        "high",
+        "xhigh",
+        "max"
       ],
-      "default_thinking_level": "high"
+      "default_thinking_level": "max"
     },
     "qwen435ba3b": {
       "name": "qwen4-35b-a3b",
@@ -813,39 +834,6 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "swe2": {
-      "name": "SWE-2",
-      "aliases": [
-        "swe2",
-        "swe-2"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "gpt5.6luna": {
-      "name": "GPT-5.6 Luna",
-      "aliases": [
-        "gpt5.6luna",
-        "gpt-5.6-luna",
-        "gpt-5-6-luna"
-      ],
-      "thinking_levels": [
-        "low",
-        "medium",
-        "xhigh",
-        "max"
-      ],
-      "default_thinking_level": "max"
-    },
-    "copilotfusion": {
-      "name": "Copilot Fusion",
-      "aliases": [
-        "copilotfusion",
-        "copilot-fusion"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
     "step5preview": {
       "name": "Step 5 Preview",
       "aliases": [
@@ -861,28 +849,33 @@
       ],
       "default_thinking_level": "max"
     },
-    "ling3.2flash": {
-      "name": "Ling 3.2 Flash",
+    "copilotfusion": {
+      "name": "Copilot Fusion",
       "aliases": [
-        "ling3.2flash",
-        "ling-3.2-flash",
-        "ling-3-2-flash"
+        "copilotfusion",
+        "copilot-fusion"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "sonnet5": {
-      "name": "Sonnet 5",
+    "swe2.1": {
+      "name": "SWE-2.1",
       "aliases": [
-        "sonnet5",
-        "sonnet-5"
+        "swe2.1",
+        "swe-2.1",
+        "swe-2-1"
       ],
-      "thinking_levels": [
-        "high",
-        "xhigh",
-        "max"
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "swe2": {
+      "name": "SWE-2",
+      "aliases": [
+        "swe2",
+        "swe-2"
       ],
-      "default_thinking_level": "max"
+      "thinking_levels": [],
+      "default_thinking_level": null
     },
     "gpt5.5": {
       "name": "GPT-5.5",
@@ -897,6 +890,15 @@
         "xhigh"
       ],
       "default_thinking_level": "xhigh"
+    },
+    "mythos5": {
+      "name": "Mythos 5",
+      "aliases": [
+        "mythos5",
+        "mythos-5"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
     },
     "qwen3.8flashnext": {
       "name": "Qwen3.8-Flash",
@@ -913,17 +915,53 @@
       ],
       "default_thinking_level": "xhigh"
     },
-    "musespark1.1": {
-      "name": "Muse Spark 1.1",
+    "opus4.7": {
+      "name": "Opus 4.7",
       "aliases": [
-        "musespark1.1",
-        "muse-spark-1.1",
-        "muse-spark-1-1"
+        "opus4.7",
+        "opus-4.7",
+        "opus-4-7"
       ],
       "thinking_levels": [
-        "xhigh"
+        "high",
+        "xhigh",
+        "max"
       ],
-      "default_thinking_level": "xhigh"
+      "default_thinking_level": "max"
+    },
+    "gpt5.6luna": {
+      "name": "GPT-5.6 Luna",
+      "aliases": [
+        "gpt5.6luna",
+        "gpt-5.6-luna",
+        "gpt-5-6-luna"
+      ],
+      "thinking_levels": [
+        "low",
+        "medium",
+        "xhigh",
+        "max"
+      ],
+      "default_thinking_level": "max"
+    },
+    "ling3.2flash": {
+      "name": "Ling 3.2 Flash",
+      "aliases": [
+        "ling3.2flash",
+        "ling-3.2-flash",
+        "ling-3-2-flash"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "simularsai": {
+      "name": "Simular Sai",
+      "aliases": [
+        "simularsai",
+        "simular-sai"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
     },
     "gemini3.6flash": {
       "name": "Gemini 3.6 Flash",
@@ -938,31 +976,11 @@
       ],
       "default_thinking_level": "high"
     },
-    "mythos5": {
-      "name": "Mythos 5",
+    "museember": {
+      "name": "Muse Ember",
       "aliases": [
-        "mythos5",
-        "mythos-5"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "longcat2.5": {
-      "name": "LongCat-2.5",
-      "aliases": [
-        "longcat2.5",
-        "longcat-2.5",
-        "longcat-2-5"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "opus4.7": {
-      "name": "Opus 4.7",
-      "aliases": [
-        "opus4.7",
-        "opus-4.7",
-        "opus-4-7"
+        "museember",
+        "muse-ember"
       ],
       "thinking_levels": [
         "high",
@@ -990,11 +1008,33 @@
       ],
       "default_thinking_level": "max"
     },
-    "btl3": {
-      "name": "BTL-3",
+    "musespark1.1": {
+      "name": "Muse Spark 1.1",
       "aliases": [
-        "btl3",
-        "btl-3"
+        "musespark1.1",
+        "muse-spark-1.1",
+        "muse-spark-1-1"
+      ],
+      "thinking_levels": [
+        "xhigh"
+      ],
+      "default_thinking_level": "xhigh"
+    },
+    "gptdaybreakblue": {
+      "name": "GPT Daybreak Blue",
+      "aliases": [
+        "gptdaybreakblue",
+        "gpt-daybreak-blue"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "longcat2.5": {
+      "name": "LongCat-2.5",
+      "aliases": [
+        "longcat2.5",
+        "longcat-2.5",
+        "longcat-2-5"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -1014,6 +1054,28 @@
       ],
       "default_thinking_level": "xhigh"
     },
+    "ling3.1flash": {
+      "name": "Ling-3.1-flash",
+      "aliases": [
+        "ling3.1flash",
+        "ling-3.1-flash",
+        "ling-3-1-flash"
+      ],
+      "thinking_levels": [
+        "xhigh"
+      ],
+      "default_thinking_level": "xhigh"
+    },
+    "opus5.5range": {
+      "name": "Opus 5.5 Range",
+      "aliases": [
+        "opus5.5range",
+        "opus-5.5-range",
+        "opus-5-5-range"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
     "musespark1.2": {
       "name": "Muse Spark 1.2",
       "aliases": [
@@ -1030,14 +1092,31 @@
       ],
       "default_thinking_level": "xhigh"
     },
-    "swe2flash": {
-      "name": "SWE-2 Flash",
+    "gpt5.4": {
+      "name": "GPT-5.4",
       "aliases": [
-        "swe2flash",
-        "swe-2-flash"
+        "gpt5.4",
+        "gpt-5.4",
+        "gpt-5-4"
       ],
-      "thinking_levels": [],
-      "default_thinking_level": null
+      "thinking_levels": [
+        "high",
+        "xhigh"
+      ],
+      "default_thinking_level": "xhigh"
+    },
+    "opus4.6": {
+      "name": "Opus 4.6",
+      "aliases": [
+        "opus4.6",
+        "opus-4.6",
+        "opus-4-6"
+      ],
+      "thinking_levels": [
+        "high",
+        "max"
+      ],
+      "default_thinking_level": "max"
     },
     "beam1.0": {
       "name": "Beam 1.0",
@@ -1053,26 +1132,6 @@
         "max"
       ],
       "default_thinking_level": "max"
-    },
-    "deepseekv4flashvisionexp": {
-      "name": "DeepSeek V4 Flash Vision Exp",
-      "aliases": [
-        "deepseekv4flashvisionexp",
-        "deepseek-v4-flash-vision-exp",
-        "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "ornith1.5397b": {
-      "name": "Ornith-1.5-397B",
-      "aliases": [
-        "ornith1.5397b",
-        "ornith-1.5-397b",
-        "ornith-1-5-397b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
     },
     "qwen3.827b": {
       "name": "Qwen3.8-27B",
@@ -1095,6 +1154,46 @@
       ],
       "default_thinking_level": "max"
     },
+    "gpt5.6cyber": {
+      "name": "GPT-5.6 Cyber",
+      "aliases": [
+        "gpt5.6cyber",
+        "gpt-5.6-cyber",
+        "gpt-5-6-cyber"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "composer2fast": {
+      "name": "Composer 2 Fast",
+      "aliases": [
+        "composer2fast",
+        "composer-2-fast"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "gemini3.5flash": {
+      "name": "Gemini 3.5 Flash",
+      "aliases": [
+        "gemini3.5flash",
+        "gemini-3.5-flash",
+        "gemini-3-5-flash"
+      ],
+      "thinking_levels": [
+        "high"
+      ],
+      "default_thinking_level": "high"
+    },
+    "ember1": {
+      "name": "Ember-1",
+      "aliases": [
+        "ember1",
+        "ember-1"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
     "hy4flash": {
       "name": "Hy4 flash",
       "aliases": [
@@ -1110,18 +1209,6 @@
       ],
       "default_thinking_level": "high"
     },
-    "ling3.1flash": {
-      "name": "Ling-3.1-flash",
-      "aliases": [
-        "ling3.1flash",
-        "ling-3.1-flash",
-        "ling-3-1-flash"
-      ],
-      "thinking_levels": [
-        "xhigh"
-      ],
-      "default_thinking_level": "xhigh"
-    },
     "ernie5.5flashpreview": {
       "name": "ERNIE-5.5-Flash-Preview",
       "aliases": [
@@ -1136,28 +1223,6 @@
       ],
       "default_thinking_level": "max"
     },
-    "gemini3.5flash": {
-      "name": "Gemini 3.5 Flash",
-      "aliases": [
-        "gemini3.5flash",
-        "gemini-3.5-flash",
-        "gemini-3-5-flash"
-      ],
-      "thinking_levels": [
-        "high"
-      ],
-      "default_thinking_level": "high"
-    },
-    "solarmini4.5": {
-      "name": "Solar Mini 4.5",
-      "aliases": [
-        "solarmini4.5",
-        "solar-mini-4.5",
-        "solar-mini-4-5"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
     "swe1.7": {
       "name": "SWE-1.7",
       "aliases": [
@@ -1168,11 +1233,23 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "composer2fast": {
-      "name": "Composer 2 Fast",
+    "gpt5.3codex": {
+      "name": "GPT-5.3-Codex",
       "aliases": [
-        "composer2fast",
-        "composer-2-fast"
+        "gpt5.3codex",
+        "gpt-5.3-codex",
+        "gpt-5-3-codex"
+      ],
+      "thinking_levels": [
+        "xhigh"
+      ],
+      "default_thinking_level": "xhigh"
+    },
+    "swe2flash": {
+      "name": "SWE-2 Flash",
+      "aliases": [
+        "swe2flash",
+        "swe-2-flash"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -1185,41 +1262,6 @@
       ],
       "thinking_levels": [],
       "default_thinking_level": null
-    },
-    "ember1": {
-      "name": "Ember-1",
-      "aliases": [
-        "ember1",
-        "ember-1"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "gpt5.4": {
-      "name": "GPT-5.4",
-      "aliases": [
-        "gpt5.4",
-        "gpt-5.4",
-        "gpt-5-4"
-      ],
-      "thinking_levels": [
-        "high",
-        "xhigh"
-      ],
-      "default_thinking_level": "xhigh"
-    },
-    "deepseekv4flash0731": {
-      "name": "DeepSeek V4 Flash 0731",
-      "aliases": [
-        "deepseekv4flash0731",
-        "deepseek-v4-flash-0731",
-        "deepseek-ai/DeepSeek-V4-Flash-0731",
-        "deepseek/deepseek-v4-flash-0731free:free"
-      ],
-      "thinking_levels": [
-        "max"
-      ],
-      "default_thinking_level": "max"
     },
     "qwen3.7max": {
       "name": "Qwen3.7",
@@ -1234,12 +1276,30 @@
       ],
       "default_thinking_level": "max"
     },
-    "kimik2.7": {
-      "name": "Kimi K2.7",
+    "deepseekv4flashvisionexp": {
+      "name": "DeepSeek V4 Flash Vision Exp",
       "aliases": [
-        "kimik2.7",
-        "kimi-k2.7",
-        "kimi-k2-7"
+        "deepseekv4flashvisionexp",
+        "deepseek-v4-flash-vision-exp",
+        "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "sakanafuguultra": {
+      "name": "Sakana Fugu-Ultra",
+      "aliases": [
+        "sakanafuguultra",
+        "sakana-fugu-ultra"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "btl3": {
+      "name": "BTL-3",
+      "aliases": [
+        "btl3",
+        "btl-3"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -1259,25 +1319,12 @@
       ],
       "default_thinking_level": "max"
     },
-    "opus4.6": {
-      "name": "Opus 4.6",
+    "kimik2.7": {
+      "name": "Kimi K2.7",
       "aliases": [
-        "opus4.6",
-        "opus-4.6",
-        "opus-4-6"
-      ],
-      "thinking_levels": [
-        "high",
-        "max"
-      ],
-      "default_thinking_level": "max"
-    },
-    "composer2.5": {
-      "name": "Composer 2.5",
-      "aliases": [
-        "composer2.5",
-        "composer-2.5",
-        "composer-2-5"
+        "kimik2.7",
+        "kimi-k2.7",
+        "kimi-k2-7"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -1292,15 +1339,101 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "gpt5.6cyber": {
-      "name": "GPT-5.6 Cyber",
+    "ornith1.5397b": {
+      "name": "Ornith-1.5-397B",
       "aliases": [
-        "gpt5.6cyber",
-        "gpt-5.6-cyber",
-        "gpt-5-6-cyber"
+        "ornith1.5397b",
+        "ornith-1.5-397b",
+        "ornith-1-5-397b"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
+    },
+    "mythospreview": {
+      "name": "Mythos Preview",
+      "aliases": [
+        "mythospreview",
+        "mythos-preview"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "qwen3.8omniflash": {
+      "name": "Qwen3.8-Omni-Flash",
+      "aliases": [
+        "qwen3.8omniflash",
+        "qwen3.8-omni-flash",
+        "qwen3-8-omni-flash"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "glm5.1": {
+      "name": "GLM 5.1",
+      "aliases": [
+        "glm5.1",
+        "glm-5.1",
+        "glm-5-1",
+        "coding-glm-5.1-free",
+        "zai-org/GLM-5.1-TEE"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "kimik2.6": {
+      "name": "Kimi K2.6",
+      "aliases": [
+        "kimik2.6",
+        "kimi-k2.6",
+        "kimi-k2-6",
+        "moonshotai/Kimi-K2.6"
+      ],
+      "thinking_levels": [
+        "high"
+      ],
+      "default_thinking_level": "high"
+    },
+    "opus4.5": {
+      "name": "Opus 4.5",
+      "aliases": [
+        "opus4.5",
+        "opus-4.5",
+        "opus-4-5"
+      ],
+      "thinking_levels": [
+        "high",
+        "max"
+      ],
+      "default_thinking_level": "max"
+    },
+    "sonnet4.6": {
+      "name": "Sonnet 4.6",
+      "aliases": [
+        "sonnet4.6",
+        "sonnet-4.6",
+        "sonnet-4-6"
+      ],
+      "thinking_levels": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "default_thinking_level": "max"
+    },
+    "gpt5.2": {
+      "name": "GPT-5.2",
+      "aliases": [
+        "gpt5.2",
+        "gpt-5.2",
+        "gpt-5-2"
+      ],
+      "thinking_levels": [
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "default_thinking_level": "xhigh"
     },
     "deepseekv4pro": {
       "name": "DeepSeek V4 Pro",
@@ -1315,21 +1448,44 @@
       ],
       "default_thinking_level": "max"
     },
-    "qwen3.8omniflash": {
-      "name": "Qwen3.8-Omni-Flash",
+    "solarmini4.5": {
+      "name": "Solar Mini 4.5",
       "aliases": [
-        "qwen3.8omniflash",
-        "qwen3.8-omni-flash",
-        "qwen3-8-omni-flash"
+        "solarmini4.5",
+        "solar-mini-4.5",
+        "solar-mini-4-5"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "composer2": {
-      "name": "Composer 2",
+    "composer2.5": {
+      "name": "Composer 2.5",
       "aliases": [
-        "composer2",
-        "composer-2"
+        "composer2.5",
+        "composer-2.5",
+        "composer-2-5"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "kimik2.7code": {
+      "name": "Kimi K2.7 Code",
+      "aliases": [
+        "kimik2.7code",
+        "kimi-k2.7-code",
+        "kimi-k2-7-code",
+        "moonshotai/Kimi-K2.7-Code",
+        "moonshotai/kimi-k2.7-code"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "glm5.3prime": {
+      "name": "GLM-5.3 Prime",
+      "aliases": [
+        "glm5.3prime",
+        "glm-5.3-prime",
+        "glm-5-3-prime"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -1349,29 +1505,46 @@
       ],
       "default_thinking_level": "high"
     },
-    "sakanafuguultra": {
-      "name": "Sakana Fugu-Ultra",
+    "deepseekv4flash0731": {
+      "name": "DeepSeek V4 Flash 0731",
       "aliases": [
-        "sakanafuguultra",
-        "sakana-fugu-ultra"
+        "deepseekv4flash0731",
+        "deepseek-v4-flash-0731",
+        "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "deepseek/deepseek-v4-flash-0731free:free"
+      ],
+      "thinking_levels": [
+        "max"
+      ],
+      "default_thinking_level": "max"
+    },
+    "holo335ba3b": {
+      "name": "Holo3-35B-A3B",
+      "aliases": [
+        "holo335ba3b",
+        "holo3-35b-a3b"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "sonnet4.6": {
-      "name": "Sonnet 4.6",
+    "gpt6.1terrapro": {
+      "name": "GPT-6.1 Terra Pro",
       "aliases": [
-        "sonnet4.6",
-        "sonnet-4.6",
-        "sonnet-4-6"
+        "gpt6.1terrapro",
+        "gpt-6.1-terra-pro",
+        "gpt-6-1-terra-pro"
       ],
-      "thinking_levels": [
-        "low",
-        "medium",
-        "high",
-        "max"
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "inklingsmall2": {
+      "name": "Inkling Small 2",
+      "aliases": [
+        "inklingsmall2",
+        "inkling-small-2"
       ],
-      "default_thinking_level": "max"
+      "thinking_levels": [],
+      "default_thinking_level": null
     },
     "ornith1.0397b": {
       "name": "Ornith-1.0-397B",
@@ -1383,48 +1556,57 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "kimik2.6": {
-      "name": "Kimi K2.6",
+    "lagunas2.1": {
+      "name": "Laguna S 2.1",
       "aliases": [
-        "kimik2.6",
-        "kimi-k2.6",
-        "kimi-k2-6",
-        "moonshotai/Kimi-K2.6"
-      ],
-      "thinking_levels": [
-        "high"
-      ],
-      "default_thinking_level": "high"
-    },
-    "inklingsmall2": {
-      "name": "Inkling Small 2",
-      "aliases": [
-        "inklingsmall2",
-        "inkling-small-2"
+        "lagunas2.1",
+        "laguna-s-2.1",
+        "laguna-s-2-1",
+        "poolside/laguna-s-2.1-free"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "gpt5.3codex": {
-      "name": "GPT-5.3-Codex",
+    "gpt5.2codex": {
+      "name": "GPT-5.2-Codex",
       "aliases": [
-        "gpt5.3codex",
-        "gpt-5.3-codex",
-        "gpt-5-3-codex"
-      ],
-      "thinking_levels": [
-        "xhigh"
-      ],
-      "default_thinking_level": "xhigh"
-    },
-    "holo335ba3b": {
-      "name": "Holo3-35B-A3B",
-      "aliases": [
-        "holo335ba3b",
-        "holo3-35b-a3b"
+        "gpt5.2codex",
+        "gpt-5.2-codex",
+        "gpt-5-2-codex"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
+    },
+    "sakanafugu": {
+      "name": "Sakana Fugu",
+      "aliases": [
+        "sakanafugu",
+        "sakana-fugu"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "mimov2.5": {
+      "name": "MiMo-V2.5",
+      "aliases": [
+        "mimov2.5",
+        "mimo-v2.5",
+        "mimo-v2-5"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "glm5.3flashx": {
+      "name": "GLM 5.3 FlashX",
+      "aliases": [
+        "glm5.3flashx",
+        "glm-5.3-flashx",
+        "glm-5-3-flashx"
+      ],
+      "thinking_levels": [
+        "max"
+      ],
+      "default_thinking_level": "max"
     },
     "deepseekv4pro0423": {
       "name": "DeepSeek V4 Pro 0423",
@@ -1439,13 +1621,11 @@
       ],
       "default_thinking_level": "max"
     },
-    "step3.5flash": {
-      "name": "Step 3.5 Flash",
+    "holo3122ba10b": {
+      "name": "Holo3-122B-A10B",
       "aliases": [
-        "step3.5flash",
-        "step-3.5-flash",
-        "step-3-5-flash",
-        "stepfun-ai/Step-3.5-Flash"
+        "holo3122ba10b",
+        "holo3-122b-a10b"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -1467,22 +1647,184 @@
       ],
       "default_thinking_level": "max"
     },
-    "mimov2flash": {
-      "name": "MiMo-V2-Flash",
-      "aliases": [
-        "mimov2flash",
-        "mimo-v2-flash",
-        "mimo-v2-flash-free"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
     "dots3notepreview": {
       "name": "Dots3-Note Preview",
       "aliases": [
         "dots3notepreview",
         "dots3-note-preview",
         "dots-3-note-preview-free"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "sagea1.5": {
+      "name": "Sage-A1.5",
+      "aliases": [
+        "sagea1.5",
+        "sage-a1.5",
+        "sage-a1-5"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "qwen3.6plus": {
+      "name": "Qwen3.6 Plus",
+      "aliases": [
+        "qwen3.6plus",
+        "qwen3.6-plus",
+        "qwen3-6-plus"
+      ],
+      "thinking_levels": [
+        "off"
+      ],
+      "default_thinking_level": "off"
+    },
+    "smaugnemotron3.5": {
+      "name": "smaug-nemotron-3.5-nvfp4",
+      "aliases": [
+        "smaugnemotron3.5",
+        "smaug-nemotron-3.5-nvfp4",
+        "smaug-nemotron-3-5-nvfp4"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "ripple65bpreview": {
+      "name": "Ripple-65B Preview",
+      "aliases": [
+        "ripple65bpreview",
+        "ripple-65b-preview"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "uimate27b": {
+      "name": "UI-Mate-27B",
+      "aliases": [
+        "uimate27b",
+        "ui-mate-27b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "seed2.1pro": {
+      "name": "Seed 2.1 Pro",
+      "aliases": [
+        "seed2.1pro",
+        "seed-2.1-pro",
+        "seed-2-1-pro"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "glm5": {
+      "name": "GLM 5",
+      "aliases": [
+        "glm5",
+        "glm-5",
+        "coding-glm-5-free",
+        "zai-org/GLM-5"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "anthropic/claudeopus4.8fast": {
+      "name": "anthropic/claude-opus-4.8-fast",
+      "aliases": [
+        "anthropic/claudeopus4.8fast",
+        "anthropic/claude-opus-4.8-fast",
+        "anthropic/claude-opus-4-8-fast"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "fugucyber": {
+      "name": "Fugu Cyber",
+      "aliases": [
+        "fugucyber",
+        "fugu-cyber"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "gemini3.8flashcyber": {
+      "name": "Gemini 3.8 Flash Cyber",
+      "aliases": [
+        "gemini3.8flashcyber",
+        "gemini-3.8-flash-cyber",
+        "gemini-3-8-flash-cyber"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "qwen3.6": {
+      "name": "Qwen 3.6",
+      "aliases": [
+        "qwen3.6",
+        "qwen-3.6",
+        "qwen-3-6",
+        "qwen3.6-35b"
+      ],
+      "thinking_levels": [
+        "max"
+      ],
+      "default_thinking_level": "max"
+    },
+    "inkling": {
+      "name": "Inkling",
+      "aliases": [
+        "inkling",
+        "thinkingmachines/Inkling"
+      ],
+      "thinking_levels": [
+        "xhigh"
+      ],
+      "default_thinking_level": "xhigh"
+    },
+    "mimov2pro": {
+      "name": "MiMo-V2-Pro",
+      "aliases": [
+        "mimov2pro",
+        "mimo-v2-pro"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "gemini3.5flashcyber": {
+      "name": "Gemini 3.5 Flash Cyber",
+      "aliases": [
+        "gemini3.5flashcyber",
+        "gemini-3.5-flash-cyber",
+        "gemini-3-5-flash-cyber"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "nvidia/nemotron3ultra550ba55b": {
+      "name": "nvidia/nemotron-3-ultra-550b-a55b",
+      "aliases": [
+        "nvidia/nemotron3ultra550ba55b",
+        "nvidia/nemotron-3-ultra-550b-a55b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "grokbuild0.1": {
+      "name": "Grok Build 0.1",
+      "aliases": [
+        "grokbuild0.1",
+        "grok-build-0.1",
+        "grok-build-0-1"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "mistralmedium3.5128b": {
+      "name": "Mistral Medium 3.5 128B",
+      "aliases": [
+        "mistralmedium3.5128b",
+        "mistral-medium-3.5-128b",
+        "mistral-medium-3-5-128b"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -1501,88 +1843,21 @@
       ],
       "default_thinking_level": "xhigh"
     },
-    "kimik2.7code": {
-      "name": "Kimi K2.7 Code",
+    "qwen/qwen3.6flash": {
+      "name": "qwen/qwen3.6-flash",
       "aliases": [
-        "kimik2.7code",
-        "kimi-k2.7-code",
-        "kimi-k2-7-code",
-        "moonshotai/Kimi-K2.7-Code",
-        "moonshotai/kimi-k2.7-code"
+        "qwen/qwen3.6flash",
+        "qwen/qwen3.6-flash",
+        "qwen/qwen3-6-flash"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "glm5.1": {
-      "name": "GLM 5.1",
+    "glm5vturbo": {
+      "name": "GLM-5V-Turbo",
       "aliases": [
-        "glm5.1",
-        "glm-5.1",
-        "glm-5-1",
-        "coding-glm-5.1-free",
-        "zai-org/GLM-5.1-TEE"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "lagunas2.1": {
-      "name": "Laguna S 2.1",
-      "aliases": [
-        "lagunas2.1",
-        "laguna-s-2.1",
-        "laguna-s-2-1",
-        "poolside/laguna-s-2.1-free"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "seed2.1pro": {
-      "name": "Seed 2.1 Pro",
-      "aliases": [
-        "seed2.1pro",
-        "seed-2.1-pro",
-        "seed-2-1-pro"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "holo3122ba10b": {
-      "name": "Holo3-122B-A10B",
-      "aliases": [
-        "holo3122ba10b",
-        "holo3-122b-a10b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "smaugnemotron3.5": {
-      "name": "smaug-nemotron-3.5-nvfp4",
-      "aliases": [
-        "smaugnemotron3.5",
-        "smaug-nemotron-3.5-nvfp4",
-        "smaug-nemotron-3-5-nvfp4"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "opus4.5": {
-      "name": "Opus 4.5",
-      "aliases": [
-        "opus4.5",
-        "opus-4.5",
-        "opus-4-5"
-      ],
-      "thinking_levels": [
-        "high",
-        "max"
-      ],
-      "default_thinking_level": "max"
-    },
-    "sakanafugu": {
-      "name": "Sakana Fugu",
-      "aliases": [
-        "sakanafugu",
-        "sakana-fugu"
+        "glm5vturbo",
+        "glm-5v-turbo"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -1597,23 +1872,38 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "uimate27b": {
-      "name": "UI-Mate-27B",
+    "nvidia/nemotron3.5lightning30ba3b": {
+      "name": "nvidia/nemotron-3.5-lightning-30b-a3b",
       "aliases": [
-        "uimate27b",
-        "ui-mate-27b"
+        "nvidia/nemotron3.5lightning30ba3b",
+        "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "nvidia/nemotron-3-5-lightning-30b-a3b"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "inklingsmall": {
-      "name": "Inkling Small",
+    "sonnet4.5": {
+      "name": "Sonnet 4.5",
       "aliases": [
-        "inklingsmall",
-        "inkling-small",
-        "thinkingmachines/Inkling-Small"
+        "sonnet4.5",
+        "sonnet-4.5",
+        "sonnet-4-5"
       ],
       "thinking_levels": [
+        "high",
+        "max"
+      ],
+      "default_thinking_level": "max"
+    },
+    "gpt5.5pro": {
+      "name": "GPT-5.5 Pro",
+      "aliases": [
+        "gpt5.5pro",
+        "gpt-5.5-pro",
+        "gpt-5-5-pro"
+      ],
+      "thinking_levels": [
+        "high",
         "xhigh"
       ],
       "default_thinking_level": "xhigh"
@@ -1628,6 +1918,38 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
+    "cognitionswe1.6preview": {
+      "name": "Cognition SWE-1.6 Preview",
+      "aliases": [
+        "cognitionswe1.6preview",
+        "cognition-swe-1.6-preview",
+        "cognition-swe-1-6-preview"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "inclusionai/ling2.61t": {
+      "name": "inclusionai/ling-2.6-1t",
+      "aliases": [
+        "inclusionai/ling2.61t",
+        "inclusionai/ling-2.6-1t",
+        "inclusionai/ling-2-6-1t"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "manus1.6": {
+      "name": "Manus 1.6",
+      "aliases": [
+        "manus1.6",
+        "manus-1.6",
+        "manus-1-6"
+      ],
+      "thinking_levels": [
+        "max"
+      ],
+      "default_thinking_level": "max"
+    },
     "k2horizon375ba23b": {
       "name": "K2 Horizon 375B A23B",
       "aliases": [
@@ -1635,6 +1957,78 @@
         "k2-horizon-375b-a23b",
         "k2-horizon-375b-a23b-uncensored:free",
         "k2-horizon-375b-a23b:free"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "gemini3.5flashlite": {
+      "name": "Gemini 3.5 Flash Lite",
+      "aliases": [
+        "gemini3.5flashlite",
+        "gemini-3.5-flash-lite",
+        "gemini-3-5-flash-lite"
+      ],
+      "thinking_levels": [
+        "low",
+        "high"
+      ],
+      "default_thinking_level": "high"
+    },
+    "glm5turbo": {
+      "name": "GLM-5-Turbo",
+      "aliases": [
+        "glm5turbo",
+        "glm-5-turbo",
+        "coding-glm-5-turbo-free"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "apodex1.1": {
+      "name": "Apodex 1.1",
+      "aliases": [
+        "apodex1.1",
+        "apodex-1.1",
+        "apodex-1-1"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "mimov2omni": {
+      "name": "MiMo-V2-Omni",
+      "aliases": [
+        "mimov2omni",
+        "mimo-v2-omni"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "minimaxm2": {
+      "name": "MiniMax M2",
+      "aliases": [
+        "minimaxm2",
+        "minimax-m2",
+        "coding-minimax-m2-free"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "seed2.1turbo": {
+      "name": "Seed 2.1 Turbo",
+      "aliases": [
+        "seed2.1turbo",
+        "seed-2.1-turbo",
+        "seed-2-1-turbo"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "mistralmedium3.5": {
+      "name": "Mistral Medium 3.5",
+      "aliases": [
+        "mistralmedium3.5",
+        "mistral-medium-3.5",
+        "mistral-medium-3-5"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -1651,71 +2045,125 @@
       ],
       "default_thinking_level": "max"
     },
-    "mistralmedium3.5": {
-      "name": "Mistral Medium 3.5",
+    "gpt5.1codex": {
+      "name": "GPT-5.1-Codex",
       "aliases": [
-        "mistralmedium3.5",
-        "mistral-medium-3.5",
-        "mistral-medium-3-5"
+        "gpt5.1codex",
+        "gpt-5.1-codex",
+        "gpt-5-1-codex"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "sagea1.5": {
-      "name": "Sage-A1.5",
+    "opus4.1": {
+      "name": "Opus 4.1",
       "aliases": [
-        "sagea1.5",
-        "sage-a1.5",
-        "sage-a1-5"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "fugucyber": {
-      "name": "Fugu Cyber",
-      "aliases": [
-        "fugucyber",
-        "fugu-cyber"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "inkling": {
-      "name": "Inkling",
-      "aliases": [
-        "inkling",
-        "thinkingmachines/Inkling"
+        "opus4.1",
+        "opus-4.1",
+        "opus-4-1"
       ],
       "thinking_levels": [
-        "xhigh"
+        "max"
       ],
-      "default_thinking_level": "xhigh"
+      "default_thinking_level": "max"
     },
-    "gemini3.8flashcyber": {
-      "name": "Gemini 3.8 Flash Cyber",
+    "seed2.0lite": {
+      "name": "Seed-2.0-Lite",
       "aliases": [
-        "gemini3.8flashcyber",
-        "gemini-3.8-flash-cyber",
-        "gemini-3-8-flash-cyber"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "gemini3.5flashcyber": {
-      "name": "Gemini 3.5 Flash Cyber",
-      "aliases": [
-        "gemini3.5flashcyber",
-        "gemini-3.5-flash-cyber",
-        "gemini-3-5-flash-cyber"
+        "seed2.0lite",
+        "seed-2.0-lite",
+        "seed-2-0-lite"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "mythospreview": {
-      "name": "Mythos Preview",
+    "solaropen2": {
+      "name": "Solar Open 2",
       "aliases": [
-        "mythospreview",
-        "mythos-preview"
+        "solaropen2",
+        "solar-open-2"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "nemotron3.5bolt74ba9b": {
+      "name": "Nemotron 3.5 Bolt 74B-A9B BF16",
+      "aliases": [
+        "nemotron3.5bolt74ba9b",
+        "nemotron-3.5-bolt-74b-a9b-bf16",
+        "nemotron-3-5-bolt-74b-a9b-bf16"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "uimate9b": {
+      "name": "UI-Mate-9B",
+      "aliases": [
+        "uimate9b",
+        "ui-mate-9b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "step3.7flash": {
+      "name": "Step 3.7 Flash",
+      "aliases": [
+        "step3.7flash",
+        "step-3.7-flash",
+        "step-3-7-flash",
+        "stepfun-ai/Step-3.7-Flash",
+        "stepfun/step-3.7-flash:free"
+      ],
+      "thinking_levels": [
+        "high"
+      ],
+      "default_thinking_level": "high"
+    },
+    "manus1.0": {
+      "name": "Manus 1.0",
+      "aliases": [
+        "manus1.0",
+        "manus-1.0",
+        "manus-1-0"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "manus1.5": {
+      "name": "Manus 1.5",
+      "aliases": [
+        "manus1.5",
+        "manus-1.5",
+        "manus-1-5"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "composer2": {
+      "name": "Composer 2",
+      "aliases": [
+        "composer2",
+        "composer-2"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "step3.5flash": {
+      "name": "Step 3.5 Flash",
+      "aliases": [
+        "step3.5flash",
+        "step-3.5-flash",
+        "step-3-5-flash",
+        "stepfun-ai/Step-3.5-Flash"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "commanda+": {
+      "name": "Command A+",
+      "aliases": [
+        "commanda+",
+        "command-a+"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -1730,48 +2178,78 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "ripple65bpreview": {
-      "name": "Ripple-65B Preview",
+    "mistralai/devstral2512": {
+      "name": "mistralai/devstral-2512",
       "aliases": [
-        "ripple65bpreview",
-        "ripple-65b-preview"
+        "mistralai/devstral2512",
+        "mistralai/devstral-2512"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "mimov2pro": {
-      "name": "MiMo-V2-Pro",
+    "sakana/fuguultra": {
+      "name": "sakana/fugu-ultra",
       "aliases": [
-        "mimov2pro",
-        "mimo-v2-pro"
+        "sakana/fuguultra",
+        "sakana/fugu-ultra"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "qwen3.6": {
-      "name": "Qwen 3.6",
+    "inklingsmall": {
+      "name": "Inkling Small",
       "aliases": [
-        "qwen3.6",
-        "qwen-3.6",
-        "qwen-3-6",
-        "qwen3.6-35b"
+        "inklingsmall",
+        "inkling-small",
+        "thinkingmachines/Inkling-Small"
       ],
       "thinking_levels": [
+        "xhigh"
+      ],
+      "default_thinking_level": "xhigh"
+    },
+    "grok4.20": {
+      "name": "Grok 4.20",
+      "aliases": [
+        "grok4.20",
+        "grok-4.20",
+        "grok-4-20"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "gpt5": {
+      "name": "GPT-5",
+      "aliases": [
+        "gpt5",
+        "gpt-5"
+      ],
+      "thinking_levels": [
+        "high",
         "max"
       ],
       "default_thinking_level": "max"
     },
-    "glm5.3flashx": {
-      "name": "GLM 5.3 FlashX",
+    "4.1opus": {
+      "name": "4.1 Opus",
       "aliases": [
-        "glm5.3flashx",
-        "glm-5.3-flashx",
-        "glm-5-3-flashx"
+        "4.1opus",
+        "4.1-opus",
+        "4-1-opus"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "gemini3pro": {
+      "name": "Gemini 3 Pro",
+      "aliases": [
+        "gemini3pro",
+        "gemini-3-pro"
       ],
       "thinking_levels": [
-        "max"
+        "high"
       ],
-      "default_thinking_level": "max"
+      "default_thinking_level": "high"
     },
     "nemotron3.5supervl": {
       "name": "Nemotron 3.5 Super VL",
@@ -1793,18 +2271,793 @@
       ],
       "default_thinking_level": "max"
     },
-    "opus4.1": {
-      "name": "Opus 4.1",
+    "qwen3.627b": {
+      "name": "Qwen3.6 27B",
       "aliases": [
-        "opus4.1",
-        "opus-4.1",
-        "opus-4-1"
+        "qwen3.627b",
+        "qwen3.6-27b",
+        "qwen3-6-27b",
+        "Qwen/Qwen3.6-27B",
+        "Qwen/Qwen3.6-27B-TEE",
+        "Qwen3.6-27B"
+      ],
+      "thinking_levels": [
+        "off"
+      ],
+      "default_thinking_level": "off"
+    },
+    "gemini3flash": {
+      "name": "Gemini 3 Flash Preview",
+      "aliases": [
+        "gemini3flash",
+        "gemini-3-flash-preview",
+        "gemini3flashpreview"
+      ],
+      "thinking_levels": [
+        "low",
+        "high"
+      ],
+      "default_thinking_level": "high"
+    },
+    "deepseekv4flash0423": {
+      "name": "DeepSeek V4 Flash 0423",
+      "aliases": [
+        "deepseekv4flash0423",
+        "deepseek-v4-flash-0423"
+      ],
+      "thinking_levels": [
+        "high"
+      ],
+      "default_thinking_level": "high"
+    },
+    "qwen3.5": {
+      "name": "Qwen3.5",
+      "aliases": [
+        "qwen3.5",
+        "qwen3-5",
+        "qwen3.5-122b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "maithinking1": {
+      "name": "MAI-Thinking-1",
+      "aliases": [
+        "maithinking1",
+        "mai-thinking-1"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "trinitylargepreview": {
+      "name": "Trinity-Large-Preview",
+      "aliases": [
+        "trinitylargepreview",
+        "trinity-large-preview"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "kimik2.5": {
+      "name": "Kimi K2.5",
+      "aliases": [
+        "kimik2.5",
+        "kimi-k2.5",
+        "kimi-k2-5",
+        "moonshotai/Kimi-K2.5"
+      ],
+      "thinking_levels": [
+        "high"
+      ],
+      "default_thinking_level": "high"
+    },
+    "minimaxm2.7": {
+      "name": "MiniMax M2.7",
+      "aliases": [
+        "minimaxm2.7",
+        "minimax-m2.7",
+        "minimax-m2-7",
+        "MiniMaxAI/MiniMax-M2.7",
+        "coding-minimax-m2.7-free"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "mistralai/mistralsmall2603": {
+      "name": "mistralai/mistral-small-2603",
+      "aliases": [
+        "mistralai/mistralsmall2603",
+        "mistralai/mistral-small-2603"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "r10528": {
+      "name": "R1 0528",
+      "aliases": [
+        "r10528",
+        "r1-0528"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "gpt5mini": {
+      "name": "GPT-5 Mini",
+      "aliases": [
+        "gpt5mini",
+        "gpt-5-mini"
+      ],
+      "thinking_levels": [
+        "low",
+        "high",
+        "max"
+      ],
+      "default_thinking_level": "max"
+    },
+    "mimov2flash": {
+      "name": "MiMo-V2-Flash",
+      "aliases": [
+        "mimov2flash",
+        "mimo-v2-flash",
+        "mimo-v2-flash-free"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "hy3preview": {
+      "name": "Hy3 Preview",
+      "aliases": [
+        "hy3preview",
+        "hy3-preview"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "nemotron3ultra": {
+      "name": "Nemotron 3 Ultra",
+      "aliases": [
+        "nemotron3ultra",
+        "nemotron-3-ultra",
+        "nemotron-3-ultra-550b-a55b-free",
+        "nemotron-3-ultra-550b-a55b-uncensored:free",
+        "nemotron-3-ultra-550b-a55b:free",
+        "nvidia/nemotron-3-ultra-550b-a55b",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "thinking_levels": [
+        "max"
+      ],
+      "default_thinking_level": "max"
+    },
+    "ornith1.035b": {
+      "name": "Ornith-1.0-35B",
+      "aliases": [
+        "ornith1.035b",
+        "ornith-1.0-35b",
+        "ornith-1-0-35b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "qwen3.7plus": {
+      "name": "Qwen3.7 Plus",
+      "aliases": [
+        "qwen3.7plus",
+        "qwen3.7-plus",
+        "qwen3-7-plus"
+      ],
+      "thinking_levels": [
+        "off"
+      ],
+      "default_thinking_level": "off"
+    },
+    "a.xk2": {
+      "name": "A.X K2",
+      "aliases": [
+        "a.xk2",
+        "a.x-k2",
+        "a-x-k2"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "chatgptagent": {
+      "name": "ChatGPT agent",
+      "aliases": [
+        "chatgptagent",
+        "chatgpt-agent"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "kexaone2.0": {
+      "name": "K-EXAONE 2.0",
+      "aliases": [
+        "kexaone2.0",
+        "k-exaone-2.0",
+        "k-exaone-2-0"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "longcat2.0": {
+      "name": "LongCat-2.0",
+      "aliases": [
+        "longcat2.0",
+        "longcat-2.0",
+        "longcat-2-0"
       ],
       "thinking_levels": [
         "high",
         "max"
       ],
       "default_thinking_level": "max"
+    },
+    "jais3mova36ba4b": {
+      "name": "Jais-3-MoVA-36B-A4B",
+      "aliases": [
+        "jais3mova36ba4b",
+        "jais-3-mova-36b-a4b",
+        "jais-3-mova-36b-a4b:free"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "gemini3.1flashlite": {
+      "name": "Gemini 3.1 Flash Lite",
+      "aliases": [
+        "gemini3.1flashlite",
+        "gemini-3.1-flash-lite",
+        "gemini-3-1-flash-lite"
+      ],
+      "thinking_levels": [
+        "high"
+      ],
+      "default_thinking_level": "high"
+    },
+    "qwen3.54b": {
+      "name": "Qwen3.5-4B",
+      "aliases": [
+        "qwen3.54b",
+        "qwen3.5-4b",
+        "qwen3-5-4b",
+        "Qwen/Qwen3.5-4B",
+        "qwen/qwen3.5-4b-free"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "maicode1.1flash": {
+      "name": "MAI-Code-1.1-Flash",
+      "aliases": [
+        "maicode1.1flash",
+        "mai-code-1.1-flash",
+        "mai-code-1-1-flash"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "glm4.7": {
+      "name": "GLM 4.7",
+      "aliases": [
+        "glm4.7",
+        "glm-4.7",
+        "glm-4-7",
+        "coding-glm-4.7-free",
+        "zai-org/GLM-4.7"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "o3pro": {
+      "name": "o3 Pro",
+      "aliases": [
+        "o3pro",
+        "o3-pro"
+      ],
+      "thinking_levels": [
+        "high"
+      ],
+      "default_thinking_level": "high"
+    },
+    "gpt5.4nano": {
+      "name": "GPT-5.4 Nano",
+      "aliases": [
+        "gpt5.4nano",
+        "gpt-5.4-nano",
+        "gpt-5-4-nano"
+      ],
+      "thinking_levels": [
+        "off",
+        "high",
+        "xhigh"
+      ],
+      "default_thinking_level": "xhigh"
+    },
+    "deepseekv3.1terminus": {
+      "name": "DeepSeek V3.1 Terminus",
+      "aliases": [
+        "deepseekv3.1terminus",
+        "deepseek-v3.1-terminus",
+        "deepseek-v3-1-terminus"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "4opus": {
+      "name": "4 Opus",
+      "aliases": [
+        "4opus",
+        "4-opus"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "jais332b": {
+      "name": "Jais-3-32B",
+      "aliases": [
+        "jais332b",
+        "jais-3-32b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "qwen3.5397ba17b": {
+      "name": "Qwen3.5 397B A17B",
+      "aliases": [
+        "qwen3.5397ba17b",
+        "qwen3.5-397b-a17b",
+        "qwen3-5-397b-a17b",
+        "Qwen/Qwen3.5-397B-A17B",
+        "Qwen3.5-397B-A17B"
+      ],
+      "thinking_levels": [
+        "off"
+      ],
+      "default_thinking_level": "off"
+    },
+    "museglimmer30b": {
+      "name": "Muse Glimmer 30B",
+      "aliases": [
+        "museglimmer30b",
+        "muse-glimmer-30b",
+        "meta-models/Muse-Glimmer-30B",
+        "meta/muse-glimmer-30b"
+      ],
+      "thinking_levels": [
+        "xhigh"
+      ],
+      "default_thinking_level": "xhigh"
+    },
+    "4sonnet": {
+      "name": "4 Sonnet",
+      "aliases": [
+        "4sonnet",
+        "4-sonnet"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "grok4.1fast": {
+      "name": "Grok 4.1 Fast",
+      "aliases": [
+        "grok4.1fast",
+        "grok-4.1-fast",
+        "grok-4-1-fast"
+      ],
+      "thinking_levels": [
+        "high"
+      ],
+      "default_thinking_level": "high"
+    },
+    "nemotron3nanoomni30ba3b": {
+      "name": "Nemotron 3 Nano Omni 30B A3B",
+      "aliases": [
+        "nemotron3nanoomni30ba3b",
+        "nemotron-3-nano-omni-30b-a3b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "qwen3.5plus20260420": {
+      "name": "Qwen3.5 Plus 2026-04-20",
+      "aliases": [
+        "qwen3.5plus20260420",
+        "qwen3.5-plus-2026-04-20",
+        "qwen3-5-plus-2026-04-20",
+        "qwen3.5plus",
+        "qwen3.5-plus"
+      ],
+      "thinking_levels": [
+        "off"
+      ],
+      "default_thinking_level": "off"
+    },
+    "gemma431b": {
+      "name": "gemma-4-31b",
+      "aliases": [
+        "gemma431b",
+        "gemma-4-31b",
+        "Gemma-4-31B-IT",
+        "gemini/gemma-4-31b",
+        "gemma-4-31B-it",
+        "gemma-4-31b-it",
+        "gemma-4-31b-it-free",
+        "gemma-4-31b-uncensored:free",
+        "gemma4-31b",
+        "google/gemma-4-31B-it",
+        "google/gemma-4-31b-it",
+        "google/gemma-4-31b-it:free"
+      ],
+      "thinking_levels": [
+        "low"
+      ],
+      "default_thinking_level": "low"
+    },
+    "minimaxm2.5": {
+      "name": "MiniMax M2.5",
+      "aliases": [
+        "minimaxm2.5",
+        "minimax-m2.5",
+        "minimax-m2-5",
+        "MiniMaxAI/MiniMax-M2.5",
+        "coding-minimax-m2.5-free"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "4opusthinking": {
+      "name": "4 Opus Thinking",
+      "aliases": [
+        "4opusthinking",
+        "4-opus-thinking"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "qwen3.6flash": {
+      "name": "Qwen3.6 Flash",
+      "aliases": [
+        "qwen3.6flash",
+        "qwen3.6-flash",
+        "qwen3-6-flash"
+      ],
+      "thinking_levels": [
+        "off"
+      ],
+      "default_thinking_level": "off"
+    },
+    "trinitylargethinking": {
+      "name": "Trinity-Large-Thinking",
+      "aliases": [
+        "trinitylargethinking",
+        "trinity-large-thinking"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "sparkx2.64b": {
+      "name": "Spark-X2.6-4B",
+      "aliases": [
+        "sparkx2.64b",
+        "spark-x2.6-4b",
+        "spark-x2-6-4b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "grok4.3": {
+      "name": "Grok 4.3",
+      "aliases": [
+        "grok4.3",
+        "grok-4.3",
+        "grok-4-3"
+      ],
+      "thinking_levels": [
+        "high"
+      ],
+      "default_thinking_level": "high"
+    },
+    "ternarybonsai227b": {
+      "name": "Ternary Bonsai 2 27B",
+      "aliases": [
+        "ternarybonsai227b",
+        "ternary-bonsai-2-27b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "grokcodefast1": {
+      "name": "Grok Code Fast 1",
+      "aliases": [
+        "grokcodefast1",
+        "grok-code-fast-1"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "aionlabs/aion3.0": {
+      "name": "aion-labs/aion-3.0",
+      "aliases": [
+        "aionlabs/aion3.0",
+        "aion-labs/aion-3.0",
+        "aion-labs/aion-3-0"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "qwen3codernext": {
+      "name": "Qwen3 Coder Next",
+      "aliases": [
+        "qwen3codernext",
+        "qwen3-coder-next",
+        "Qwen/Qwen3-Coder-Next"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "haiku4.5": {
+      "name": "Haiku 4.5",
+      "aliases": [
+        "haiku4.5",
+        "haiku-4.5",
+        "haiku-4-5"
+      ],
+      "thinking_levels": [
+        "xhigh",
+        "max"
+      ],
+      "default_thinking_level": "max"
+    },
+    "gpt5.1": {
+      "name": "GPT-5.1",
+      "aliases": [
+        "gpt5.1",
+        "gpt-5.1",
+        "gpt-5-1"
+      ],
+      "thinking_levels": [
+        "low",
+        "high",
+        "max"
+      ],
+      "default_thinking_level": "max"
+    },
+    "lagunam.1": {
+      "name": "Laguna M.1",
+      "aliases": [
+        "lagunam.1",
+        "laguna-m.1",
+        "laguna-m-1"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "swe1.6": {
+      "name": "SWE-1.6",
+      "aliases": [
+        "swe1.6",
+        "swe-1.6",
+        "swe-1-6"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "qwen3.5122ba10b": {
+      "name": "Qwen3.5-122B-A10B",
+      "aliases": [
+        "qwen3.5122ba10b",
+        "qwen3.5-122b-a10b",
+        "qwen3-5-122b-a10b",
+        "Qwen/Qwen3.5-122B-A10B"
+      ],
+      "thinking_levels": [
+        "off"
+      ],
+      "default_thinking_level": "off"
+    },
+    "flint": {
+      "name": "Flint",
+      "aliases": [
+        "flint"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "qwen3.635ba3b": {
+      "name": "Qwen3.6 35B A3B",
+      "aliases": [
+        "qwen3.635ba3b",
+        "qwen3.6-35b-a3b",
+        "qwen3-6-35b-a3b",
+        "Qwen/Qwen3.6-35B-A3B"
+      ],
+      "thinking_levels": [
+        "off"
+      ],
+      "default_thinking_level": "off"
+    },
+    "jais3375ba23b": {
+      "name": "Jais-3-375B-A23B",
+      "aliases": [
+        "jais3375ba23b",
+        "jais-3-375b-a23b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "jais37b": {
+      "name": "Jais-3-7B",
+      "aliases": [
+        "jais37b",
+        "jais-3-7b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "mistral3.5": {
+      "name": "Mistral 3.5",
+      "aliases": [
+        "mistral3.5",
+        "mistral-3.5",
+        "mistral-3-5"
+      ],
+      "thinking_levels": [
+        "medium"
+      ],
+      "default_thinking_level": "medium"
+    },
+    "ling3.0flash": {
+      "name": "Ling-3.0-flash",
+      "aliases": [
+        "ling3.0flash",
+        "ling-3.0-flash",
+        "ling-3-0-flash",
+        "inclusionAI/Ling-3.0-flash"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "deepseekv3.2": {
+      "name": "DeepSeek V3.2",
+      "aliases": [
+        "deepseekv3.2",
+        "deepseek-v3.2",
+        "deepseek-v3-2",
+        "deepseek-ai/DeepSeek-V3.2"
+      ],
+      "thinking_levels": [
+        "high"
+      ],
+      "default_thinking_level": "high"
+    },
+    "qwen3.527b": {
+      "name": "Qwen3.5-27B",
+      "aliases": [
+        "qwen3.527b",
+        "qwen3.5-27b",
+        "qwen3-5-27b",
+        "Qwen/Qwen3.5-27B",
+        "Qwen/Qwen3.5-27B-TEE"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "grok4": {
+      "name": "Grok 4",
+      "aliases": [
+        "grok4",
+        "grok-4"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "minimaxm2.1": {
+      "name": "minimax-m2.1",
+      "aliases": [
+        "minimaxm2.1",
+        "minimax-m2.1",
+        "minimax-m2-1",
+        "coding-minimax-m2.1-free"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "glm4.6": {
+      "name": "GLM 4.6",
+      "aliases": [
+        "glm4.6",
+        "glm-4.6",
+        "glm-4-6",
+        "coding-glm-4.6-free",
+        "zai-org/GLM-4.6"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "solarpro4": {
+      "name": "Solar Pro 4",
+      "aliases": [
+        "solarpro4",
+        "solar-pro-4",
+        "solar-pro4"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "gemini2.5pro": {
+      "name": "Gemini 2.5 Pro",
+      "aliases": [
+        "gemini2.5pro",
+        "gemini-2.5-pro",
+        "gemini-2-5-pro",
+        "gemini2.5pro0605"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "lagunaxs2.1": {
+      "name": "Laguna XS 2.1",
+      "aliases": [
+        "lagunaxs2.1",
+        "laguna-xs-2.1",
+        "laguna-xs-2-1",
+        "laguna-xs-2.1:free",
+        "poolside/laguna-xs-2.1"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "deepseekv3.1": {
+      "name": "DeepSeek-v3.1",
+      "aliases": [
+        "deepseekv3.1",
+        "deepseek-v3.1",
+        "deepseek-v3-1",
+        "deepseek-ai/DeepSeek-V3.1"
+      ],
+      "thinking_levels": [
+        "high"
+      ],
+      "default_thinking_level": "high"
+    },
+    "ornith1.59b": {
+      "name": "Ornith-1.5-9B",
+      "aliases": [
+        "ornith1.59b",
+        "ornith-1.5-9b",
+        "ornith-1-5-9b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "nemotronultra253b": {
+      "name": "Nemotron Ultra 253B",
+      "aliases": [
+        "nemotronultra253b",
+        "nemotron-ultra-253b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "qwen3": {
+      "name": "Qwen3",
+      "aliases": [
+        "qwen3"
+      ],
+      "thinking_levels": [
+        "max"
+      ],
+      "default_thinking_level": "max"
+    },
+    "google/gemma426ba4bit": {
+      "name": "google/gemma-4-26b-a4b-it",
+      "aliases": [
+        "google/gemma426ba4bit",
+        "google/gemma-4-26b-a4b-it"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
     },
     "gemma426ba4b": {
       "name": "Gemma 4 26B A4B",
@@ -1834,35 +3087,57 @@
       ],
       "default_thinking_level": "high"
     },
-    "seed2.1turbo": {
-      "name": "Seed 2.1 Turbo",
+    "qwen3.7flash": {
+      "name": "Qwen3.7 Flash",
       "aliases": [
-        "seed2.1turbo",
-        "seed-2.1-turbo",
-        "seed-2-1-turbo"
+        "qwen3.7flash",
+        "qwen3.7-flash",
+        "qwen3-7-flash",
+        "qwen/qwen3.7-flash:free"
+      ],
+      "thinking_levels": [
+        "off"
+      ],
+      "default_thinking_level": "off"
+    },
+    "qwen3.535ba3b": {
+      "name": "Qwen3.5-35B-A3B",
+      "aliases": [
+        "qwen3.535ba3b",
+        "qwen3.5-35b-a3b",
+        "qwen3-5-35b-a3b",
+        "Qwen/Qwen3.5-35B-A3B"
+      ],
+      "thinking_levels": [
+        "off"
+      ],
+      "default_thinking_level": "off"
+    },
+    "mistralai/mistrallarge2512": {
+      "name": "mistralai/mistral-large-2512",
+      "aliases": [
+        "mistralai/mistrallarge2512",
+        "mistralai/mistral-large-2512"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "gpt5.2": {
-      "name": "GPT-5.2",
+    "llama3.1405b": {
+      "name": "Llama 3.1 405B",
       "aliases": [
-        "gpt5.2",
-        "gpt-5.2",
-        "gpt-5-2"
+        "llama3.1405b",
+        "llama-3.1-405b",
+        "llama-3-1-405b"
       ],
-      "thinking_levels": [
-        "medium",
-        "high",
-        "xhigh"
-      ],
-      "default_thinking_level": "xhigh"
+      "thinking_levels": [],
+      "default_thinking_level": null
     },
-    "r10528": {
-      "name": "R1 0528",
+    "lagunaxs.2": {
+      "name": "Laguna XS.2",
       "aliases": [
-        "r10528",
-        "r1-0528"
+        "lagunaxs.2",
+        "laguna-xs.2",
+        "laguna-xs-2"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -1880,541 +3155,16 @@
       ],
       "default_thinking_level": "high"
     },
-    "qwen3.6plus": {
-      "name": "Qwen3.6 Plus",
+    "grok4fast": {
+      "name": "Grok 4 Fast",
       "aliases": [
-        "qwen3.6plus",
-        "qwen3.6-plus",
-        "qwen3-6-plus"
-      ],
-      "thinking_levels": [
-        "off"
-      ],
-      "default_thinking_level": "off"
-    },
-    "gemini3.5flashlite": {
-      "name": "Gemini 3.5 Flash Lite",
-      "aliases": [
-        "gemini3.5flashlite",
-        "gemini-3.5-flash-lite",
-        "gemini-3-5-flash-lite"
-      ],
-      "thinking_levels": [
-        "low",
-        "high"
-      ],
-      "default_thinking_level": "high"
-    },
-    "qwen3.7plus": {
-      "name": "Qwen3.7 Plus",
-      "aliases": [
-        "qwen3.7plus",
-        "qwen3.7-plus",
-        "qwen3-7-plus"
-      ],
-      "thinking_levels": [
-        "off"
-      ],
-      "default_thinking_level": "off"
-    },
-    "deepseekv4flash0423": {
-      "name": "DeepSeek V4 Flash 0423",
-      "aliases": [
-        "deepseekv4flash0423",
-        "deepseek-v4-flash-0423"
+        "grok4fast",
+        "grok-4-fast"
       ],
       "thinking_levels": [
         "high"
       ],
       "default_thinking_level": "high"
-    },
-    "grokcodefast1": {
-      "name": "Grok Code Fast 1",
-      "aliases": [
-        "grokcodefast1",
-        "grok-code-fast-1"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "longcat2.0": {
-      "name": "LongCat-2.0",
-      "aliases": [
-        "longcat2.0",
-        "longcat-2.0",
-        "longcat-2-0"
-      ],
-      "thinking_levels": [
-        "high",
-        "max"
-      ],
-      "default_thinking_level": "max"
-    },
-    "manus1.6": {
-      "name": "Manus 1.6",
-      "aliases": [
-        "manus1.6",
-        "manus-1.6",
-        "manus-1-6"
-      ],
-      "thinking_levels": [
-        "max"
-      ],
-      "default_thinking_level": "max"
-    },
-    "gpt5.2codex": {
-      "name": "GPT-5.2-Codex",
-      "aliases": [
-        "gpt5.2codex",
-        "gpt-5.2-codex",
-        "gpt-5-2-codex"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "ling3.0flash": {
-      "name": "Ling-3.0-flash",
-      "aliases": [
-        "ling3.0flash",
-        "ling-3.0-flash",
-        "ling-3-0-flash",
-        "inclusionAI/Ling-3.0-flash"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "btl4": {
-      "name": "BTL-4",
-      "aliases": [
-        "btl4",
-        "btl-4"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "apodex1.1": {
-      "name": "Apodex 1.1",
-      "aliases": [
-        "apodex1.1",
-        "apodex-1.1",
-        "apodex-1-1"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "glm5vturbo": {
-      "name": "GLM 5V Turbo",
-      "aliases": [
-        "glm5vturbo",
-        "glm-5v-turbo"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "mistralmedium3.5128b": {
-      "name": "Mistral Medium 3.5 128B",
-      "aliases": [
-        "mistralmedium3.5128b",
-        "mistral-medium-3.5-128b",
-        "mistral-medium-3-5-128b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "minimaxm2": {
-      "name": "MiniMax M2",
-      "aliases": [
-        "minimaxm2",
-        "minimax-m2",
-        "coding-minimax-m2-free"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "kexaone2.0": {
-      "name": "K-EXAONE 2.0",
-      "aliases": [
-        "kexaone2.0",
-        "k-exaone-2.0",
-        "k-exaone-2-0"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "glm5": {
-      "name": "GLM 5",
-      "aliases": [
-        "glm5",
-        "glm-5",
-        "coding-glm-5-free"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "manus1.0": {
-      "name": "Manus 1.0",
-      "aliases": [
-        "manus1.0",
-        "manus-1.0",
-        "manus-1-0"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "manus1.5": {
-      "name": "Manus 1.5",
-      "aliases": [
-        "manus1.5",
-        "manus-1.5",
-        "manus-1-5"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "qwen3.5": {
-      "name": "Qwen3.5",
-      "aliases": [
-        "qwen3.5",
-        "qwen3-5",
-        "qwen3.5-122b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "gemma431b": {
-      "name": "gemma-4-31b",
-      "aliases": [
-        "gemma431b",
-        "gemma-4-31b",
-        "Gemma-4-31B-IT",
-        "gemini/gemma-4-31b",
-        "gemma-4-31B-it",
-        "gemma-4-31b-it",
-        "gemma-4-31b-it-free",
-        "gemma-4-31b-uncensored:free",
-        "gemma4-31b",
-        "google/gemma-4-31B-it",
-        "google/gemma-4-31b-it",
-        "google/gemma-4-31b-it:free"
-      ],
-      "thinking_levels": [
-        "low"
-      ],
-      "default_thinking_level": "low"
-    },
-    "qwen3.6flash": {
-      "name": "Qwen3.6 Flash",
-      "aliases": [
-        "qwen3.6flash",
-        "qwen3.6-flash",
-        "qwen3-6-flash"
-      ],
-      "thinking_levels": [
-        "off"
-      ],
-      "default_thinking_level": "off"
-    },
-    "glm4.5": {
-      "name": "GLM 4.5",
-      "aliases": [
-        "glm4.5",
-        "glm-4.5",
-        "glm-4-5"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "glm4.6": {
-      "name": "GLM 4.6",
-      "aliases": [
-        "glm4.6",
-        "glm-4.6",
-        "glm-4-6",
-        "coding-glm-4.6-free",
-        "zai-org/GLM-4.6"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "hy3preview": {
-      "name": "Hy3 Preview",
-      "aliases": [
-        "hy3preview",
-        "hy3-preview"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "uimate9b": {
-      "name": "UI-Mate-9B",
-      "aliases": [
-        "uimate9b",
-        "ui-mate-9b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "minimaxm2.7": {
-      "name": "MiniMax M2.7",
-      "aliases": [
-        "minimaxm2.7",
-        "minimax-m2.7",
-        "minimax-m2-7",
-        "MiniMaxAI/MiniMax-M2.7",
-        "coding-minimax-m2.7-free"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "gemini3pro": {
-      "name": "Gemini 3 Pro",
-      "aliases": [
-        "gemini3pro",
-        "gemini-3-pro"
-      ],
-      "thinking_levels": [
-        "high"
-      ],
-      "default_thinking_level": "high"
-    },
-    "grok4.20": {
-      "name": "Grok 4.20",
-      "aliases": [
-        "grok4.20",
-        "grok-4.20",
-        "grok-4-20"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "step3.7flash": {
-      "name": "Step 3.7 Flash",
-      "aliases": [
-        "step3.7flash",
-        "step-3.7-flash",
-        "step-3-7-flash",
-        "stepfun-ai/Step-3.7-Flash",
-        "stepfun/step-3.7-flash:free"
-      ],
-      "thinking_levels": [
-        "high"
-      ],
-      "default_thinking_level": "high"
-    },
-    "sonnet4.5": {
-      "name": "Sonnet 4.5",
-      "aliases": [
-        "sonnet4.5",
-        "sonnet-4.5",
-        "sonnet-4-5"
-      ],
-      "thinking_levels": [
-        "high",
-        "max"
-      ],
-      "default_thinking_level": "max"
-    },
-    "qwen3.627b": {
-      "name": "Qwen3.6 27B",
-      "aliases": [
-        "qwen3.627b",
-        "qwen3.6-27b",
-        "qwen3-6-27b",
-        "Qwen/Qwen3.6-27B",
-        "Qwen/Qwen3.6-27B-TEE",
-        "Qwen3.6-27B"
-      ],
-      "thinking_levels": [
-        "off"
-      ],
-      "default_thinking_level": "off"
-    },
-    "deepseekv3.1": {
-      "name": "DeepSeek-v3.1",
-      "aliases": [
-        "deepseekv3.1",
-        "deepseek-v3.1",
-        "deepseek-v3-1",
-        "deepseek-ai/DeepSeek-V3.1"
-      ],
-      "thinking_levels": [
-        "high"
-      ],
-      "default_thinking_level": "high"
-    },
-    "ternarybonsai227b": {
-      "name": "Ternary Bonsai 2 27B",
-      "aliases": [
-        "ternarybonsai227b",
-        "ternary-bonsai-2-27b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "4.1opus": {
-      "name": "4.1 Opus",
-      "aliases": [
-        "4.1opus",
-        "4.1-opus",
-        "4-1-opus"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "nemotron3ultra": {
-      "name": "Nemotron 3 Ultra",
-      "aliases": [
-        "nemotron3ultra",
-        "nemotron-3-ultra",
-        "nemotron-3-ultra-550b-a55b-free",
-        "nemotron-3-ultra-550b-a55b-uncensored:free",
-        "nemotron-3-ultra-550b-a55b:free",
-        "nvidia/nemotron-3-ultra-550b-a55b",
-        "nvidia/nemotron-3-ultra-550b-a55b:free"
-      ],
-      "thinking_levels": [
-        "max"
-      ],
-      "default_thinking_level": "max"
-    },
-    "swe1.6": {
-      "name": "SWE-1.6",
-      "aliases": [
-        "swe1.6",
-        "swe-1.6",
-        "swe-1-6"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "gpt5": {
-      "name": "GPT-5",
-      "aliases": [
-        "gpt5",
-        "gpt-5"
-      ],
-      "thinking_levels": [
-        "high",
-        "max"
-      ],
-      "default_thinking_level": "max"
-    },
-    "kimik2.5": {
-      "name": "Kimi K2.5",
-      "aliases": [
-        "kimik2.5",
-        "kimi-k2.5",
-        "kimi-k2-5",
-        "moonshotai/Kimi-K2.5"
-      ],
-      "thinking_levels": [
-        "high"
-      ],
-      "default_thinking_level": "high"
-    },
-    "gpt5.1codex": {
-      "name": "GPT-5.1-Codex",
-      "aliases": [
-        "gpt5.1codex",
-        "gpt-5.1-codex",
-        "gpt-5-1-codex"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "gemini3flash": {
-      "name": "Gemini 3 Flash Preview",
-      "aliases": [
-        "gemini3flash",
-        "gemini-3-flash-preview",
-        "gemini3flashpreview"
-      ],
-      "thinking_levels": [
-        "low",
-        "high"
-      ],
-      "default_thinking_level": "high"
-    },
-    "deepseekv3.1terminus": {
-      "name": "DeepSeek V3.1 Terminus",
-      "aliases": [
-        "deepseekv3.1terminus",
-        "deepseek-v3.1-terminus",
-        "deepseek-v3-1-terminus"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "chatgptagent": {
-      "name": "ChatGPT agent",
-      "aliases": [
-        "chatgptagent",
-        "chatgpt-agent"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "mimov2.5": {
-      "name": "MiMo-V2.5",
-      "aliases": [
-        "mimov2.5",
-        "mimo-v2.5",
-        "mimo-v2-5"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "o3pro": {
-      "name": "o3 Pro",
-      "aliases": [
-        "o3pro",
-        "o3-pro"
-      ],
-      "thinking_levels": [
-        "high"
-      ],
-      "default_thinking_level": "high"
-    },
-    "mimov2omni": {
-      "name": "MiMo-V2-Omni",
-      "aliases": [
-        "mimov2omni",
-        "mimo-v2-omni"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "ornith1.035b": {
-      "name": "Ornith-1.0-35B",
-      "aliases": [
-        "ornith1.035b",
-        "ornith-1.0-35b",
-        "ornith-1-0-35b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "4sonnet": {
-      "name": "4 Sonnet",
-      "aliases": [
-        "4sonnet",
-        "4-sonnet"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "qwen3.7flash": {
-      "name": "Qwen3.7 Flash",
-      "aliases": [
-        "qwen3.7flash",
-        "qwen3.7-flash",
-        "qwen3-7-flash",
-        "qwen/qwen3.7-flash:free"
-      ],
-      "thinking_levels": [
-        "off"
-      ],
-      "default_thinking_level": "off"
     },
     "glm4.7flash": {
       "name": "GLM 4.7 Flash",
@@ -2426,169 +3176,6 @@
         "glm-4.7-flash-free",
         "zai-org/GLM-4.7-Flash",
         "zai/glm-4.7-flash"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "qwen3.5plus20260420": {
-      "name": "Qwen3.5 Plus 2026-04-20",
-      "aliases": [
-        "qwen3.5plus20260420",
-        "qwen3.5-plus-2026-04-20",
-        "qwen3-5-plus-2026-04-20",
-        "qwen3.5plus",
-        "qwen3.5-plus"
-      ],
-      "thinking_levels": [
-        "off"
-      ],
-      "default_thinking_level": "off"
-    },
-    "mistral3.5": {
-      "name": "Mistral 3.5",
-      "aliases": [
-        "mistral3.5",
-        "mistral-3.5",
-        "mistral-3-5"
-      ],
-      "thinking_levels": [
-        "medium"
-      ],
-      "default_thinking_level": "medium"
-    },
-    "maithinking1": {
-      "name": "MAI-Thinking-1",
-      "aliases": [
-        "maithinking1",
-        "mai-thinking-1"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "flint": {
-      "name": "Flint",
-      "aliases": [
-        "flint"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "3.7sonnet": {
-      "name": "3.7-Sonnet",
-      "aliases": [
-        "3.7sonnet",
-        "3.7-sonnet",
-        "3-7-sonnet"
-      ],
-      "thinking_levels": [
-        "high",
-        "max"
-      ],
-      "default_thinking_level": "max"
-    },
-    "deepseekv3.2": {
-      "name": "DeepSeek V3.2",
-      "aliases": [
-        "deepseekv3.2",
-        "deepseek-v3.2",
-        "deepseek-v3-2",
-        "deepseek-ai/DeepSeek-V3.2"
-      ],
-      "thinking_levels": [
-        "high"
-      ],
-      "default_thinking_level": "high"
-    },
-    "qwen3.5397ba17b": {
-      "name": "Qwen3.5 397B A17B",
-      "aliases": [
-        "qwen3.5397ba17b",
-        "qwen3.5-397b-a17b",
-        "qwen3-5-397b-a17b",
-        "Qwen/Qwen3.5-397B-A17B",
-        "Qwen3.5-397B-A17B"
-      ],
-      "thinking_levels": [
-        "off"
-      ],
-      "default_thinking_level": "off"
-    },
-    "minimaxm180k": {
-      "name": "MiniMax M1 80k",
-      "aliases": [
-        "minimaxm180k",
-        "minimax-m1-80k",
-        "MiniMax/MiniMax-M1-80k"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "glm4.7": {
-      "name": "GLM 4.7",
-      "aliases": [
-        "glm4.7",
-        "glm-4.7",
-        "glm-4-7",
-        "coding-glm-4.7-free",
-        "zai-org/GLM-4.7"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "gemini3.1flashlite": {
-      "name": "Gemini 3.1 Flash Lite",
-      "aliases": [
-        "gemini3.1flashlite",
-        "gemini-3.1-flash-lite",
-        "gemini-3-1-flash-lite"
-      ],
-      "thinking_levels": [
-        "high"
-      ],
-      "default_thinking_level": "high"
-    },
-    "museglimmer30b": {
-      "name": "Muse Glimmer 30B",
-      "aliases": [
-        "museglimmer30b",
-        "muse-glimmer-30b",
-        "meta-models/Muse-Glimmer-30B",
-        "meta/muse-glimmer-30b"
-      ],
-      "thinking_levels": [
-        "xhigh"
-      ],
-      "default_thinking_level": "xhigh"
-    },
-    "deepseekr10528": {
-      "name": "DeepSeek-R1-0528",
-      "aliases": [
-        "deepseekr10528",
-        "deepseek-r1-0528",
-        "deepseek-ai/DeepSeek-R1-0528"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "gpt5mini": {
-      "name": "GPT-5 Mini",
-      "aliases": [
-        "gpt5mini",
-        "gpt-5-mini"
-      ],
-      "thinking_levels": [
-        "low",
-        "high",
-        "max"
-      ],
-      "default_thinking_level": "max"
-    },
-    "jais3mova36ba4b": {
-      "name": "Jais-3-MoVA-36B-A4B",
-      "aliases": [
-        "jais3mova36ba4b",
-        "jais-3-mova-36b-a4b",
-        "jais-3-mova-36b-a4b:free"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -2605,140 +3192,33 @@
       ],
       "default_thinking_level": "off"
     },
-    "maicode1.1flash": {
-      "name": "MAI-Code-1.1-Flash",
+    "deepseekr10528": {
+      "name": "DeepSeek-R1-0528",
       "aliases": [
-        "maicode1.1flash",
-        "mai-code-1.1-flash",
-        "mai-code-1-1-flash"
+        "deepseekr10528",
+        "deepseek-r1-0528",
+        "deepseek-ai/DeepSeek-R1-0528"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "o3mini": {
-      "name": "o3-mini",
+    "kimik2": {
+      "name": "Kimi K2 Thinking",
       "aliases": [
-        "o3mini",
-        "o3-mini"
-      ],
-      "thinking_levels": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "default_thinking_level": "high"
-    },
-    "4opus": {
-      "name": "4 Opus",
-      "aliases": [
-        "4opus",
-        "4-opus"
+        "kimik2",
+        "kimi-k2-thinking"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "jais332b": {
-      "name": "Jais-3-32B",
+    "devstralsmall2": {
+      "name": "Devstral Small 2",
       "aliases": [
-        "jais332b",
-        "jais-3-32b"
+        "devstralsmall2",
+        "devstral-small-2"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
-    },
-    "minimaxm2.5": {
-      "name": "MiniMax M2.5",
-      "aliases": [
-        "minimaxm2.5",
-        "minimax-m2.5",
-        "minimax-m2-5",
-        "MiniMaxAI/MiniMax-M2.5",
-        "coding-minimax-m2.5-free"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "qwen3.635ba3b": {
-      "name": "Qwen3.6 35B A3B",
-      "aliases": [
-        "qwen3.635ba3b",
-        "qwen3.6-35b-a3b",
-        "qwen3-6-35b-a3b",
-        "Qwen/Qwen3.6-35B-A3B"
-      ],
-      "thinking_levels": [
-        "off"
-      ],
-      "default_thinking_level": "off"
-    },
-    "sparkx2.64b": {
-      "name": "Spark-X2.6-4B",
-      "aliases": [
-        "sparkx2.64b",
-        "spark-x2.6-4b",
-        "spark-x2-6-4b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "gpt5.1": {
-      "name": "GPT-5.1",
-      "aliases": [
-        "gpt5.1",
-        "gpt-5.1",
-        "gpt-5-1"
-      ],
-      "thinking_levels": [
-        "low",
-        "high",
-        "max"
-      ],
-      "default_thinking_level": "max"
-    },
-    "solarpro4": {
-      "name": "Solar Pro 4",
-      "aliases": [
-        "solarpro4",
-        "solar-pro-4",
-        "solar-pro4"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "lagunam.1": {
-      "name": "Laguna M.1",
-      "aliases": [
-        "lagunam.1",
-        "laguna-m.1",
-        "laguna-m-1"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "qwen3.5122ba10b": {
-      "name": "Qwen3.5-122B-A10B",
-      "aliases": [
-        "qwen3.5122ba10b",
-        "qwen3.5-122b-a10b",
-        "qwen3-5-122b-a10b",
-        "Qwen/Qwen3.5-122B-A10B"
-      ],
-      "thinking_levels": [
-        "off"
-      ],
-      "default_thinking_level": "off"
-    },
-    "grok4.3": {
-      "name": "Grok 4.3",
-      "aliases": [
-        "grok4.3",
-        "grok-4.3",
-        "grok-4-3"
-      ],
-      "thinking_levels": [
-        "high"
-      ],
-      "default_thinking_level": "high"
     },
     "gptoss120b": {
       "name": "gpt-oss-120b",
@@ -2753,204 +3233,21 @@
       ],
       "default_thinking_level": "high"
     },
-    "gemini2.5flash": {
-      "name": "Gemini 2.5 Flash",
+    "google/gemma431bit": {
+      "name": "google/gemma-4-31b-it",
       "aliases": [
-        "gemini2.5flash",
-        "gemini-2.5-flash",
-        "gemini-2-5-flash"
+        "google/gemma431bit",
+        "google/gemma-4-31b-it"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "gemini2.5pro": {
-      "name": "Gemini 2.5 Pro",
+    "glm4.5": {
+      "name": "GLM 4.5",
       "aliases": [
-        "gemini2.5pro",
-        "gemini-2.5-pro",
-        "gemini-2-5-pro",
-        "gemini2.5pro0605"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "haiku4.5": {
-      "name": "Haiku 4.5",
-      "aliases": [
-        "haiku4.5",
-        "haiku-4.5",
-        "haiku-4-5"
-      ],
-      "thinking_levels": [
-        "xhigh",
-        "max"
-      ],
-      "default_thinking_level": "max"
-    },
-    "solaropen2": {
-      "name": "Solar Open 2",
-      "aliases": [
-        "solaropen2",
-        "solar-open-2"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "jais3375ba23b": {
-      "name": "Jais-3-375B-A23B",
-      "aliases": [
-        "jais3375ba23b",
-        "jais-3-375b-a23b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "jais37b": {
-      "name": "Jais-3-7B",
-      "aliases": [
-        "jais37b",
-        "jais-3-7b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "gpt4.1": {
-      "name": "GPT-4.1",
-      "aliases": [
-        "gpt4.1",
-        "gpt-4.1",
-        "gpt-4-1"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "kimik2": {
-      "name": "Kimi K2 Thinking",
-      "aliases": [
-        "kimik2",
-        "kimi-k2-thinking"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "mistralsmall4": {
-      "name": "Mistral Small 4",
-      "aliases": [
-        "mistralsmall4",
-        "mistral-small-4",
-        "mistral-small-4-119b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "lagunaxs2.1": {
-      "name": "Laguna XS 2.1",
-      "aliases": [
-        "lagunaxs2.1",
-        "laguna-xs-2.1",
-        "laguna-xs-2-1",
-        "laguna-xs-2.1:free",
-        "poolside/laguna-xs-2.1"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "ornith1.59b": {
-      "name": "Ornith-1.5-9B",
-      "aliases": [
-        "ornith1.59b",
-        "ornith-1.5-9b",
-        "ornith-1-5-9b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "qwen3.527b": {
-      "name": "Qwen3.5-27B",
-      "aliases": [
-        "qwen3.527b",
-        "qwen3.5-27b",
-        "qwen3-5-27b",
-        "Qwen/Qwen3.5-27B",
-        "Qwen/Qwen3.5-27B-TEE"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "grok4": {
-      "name": "Grok 4",
-      "aliases": [
-        "grok4",
-        "grok-4"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "grok4.1fast": {
-      "name": "Grok 4.1 Fast",
-      "aliases": [
-        "grok4.1fast",
-        "grok-4.1-fast",
-        "grok-4-1-fast"
-      ],
-      "thinking_levels": [
-        "high"
-      ],
-      "default_thinking_level": "high"
-    },
-    "qwen3.535ba3b": {
-      "name": "Qwen3.5-35B-A3B",
-      "aliases": [
-        "qwen3.535ba3b",
-        "qwen3.5-35b-a3b",
-        "qwen3-5-35b-a3b",
-        "Qwen/Qwen3.5-35B-A3B"
-      ],
-      "thinking_levels": [
-        "off"
-      ],
-      "default_thinking_level": "off"
-    },
-    "grok4fast": {
-      "name": "Grok 4 Fast",
-      "aliases": [
-        "grok4fast",
-        "grok-4-fast"
-      ],
-      "thinking_levels": [
-        "high"
-      ],
-      "default_thinking_level": "high"
-    },
-    "3.5sonnet": {
-      "name": "3.5-Sonnet",
-      "aliases": [
-        "3.5sonnet",
-        "3.5-sonnet",
-        "3-5-sonnet"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "gpt5.4nano": {
-      "name": "GPT-5.4 Nano",
-      "aliases": [
-        "gpt5.4nano",
-        "gpt-5.4-nano",
-        "gpt-5-4-nano"
-      ],
-      "thinking_levels": [
-        "off",
-        "high",
-        "xhigh"
-      ],
-      "default_thinking_level": "xhigh"
-    },
-    "deepseekr1": {
-      "name": "DeepSeek-R1",
-      "aliases": [
-        "deepseekr1",
-        "deepseek-r1"
+        "glm4.5",
+        "glm-4.5",
+        "glm-4-5"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -2966,57 +3263,6 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "sarvam105b": {
-      "name": "Sarvam 105B",
-      "aliases": [
-        "sarvam105b",
-        "sarvam-105b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "qwen3": {
-      "name": "Qwen3",
-      "aliases": [
-        "qwen3"
-      ],
-      "thinking_levels": [
-        "max"
-      ],
-      "default_thinking_level": "max"
-    },
-    "lagunaxs.2": {
-      "name": "Laguna XS.2",
-      "aliases": [
-        "lagunaxs.2",
-        "laguna-xs.2",
-        "laguna-xs-2"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "pokeeisaac28b": {
-      "name": "Pokee-Isaac 28B",
-      "aliases": [
-        "pokeeisaac28b",
-        "pokee-isaac-28b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "gptoss20b": {
-      "name": "gpt-oss-20b",
-      "aliases": [
-        "gptoss20b",
-        "gpt-oss-20b",
-        "openai/gpt-oss-20b"
-      ],
-      "thinking_levels": [
-        "medium",
-        "high"
-      ],
-      "default_thinking_level": "high"
-    },
     "ornith1.09b": {
       "name": "Ornith-1.0-9B",
       "aliases": [
@@ -3027,21 +3273,52 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "devstralsmall2": {
-      "name": "Devstral Small 2",
+    "gemini2.5flash": {
+      "name": "Gemini 2.5 Flash",
       "aliases": [
-        "devstralsmall2",
-        "devstral-small-2"
+        "gemini2.5flash",
+        "gemini-2.5-flash",
+        "gemini-2-5-flash"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "3.5haiku": {
-      "name": "3.5 Haiku",
+    "llama3.370b": {
+      "name": "Llama 3.3 70B",
       "aliases": [
-        "3.5haiku",
-        "3.5-haiku",
-        "3-5-haiku"
+        "llama3.370b",
+        "llama-3.3-70b",
+        "llama-3-3-70b",
+        "meta-llama/Llama-3.3-70B-Instruct"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "glm4.5air": {
+      "name": "GLM 4.5 Air",
+      "aliases": [
+        "glm4.5air",
+        "glm-4.5-air",
+        "glm-4-5-air"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "btl4": {
+      "name": "BTL-4",
+      "aliases": [
+        "btl4",
+        "btl-4"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "deepseekv30324": {
+      "name": "DeepSeek-V3-03-24",
+      "aliases": [
+        "deepseekv30324",
+        "deepseek-v3-03-24",
+        "deepseek-ai/DeepSeek-V3-0324"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3059,6 +3336,115 @@
         "nvidia/nemotron-3.5-lightning-free",
         "nvidia/nemotron-3.5-lightning-free:free",
         "nvidia/nemotron-3.5-lightning:free"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "llama3.170b": {
+      "name": "Llama 3.1 70B",
+      "aliases": [
+        "llama3.170b",
+        "llama-3.1-70b",
+        "llama-3-1-70b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "kimi2.6": {
+      "name": "Kimi 2.6",
+      "aliases": [
+        "kimi2.6",
+        "kimi-2.6",
+        "kimi-2-6"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "ling2.6flash": {
+      "name": "Ling 2.6 Flash",
+      "aliases": [
+        "ling2.6flash",
+        "ling-2.6-flash",
+        "ling-2-6-flash"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "longcatflashlitesparse": {
+      "name": "LongCat-Flash-Lite-Sparse",
+      "aliases": [
+        "longcatflashlitesparse",
+        "longcat-flash-lite-sparse"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "nemotron3super": {
+      "name": "Nemotron 3 Super",
+      "aliases": [
+        "nemotron3super",
+        "nemotron-3-super"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "mercury2": {
+      "name": "Mercury 2",
+      "aliases": [
+        "mercury2",
+        "mercury-2"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "anthropic/claudesonnet4": {
+      "name": "anthropic/claude-sonnet-4",
+      "aliases": [
+        "anthropic/claudesonnet4",
+        "anthropic/claude-sonnet-4"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "pokeeisaac28b": {
+      "name": "Pokee-Isaac 28B",
+      "aliases": [
+        "pokeeisaac28b",
+        "pokee-isaac-28b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "solarpro3": {
+      "name": "Solar Pro 3",
+      "aliases": [
+        "solarpro3",
+        "solar-pro-3"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "3.7sonnet": {
+      "name": "3.7-Sonnet",
+      "aliases": [
+        "3.7sonnet",
+        "3.7-sonnet",
+        "3-7-sonnet"
+      ],
+      "thinking_levels": [
+        "high",
+        "max"
+      ],
+      "default_thinking_level": "max"
+    },
+    "nemotron3.5bolte4b": {
+      "name": "Nemotron 3.5 Bolt E4B BF16",
+      "aliases": [
+        "nemotron3.5bolte4b",
+        "nemotron-3.5-bolt-e4b-bf16",
+        "nemotron-3-5-bolt-e4b-bf16",
+        "nemotron-3.5-bolt-e4b:free",
+        "nvidia/nemotron-3.5-bolt-e4b"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3081,21 +3467,59 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "longcatflashlitesparse": {
-      "name": "LongCat-Flash-Lite-Sparse",
+    "gpt4.1": {
+      "name": "GPT-4.1",
       "aliases": [
-        "longcatflashlitesparse",
-        "longcat-flash-lite-sparse"
+        "gpt4.1",
+        "gpt-4.1",
+        "gpt-4-1"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "lfm2.58ba1b": {
-      "name": "LFM2.5-8B-A1B",
+    "kexaone": {
+      "name": "K-Exaone",
       "aliases": [
-        "lfm2.58ba1b",
-        "lfm2.5-8b-a1b",
-        "lfm2-5-8b-a1b"
+        "kexaone",
+        "k-exaone"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "3.5sonnet": {
+      "name": "3.5-Sonnet",
+      "aliases": [
+        "3.5sonnet",
+        "3.5-sonnet",
+        "3-5-sonnet"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "mistralsmall4": {
+      "name": "Mistral Small 4",
+      "aliases": [
+        "mistralsmall4",
+        "mistral-small-4",
+        "mistral-small-4-119b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "mistrallarge3": {
+      "name": "Mistral Large 3",
+      "aliases": [
+        "mistrallarge3",
+        "mistral-large-3"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "codestral2508": {
+      "name": "Codestral 2508",
+      "aliases": [
+        "codestral2508",
+        "codestral-2508"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3110,32 +3534,130 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "zaya18b": {
-      "name": "ZAYA1-8B",
+    "ministral314b": {
+      "name": "Ministral 3 14B",
       "aliases": [
-        "zaya18b",
-        "zaya1-8b"
+        "ministral314b",
+        "ministral-3-14b"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "codestral2508": {
-      "name": "Codestral 2508",
+    "amazon/nova2litev1": {
+      "name": "amazon/nova-2-lite-v1",
       "aliases": [
-        "codestral2508",
-        "codestral-2508"
+        "amazon/nova2litev1",
+        "amazon/nova-2-lite-v1"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "nemotron3super": {
-      "name": "Nemotron 3 Super",
+    "ministral38b": {
+      "name": "Ministral 3 8B",
       "aliases": [
-        "nemotron3super",
-        "nemotron-3-super"
+        "ministral38b",
+        "ministral-3-8b"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
+    },
+    "minimaxm180k": {
+      "name": "MiniMax M1 80k",
+      "aliases": [
+        "minimaxm180k",
+        "minimax-m1-80k",
+        "MiniMax/MiniMax-M1-80k"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "sarvam105b": {
+      "name": "Sarvam 105B",
+      "aliases": [
+        "sarvam105b",
+        "sarvam-105b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "granite4.230b": {
+      "name": "Granite 4.2 30B",
+      "aliases": [
+        "granite4.230b",
+        "granite-4.2-30b",
+        "granite-4-2-30b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "gemma412b": {
+      "name": "Gemma 4 12B",
+      "aliases": [
+        "gemma412b",
+        "gemma-4-12b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "northminicode": {
+      "name": "North Mini Code",
+      "aliases": [
+        "northminicode",
+        "north-mini-code",
+        "north-mini-code-free"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "ministral33b": {
+      "name": "Ministral 3 3B",
+      "aliases": [
+        "ministral33b",
+        "ministral-3-3b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "deepseekr1": {
+      "name": "DeepSeek-R1",
+      "aliases": [
+        "deepseekr1",
+        "deepseek-r1"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "agentsa14b": {
+      "name": "Agents-A1-4B",
+      "aliases": [
+        "agentsa14b",
+        "agents-a1-4b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "mellum2.112ba2.5bthinking": {
+      "name": "Mellum2.1-12B-A2.5B-Thinking",
+      "aliases": [
+        "mellum2.112ba2.5bthinking",
+        "mellum2.1-12b-a2.5b-thinking",
+        "mellum2-1-12b-a2-5b-thinking"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "gptoss20b": {
+      "name": "gpt-oss-20b",
+      "aliases": [
+        "gptoss20b",
+        "gpt-oss-20b",
+        "openai/gpt-oss-20b"
+      ],
+      "thinking_levels": [
+        "medium",
+        "high"
+      ],
+      "default_thinking_level": "high"
     },
     "gpt4.1mini": {
       "name": "GPT-4.1 mini",
@@ -3147,21 +3669,51 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "gemini2.0flash": {
-      "name": "gemini-2.0-flash",
+    "o3mini": {
+      "name": "o3-mini",
       "aliases": [
-        "gemini2.0flash",
-        "gemini-2.0-flash",
-        "gemini-2-0-flash"
+        "o3mini",
+        "o3-mini"
       ],
-      "thinking_levels": [],
-      "default_thinking_level": null
+      "thinking_levels": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "default_thinking_level": "high"
     },
     "zaya174bpreview": {
       "name": "ZAYA1-74B-Preview",
       "aliases": [
         "zaya174bpreview",
         "zaya1-74b-preview"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "solarpro2": {
+      "name": "Solar Pro 2",
+      "aliases": [
+        "solarpro2",
+        "solar-pro-2"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "devstralsmall": {
+      "name": "Devstral Small",
+      "aliases": [
+        "devstralsmall",
+        "devstral-small"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "mistrallarge2": {
+      "name": "Mistral Large 2",
+      "aliases": [
+        "mistrallarge2",
+        "mistral-large-2"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3180,25 +3732,6 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "granite4.230b": {
-      "name": "Granite 4.2 30B",
-      "aliases": [
-        "granite4.230b",
-        "granite-4.2-30b",
-        "granite-4-2-30b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "kexaone": {
-      "name": "K-Exaone",
-      "aliases": [
-        "kexaone",
-        "k-exaone"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
     "lfm2.524ba2b": {
       "name": "LFM2.5-24B-A2B",
       "aliases": [
@@ -3210,31 +3743,51 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "devstralsmall": {
-      "name": "Devstral Small",
+    "gpt4.1nano": {
+      "name": "GPT-4.1 nano",
       "aliases": [
-        "devstralsmall",
-        "devstral-small"
+        "gpt4.1nano",
+        "gpt-4.1-nano",
+        "gpt-4-1-nano"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "llada2.2mini": {
-      "name": "LLaDA2.2-mini",
+    "nemotron3nano30b": {
+      "name": "Nemotron 3 Nano 30B",
       "aliases": [
-        "llada2.2mini",
-        "llada2.2-mini",
-        "llada2-2-mini"
+        "nemotron3nano30b",
+        "nemotron-3-nano-30b",
+        "nemotron3-nano-30b"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "mellum2.112ba2.5bthinking": {
-      "name": "Mellum2.1-12B-A2.5B-Thinking",
+    "mistralsmall3.1": {
+      "name": "Mistral Small 3.1",
       "aliases": [
-        "mellum2.112ba2.5bthinking",
-        "mellum2.1-12b-a2.5b-thinking",
-        "mellum2-1-12b-a2-5b-thinking"
+        "mistralsmall3.1",
+        "mistral-small-3.1",
+        "mistral-small-3-1"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "3.5haiku": {
+      "name": "3.5 Haiku",
+      "aliases": [
+        "3.5haiku",
+        "3.5-haiku",
+        "3-5-haiku"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "sarvam30b": {
+      "name": "Sarvam 30B",
+      "aliases": [
+        "sarvam30b",
+        "sarvam-30b"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3249,12 +3802,58 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "lfm2.5vl3b": {
-      "name": "LFM2.5-VL-3B",
+    "qwen3omni30ba3bthinking": {
+      "name": "Qwen3-Omni-30B-A3B-Thinking",
       "aliases": [
-        "lfm2.5vl3b",
-        "lfm2.5-vl-3b",
-        "lfm2-5-vl-3b"
+        "qwen3omni30ba3bthinking",
+        "qwen3-omni-30b-a3b-thinking"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "3haiku": {
+      "name": "3 Haiku",
+      "aliases": [
+        "3haiku",
+        "3-haiku"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "exaone4.01.2b": {
+      "name": "Exaone 4.0 1.2B",
+      "aliases": [
+        "exaone4.01.2b",
+        "exaone-4.0-1.2b",
+        "exaone-4-0-1-2b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "lfm2.51.2bthinking": {
+      "name": "LFM2.5-1.2B-Thinking",
+      "aliases": [
+        "lfm2.51.2bthinking",
+        "lfm2.5-1.2b-thinking",
+        "lfm2-5-1-2b-thinking"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "qwen3235b2507": {
+      "name": "Qwen3 235B 2507",
+      "aliases": [
+        "qwen3235b2507",
+        "qwen3-235b-2507"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "qwen3omni30ba3binstruct": {
+      "name": "Qwen3-Omni-30B-A3B-Instruct",
+      "aliases": [
+        "qwen3omni30ba3binstruct",
+        "qwen3-omni-30b-a3b-instruct"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3269,12 +3868,11 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "lfm2.5230m": {
-      "name": "LFM2.5-230M",
+    "llama4maverick": {
+      "name": "Llama 4 Maverick",
       "aliases": [
-        "lfm2.5230m",
-        "lfm2.5-230m",
-        "lfm2-5-230m"
+        "llama4maverick",
+        "llama-4-maverick"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3290,11 +3888,11 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "sarvam30b": {
-      "name": "Sarvam 30B",
+    "gpt4o": {
+      "name": "gpt-4o",
       "aliases": [
-        "sarvam30b",
-        "sarvam-30b"
+        "gpt4o",
+        "gpt-4o"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3305,6 +3903,181 @@
         "gemini2.5flashlite",
         "gemini-2.5-flash-lite",
         "gemini-2-5-flash-lite"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "llama3.170binstruct": {
+      "name": "Llama 3.1 70B Instruct",
+      "aliases": [
+        "llama3.170binstruct",
+        "llama-3.1-70b-instruct",
+        "llama-3-1-70b-instruct",
+        "meta-llama/Llama-3.1-70B-Instruct"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "lfm224ba2b": {
+      "name": "LFM2-24B-A2B",
+      "aliases": [
+        "lfm224ba2b",
+        "lfm2-24b-a2b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "lfm2.51.2binstruct": {
+      "name": "LFM2.5-1.2B-Instruct",
+      "aliases": [
+        "lfm2.51.2binstruct",
+        "lfm2.5-1.2b-instruct",
+        "lfm2-5-1-2b-instruct"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "gemma327b": {
+      "name": "Gemma 3 27B",
+      "aliases": [
+        "gemma327b",
+        "gemma-3-27b",
+        "google/gemma-3-27b-it"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "gemini2.0flash": {
+      "name": "gemini-2.0-flash",
+      "aliases": [
+        "gemini2.0flash",
+        "gemini-2.0-flash",
+        "gemini-2-0-flash"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "lfm2.5vl1.6bextract": {
+      "name": "LFM2.5-VL-1.6B-Extract",
+      "aliases": [
+        "lfm2.5vl1.6bextract",
+        "lfm2.5-vl-1.6b-extract",
+        "lfm2-5-vl-1-6b-extract"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "novapro": {
+      "name": "Nova Pro",
+      "aliases": [
+        "novapro",
+        "nova-pro"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "exaone4.032b": {
+      "name": "Exaone 4.0 32B",
+      "aliases": [
+        "exaone4.032b",
+        "exaone-4.0-32b",
+        "exaone-4-0-32b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "granite4.0h1b": {
+      "name": "Granite-4.0-H-1B",
+      "aliases": [
+        "granite4.0h1b",
+        "granite-4.0-h-1b",
+        "granite-4-0-h-1b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "llama4scout": {
+      "name": "Llama 4 Scout",
+      "aliases": [
+        "llama4scout",
+        "llama-4-scout"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "lfm2.5vl3b": {
+      "name": "LFM2.5-VL-3B",
+      "aliases": [
+        "lfm2.5vl3b",
+        "lfm2.5-vl-3b",
+        "lfm2-5-vl-3b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "gemma4e4b": {
+      "name": "Gemma 4 E4B",
+      "aliases": [
+        "gemma4e4b",
+        "gemma-4-e4b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "magistral": {
+      "name": "Magistral",
+      "aliases": [
+        "magistral"
+      ],
+      "thinking_levels": [
+        "medium"
+      ],
+      "default_thinking_level": "medium"
+    },
+    "magistralsmall": {
+      "name": "Magistral Small",
+      "aliases": [
+        "magistralsmall",
+        "magistral-small"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "gemma4e2b": {
+      "name": "Gemma 4 E2B",
+      "aliases": [
+        "gemma4e2b",
+        "gemma-4-e2b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "gemini2.0flashlite": {
+      "name": "Gemini 2.0 Flash-Lite",
+      "aliases": [
+        "gemini2.0flashlite",
+        "gemini-2.0-flash-lite",
+        "gemini-2-0-flash-lite"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "lfm2.58ba1b": {
+      "name": "LFM2.5-8B-A1B",
+      "aliases": [
+        "lfm2.58ba1b",
+        "lfm2.5-8b-a1b",
+        "lfm2-5-8b-a1b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "granite4.23b": {
+      "name": "Granite 4.2 3B",
+      "aliases": [
+        "granite4.23b",
+        "granite-4.2-3b",
+        "granite-4-2-3b"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3320,16 +4093,6 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "gemini2.0flashlite": {
-      "name": "Gemini 2.0 Flash-Lite",
-      "aliases": [
-        "gemini2.0flashlite",
-        "gemini-2.0-flash-lite",
-        "gemini-2-0-flash-lite"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
     "gemini1.5flash": {
       "name": "Gemini 1.5 Flash",
       "aliases": [
@@ -3340,12 +4103,31 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "granite4.23b": {
-      "name": "Granite 4.2 3B",
+    "mistralmedium3": {
+      "name": "Mistral Medium 3",
       "aliases": [
-        "granite4.23b",
-        "granite-4.2-3b",
-        "granite-4-2-3b"
+        "mistralmedium3",
+        "mistral-medium-3"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "granite4.0h350m": {
+      "name": "Granite-4.0-H-350M",
+      "aliases": [
+        "granite4.0h350m",
+        "granite-4.0-h-350m",
+        "granite-4-0-h-350m"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "lfm2.5230m": {
+      "name": "LFM2.5-230M",
+      "aliases": [
+        "lfm2.5230m",
+        "lfm2.5-230m",
+        "lfm2-5-230m"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3356,6 +4138,45 @@
         "mellum212ba2.5bthinking",
         "mellum2-12b-a2.5b-thinking",
         "mellum2-12b-a2-5b-thinking"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "granite4.0350m": {
+      "name": "Granite-4.0-350M",
+      "aliases": [
+        "granite4.0350m",
+        "granite-4.0-350m",
+        "granite-4-0-350m"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "lfm2.5vl450m": {
+      "name": "LFM2.5-VL-450M",
+      "aliases": [
+        "lfm2.5vl450m",
+        "lfm2.5-vl-450m",
+        "lfm2-5-vl-450m"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "llada2.2mini": {
+      "name": "LLaDA2.2-mini",
+      "aliases": [
+        "llada2.2mini",
+        "llada2.2-mini",
+        "llada2-2-mini"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "zaya18b": {
+      "name": "ZAYA1-8B",
+      "aliases": [
+        "zaya18b",
+        "zaya1-8b"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3378,29 +4199,6 @@
       ],
       "thinking_levels": [],
       "default_thinking_level": null
-    },
-    "lfm2.5vl450m": {
-      "name": "LFM2.5-VL-450M",
-      "aliases": [
-        "lfm2.5vl450m",
-        "lfm2.5-vl-450m",
-        "lfm2-5-vl-450m"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "gpt5.5pro": {
-      "name": "GPT-5.5 Pro",
-      "aliases": [
-        "gpt5.5pro",
-        "gpt-5.5-pro",
-        "gpt-5-5-pro"
-      ],
-      "thinking_levels": [
-        "high",
-        "xhigh"
-      ],
-      "default_thinking_level": "xhigh"
     },
     "gpt5.4pro": {
       "name": "GPT-5.4 Pro",
@@ -3436,14 +4234,16 @@
       ],
       "default_thinking_level": "xhigh"
     },
-    "qiushiengine": {
-      "name": "Qiushi Engine",
+    "gpt5pro": {
+      "name": "GPT-5 Pro",
       "aliases": [
-        "qiushiengine",
-        "qiushi-engine"
+        "gpt5pro",
+        "gpt-5-pro"
       ],
-      "thinking_levels": [],
-      "default_thinking_level": null
+      "thinking_levels": [
+        "high"
+      ],
+      "default_thinking_level": "high"
     },
     "seed2.1pro0915": {
       "name": "Seed-2.1-pro 0915",
@@ -3457,24 +4257,14 @@
       ],
       "default_thinking_level": "high"
     },
-    "ligase": {
-      "name": "Ligase",
+    "qiushiengine": {
+      "name": "Qiushi Engine",
       "aliases": [
-        "ligase"
+        "qiushiengine",
+        "qiushi-engine"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
-    },
-    "gpt5pro": {
-      "name": "GPT-5 Pro",
-      "aliases": [
-        "gpt5pro",
-        "gpt-5-pro"
-      ],
-      "thinking_levels": [
-        "high"
-      ],
-      "default_thinking_level": "high"
     },
     "mercury3preview": {
       "name": "Mercury 3 Preview",
@@ -3487,13 +4277,10 @@
       ],
       "default_thinking_level": "high"
     },
-    "ling3.0flashsante": {
-      "name": "Ling 3.0 Flash Sante",
+    "ligase": {
+      "name": "Ligase",
       "aliases": [
-        "ling3.0flashsante",
-        "ling-3.0-flash-sante",
-        "ling-3-0-flash-sante",
-        "inclusionai/ling-3.0-flash-sante:free"
+        "ligase"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3519,6 +4306,15 @@
       ],
       "default_thinking_level": "high"
     },
+    "deepseekv3p2thinking": {
+      "name": "DeepSeek V3p2 Thinking",
+      "aliases": [
+        "deepseekv3p2thinking",
+        "deepseek-v3p2-thinking"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
     "sonnet461m": {
       "name": "sonnet-4-6-1m",
       "aliases": [
@@ -3528,12 +4324,11 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "a.xk2": {
-      "name": "A.X K2",
+    "gemini3propreview": {
+      "name": "Gemini 3 Pro Preview",
       "aliases": [
-        "a.xk2",
-        "a.x-k2",
-        "a-x-k2"
+        "gemini3propreview",
+        "gemini-3-pro-preview"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3548,40 +4343,13 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "mercury3": {
-      "name": "Mercury 3",
+    "ling3.0flashsante": {
+      "name": "Ling 3.0 Flash Sante",
       "aliases": [
-        "mercury3",
-        "mercury-3"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "openpangu2.0flash": {
-      "name": "openPangu-2.0-Flash",
-      "aliases": [
-        "openpangu2.0flash",
-        "openpangu-2.0-flash",
-        "openpangu-2-0-flash"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "mercury2": {
-      "name": "Mercury 2",
-      "aliases": [
-        "mercury2",
-        "mercury-2"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "nemotron3.5bolt74ba9b": {
-      "name": "Nemotron 3.5 Bolt 74B-A9B BF16",
-      "aliases": [
-        "nemotron3.5bolt74ba9b",
-        "nemotron-3.5-bolt-74b-a9b-bf16",
-        "nemotron-3-5-bolt-74b-a9b-bf16"
+        "ling3.0flashsante",
+        "ling-3.0-flash-sante",
+        "ling-3-0-flash-sante",
+        "inclusionai/ling-3.0-flash-sante:free"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3596,22 +4364,12 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "agentsa1": {
-      "name": "Agents-A1",
+    "openpangu2.0flash": {
+      "name": "openPangu-2.0-Flash",
       "aliases": [
-        "agentsa1",
-        "agents-a1",
-        "agents-a1-free"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "doubaoseed2.0pro": {
-      "name": "Doubao Seed 2.0 Pro",
-      "aliases": [
-        "doubaoseed2.0pro",
-        "doubao-seed-2.0-pro",
-        "doubao-seed-2-0-pro"
+        "openpangu2.0flash",
+        "openpangu-2.0-flash",
+        "openpangu-2-0-flash"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3627,12 +4385,60 @@
       ],
       "default_thinking_level": "max"
     },
+    "mercury3": {
+      "name": "Mercury 3",
+      "aliases": [
+        "mercury3",
+        "mercury-3"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
     "qwen3vl235ba22binstruct": {
       "name": "Qwen3 VL 235B A22B Instruct",
       "aliases": [
         "qwen3vl235ba22binstruct",
         "qwen3-vl-235b-a22b-instruct",
         "Qwen/Qwen3-VL-235B-A22B-Instruct"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "agentsa1": {
+      "name": "Agents-A1",
+      "aliases": [
+        "agentsa1",
+        "agents-a1",
+        "agents-a1-free"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "deepseekv3p1": {
+      "name": "DeepSeek V3p1",
+      "aliases": [
+        "deepseekv3p1",
+        "deepseek-v3p1"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "doubaoseed2.0pro": {
+      "name": "Doubao Seed 2.0 Pro",
+      "aliases": [
+        "doubaoseed2.0pro",
+        "doubao-seed-2.0-pro",
+        "doubao-seed-2-0-pro"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "qwen3next80ba3binstruct": {
+      "name": "Qwen3 Next 80B A3B Instruct",
+      "aliases": [
+        "qwen3next80ba3binstruct",
+        "qwen3-next-80b-a3b-instruct",
+        "Qwen/Qwen3-Next-80B-A3B-Instruct"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3648,21 +4454,12 @@
       ],
       "default_thinking_level": "max"
     },
-    "qwen3next80ba3binstruct": {
-      "name": "Qwen3 Next 80B A3B Instruct",
+    "qwen3235ba22binstruct2507": {
+      "name": "Qwen3 235B A22B Instruct 2507",
       "aliases": [
-        "qwen3next80ba3binstruct",
-        "qwen3-next-80b-a3b-instruct",
-        "Qwen/Qwen3-Next-80B-A3B-Instruct"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "nemotron3nanoomni30ba3b": {
-      "name": "Nemotron 3 Nano Omni 30B A3B",
-      "aliases": [
-        "nemotron3nanoomni30ba3b",
-        "nemotron-3-nano-omni-30b-a3b"
+        "qwen3235ba22binstruct2507",
+        "qwen3-235b-a22b-instruct-2507",
+        "Qwen/Qwen3-235B-A22B-Instruct-2507"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3699,12 +4496,12 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "qwen3235ba22binstruct2507": {
-      "name": "Qwen3 235B A22B Instruct 2507",
+    "grok4.1": {
+      "name": "Grok 4.1",
       "aliases": [
-        "qwen3235ba22binstruct2507",
-        "qwen3-235b-a22b-instruct-2507",
-        "Qwen/Qwen3-235B-A22B-Instruct-2507"
+        "grok4.1",
+        "grok-4.1",
+        "grok-4-1"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3718,43 +4515,11 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "llama3.370b": {
-      "name": "Llama 3.3 70B",
+    "qwen3235ba22bthinking2507": {
+      "name": "Qwen3 235B A22B Thinking 2507",
       "aliases": [
-        "llama3.370b",
-        "llama-3.3-70b",
-        "llama-3-3-70b",
-        "meta-llama/Llama-3.3-70B-Instruct"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "grok4.1": {
-      "name": "Grok 4.1",
-      "aliases": [
-        "grok4.1",
-        "grok-4.1",
-        "grok-4-1"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "grok3[beta]": {
-      "name": "Grok 3 [Beta]",
-      "aliases": [
-        "grok3[beta]",
-        "grok-3-[beta]"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "minimaxm2.1": {
-      "name": "minimax-m2.1",
-      "aliases": [
-        "minimaxm2.1",
-        "minimax-m2.1",
-        "minimax-m2-1",
-        "coding-minimax-m2.1-free"
+        "qwen3235ba22bthinking2507",
+        "qwen3-235b-a22b-thinking-2507"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3777,16 +4542,6 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "mistral": {
-      "name": "Mistral",
-      "aliases": [
-        "mistral"
-      ],
-      "thinking_levels": [
-        "medium"
-      ],
-      "default_thinking_level": "medium"
-    },
     "grok4fastr": {
       "name": "Grok 4 Fast R",
       "aliases": [
@@ -3806,30 +4561,21 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "agentsa14b": {
-      "name": "Agents-A1-4B",
-      "aliases": [
-        "agentsa14b",
-        "agents-a1-4b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "qwen3235ba22bthinking2507": {
-      "name": "Qwen3 235B A22B Thinking 2507",
-      "aliases": [
-        "qwen3235ba22bthinking2507",
-        "qwen3-235b-a22b-thinking-2507"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
     "doubaoseed2.0mini": {
       "name": "Doubao Seed 2.0 Mini",
       "aliases": [
         "doubaoseed2.0mini",
         "doubao-seed-2.0-mini",
         "doubao-seed-2-0-mini"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "grok3[beta]": {
+      "name": "Grok 3 [Beta]",
+      "aliases": [
+        "grok3[beta]",
+        "grok-3-[beta]"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3846,12 +4592,12 @@
       ],
       "default_thinking_level": "high"
     },
-    "gpt5.5instant": {
-      "name": "GPT-5.5 Instant",
+    "gemini1.5pro": {
+      "name": "Gemini 1.5 Pro",
       "aliases": [
-        "gpt5.5instant",
-        "gpt-5.5-instant",
-        "gpt-5-5-instant"
+        "gemini1.5pro",
+        "gemini-1.5-pro",
+        "gemini-1-5-pro"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3874,21 +4620,12 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "gemini1.5pro": {
-      "name": "Gemini 1.5 Pro",
+    "gpt5.5instant": {
+      "name": "GPT-5.5 Instant",
       "aliases": [
-        "gemini1.5pro",
-        "gemini-1.5-pro",
-        "gemini-1-5-pro"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "qwen3235b2507": {
-      "name": "Qwen3 235B 2507",
-      "aliases": [
-        "qwen3235b2507",
-        "qwen3-235b-2507"
+        "gpt5.5instant",
+        "gpt-5.5-instant",
+        "gpt-5-5-instant"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3902,32 +4639,11 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "o1mini": {
-      "name": "o1-mini",
+    "qwen3maxpreview": {
+      "name": "Qwen3 Max Preview",
       "aliases": [
-        "o1mini",
-        "o1-mini"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "nemotronultra253b": {
-      "name": "Nemotron Ultra 253B",
-      "aliases": [
-        "nemotronultra253b",
-        "nemotron-ultra-253b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "qwen3.54b": {
-      "name": "Qwen3.5-4B",
-      "aliases": [
-        "qwen3.54b",
-        "qwen3.5-4b",
-        "qwen3-5-4b",
-        "Qwen/Qwen3.5-4B",
-        "qwen/qwen3.5-4b-free"
+        "qwen3maxpreview",
+        "qwen3-max-preview"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3961,11 +4677,30 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
+    "qwen34b": {
+      "name": "Qwen3 4B",
+      "aliases": [
+        "qwen34b",
+        "qwen3-4b",
+        "Qwen/Qwen3-4B"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
     "k2think": {
       "name": "K2-Think",
       "aliases": [
         "k2think",
         "k2-think"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "3opus": {
+      "name": "3 Opus",
+      "aliases": [
+        "3opus",
+        "3-opus"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -3988,35 +4723,6 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "qwen34b": {
-      "name": "Qwen3 4B",
-      "aliases": [
-        "qwen34b",
-        "qwen3-4b",
-        "Qwen/Qwen3-4B"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "3opus": {
-      "name": "3 Opus",
-      "aliases": [
-        "3opus",
-        "3-opus"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "glm4.5air": {
-      "name": "GLM 4.5 Air",
-      "aliases": [
-        "glm4.5air",
-        "glm-4.5-air",
-        "glm-4-5-air"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
     "opus4.0": {
       "name": "Opus-4.0",
       "aliases": [
@@ -4028,35 +4734,6 @@
         "high"
       ],
       "default_thinking_level": "high"
-    },
-    "deepseekv4probase": {
-      "name": "DeepSeek V4 Pro Base",
-      "aliases": [
-        "deepseekv4probase",
-        "deepseek-v4-pro-base"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "o1": {
-      "name": "o1",
-      "aliases": [
-        "o1"
-      ],
-      "thinking_levels": [
-        "medium"
-      ],
-      "default_thinking_level": "medium"
-    },
-    "llama3.1405b": {
-      "name": "Llama 3.1 405B",
-      "aliases": [
-        "llama3.1405b",
-        "llama-3.1-405b",
-        "llama-3-1-405b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
     },
     "horizonbeta": {
       "name": "Horizon Beta",
@@ -4077,30 +4754,21 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "novapro": {
-      "name": "Nova Pro",
+    "o1": {
+      "name": "o1",
       "aliases": [
-        "novapro",
-        "nova-pro"
+        "o1"
       ],
-      "thinking_levels": [],
-      "default_thinking_level": null
+      "thinking_levels": [
+        "medium"
+      ],
+      "default_thinking_level": "medium"
     },
     "polarisalpha": {
       "name": "Polaris Alpha",
       "aliases": [
         "polarisalpha",
         "polaris-alpha"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "qwen330ba3b": {
-      "name": "Qwen3-30B-A3B",
-      "aliases": [
-        "qwen330ba3b",
-        "qwen3-30b-a3b",
-        "Qwen/Qwen3-30B-A3B"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -4115,64 +4783,12 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "qwen3235ba22b": {
-      "name": "Qwen3-235B-A22B",
+    "qwen330ba3b": {
+      "name": "Qwen3-30B-A3B",
       "aliases": [
-        "qwen3235ba22b",
-        "qwen3-235b-a22b"
-      ],
-      "thinking_levels": [
-        "high"
-      ],
-      "default_thinking_level": "high"
-    },
-    "llama3.170b": {
-      "name": "Llama 3.1 70B",
-      "aliases": [
-        "llama3.170b",
-        "llama-3.1-70b",
-        "llama-3-1-70b",
-        "meta-llama/Llama-3.1-70B-Instruct"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "gemma327b": {
-      "name": "Gemma 3 27B",
-      "aliases": [
-        "gemma327b",
-        "gemma-3-27b",
-        "google/gemma-3-27b-it"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "mistralmedium3": {
-      "name": "Mistral Medium 3",
-      "aliases": [
-        "mistralmedium3",
-        "mistral-medium-3"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "qwen34b2507think": {
-      "name": "Qwen3-4B-2507-Think",
-      "aliases": [
-        "qwen34b2507think",
-        "qwen3-4b-2507-think"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "nemotron3.5bolte4b": {
-      "name": "Nemotron 3.5 Bolt E4B BF16",
-      "aliases": [
-        "nemotron3.5bolte4b",
-        "nemotron-3.5-bolt-e4b-bf16",
-        "nemotron-3-5-bolt-e4b-bf16",
-        "nemotron-3.5-bolt-e4b:free",
-        "nvidia/nemotron-3.5-bolt-e4b"
+        "qwen330ba3b",
+        "qwen3-30b-a3b",
+        "Qwen/Qwen3-30B-A3B"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -4206,6 +4822,17 @@
       ],
       "default_thinking_level": "medium"
     },
+    "qwen3235ba22b": {
+      "name": "Qwen3-235B-A22B",
+      "aliases": [
+        "qwen3235ba22b",
+        "qwen3-235b-a22b"
+      ],
+      "thinking_levels": [
+        "high"
+      ],
+      "default_thinking_level": "high"
+    },
     "gemini2.0flashlite001": {
       "name": "Gemini 2.0 Flash Lite 001",
       "aliases": [
@@ -4226,38 +4853,11 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "3haiku": {
-      "name": "3 Haiku",
+    "qwen34b2507think": {
+      "name": "Qwen3-4B-2507-Think",
       "aliases": [
-        "3haiku",
-        "3-haiku"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "deepseekr1distill32b": {
-      "name": "DeepSeek-R1-Distill-32B",
-      "aliases": [
-        "deepseekr1distill32b",
-        "deepseek-r1-distill-32b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "mistrallarge2411": {
-      "name": "Mistral Large 2411",
-      "aliases": [
-        "mistrallarge2411",
-        "mistral-large-2411"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "deepseekr1distill70b": {
-      "name": "DeepSeek-R1-Distill-70B",
-      "aliases": [
-        "deepseekr1distill70b",
-        "deepseek-r1-distill-70b"
+        "qwen34b2507think",
+        "qwen3-4b-2507-think"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -4272,76 +4872,57 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "gpt4o": {
-      "name": "gpt-4o",
+    "mistrallarge2411": {
+      "name": "Mistral Large 2411",
       "aliases": [
-        "gpt4o",
-        "gpt-4o"
+        "mistrallarge2411",
+        "mistral-large-2411"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "qwq32b": {
-      "name": "QwQ-32B",
+    "deepseekr1distillllama70b": {
+      "name": "DeepSeek R1 Distill Llama 70B",
       "aliases": [
-        "qwq32b",
-        "qwq-32b"
+        "deepseekr1distillllama70b",
+        "deepseek-r1-distill-llama-70b"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "llama4scout": {
-      "name": "Llama 4 Scout",
+    "deepseekr1distill32b": {
+      "name": "DeepSeek-R1-Distill-32B",
       "aliases": [
-        "llama4scout",
-        "llama-4-scout"
+        "deepseekr1distill32b",
+        "deepseek-r1-distill-32b"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "deepseekr1distill14b": {
-      "name": "DeepSeek-R1-Distill-14B",
+    "deepseekr1distill70b": {
+      "name": "DeepSeek-R1-Distill-70B",
       "aliases": [
-        "deepseekr1distill14b",
-        "deepseek-r1-distill-14b"
+        "deepseekr1distill70b",
+        "deepseek-r1-distill-70b"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "deepseekv30324": {
-      "name": "DeepSeek-V3-03-24",
+    "qwen2.5max": {
+      "name": "Qwen2.5-Max",
       "aliases": [
-        "deepseekv30324",
-        "deepseek-v3-03-24",
-        "deepseek-ai/DeepSeek-V3-0324"
+        "qwen2.5max",
+        "qwen2.5-max",
+        "qwen2-5-max"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "mercury2.5": {
-      "name": "Mercury 2.5",
+    "o1mini": {
+      "name": "o1-mini",
       "aliases": [
-        "mercury2.5",
-        "mercury-2.5",
-        "mercury-2-5"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "gemma412b": {
-      "name": "Gemma 4 12B",
-      "aliases": [
-        "gemma412b",
-        "gemma-4-12b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "phi4reasoningplus": {
-      "name": "Phi-4-reasoning-plus",
-      "aliases": [
-        "phi4reasoningplus",
-        "phi-4-reasoning-plus"
+        "o1mini",
+        "o1-mini"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -4355,17 +4936,14 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "qwen332b": {
-      "name": "Qwen3 32B",
+    "deepseekr1distill14b": {
+      "name": "DeepSeek-R1-Distill-14B",
       "aliases": [
-        "qwen332b",
-        "qwen3-32b",
-        "Qwen/Qwen3-32B"
+        "deepseekr1distill14b",
+        "deepseek-r1-distill-14b"
       ],
-      "thinking_levels": [
-        "high"
-      ],
-      "default_thinking_level": "high"
+      "thinking_levels": [],
+      "default_thinking_level": null
     },
     "novamicrov1": {
       "name": "Nova Micro V1",
@@ -4386,11 +4964,47 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "deepseekv4flashbase": {
-      "name": "DeepSeek V4 Flash Base",
+    "minimaxtext01": {
+      "name": "MiniMax-Text-01",
       "aliases": [
-        "deepseekv4flashbase",
-        "deepseek-v4-flash-base"
+        "minimaxtext01",
+        "minimax-text-01"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "deepseekv4probase": {
+      "name": "DeepSeek V4 Pro Base",
+      "aliases": [
+        "deepseekv4probase",
+        "deepseek-v4-pro-base"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "deepseekr1distillqwen14b": {
+      "name": "DeepSeek R1 Distill Qwen 14B",
+      "aliases": [
+        "deepseekr1distillqwen14b",
+        "deepseek-r1-distill-qwen-14b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "grok2": {
+      "name": "Grok 2",
+      "aliases": [
+        "grok2",
+        "grok-2"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "qwq32b": {
+      "name": "QwQ-32B",
+      "aliases": [
+        "qwq32b",
+        "qwq-32b"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -4405,14 +5019,17 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "qwq32bpreview": {
-      "name": "QwQ-32B-Preview",
+    "qwen332b": {
+      "name": "Qwen3 32B",
       "aliases": [
-        "qwq32bpreview",
-        "qwq-32b-preview"
+        "qwen332b",
+        "qwen3-32b",
+        "Qwen/Qwen3-32B"
       ],
-      "thinking_levels": [],
-      "default_thinking_level": null
+      "thinking_levels": [
+        "high"
+      ],
+      "default_thinking_level": "high"
     },
     "gpt4omini": {
       "name": "GPT-4o mini",
@@ -4423,21 +5040,21 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
+    "mercury2.5": {
+      "name": "Mercury 2.5",
+      "aliases": [
+        "mercury2.5",
+        "mercury-2.5",
+        "mercury-2-5"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
     "qwen330ba3b2507": {
       "name": "Qwen3 30B A3B 2507",
       "aliases": [
         "qwen330ba3b2507",
         "qwen3-30b-a3b-2507"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "qwen3.52b": {
-      "name": "Qwen3.5-2B",
-      "aliases": [
-        "qwen3.52b",
-        "qwen3.5-2b",
-        "qwen3-5-2b"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -4452,12 +5069,11 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "gemini2.0pro": {
-      "name": "gemini-2.0-pro",
+    "phi4reasoningplus": {
+      "name": "Phi-4-reasoning-plus",
       "aliases": [
-        "gemini2.0pro",
-        "gemini-2.0-pro",
-        "gemini-2-0-pro"
+        "phi4reasoningplus",
+        "phi-4-reasoning-plus"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -4472,30 +5088,11 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "phi4reasoning": {
-      "name": "Phi-4-reasoning",
+    "qwq32bpreview": {
+      "name": "QwQ-32B-Preview",
       "aliases": [
-        "phi4reasoning",
-        "phi-4-reasoning"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "deepseekr1distill1.5b": {
-      "name": "DeepSeek-R1-Distill-1.5B",
-      "aliases": [
-        "deepseekr1distill1.5b",
-        "deepseek-r1-distill-1.5b",
-        "deepseek-r1-distill-1-5b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "llama4maverick": {
-      "name": "Llama 4 Maverick",
-      "aliases": [
-        "llama4maverick",
-        "llama-4-maverick"
+        "qwq32bpreview",
+        "qwq-32b-preview"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -4510,6 +5107,16 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
+    "orcacybernano1.0": {
+      "name": "OrcaCyber-Nano-1.0",
+      "aliases": [
+        "orcacybernano1.0",
+        "orcacyber-nano-1.0",
+        "orcacyber-nano-1-0"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
     "glm4.5v": {
       "name": "GLM 4.5V",
       "aliases": [
@@ -4520,12 +5127,22 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "gpt4.1nano": {
-      "name": "GPT-4.1 nano",
+    "qwen3.52b": {
+      "name": "Qwen3.5-2B",
       "aliases": [
-        "gpt4.1nano",
-        "gpt-4.1-nano",
-        "gpt-4-1-nano"
+        "qwen3.52b",
+        "qwen3.5-2b",
+        "qwen3-5-2b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "gemini2.0pro": {
+      "name": "gemini-2.0-pro",
+      "aliases": [
+        "gemini2.0pro",
+        "gemini-2.0-pro",
+        "gemini-2-0-pro"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -4535,6 +5152,16 @@
       "aliases": [
         "ministral14b2512",
         "ministral-14b-2512"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "deepseekr1distill1.5b": {
+      "name": "DeepSeek-R1-Distill-1.5B",
+      "aliases": [
+        "deepseekr1distill1.5b",
+        "deepseek-r1-distill-1.5b",
+        "deepseek-r1-distill-1-5b"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -4557,11 +5184,30 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "ternarybonsai8b": {
-      "name": "Ternary Bonsai 8B",
+    "phi4reasoning": {
+      "name": "Phi-4-reasoning",
       "aliases": [
-        "ternarybonsai8b",
-        "ternary-bonsai-8b"
+        "phi4reasoning",
+        "phi-4-reasoning"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "kimik20711": {
+      "name": "Kimi K2 0711",
+      "aliases": [
+        "kimik20711",
+        "kimi-k2-0711"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "gemma34b": {
+      "name": "Gemma 3 4B",
+      "aliases": [
+        "gemma34b",
+        "gemma-3-4b",
+        "google/gemma-3-4b-it"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -4580,16 +5226,6 @@
       ],
       "default_thinking_level": "off"
     },
-    "gemma34b": {
-      "name": "Gemma 3 4B",
-      "aliases": [
-        "gemma34b",
-        "gemma-3-4b",
-        "google/gemma-3-4b-it"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
     "qwen30.6b": {
       "name": "Qwen3 0.6B",
       "aliases": [
@@ -4600,11 +5236,11 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "kimik20711": {
-      "name": "Kimi K2 0711",
+    "grok2mini": {
+      "name": "Grok 2 mini",
       "aliases": [
-        "kimik20711",
-        "kimi-k2-0711"
+        "grok2mini",
+        "grok-2-mini"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -4618,6 +5254,15 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
+    "llama4maverickinstructbasic": {
+      "name": "Llama4 Maverick Instruct Basic",
+      "aliases": [
+        "llama4maverickinstructbasic",
+        "llama4-maverick-instruct-basic"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
     "ministral3b2512": {
       "name": "Ministral 3B 2512",
       "aliases": [
@@ -4627,12 +5272,51 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "orcacybernano1.0": {
-      "name": "OrcaCyber-Nano-1.0",
+    "deepseekv4flashbase": {
+      "name": "DeepSeek V4 Flash Base",
       "aliases": [
-        "orcacybernano1.0",
-        "orcacyber-nano-1.0",
-        "orcacyber-nano-1-0"
+        "deepseekv4flashbase",
+        "deepseek-v4-flash-base"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "ternarybonsai8b": {
+      "name": "Ternary Bonsai 8B",
+      "aliases": [
+        "ternarybonsai8b",
+        "ternary-bonsai-8b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "qwen2.5vl32b": {
+      "name": "Qwen2.5-VL-32B",
+      "aliases": [
+        "qwen2.5vl32b",
+        "qwen2.5-vl-32b",
+        "qwen2-5-vl-32b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "qwen330ba3binstruct2507": {
+      "name": "Qwen3 30B A3B Instruct 2507",
+      "aliases": [
+        "qwen330ba3binstruct2507",
+        "qwen3-30b-a3b-instruct-2507",
+        "Qwen/Qwen3-30B-A3B-Instruct-2507"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "llama3.23b": {
+      "name": "Llama 3.2 3B",
+      "aliases": [
+        "llama3.23b",
+        "llama-3.2-3b",
+        "llama-3-2-3b",
+        "meta-llama/Llama-3.2-3B-Instruct"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -4658,94 +5342,6 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "gemma4e4b": {
-      "name": "Gemma 4 E4B",
-      "aliases": [
-        "gemma4e4b",
-        "gemma-4-e4b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "granite4.0h1b": {
-      "name": "Granite-4.0-H-1B",
-      "aliases": [
-        "granite4.0h1b",
-        "granite-4.0-h-1b",
-        "granite-4-0-h-1b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "llama3.23b": {
-      "name": "Llama 3.2 3B",
-      "aliases": [
-        "llama3.23b",
-        "llama-3.2-3b",
-        "llama-3-2-3b",
-        "meta-llama/Llama-3.2-3B-Instruct"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "qwen330ba3binstruct2507": {
-      "name": "Qwen3 30B A3B Instruct 2507",
-      "aliases": [
-        "qwen330ba3binstruct2507",
-        "qwen3-30b-a3b-instruct-2507",
-        "Qwen/Qwen3-30B-A3B-Instruct-2507"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "granite4.01b": {
-      "name": "Granite-4.0-1B",
-      "aliases": [
-        "granite4.01b",
-        "granite-4.0-1b",
-        "granite-4-0-1b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "lfm2.5350m": {
-      "name": "LFM2.5-350M",
-      "aliases": [
-        "lfm2.5350m",
-        "lfm2.5-350m",
-        "lfm2-5-350m"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "ling2.6flash": {
-      "name": "Ling 2.6 Flash",
-      "aliases": [
-        "ling2.6flash",
-        "ling-2.6-flash",
-        "ling-2-6-flash"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "gemma4e2b": {
-      "name": "Gemma 4 E2B",
-      "aliases": [
-        "gemma4e2b",
-        "gemma-4-e2b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "solarpro3": {
-      "name": "Solar Pro 3",
-      "aliases": [
-        "solarpro3",
-        "solar-pro-3"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
     "llama3.21b": {
       "name": "Llama 3.2 1B",
       "aliases": [
@@ -4756,20 +5352,20 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "trinitylargethinking": {
-      "name": "Trinity-Large-Thinking",
-      "aliases": [
-        "trinitylargethinking",
-        "trinity-large-thinking"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
     "ternarybonsai4b": {
       "name": "Ternary Bonsai 4B",
       "aliases": [
         "ternarybonsai4b",
         "ternary-bonsai-4b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "kanana23binstruct": {
+      "name": "Kanana-2 3B Instruct",
+      "aliases": [
+        "kanana23binstruct",
+        "kanana-2-3b-instruct"
       ],
       "thinking_levels": [],
       "default_thinking_level": null
@@ -4784,24 +5380,6 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
-    "1bitbonsai4b": {
-      "name": "1-bit Bonsai 4B",
-      "aliases": [
-        "1bitbonsai4b",
-        "1-bit-bonsai-4b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "kanana23binstruct": {
-      "name": "Kanana-2 3B Instruct",
-      "aliases": [
-        "kanana23binstruct",
-        "kanana-2-3b-instruct"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
     "kanana21.3binstruct": {
       "name": "Kanana-2 1.3B Instruct",
       "aliases": [
@@ -4812,32 +5390,60 @@
       "thinking_levels": [],
       "default_thinking_level": null
     },
+    "1bitbonsai4b": {
+      "name": "1-bit Bonsai 4B",
+      "aliases": [
+        "1bitbonsai4b",
+        "1-bit-bonsai-4b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "soofis30ba3b": {
+      "name": "Soofi S 30B-A3B",
+      "aliases": [
+        "soofis30ba3b",
+        "soofi-s-30b-a3b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "granite4.01b": {
+      "name": "Granite-4.0-1B",
+      "aliases": [
+        "granite4.01b",
+        "granite-4.0-1b",
+        "granite-4-0-1b"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "phi3.5mini": {
+      "name": "Phi-3.5-mini",
+      "aliases": [
+        "phi3.5mini",
+        "phi-3.5-mini",
+        "phi-3-5-mini"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
+    "lfm2.5350m": {
+      "name": "LFM2.5-350M",
+      "aliases": [
+        "lfm2.5350m",
+        "lfm2.5-350m",
+        "lfm2-5-350m"
+      ],
+      "thinking_levels": [],
+      "default_thinking_level": null
+    },
     "1bitbonsai1.7b": {
       "name": "1-bit Bonsai 1.7B",
       "aliases": [
         "1bitbonsai1.7b",
         "1-bit-bonsai-1.7b",
         "1-bit-bonsai-1-7b"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "granite4.0h350m": {
-      "name": "Granite-4.0-H-350M",
-      "aliases": [
-        "granite4.0h350m",
-        "granite-4.0-h-350m",
-        "granite-4-0-h-350m"
-      ],
-      "thinking_levels": [],
-      "default_thinking_level": null
-    },
-    "granite4.0350m": {
-      "name": "Granite-4.0-350M",
-      "aliases": [
-        "granite4.0350m",
-        "granite-4.0-350m",
-        "granite-4-0-350m"
       ],
       "thinking_levels": [],
       "default_thinking_level": null

@@ -1066,6 +1066,31 @@ def cap_per_model_org_items(items, org_cap=0.45):
     return [(ws[i], rows[i][1]) for i in range(len(rows))]
 
 
+def cap_per_model_public_items(items, pub_ratio=PUBLIC_POOL_CAP):
+    """Cap one model's public-source weight share on an axis at pub_ratio * private.
+
+    items: [(w, r)] or [(w, r, source_id)]. Once a private board backs the axis,
+    public boards are rescaled proportionally so their total weight never exceeds
+    pub_ratio times the private total (single-model anti-inflation). A pure-public
+    axis is returned untouched: it is handled by the _all_public EB shrink instead.
+    """
+    if not items:
+        return []
+    rows = [(float(it[0]), it[1], it[2] if len(it) > 2 else None) for it in items]
+
+    def is_pub(s):
+        flag = SOURCES.get(s, {}).get("public") if s is not None else None
+        return flag is True or flag == "public"
+
+    w_priv = sum(w for w, _, s in rows if not is_pub(s))
+    w_pub = sum(w for w, _, s in rows if is_pub(s))
+    if w_priv <= 0 or w_pub <= 0 or w_pub <= pub_ratio * w_priv + 1e-12:
+        return [(w, r, s) if s is not None else (w, r) for w, r, s in rows]
+    scale = (pub_ratio * w_priv) / w_pub
+    return [((w * scale if is_pub(s) else w), r, s) if s is not None else
+            ((w * scale if is_pub(s) else w), r) for w, r, s in rows]
+
+
 # Version token for same-series monotonicity audit. The optional v prefix and the
 # digit/dot boundaries keep "4.1.2" from being mis-read as "1.2".
 _VERSION_TOKEN_RE = re.compile(r"(?<![\d.])[vV]?(\d+(?:\.\d+)?)(?![\d.])")
@@ -1655,8 +1680,12 @@ def main():
 
         p_rows = []
         for k in ordered_keys:
-            pR = [(w_R[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_R.get(k, []) if s in w_R]
-            pE = [(w_E[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_E.get(k, []) if s in w_E]
+            pR = cap_per_model_public_items(
+                [(w_R[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_R.get(k, []) if s in w_R],
+                pub_ratio=pub_cap)
+            pE = cap_per_model_public_items(
+                [(w_E[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_E.get(k, []) if s in w_E],
+                pub_ratio=pub_cap)
             R_raw = fit_1d_robust(cap_per_model_org_items(pR)) if pR else None
             E_raw = fit_1d_robust(cap_per_model_org_items(pE)) if pE else None
             if R_raw is None and E_raw is None:
@@ -1861,7 +1890,14 @@ def main():
         dual_exec_pos = [float(r["S_exec"]) for r in main_dual if r["S_exec"] != "" and float(r["S_exec"]) >= 0.0]
         med_exec = statistics.median(dual_exec_pos) if dual_exec_pos else 0.0
         upper_exec = [x for x in dual_exec_pos if x >= med_exec]
-        m1_cut = fcm_1d_cuts(upper_exec, 4)[1]
+        # v3.20: two-stage continuous FCM on upper_exec. A k=3 fit first strips the
+        # small-model long tail pulled in by batch-2 expansion (second cut), then the
+        # M1 boundary is re-fitted (k=3, second cut) on the dense core only, so a long
+        # tail can no longer dilute the M1 cut.
+        exec_core_cut = fcm_1d_cuts(upper_exec, 3)[1]
+        core_exec = [x for x in upper_exec if x >= exec_core_cut]
+        m1_cut = (fcm_1d_cuts(core_exec, 3)[1] if len(core_exec) >= 6
+                  else fcm_1d_cuts(upper_exec, 4)[1])
 
         rem_e_pos = [
             float(r["E"]) for r in main_dual
@@ -1881,24 +1917,53 @@ def main():
                 return True
             return r["avail"] == "仅执行" and r["E"] != "" and float(r["E"]) >= cur_m3
 
-        def center_cut_in_plotted_gap(cut_val, vals, lo=None, hi=None):
-            above = [v for v in vals if v >= cut_val]
-            below = [v for v in vals if v < cut_val]
+        def snap_cut_to_visual_gap(cut_val, vals, lo=None, hi=None, g_clear=0.014,
+                                   g_min=0.011, radius=0.06, sigma=0.030):
+            """Center a cut in a plotted gap, snapping to a nearby wide gap if needed.
+
+            If the gap straddling cut_val is already >= g_clear, just center it.
+            Otherwise score every adjacent gap within +-radius with gap >= g_min by
+            gap * (1.15 if mid >= cut_val else 1.0) * exp(-0.5*(dist/sigma)^2) and take
+            the best midpoint (preferring empty space above the raw cut). Falls back to
+            the centered original gap (or the raw cut) when no candidate qualifies.
+            """
+            ordered = sorted(vals)
+            above = [v for v in ordered if v >= cut_val]
+            below = [v for v in ordered if v < cut_val]
             if not above or not below:
                 return cut_val
             lo_a, hi_b = min(above), max(below)
             mid = round((lo_a + hi_b) / 2.0, 3)
-            if hi_b < mid <= lo_a and (lo is None or mid > lo) and (hi is None or mid < hi):
+            in_bounds = (lo is None or mid > lo) and (hi is None or mid < hi)
+            if hi_b < mid <= lo_a and in_bounds and (lo_a - hi_b) >= g_clear:
                 return mid
-            return cut_val
+            best, best_score = None, None
+            for a, b in zip(ordered, ordered[1:]):
+                gap = b - a
+                if gap < g_min:
+                    continue
+                cmid = (a + b) / 2.0
+                dist = abs(cmid - cut_val)
+                if dist > radius:
+                    continue
+                if (lo is not None and cmid <= lo) or (hi is not None and cmid >= hi):
+                    continue
+                score = gap * (1.15 if cmid >= cut_val else 1.0) * math.exp(
+                    -0.5 * (dist / sigma) ** 2)
+                if best_score is None or score > best_score:
+                    best, best_score = cmid, score
+            if best is not None:
+                return round(best, 3)
+            return mid if (hi_b < mid <= lo_a and in_bounds) else cut_val
 
         vis_plan = [float(r["S_plan"]) for r in p_rows
                     if r["effort"] == "default" and r["avail"] == "双池"
                     and r["S_plan"] != "" and float(r["S_plan"]) >= 0.0]
-        for _ in range(4):  # M3 迭代收敛（最多 4 轮），同步刷新可见散点集
+        m3_raw = m3_cut
+        for _ in range(4):  # M3 迭代收敛（最多 4 轮），始终以原始 m3_raw 为锚点，同步刷新可见散点集
             vis_e = [float(r["E"]) for r in p_rows
                      if _is_plotted(r, m3_cut) and r["E"] != "" and float(r["E"]) >= 0.0]
-            _m3 = center_cut_in_plotted_gap(m3_cut, vis_e, lo=0.0, hi=m2_cut)
+            _m3 = snap_cut_to_visual_gap(m3_raw, vis_e, lo=0.0, hi=m2_cut)
             if _m3 == m3_cut:
                 break
             m3_cut = _m3
@@ -1906,9 +1971,9 @@ def main():
                  if _is_plotted(r, m3_cut) and r["E"] != "" and float(r["E"]) >= 0.0]
         vis_exec = [float(r["S_exec"]) for r in p_rows
                     if _is_plotted(r, m3_cut) and r["S_exec"] != "" and float(r["S_exec"]) >= 0.0]
-        m2_cut = center_cut_in_plotted_gap(m2_cut, vis_e, lo=m3_cut, hi=m1_cut)
-        m1_cut = center_cut_in_plotted_gap(m1_cut, vis_exec, lo=m2_cut, hi=m0_cut)
-        m0_cut = center_cut_in_plotted_gap(m0_cut, vis_plan, lo=m1_cut)
+        m2_cut = snap_cut_to_visual_gap(m2_cut, vis_e, lo=m3_cut, hi=m1_cut)
+        m1_cut = snap_cut_to_visual_gap(m1_cut, vis_exec, lo=m2_cut, hi=m0_cut)
+        m0_cut = snap_cut_to_visual_gap(m0_cut, vis_plan, lo=m1_cut)
 
         for r in p_rows:
             sp, se, ev = r["S_plan"], r["S_exec"], r["E"]

@@ -1,0 +1,22 @@
+{
+  "id": "bl_imoanswerbench",
+  "org": "imo",
+  "pool": "R",
+  "public": true,
+  "note": "IMO Answer Bench",
+  "scores": {
+    "dots3-note Preview": 90.9,
+    "Qwen3.7 Max": 90.0,
+    "DeepSeek V4 Pro": 89.8,
+    "DeepSeek V4 Flash 0731": 88.4,
+    "DeepSeek V4 Pro (High)": 88.0,
+    "Qwen3.7 Plus": 86.0,
+    "DeepSeek V4 Flash (High)": 85.1,
+    "Ling 3.0 Flash": 83.7,
+    "K-EXAONE 2.0": 78.6,
+    "Spark-X2.6-4B": 75.2,
+    "ZAYA1-8B": 59.3,
+    "LongCat-Flash-Lite-Sparse": 49.38,
+    "DeepSeek V4 Flash": 41.9
+  }
+}

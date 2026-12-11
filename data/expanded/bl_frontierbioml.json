@@ -1,0 +1,24 @@
+{
+  "id": "bl_frontierbioml",
+  "org": "frontierbioml",
+  "pool": "R",
+  "public": false,
+  "note": "Frontier BioML",
+  "scores": {
+    "Claude Mythos 5.2": 40.32,
+    "Gemini 4 Neon": 39.18,
+    "Gemini 4 Carbon": 38.98,
+    "Gemini 4 Argon": 36.83,
+    "Claude Opus 5.5": 36.48,
+    "Gemini 4 Hydrogen": 33.18,
+    "GPT-6.1 Sol": 29.12,
+    "GPT-6 Astra": 28.77,
+    "Muse Wonder": 26.86,
+    "Kimi K3.1 Pro": 25.83,
+    "Grok 4.7": 23.98,
+    "DeepSeek V4.1 Flash 1017": 22.4,
+    "Inkling 2 Small": 18.97,
+    "Mistral Large 4": 15.74,
+    "Nemotron 3.5 Super VL 120B A12B": 10.97
+  }
+}

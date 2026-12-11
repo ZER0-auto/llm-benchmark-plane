@@ -1,0 +1,25 @@
+{
+  "id": "bl_secbenchpro",
+  "org": "secbenchpro",
+  "pool": "E",
+  "public": false,
+  "note": "SecBench Pro",
+  "scores": {
+    "GPT-6.2 Sol": 88.34,
+    "Gemini 4 Carbon": 88.2,
+    "GPT-6 Cyber": 87.0,
+    "GPT-6.2 Astra": 86.75,
+    "GPT-6 Astra": 85.4,
+    "Gemini 4 Argon": 83.4,
+    "GPT-6.1 Terra": 83.33,
+    "GPT-6.1 Sol": 78.8,
+    "GPT-5.6 Sol": 71.2,
+    "GPT-6 Sol": 66.3,
+    "MiMo-V2.6-Pro": 66.3,
+    "Step 5": 64.48,
+    "DeepSeek V4.1 Flash 1017": 62.8,
+    "MiMo-V2.6-Flash": 47.5,
+    "GPT-5.5": 45.8,
+    "GPT-6 Luna": 34.2
+  }
+}

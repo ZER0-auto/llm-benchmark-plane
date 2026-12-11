@@ -56,14 +56,6 @@
     "count": 36
   },
   {
-    "id": "scale_prbench",
-    "org": "scale",
-    "pool": "R",
-    "public": false,
-    "note": "Scale Professional Reasoning",
-    "count": 64
-  },
-  {
     "id": "scale_rsi_bench",
     "org": "scale",
     "pool": "E",
@@ -359,22 +351,6 @@
     "public": false,
     "note": "AA CWE-Bench",
     "count": 22
-  },
-  {
-    "id": "bl_aa_cybergym",
-    "org": "aa",
-    "pool": "E",
-    "public": false,
-    "note": "AA CyberGym E2E",
-    "count": 23
-  },
-  {
-    "id": "bl_aa_enterpriseops",
-    "org": "aa",
-    "pool": "E",
-    "public": false,
-    "note": "AA EnterpriseOps-Gym",
-    "count": 24
   },
   {
     "id": "bl_aalivecodebench",
@@ -743,5 +719,253 @@
     "public": false,
     "note": "WideResearch",
     "count": 17
+  },
+  {
+    "id": "bl_mirrorcode",
+    "org": "epoch",
+    "pool": "E",
+    "public": false,
+    "note": "MirrorCode",
+    "count": 44
+  },
+  {
+    "id": "bl_openhandsindex",
+    "org": "openhands",
+    "pool": "E",
+    "public": false,
+    "note": "OpenHands Index",
+    "count": 33
+  },
+  {
+    "id": "bl_valsreverseeng",
+    "org": "vals",
+    "pool": "E",
+    "public": false,
+    "note": "Vals Reverse Engineering Bench",
+    "count": 39
+  },
+  {
+    "id": "bl_compilebench",
+    "org": "compilebench",
+    "pool": "E",
+    "public": false,
+    "note": "CompileBench",
+    "count": 17
+  },
+  {
+    "id": "bl_mercor_apex_swe",
+    "org": "mercor",
+    "pool": "E",
+    "public": false,
+    "note": "Mercor APEX SWE Inspect",
+    "count": 24
+  },
+  {
+    "id": "bl_designarena_website",
+    "org": "designarena",
+    "pool": "E",
+    "public": false,
+    "note": "Design Arena Website",
+    "count": 114
+  },
+  {
+    "id": "pydantic_structured_output",
+    "org": "pydantic_evals",
+    "pool": "E",
+    "public": false,
+    "note": "Pydantic Structured Output",
+    "count": 48
+  },
+  {
+    "id": "bl_yc_bench",
+    "org": "yc_bench",
+    "pool": "E",
+    "public": false,
+    "note": "YC Bench",
+    "count": 82
+  },
+  {
+    "id": "bl_pinchbench",
+    "org": "pinchbench",
+    "pool": "E",
+    "public": false,
+    "note": "PinchBench",
+    "count": 60
+  },
+  {
+    "id": "steel_osworld_2",
+    "org": "osworld",
+    "pool": "E",
+    "public": false,
+    "note": "OSWorld 2",
+    "count": 24
+  },
+  {
+    "id": "bl_exploitgym",
+    "org": "exploitgym",
+    "pool": "E",
+    "public": false,
+    "note": "ExploitGym",
+    "count": 24
+  },
+  {
+    "id": "bl_secbenchpro",
+    "org": "secbenchpro",
+    "pool": "E",
+    "public": false,
+    "note": "SecBench Pro",
+    "count": 16
+  },
+  {
+    "id": "bl_aa_itbench",
+    "org": "aa",
+    "pool": "E",
+    "public": false,
+    "note": "AA ITBench",
+    "count": 23
+  },
+  {
+    "id": "bl_game_arena",
+    "org": "kaggle_game",
+    "pool": "R",
+    "public": false,
+    "note": "Game Arena",
+    "count": 46
+  },
+  {
+    "id": "bl_ebr_bench",
+    "org": "epoch",
+    "pool": "R",
+    "public": false,
+    "note": "EBR Bench",
+    "count": 35
+  },
+  {
+    "id": "bl_babaisbench",
+    "org": "babaisbench",
+    "pool": "R",
+    "public": false,
+    "note": "Baba Is Bench",
+    "count": 30
+  },
+  {
+    "id": "bl_weirdml",
+    "org": "weirdml",
+    "pool": "R",
+    "public": false,
+    "note": "WeirdML",
+    "count": 28
+  },
+  {
+    "id": "bl_aa_omniscience",
+    "org": "aa",
+    "pool": "R",
+    "public": false,
+    "note": "AA Omniscience Index",
+    "count": 185
+  },
+  {
+    "id": "bl_facts_grounding",
+    "org": "google_facts",
+    "pool": "R",
+    "public": false,
+    "note": "Google FACTS Grounding",
+    "count": 30
+  },
+  {
+    "id": "bl_facts",
+    "org": "google_facts",
+    "pool": "R",
+    "public": false,
+    "note": "Google FACTS",
+    "count": 27
+  },
+  {
+    "id": "bl_mercor_deepresearch2",
+    "org": "mercor",
+    "pool": "R",
+    "public": false,
+    "note": "Mercor DeepResearch Bench 2",
+    "count": 27
+  },
+  {
+    "id": "bl_mercor_superchem",
+    "org": "mercor",
+    "pool": "R",
+    "public": false,
+    "note": "Mercor SuperChem",
+    "count": 33
+  },
+  {
+    "id": "bl_frontierbioml",
+    "org": "frontierbioml",
+    "pool": "R",
+    "public": false,
+    "note": "Frontier BioML",
+    "count": 15
+  },
+  {
+    "id": "bl_pokeragent",
+    "org": "vals",
+    "pool": "R",
+    "public": false,
+    "note": "Poker Agent Bench",
+    "count": 17
+  },
+  {
+    "id": "bl_tau2_bench",
+    "org": "sierra",
+    "pool": "E",
+    "public": true,
+    "note": "Tau2 Bench",
+    "count": 153
+  },
+  {
+    "id": "bl_livecodebench_v6",
+    "org": "livecodebench",
+    "pool": "E",
+    "public": true,
+    "note": "LiveCodeBench v6",
+    "count": 57
+  },
+  {
+    "id": "pydantic_simpleqa",
+    "org": "simpleqa",
+    "pool": "R",
+    "public": true,
+    "note": "SimpleQA",
+    "count": 82
+  },
+  {
+    "id": "bl_mmlu_pro",
+    "org": "mmlu_pro",
+    "pool": "R",
+    "public": true,
+    "note": "MMLU Pro",
+    "count": 78
+  },
+  {
+    "id": "bl_math_500",
+    "org": "math500",
+    "pool": "R",
+    "public": true,
+    "note": "MATH-500",
+    "count": 29
+  },
+  {
+    "id": "bl_global_mmlu_lite",
+    "org": "mmlu",
+    "pool": "R",
+    "public": true,
+    "note": "Global MMLU Lite",
+    "count": 17
+  },
+  {
+    "id": "bl_imoanswerbench",
+    "org": "imo",
+    "pool": "R",
+    "public": true,
+    "note": "IMO Answer Bench",
+    "count": 13
   }
 ]

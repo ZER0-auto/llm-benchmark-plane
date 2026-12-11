@@ -1,0 +1,32 @@
+{
+  "id": "bl_aa_itbench",
+  "org": "aa",
+  "pool": "E",
+  "public": false,
+  "note": "AA ITBench",
+  "scores": {
+    "GPT-5.6 Sol": 56.2,
+    "Step 5 Preview": 55.6,
+    "Gemini 3.8 Flash": 52.5,
+    "GLM-5.3-Flash": 51.2,
+    "GPT-5.6 Terra": 51.0,
+    "Claude Fable 5.1": 49.5,
+    "GPT-6 Sol": 49.4,
+    "GPT-6 Astra": 48.6,
+    "Kimi K3": 47.7,
+    "ERNIE 5.5 Flash Preview": 47.5,
+    "Claude Opus 4.7": 46.7,
+    "GLM-5.3": 46.1,
+    "GPT-5.5": 45.8,
+    "GLM-5.2": 42.7,
+    "Qwen3.7 Max": 42.5,
+    "Grok 4.7": 42.1,
+    "Gemini 3.5 Flash": 40.3,
+    "GPT-5.6 Luna": 40.3,
+    "GLM-5.1": 40.3,
+    "Claude Opus 5.5": 38.2,
+    "MiMo-V2.5-Pro": 38.2,
+    "Gemma 4 31B": 37.3,
+    "Qwen3.5-27B": 35.5
+  }
+}

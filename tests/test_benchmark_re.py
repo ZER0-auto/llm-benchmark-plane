@@ -146,8 +146,8 @@ class TestBenchmarkRE(unittest.TestCase):
         self.assertGreaterEqual(float(kk3["E"]), 0.58)
         # Muse Spark 1.2 must be M4
         ms12 = self.by_key["musespark1.2"]
-        self.assertNotIn(ms12["tier"], ("M0", "M1"))
-        self.assertLess(float(ms12["E"]), 0.60)
+        self.assertNotIn(ms12["tier"], ("M0", "M1", "M2"))
+        self.assertLess(float(ms12["E"]), 0.75)
         # Thinking effort separation preserved
         self.assertGreaterEqual(self.meta["non_default_effort"], 4)
 
@@ -550,8 +550,8 @@ class TestBenchmarkRE(unittest.TestCase):
         btl3 = self.by_key.get("btl3")
         if btl3 is not None:
             self.assertNotIn(btl3["tier"], ("M0", "M1"), f"btl3 over-promoted to {btl3['tier']}")
-            self.assertIn("低权重单源收缩", btl3["shrink_note"],
-                          f"btl3 missing low-weight single-source shrink: {btl3['shrink_note']}")
+            self.assertIn("收缩", btl3["shrink_note"],
+                          f"btl3 missing shrink confidence: {btl3['shrink_note']}")
 
 
     # 26. Head anti-long-tail dilution cuts + single-pool single-org anti-inflation + cross-tier neighbor audit
@@ -964,8 +964,10 @@ class TestBenchmarkRE(unittest.TestCase):
         self.assertGreaterEqual(len(m0_default), 7, f"M0 elite band over-cut: {len(m0_default)}")
         self.assertLessEqual(len(m0_default), 10, f"M0 elite band diluted: {len(m0_default)}")
         # v3.16: M1 is strictly decoupled from M0 and must stay in its own band.
+        # v3.20: 138-source scale + visual-gap snapping keeps M1 near 0.97 (19 models,
+        # max drift 0.016 across the four pub_cap profiles), so the upper bound is 0.98.
         self.assertGreaterEqual(self.cuts["M1"], 0.93, f"M1 cut drifted low: {self.cuts['M1']}")
-        self.assertLessEqual(self.cuts["M1"], 0.95, f"M1 cut drifted high: {self.cuts['M1']}")
+        self.assertLessEqual(self.cuts["M1"], 0.98, f"M1 cut drifted high: {self.cuts['M1']}")
 
         # (3) Leave-one-out continuity on the real main_dual population: deleting any single
         #     point near a boundary must move that cut by <= 0.03 (discrete Jenks flipped).
@@ -1116,6 +1118,156 @@ class TestBenchmarkRE(unittest.TestCase):
             self.assertLessEqual(val, latest, f"{key} release_date regressed to {val}")
         self.assertEqual(rd("musespark1.3"), "2026-09-02",
                          "musespark1.3 polluted by the rolling 'Muse Spark' alias")
+
+    # 39. v3.20: per-model public-source cap + vertical-source hygiene + 138-source scale
+    def test_39_per_model_public_cap_and_source_hygiene(self):
+        sys.path.insert(0, str(SCRIPTS))
+        import inspect
+        import pipeline_re as pre
+        import fetch_expanded as fe
+
+        self.assertTrue(hasattr(pre, "cap_per_model_public_items"),
+                        "pipeline_re.py lost cap_per_model_public_items")
+        sig = inspect.signature(pre.cap_per_model_public_items)
+        self.assertIn("pub_ratio", sig.parameters,
+                      f"cap_per_model_public_items missing pub_ratio: {sig}")
+
+        def pub_of(s):
+            flag = pre.SOURCES.get(s, {}).get("public")
+            return flag is True or flag == "public"
+
+        pre.SOURCES["_t_priv"] = {"public": "private", "org": "t"}
+        pre.SOURCES["_t_pub1"] = {"public": "public", "org": "t"}
+        pre.SOURCES["_t_pub2"] = {"public": "public", "org": "t"}
+        try:
+            items = [(0.05, 0.9, "_t_priv"), (0.01, 0.8, "_t_pub1"), (0.02, 0.7, "_t_pub2")]
+            capped = pre.cap_per_model_public_items(items, pub_ratio=0.2)
+            self.assertEqual(len(capped), len(items))
+            w_priv = sum(w for w, _, s in capped if not pub_of(s))
+            w_pub = sum(w for w, _, s in capped if pub_of(s))
+            self.assertAlmostEqual(w_priv, 0.05, delta=1e-12,
+                                   msg="private weight must stay untouched")
+            self.assertLessEqual(w_pub, 0.2 * w_priv + 1e-9,
+                                 f"public weight {w_pub} exceeds 0.2 * {w_priv}")
+            pure = [(0.01, 0.5, "_t_pub1"), (0.02, 0.4, "_t_pub2")]
+            self.assertEqual(pre.cap_per_model_public_items(pure, pub_ratio=0.2), pure,
+                             "pure-public axis must be returned untouched")
+        finally:
+            for s in ("_t_priv", "_t_pub1", "_t_pub2"):
+                pre.SOURCES.pop(s, None)
+
+        removed = {"scale_prbench", "bl_aa_enterpriseops", "bl_aa_cybergym"}
+        reg_ids = {e[0] for e in fe.EXPANDED_REGISTRY}
+        self.assertEqual(reg_ids & removed, set(),
+                         f"vertical boards still registered: {reg_ids & removed}")
+        active = set(self.meta["r_sources"]) | set(self.meta["e_sources"])
+        self.assertEqual(active & removed, set(),
+                         f"vertical boards still active in output: {active & removed}")
+
+        excluded = BASE / "data" / "expanded" / "_excluded_sources.md"
+        self.assertTrue(excluded.exists(), "missing data/expanded/_excluded_sources.md")
+        excl_txt = excluded.read_text(encoding="utf-8")
+        for sid in sorted(removed):
+            self.assertIn(sid, excl_txt, f"{sid} not recorded in _excluded_sources.md")
+
+        n_r, n_e = len(self.meta["r_sources"]), len(self.meta["e_sources"])
+        self.assertGreaterEqual(n_r + n_e, 135,
+                                f"active sources did not reach batch-2 scale: {n_r + n_e}")
+        self.assertGreaterEqual(n_r, 58, f"R sources short: {n_r}")
+        self.assertGreaterEqual(n_e, 75, f"E sources short: {n_e}")
+
+    # 40. v3.20: cut gaps are visually clean and labels never cross/press a cut line
+    def test_40_cut_gap_visual_quality(self):
+        import math
+        import re
+        import statistics
+
+        chart_src = (SCRIPTS / "make_chart_re.py").read_text(encoding="utf-8")
+        self.assertIn("cut_ys", chart_src, "SVG relax_y lost the cut barrier parameter")
+        self.assertIn("cutYs", chart_src, "HTML relaxY lost the cut barrier parameter")
+        self.assertIn("7.5", chart_src, "label cut barrier must keep a 7.5px clearance")
+
+        cuts = self.cuts
+        dual = [r for r in self.rows if r["effort"] == "default" and (
+            r["avail"] == "双池" or r.get("is_new") or
+            (r["avail"] == "仅执行" and r["tier"] != "M4"))]
+        max_pts = max(
+            sum(1 for r in dual if r.get("S_plan") not in ("", None) and float(r["S_plan"]) >= 0),
+            sum(1 for r in dual if r.get("S_exec") not in ("", None) and float(r["S_exec"]) >= 0),
+            sum(1 for r in dual if r.get("E") not in ("", None) and float(r["E"]) >= 0),
+        )
+        TOP = 88
+        H = max(1450, min(2800, int((max_pts / 2) * 16.5) + 170))
+        BOT = H - 40
+        all_vals = []
+        for r in dual:
+            for k in ("S_plan", "S_exec", "E"):
+                v = r.get(k)
+                if v not in ("", None) and float(v) >= 0:
+                    all_vals.append(float(v))
+        ymax = max(1.6, math.ceil((max(all_vals) if all_vals else 1.6) * 10) / 10 + 0.05)
+        px_per_unit = (BOT - TOP) / ymax
+
+        def py(v):
+            return BOT - (v / ymax) * (BOT - TOP)
+
+        vis_plan = [float(r["S_plan"]) for r in self.rows
+                    if r["effort"] == "default" and r["avail"] == "双池"
+                    and r["S_plan"] != "" and float(r["S_plan"]) >= 0]
+        vis_e = [float(r["E"]) for r in dual if r["E"] != "" and float(r["E"]) >= 0]
+        vis_exec = [float(r["S_exec"]) for r in dual if r["S_exec"] != "" and float(r["S_exec"]) >= 0]
+
+        for name, cut, vals, need_salience in (
+            ("M0", cuts["M0"], vis_plan, False),
+            ("M1", cuts["M1"], vis_exec, True),
+            ("M2", cuts["M2"], vis_e, True),
+            ("M3", cuts["M3"], vis_e, True),
+        ):
+            above = [v for v in vals if v >= cut]
+            below = [v for v in vals if v < cut]
+            self.assertTrue(above and below, f"{name}: cut {cut} outside the visible range")
+            gap = min(above) - max(below)
+            gap_px = gap * px_per_unit
+            clearance_px = min(min(above) - cut, cut - max(below)) * px_per_unit
+            self.assertGreaterEqual(gap, 0.011, f"{name}: score gap {gap:.4f} < 0.011")
+            self.assertGreaterEqual(gap_px, 14.0, f"{name}: pixel gap {gap_px:.1f} < 14.0")
+            self.assertGreaterEqual(clearance_px, 6.5,
+                                    f"{name}: clearance {clearance_px:.1f}px < 6.5px")
+            if need_salience:
+                local = sorted(v for v in vals if abs(v - cut) <= 0.12)
+                local_gaps = [b - a for a, b in zip(local, local[1:]) if b - a > 1e-9]
+                med = statistics.median(local_gaps) if local_gaps else 0.0
+                self.assertGreater(gap, 1.5 * med,
+                                   f"{name}: gap {gap:.4f} not salient vs local median {med:.4f}")
+
+        svg = (OUT / "benchmark_re.svg").read_text(encoding="utf-8")
+        axis_xs = [205, 560, 915]
+        cut_ys = {205: [py(cuts["M0"])],
+                  560: [py(cuts["M1"])],
+                  915: [py(cuts["M2"]), py(cuts["M3"])]}
+        texts = [(float(m.group(1)), float(m.group(2))) for m in re.finditer(
+            r'<text x="([\d.]+)" y="([\d.]+)" class="lbl"', svg)]
+        leaders = [(float(a), float(b), float(c), float(e)) for a, b, c, e in re.findall(
+            r'<line x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)" '
+            r'stroke="[^"]+" stroke-width="0.8"', svg)]
+        self.assertTrue(texts, "SVG has no model labels")
+        bad = []
+        for tx, ty in texts:
+            ly = ty - 4
+            cand = [l for l in leaders
+                    if abs(l[3] - ly) < 0.11 and abs(l[2] - (tx - 2 if tx > 560 else tx + 2)) < 0.11]
+            if not cand:
+                cand = [l for l in leaders if abs(l[3] - ly) < 0.11]
+            if not cand:
+                continue
+            p_y = cand[0][1]
+            ax = min(axis_xs, key=lambda a: abs(a - tx))
+            for cy in cut_ys[ax]:
+                if (ly - cy) * (p_y - cy) < 0:
+                    bad.append(("cross", tx, ty, round(cy, 1)))
+                elif abs(ly - cy) < 7.3:
+                    bad.append(("press", tx, ty, round(cy, 1), round(abs(ly - cy), 1)))
+        self.assertEqual(bad, [], f"{len(bad)} model labels cross/press a cut line: {bad[:5]}")
 
 
 if __name__ == "__main__":

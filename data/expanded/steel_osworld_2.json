@@ -1,0 +1,33 @@
+{
+  "id": "steel_osworld_2",
+  "org": "osworld",
+  "pool": "E",
+  "public": false,
+  "note": "OSWorld 2",
+  "scores": {
+    "Claude Fable 5.1": 77.9,
+    "Simular Sai": 73.0,
+    "GPT-6 Astra": 72.6,
+    "Claude Opus 5": 70.6,
+    "GPT-6.1 Sol": 70.5,
+    "Gemini 4 Argon": 69.2,
+    "Claude Opus 5 (Snorkel run)": 68.31,
+    "Muse Spark 1.3": 66.9,
+    "Claude Fable 5": 66.1,
+    "GPT-5.6 Sol (offline subset)": 65.7,
+    "GPT-5.6 Sol (Snorkel run)": 62.72,
+    "GPT-5.6 Sol": 62.6,
+    "Claude Opus 4.8 (Opus 5 card table)": 55.7,
+    "Claude Opus 4.8 (batched tools)": 54.8,
+    "Qwen3.8-Flash-Next": 52.3,
+    "GPT-5.5 (batched tools)": 49.5,
+    "Claude Opus 4.8": 49.33,
+    "Claude Opus 4.7": 49.1,
+    "Claude Opus 4.7 (batched tools)": 48.91,
+    "Claude Sonnet 4.6 (max thinking)": 41.5,
+    "Claude Sonnet 4.6 (medium thinking)": 33.9,
+    "MiniMax M3": 22.3,
+    "Kimi 2.6": 22.1,
+    "Qwen 3.7-Plus": 21.5
+  }
+}
