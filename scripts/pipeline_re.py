@@ -8,6 +8,7 @@ LLM Benchmark Clean R/E Pipeline v2 (2026-12-04)
 """
 import csv, json, math, os, re, statistics, sys
 from collections import Counter
+from datetime import date as _date, datetime as _dt, timedelta as _td, timezone as _tz
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
@@ -883,7 +884,7 @@ def fcm_1d_cuts(vals, k, m=2.0, iters=120):
         if delta < 1e-7:
             break
     centers.sort(reverse=True)
-    return [round((centers[c] + centers[c + 1]) / 2.0, 3) for c in range(k - 1)]
+    return [(centers[c] + centers[c + 1]) / 2.0 for c in range(k - 1)]
 
 FAMILY_CAP = {
     "R": {"aa": 0.45, "vals": 0.50, "zhizhi": 0.35},
@@ -1126,9 +1127,11 @@ def build_version_audit(rows, per_source, w_R, w_E):
         skel, ver = series_version(r["name"])
         if ver is None:
             continue
+        is_prev_ver = bool(re.search(r"\bpreview\b", r["name"], re.I))
+        fam_skel = re.sub(r"\s+", " ", re.sub(r"\bpreview\b", "", skel)).strip()
         scored.append({"key": r["key"], "name": r["name"], "vendor": r.get("vendor", "Other"),
                        "tier": r.get("tier", "?"), "score": max(vals),
-                       "family": skel, "version": ver})
+                       "family": fam_skel, "version": ver, "is_preview": is_prev_ver})
 
     families = {}
     for m in scored:
@@ -1156,11 +1159,16 @@ def build_version_audit(rows, per_source, w_R, w_E):
 
     checked = 0
     inversions = []
+    def ord_key(m):
+        # v3.17: preview ranks before its formal sibling at the same version so the
+        # preview -> formal pair is audited instead of being skipped as a tie.
+        return (m["version"], 0 if m["is_preview"] else 1)
+
     for (vendor, fam), ms in families.items():
-        ms = sorted(ms, key=lambda m: (m["version"], m["key"]))
+        ms = sorted(ms, key=lambda m: ord_key(m) + (m["key"],))
         for i, old in enumerate(ms):
             for new in ms[i + 1:]:
-                if new["version"] <= old["version"]:
+                if ord_key(new) <= ord_key(old):
                     continue
                 checked += 1
                 delta = new["score"] - old["score"]
@@ -1383,7 +1391,7 @@ def main():
     vals = load_vals()
     vals.update(load_aa())
     vals.update(load_expanded())
-    apply_rule_based_auto_merges(logic_ok, code_ok, shi_rows, vals)
+    auto_merge_map = apply_rule_based_auto_merges(logic_ok, code_ok, shi_rows, vals)
 
     def latest(by_ver):
         best = {}
@@ -1557,8 +1565,15 @@ def main():
         for raw_nm, dt in json.load(open(rd_file, encoding="utf-8")).items():
             ck, _, _, _ = canon_expanded_name(raw_nm)
             bk = ck.split("@")[0]
+            # v3.17: Stage-2 auto-merge aliases must resolve before the date lookup,
+            # otherwise the merged-away key never finds its release date.
+            if bk in auto_merge_map:
+                bk = auto_merge_map[bk][0]
             if bk and (bk not in release_dates_map or dt > release_dates_map[bk]):
                 release_dates_map[bk] = dt
+
+    # v3.17: dynamic Beijing-time "today" drives every recency decision (no fixed date).
+    today_bjt = (_dt.now(_tz.utc) + _td(hours=8)).date()
 
     raw_R_base = {k: list(v) for k, v in raw_R.items()}
     raw_E_base = {k: list(v) for k, v in raw_E.items()}
@@ -1603,6 +1618,25 @@ def main():
         prior_R = statistics.median(_multi_R) if _multi_R else 0.50
         prior_E = statistics.median(_multi_E) if _multi_E else 0.50
 
+        # v3.17: preview-backed EB prior. When a preview sibling has solid evidence
+        # (>= 3 boards, >= 2 independent orgs on the axis), its fitted score becomes a
+        # floor for the formal model's prior so the formal can never be over-shrunk below it.
+        preview_prior_R, preview_prior_E = {}, {}
+        for pk in all_keys:
+            if effort_of.get(pk) != "default" or not pk.endswith("preview"):
+                continue
+            base_formal = pk[:-7]
+            _pR = [(w_R[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_R.get(pk, []) if s in w_R]
+            _pE = [(w_E[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_E.get(pk, []) if s in w_E]
+            if len(_pR) >= 3 and len({SOURCES[s]["org"] for _, _, s in _pR}) >= 2:
+                _r0 = fit_1d_robust(cap_per_model_org_items(_pR))
+                if _r0 is not None:
+                    preview_prior_R[base_formal] = _r0
+            if len(_pE) >= 3 and len({SOURCES[s]["org"] for _, _, s in _pE}) >= 2:
+                _e0 = fit_1d_robust(cap_per_model_org_items(_pE))
+                if _e0 is not None:
+                    preview_prior_E[base_formal] = _e0
+
         p_rows = []
         for k in all_keys:
             pR = [(w_R[s] * zero_pen.get(s, 1.0), r, s) for r, s in cal_R.get(k, []) if s in w_R]
@@ -1612,6 +1646,8 @@ def main():
             if R_raw is None and E_raw is None:
                 continue
 
+            eff_prior_R = max(prior_R, preview_prior_R.get(k, prior_R)) if effort_of[k] == "default" else prior_R
+            eff_prior_E = max(prior_E, preview_prior_E.get(k, prior_E)) if effort_of[k] == "default" else prior_E
             shrink_note = ""
             R, E = R_raw, E_raw
             wR_sum = sum(w for w, _, _ in pR)
@@ -1677,31 +1713,31 @@ def main():
             if R is not None and E is not None and len(orgs_all) > 1:
                 sparse_R = _sparse_evidence(n_oR, wR_sum, _all_public([s for _, _, s in pR]))
                 sparse_E = _sparse_evidence(n_oE, wE_sum, _all_public([s for _, _, s in pE]))
-                if sparse_R and R > prior_R:
-                    tgt_R = min(prior_R, E)
+                if sparse_R and R > eff_prior_R:
+                    tgt_R = min(eff_prior_R, E)
                     if R > tgt_R + 0.02:
                         R_eb = (wR_sum * R + EB_TAU * tgt_R) / (wR_sum + EB_TAU)
                         if R - R_eb > 0.01:
                             shrink_note = (shrink_note + "; " if shrink_note else "") + f"R低覆盖收缩({R:.2f}→{R_eb:.2f})"
                             R = R_eb
-                if sparse_E and E > prior_E:
-                    tgt_E = min(prior_E, R)
+                if sparse_E and E > eff_prior_E:
+                    tgt_E = min(eff_prior_E, R)
                     if E > tgt_E + 0.02:
                         E_eb = (wE_sum * E + EB_TAU * tgt_E) / (wE_sum + EB_TAU)
                         if E - E_eb > 0.01:
                             shrink_note = (shrink_note + "; " if shrink_note else "") + f"E低覆盖收缩({E:.2f}→{E_eb:.2f})"
                             E = E_eb
             elif R is None and E is not None:
-                if _sparse_evidence(n_oE, wE_sum, _all_public([s for _, _, s in pE])) and E_raw > prior_E:
+                if _sparse_evidence(n_oE, wE_sum, _all_public([s for _, _, s in pE])) and E_raw > eff_prior_E:
                     tau_eff = 0.02 if (n_oE == 1 and wE_sum < 0.01) else EB_TAU
-                    E_eb = (wE_sum * E_raw + tau_eff * prior_E) / (wE_sum + tau_eff)
+                    E_eb = (wE_sum * E_raw + tau_eff * eff_prior_E) / (wE_sum + tau_eff)
                     if E - E_eb > 0.01:
                         E = E_eb
                         shrink_note = (shrink_note + "; " if shrink_note else "") + f"E低覆盖收缩({E_raw:.2f}→{E_eb:.2f})"
             elif E is None and R is not None:
-                if _sparse_evidence(n_oR, wR_sum, _all_public([s for _, _, s in pR])) and R_raw > prior_R:
+                if _sparse_evidence(n_oR, wR_sum, _all_public([s for _, _, s in pR])) and R_raw > eff_prior_R:
                     tau_eff = 0.02 if (n_oR == 1 and wR_sum < 0.01) else EB_TAU
-                    R_eb = (wR_sum * R_raw + tau_eff * prior_R) / (wR_sum + tau_eff)
+                    R_eb = (wR_sum * R_raw + tau_eff * eff_prior_R) / (wR_sum + tau_eff)
                     if R - R_eb > 0.01:
                         R = R_eb
                         shrink_note = (shrink_note + "; " if shrink_note else "") + f"R低覆盖收缩({R_raw:.2f}→{R_eb:.2f})"
@@ -1725,9 +1761,8 @@ def main():
             is_new = False
             if rel_dt:
                 try:
-                    from datetime import date as _date
                     y1, m1, d1 = map(int, rel_dt.split("-"))
-                    is_new = (_date(2026, 12, 5) - _date(y1, m1, d1)).days <= 14
+                    is_new = 0 <= (today_bjt - _date(y1, m1, d1)).days <= 14
                 except Exception:
                     pass
             p_rows.append({
@@ -1922,7 +1957,7 @@ def main():
         w.writeheader(); w.writerows(rows_out)
 
     meta = {
-        "generated_at": "2026-12-05",
+        "generated_at": today_bjt.isoformat(),
         "public_cap_default": default_key,
         "public_cap_options": [f"{c:.1f}" for c in PUBLIC_CAP_OPTIONS],
         "r_sources": r_sids, "e_sources": e_sids,

@@ -7,6 +7,7 @@ import json
 import subprocess
 import sys
 import unittest
+from datetime import date
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
@@ -233,9 +234,15 @@ class TestBenchmarkRE(unittest.TestCase):
         for dup in ("qwen4", "qwen3.8", "ergo", "ergo1.0", "claudeopus4.8", "museember1.0", "musewonder"):
             self.assertNotIn(dup, self.by_key, f"Duplicate model key not merged: {dup}")
         self.assertIn("qwen4max", self.by_key)
-        # 14-day new model flag & vivid red styling, no whiskers on chart
-        neon = self.by_key["gemini4neon"]
-        self.assertTrue(neon.get("is_new"), "Gemini 4 Neon (2026-11-22) must be flagged is_new=True")
+        # v3.17: the 14-day new-model flag is dynamic, measured against meta.generated_at
+        # (no hardcoded cutoff date anywhere in the pipeline).
+        gen_dt = date.fromisoformat(self.meta["generated_at"])
+        self.assertGreaterEqual(gen_dt, date(2026, 12, 11), f"generated_at is stale: {gen_dt}")
+        me11 = self.by_key["museember1.1"]
+        self.assertEqual(me11["release_date"], "2026-12-08",
+                         f"museember1.1 release_date missing/stale: {me11['release_date']!r}")
+        self.assertEqual(bool(me11.get("is_new")), 0 <= (gen_dt - date(2026, 12, 8)).days <= 14,
+                         f"museember1.1 is_new={me11.get('is_new')} inconsistent with generated_at={gen_dt}")
         html = (OUT / "benchmark_re.html").read_text(encoding="utf-8")
         self.assertNotIn("yHi", html, "Error whiskers should be removed from the 3-axis chart")
         self.assertIn("新模型（14天内发布）", html)
@@ -1003,6 +1010,63 @@ class TestBenchmarkRE(unittest.TestCase):
                 self.assertLessEqual(
                     moved, 0.03,
                     f"{lbl} cut unstable under single-point deletion of {x}: moved {moved}")
+
+    # 35. v3.17: release-date coverage and fully dynamic is_new window
+    def test_35_release_dates_coverage_and_dynamic_is_new(self):
+        src = (SCRIPTS / "pipeline_re.py").read_text(encoding="utf-8")
+        self.assertNotIn("_date(2026, 12, 5)", src, "Hardcoded is_new cutoff still present")
+        self.assertNotIn('"generated_at": "2026-12-05"', src, "Hardcoded generated_at still present")
+        self.assertGreaterEqual(self.meta["generated_at"], "2026-12-11",
+                                f"generated_at not refreshed: {self.meta['generated_at']}")
+        gen_dt = date.fromisoformat(self.meta["generated_at"])
+
+        m01 = [r for r in self.rows if r["effort"] == "default" and r["tier"] in ("M0", "M1")]
+        m01_missing = [r["key"] for r in m01 if not r.get("release_date")]
+        self.assertEqual(m01_missing, [], f"M0/M1 models missing release_date: {m01_missing}")
+        for k in ("museember1.1", "qwen4max", "gemini4hydrogen", "gpt6.1terra"):
+            self.assertIn(k, self.by_key, f"Missing model {k}")
+            rd = self.by_key[k].get("release_date", "")
+            self.assertRegex(rd, r"^\d{4}-\d{2}-\d{2}$", f"{k} has invalid release_date: {rd!r}")
+            date.fromisoformat(rd)
+
+        for r in self.rows:
+            rd = r.get("release_date", "")
+            if not rd:
+                self.assertFalse(r.get("is_new"), f"{r['key']} is_new without release_date")
+            else:
+                rel_dt = date.fromisoformat(rd)
+                expect = 0 <= (gen_dt - rel_dt).days <= 14
+                self.assertEqual(bool(r.get("is_new")), expect,
+                                 f"{r['key']} is_new={r.get('is_new')} inconsistent with {rd} vs {gen_dt}")
+
+    # 36. v3.17: preview-backed EB prior and preview->formal monotonicity audit
+    def test_36_preview_eb_prior_and_preview_to_formal_audit(self):
+        sys.path.insert(0, str(SCRIPTS))
+        import pipeline_re as pre
+
+        tier_order = {"M0": 0, "M1": 1, "M2": 2, "M3": 3, "M4": 4, "仅R": 5}
+        s5 = self.by_key["step5"]
+        s5p = self.by_key["step5preview"]
+        self.assertGreaterEqual(float(s5["E"]), float(s5p["E"]),
+                                f"Step 5 E {s5['E']} fell below preview {s5p['E']}")
+        self.assertGreaterEqual(float(s5["S_exec"]), float(s5p["S_exec"]),
+                                f"Step 5 S_exec {s5['S_exec']} fell below preview {s5p['S_exec']}")
+        self.assertLessEqual(tier_order[s5["tier"]], tier_order[s5p["tier"]],
+                             f"Step 5 tier {s5['tier']} worse than preview {s5p['tier']}")
+
+        synth_rows = [
+            {"key": "demo5preview", "name": "Demo 5 Preview", "vendor": "Demo", "tier": "M2",
+             "effort": "default", "avail": "双池", "S_plan": 0.85, "S_exec": 0.80},
+            {"key": "demo5", "name": "Demo 5", "vendor": "Demo", "tier": "M3",
+             "effort": "default", "avail": "双池", "S_plan": 0.72, "S_exec": 0.68},
+        ]
+        va = pre.build_version_audit(synth_rows, {}, {}, {})
+        self.assertEqual(va["checked_pairs"], 1, f"preview->formal pair not checked: {va}")
+        self.assertEqual(va["inversions_count"], 1, f"preview->formal inversion not flagged: {va}")
+
+        for inv in self.meta["version_audit"]["inversions"]:
+            self.assertFalse(inv["older_name"] == "Step 5 Preview" and inv["newer_name"] == "Step 5",
+                             f"Step 5 Preview -> Step 5 inversion present: {inv}")
 
 
 if __name__ == "__main__":

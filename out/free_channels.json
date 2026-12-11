@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-11T07:39:21Z",
+  "generated_at": "2026-12-11T08:43:31Z",
   "benchmark_ref": {
-    "generated_at": "2026-12-05",
+    "generated_at": "2026-12-11",
     "cuts": {
       "M0": 1.256,
-      "M1": 0.938,
+      "M1": 0.944,
       "M2": 0.691,
       "M3": 0.491
     },
@@ -1790,6 +1790,28 @@
       "quota_scope": "per_channel",
       "constraints": "社区雷达发现，配额以官方页面为准（Discovered via community radar）"
     },
+    "crowllm": {
+      "display_name": "CrowLLM (free models)",
+      "base_url": "https://crowllm.com/v1",
+      "models_url": null,
+      "api_format": "openai-compat",
+      "auth_type": "free_account",
+      "auth_env_hint": "CROWLLM_API_KEY",
+      "probe_policy": "allow_on_demand",
+      "signup_url": "",
+      "quota": {
+        "rpm": null,
+        "rph": null,
+        "rpd": null,
+        "tpd": null,
+        "note": "Discovered via community radar"
+      },
+      "trust_tier": "L4",
+      "access_mode": "api_key",
+      "free_type": "rotating_free",
+      "quota_scope": "per_channel",
+      "constraints": "社区雷达发现，配额以官方页面为准（Discovered via community radar）"
+    },
     "sensenova": {
       "display_name": "SenseNova (SenseTime 商汤)",
       "base_url": "https://token.sensenova.cn/v1",
@@ -1906,15 +1928,15 @@
       "source": "radar:awesome-free-ai-coding",
       "url": "https://raw.githubusercontent.com/mvalentsev/awesome-free-ai-coding/main/configs/opencode.json",
       "status": 200,
-      "ms": 1787,
-      "free_count": 328,
+      "ms": 1949,
+      "free_count": 341,
       "error": null
     },
     {
       "source": "radar:awesome-freellm-apis",
       "url": "https://raw.githubusercontent.com/open-free-llm-api/awesome-freellm-apis/main/status.json",
       "status": 200,
-      "ms": 1872,
+      "ms": 883,
       "providers_enriched": 22,
       "error": null
     },
@@ -1922,7 +1944,7 @@
       "source": "radar:ClawLabsAI/free-ai-models",
       "url": "https://raw.githubusercontent.com/ClawLabsAI/free-ai-models/main/data/models.json",
       "status": 200,
-      "ms": 1059,
+      "ms": 1918,
       "free_count": 14,
       "error": null
     },
@@ -1930,7 +1952,7 @@
       "source": "official:nvidia",
       "url": "https://integrate.api.nvidia.com/v1/models",
       "status": 200,
-      "ms": 694,
+      "ms": 1064,
       "free_count": 24,
       "error": null
     },
@@ -1938,7 +1960,7 @@
       "source": "official:modelscope",
       "url": "https://api-inference.modelscope.cn/v1/models",
       "status": 200,
-      "ms": 102,
+      "ms": 86,
       "free_count": 42,
       "error": null
     },
@@ -1946,7 +1968,7 @@
       "source": "official:huggingface",
       "url": "https://router.huggingface.co/v1/models",
       "status": 200,
-      "ms": 2543,
+      "ms": 3274,
       "free_count": 102,
       "error": null
     },
@@ -1954,7 +1976,7 @@
       "source": "official:chutes",
       "url": "https://llm.chutes.ai/v1/models",
       "status": 200,
-      "ms": 1518,
+      "ms": 2307,
       "free_count": 27,
       "error": null
     },
@@ -1962,7 +1984,7 @@
       "source": "official:sambanova",
       "url": "https://api.sambanova.ai/v1/models",
       "status": 200,
-      "ms": 7416,
+      "ms": 2124,
       "free_count": 4,
       "error": null
     },
@@ -1970,7 +1992,7 @@
       "source": "official:opencode",
       "url": "https://opencode.ai/zen/v1/models",
       "status": 200,
-      "ms": 957,
+      "ms": 1026,
       "free_count": 11,
       "error": null
     },
@@ -1978,7 +2000,7 @@
       "source": "official:kilo",
       "url": "https://api.kilo.ai/api/openrouter/models",
       "status": 200,
-      "ms": 2637,
+      "ms": 2904,
       "free_count": 19,
       "error": null
     },
@@ -1986,7 +2008,7 @@
       "source": "official:requesty",
       "url": "https://router.requesty.ai/v1/models",
       "status": 200,
-      "ms": 4005,
+      "ms": 3140,
       "free_count": 4,
       "error": null
     },
@@ -1994,7 +2016,7 @@
       "source": "official:openrouter",
       "url": "https://openrouter.ai/api/v1/models",
       "status": 200,
-      "ms": 2996,
+      "ms": 2424,
       "free_count": 14,
       "error": null
     },
@@ -2002,7 +2024,7 @@
       "source": "official:navy",
       "url": "https://api.navy/v1/models",
       "status": 200,
-      "ms": 2494,
+      "ms": 2853,
       "free_count": 77,
       "error": null
     },
@@ -2010,7 +2032,7 @@
       "source": "official:ovh",
       "url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models",
       "status": 200,
-      "ms": 2182,
+      "ms": 2853,
       "free_count": 22,
       "error": null
     },
@@ -2018,7 +2040,7 @@
       "source": "official:routeway",
       "url": "https://api.routeway.ai/v1/models",
       "status": 200,
-      "ms": 3464,
+      "ms": 3081,
       "free_count": 6,
       "error": null
     },
@@ -2026,7 +2048,7 @@
       "source": "official:fireworks-ai",
       "url": "https://api.fireworks.ai/inference/v1/models",
       "status": 401,
-      "ms": 1977,
+      "ms": 888,
       "free_count": 0,
       "error": "HTTP 401"
     },
@@ -2034,31 +2056,31 @@
       "source": "official:aihubmix",
       "url": "https://aihubmix.com/v1/models",
       "status": 200,
-      "ms": 1993,
+      "ms": 2266,
       "free_count": 0,
       "error": null
     }
   ],
   "summary": {
-    "providers_total": 85,
+    "providers_total": 86,
     "providers_with_matched_models": 58,
-    "total_discovered_unique": 635,
-    "matched_count": 362,
-    "unrated_count": 273,
+    "total_discovered_unique": 648,
+    "matched_count": 372,
+    "unrated_count": 276,
     "by_tier": {
       "M0": 0,
       "M1": 25,
-      "M2": 78,
-      "M3": 42,
-      "M4": 187,
-      "仅R": 30
+      "M2": 79,
+      "M3": 41,
+      "M4": 196,
+      "仅R": 31
     },
     "task_capable_by_tier": {
       "M0": 0,
       "M1": 11,
-      "M2": 29,
-      "M3": 19,
-      "M4": 66
+      "M2": 27,
+      "M3": 18,
+      "M4": 64
     }
   },
   "entries": [
@@ -2591,6 +2613,31 @@
     {
       "provider": "huggingface",
       "auth_type": "free_account",
+      "model_id": "tencent/Hy4",
+      "plane_key": "hy4",
+      "display_name": "Hy4",
+      "tier": "M1",
+      "trust_tier": "L2",
+      "access_mode": "api_key",
+      "free_type": "monthly_credit",
+      "quota_scope": "per_channel",
+      "S_plan": 1.007,
+      "S_exec": 0.997,
+      "R": 1.015,
+      "E": 0.989,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 月度免费额度(适合突发/轻任务)",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "official:huggingface"
+      ],
+      "upstream_status": "live",
+      "match_rule": "exact:hy4"
+    },
+    {
+      "provider": "huggingface",
+      "auth_type": "free_account",
       "model_id": "Amazon-FMR/Ergo",
       "plane_key": "amazonergo",
       "display_name": "Amazon Ergo",
@@ -2662,31 +2709,6 @@
       ],
       "upstream_status": "live",
       "match_rule": "exact:glm5.4"
-    },
-    {
-      "provider": "huggingface",
-      "auth_type": "free_account",
-      "model_id": "tencent/Hy4",
-      "plane_key": "hy4",
-      "display_name": "Hy4",
-      "tier": "M1",
-      "trust_tier": "L2",
-      "access_mode": "api_key",
-      "free_type": "monthly_credit",
-      "quota_scope": "per_channel",
-      "S_plan": 0.893,
-      "S_exec": 0.948,
-      "R": 0.852,
-      "E": 0.989,
-      "capacity": "burst",
-      "capacity_reason": "ctx=unknown; 月度免费额度(适合突发/轻任务)",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "official:huggingface"
-      ],
-      "upstream_status": "live",
-      "match_rule": "exact:hy4"
     },
     {
       "provider": "alibaba-model-studio",
@@ -3015,31 +3037,6 @@
       "match_rule": "exact:deepseekv4.1flash"
     },
     {
-      "provider": "routeway",
-      "auth_type": "free_account",
-      "model_id": "deepseek-v4.1-flash:free",
-      "plane_key": "deepseekv4.1flash",
-      "display_name": "DeepSeek V4.1 Flash",
-      "tier": "M2",
-      "trust_tier": "L3",
-      "access_mode": "api_key",
-      "free_type": "daily_reset",
-      "quota_scope": "per_channel",
-      "S_plan": 0.89,
-      "S_exec": 0.841,
-      "R": 0.927,
-      "E": 0.804,
-      "capacity": "task",
-      "capacity_reason": "ctx=unknown; RPD=200",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "radar:awesome-free-ai-coding"
-      ],
-      "upstream_status": "radar_verified",
-      "match_rule": "exact:deepseekv4.1flash"
-    },
-    {
       "provider": "google-ai-studio",
       "auth_type": "free_account",
       "model_id": "gemini-3.8-flash",
@@ -3088,31 +3085,6 @@
         "official:nvidia"
       ],
       "upstream_status": "live",
-      "match_rule": "exact:minimaxm3.1flash"
-    },
-    {
-      "provider": "routeway",
-      "auth_type": "free_account",
-      "model_id": "minimax-m3.1-flash:free",
-      "plane_key": "minimaxm3.1flash",
-      "display_name": "MiniMax-M3.1-Flash",
-      "tier": "M2",
-      "trust_tier": "L3",
-      "access_mode": "api_key",
-      "free_type": "daily_reset",
-      "quota_scope": "per_channel",
-      "S_plan": 0.854,
-      "S_exec": 0.801,
-      "R": 0.894,
-      "E": 0.761,
-      "capacity": "task",
-      "capacity_reason": "ctx=unknown; RPD=200",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "radar:awesome-free-ai-coding"
-      ],
-      "upstream_status": "radar_verified",
       "match_rule": "exact:minimaxm3.1flash"
     },
     {
@@ -4044,6 +4016,31 @@
       "match_rule": "exact:deepseekv4.1flash"
     },
     {
+      "provider": "crowllm",
+      "auth_type": "free_account",
+      "model_id": "minimax-m3.1-flash:free",
+      "plane_key": "minimaxm3.1flash",
+      "display_name": "MiniMax-M3.1-Flash",
+      "tier": "M2",
+      "trust_tier": "L4",
+      "access_mode": "api_key",
+      "free_type": "rotating_free",
+      "quota_scope": "per_channel",
+      "S_plan": 0.854,
+      "S_exec": 0.801,
+      "R": 0.894,
+      "E": 0.761,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:minimaxm3.1flash"
+    },
+    {
       "provider": "huggingface",
       "auth_type": "free_account",
       "model_id": "MiniMaxAI/MiniMax-M3.1-Flash",
@@ -4219,6 +4216,31 @@
       "match_rule": "exact:mimov2.6flash"
     },
     {
+      "provider": "cheapllm-shop",
+      "auth_type": "free_account",
+      "model_id": "qwen4-35b-a3b",
+      "plane_key": "qwen435ba3b",
+      "display_name": "qwen4-35b-a3b",
+      "tier": "M2",
+      "trust_tier": "L4",
+      "access_mode": "api_key",
+      "free_type": "rotating_free",
+      "quota_scope": "per_channel",
+      "S_plan": 0.837,
+      "S_exec": 0.782,
+      "R": 0.879,
+      "E": 0.74,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:qwen435ba3b"
+    },
+    {
       "provider": "huggingface",
       "auth_type": "free_account",
       "model_id": "Qwen/Qwen4-35B-A3B",
@@ -4242,6 +4264,31 @@
       ],
       "upstream_status": "live",
       "match_rule": "exact:qwen435ba3b"
+    },
+    {
+      "provider": "crowllm",
+      "auth_type": "free_account",
+      "model_id": "step-5-preview:free",
+      "plane_key": "step5preview",
+      "display_name": "Step 5 Preview",
+      "tier": "M2",
+      "trust_tier": "L4",
+      "access_mode": "api_key",
+      "free_type": "rotating_free",
+      "quota_scope": "per_channel",
+      "S_plan": 0.812,
+      "S_exec": 0.757,
+      "R": 0.854,
+      "E": 0.715,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:step5preview"
     },
     {
       "provider": "aethercomputee",
@@ -4743,31 +4790,6 @@
       ],
       "upstream_status": "radar_verified",
       "match_rule": "exact:gemini3.6flash"
-    },
-    {
-      "provider": "requesty",
-      "auth_type": "free_account",
-      "model_id": "novita/ling-3.1-flash",
-      "plane_key": "ling3.1flash",
-      "display_name": "Ling-3.1-flash",
-      "tier": "M3",
-      "trust_tier": "L2",
-      "access_mode": "api_key",
-      "free_type": "daily_reset",
-      "quota_scope": "per_channel",
-      "S_plan": 0.79,
-      "S_exec": 0.643,
-      "R": 0.901,
-      "E": 0.532,
-      "capacity": "task",
-      "capacity_reason": "ctx=unknown; RPD=200",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "radar:awesome-free-ai-coding"
-      ],
-      "upstream_status": "radar_verified",
-      "match_rule": "exact:ling3.1flash"
     },
     {
       "provider": "kilo",
@@ -6909,56 +6931,6 @@
       "match_rule": "exact:museglimmer30b"
     },
     {
-      "provider": "requesty",
-      "auth_type": "free_account",
-      "model_id": "nvidia/muse-glimmer-30b",
-      "plane_key": "museglimmer30b",
-      "display_name": "Muse Glimmer 30B",
-      "tier": "M4",
-      "trust_tier": "L2",
-      "access_mode": "api_key",
-      "free_type": "daily_reset",
-      "quota_scope": "per_channel",
-      "S_plan": 0.043,
-      "S_exec": 0.015,
-      "R": 0.063,
-      "E": -0.005,
-      "capacity": "task",
-      "capacity_reason": "ctx=unknown; RPD=200",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "radar:awesome-free-ai-coding"
-      ],
-      "upstream_status": "radar_verified",
-      "match_rule": "exact:museglimmer30b"
-    },
-    {
-      "provider": "routeway",
-      "auth_type": "free_account",
-      "model_id": "muse-glimmer-30b:free",
-      "plane_key": "museglimmer30b",
-      "display_name": "Muse Glimmer 30B",
-      "tier": "M4",
-      "trust_tier": "L3",
-      "access_mode": "api_key",
-      "free_type": "daily_reset",
-      "quota_scope": "per_channel",
-      "S_plan": 0.043,
-      "S_exec": 0.015,
-      "R": 0.063,
-      "E": -0.005,
-      "capacity": "task",
-      "capacity_reason": "ctx=unknown; RPD=200",
-      "context_window": null,
-      "latency": null,
-      "upstream_sources": [
-        "radar:awesome-free-ai-coding"
-      ],
-      "upstream_status": "radar_verified",
-      "match_rule": "exact:museglimmer30b"
-    },
-    {
       "provider": "sambanova",
       "auth_type": "free_account",
       "model_id": "gpt-oss-120b",
@@ -8165,6 +8137,56 @@
       "match_rule": "exact:nemotron3.5supervl"
     },
     {
+      "provider": "crowllm",
+      "auth_type": "free_account",
+      "model_id": "nemotron-3.5-super-vl-120b-a12b:free",
+      "plane_key": "nemotron3.5supervl",
+      "display_name": "Nemotron 3.5 Super VL",
+      "tier": "M4",
+      "trust_tier": "L4",
+      "access_mode": "api_key",
+      "free_type": "rotating_free",
+      "quota_scope": "per_channel",
+      "S_plan": 0.527,
+      "S_exec": 0.38,
+      "R": 0.637,
+      "E": 0.269,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:nemotron3.5supervl"
+    },
+    {
+      "provider": "crowllm",
+      "auth_type": "free_account",
+      "model_id": "nemotron-3.5-super-vl:free",
+      "plane_key": "nemotron3.5supervl",
+      "display_name": "Nemotron 3.5 Super VL",
+      "tier": "M4",
+      "trust_tier": "L4",
+      "access_mode": "api_key",
+      "free_type": "rotating_free",
+      "quota_scope": "per_channel",
+      "S_plan": 0.527,
+      "S_exec": 0.38,
+      "R": 0.637,
+      "E": 0.269,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:nemotron3.5supervl"
+    },
+    {
       "provider": "llmtr",
       "auth_type": "free_account",
       "model_id": "nvidia/nemotron-3.5-super-vl-free",
@@ -8240,6 +8262,56 @@
       ],
       "upstream_status": "radar_verified",
       "match_rule": "exact:hy3"
+    },
+    {
+      "provider": "crowllm",
+      "auth_type": "free_account",
+      "model_id": "k2-horizon-375b-a23b-uncensored:free",
+      "plane_key": "k2horizon375ba23b",
+      "display_name": "K2 Horizon 375B A23B",
+      "tier": "M4",
+      "trust_tier": "L4",
+      "access_mode": "api_key",
+      "free_type": "rotating_free",
+      "quota_scope": "per_channel",
+      "S_plan": 0.468,
+      "S_exec": 0.376,
+      "R": 0.537,
+      "E": 0.307,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:k2horizon375ba23b"
+    },
+    {
+      "provider": "crowllm",
+      "auth_type": "free_account",
+      "model_id": "k2-horizon-375b-a23b:free",
+      "plane_key": "k2horizon375ba23b",
+      "display_name": "K2 Horizon 375B A23B",
+      "tier": "M4",
+      "trust_tier": "L4",
+      "access_mode": "api_key",
+      "free_type": "rotating_free",
+      "quota_scope": "per_channel",
+      "S_plan": 0.468,
+      "S_exec": 0.376,
+      "R": 0.537,
+      "E": 0.307,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:k2horizon375ba23b"
     },
     {
       "provider": "aihubmix",
@@ -8526,6 +8598,31 @@
       "display_name": "gemma-4-31b",
       "tier": "M4",
       "trust_tier": "L3",
+      "access_mode": "api_key",
+      "free_type": "rotating_free",
+      "quota_scope": "per_channel",
+      "S_plan": 0.394,
+      "S_exec": 0.273,
+      "R": 0.485,
+      "E": 0.181,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:gemma431b"
+    },
+    {
+      "provider": "crowllm",
+      "auth_type": "free_account",
+      "model_id": "gemma-4-31b-uncensored:free",
+      "plane_key": "gemma431b",
+      "display_name": "gemma-4-31b",
+      "tier": "M4",
+      "trust_tier": "L4",
       "access_mode": "api_key",
       "free_type": "rotating_free",
       "quota_scope": "per_channel",
@@ -8954,6 +9051,56 @@
       "display_name": "Nemotron 3 Ultra",
       "tier": "M4",
       "trust_tier": "L3",
+      "access_mode": "api_key",
+      "free_type": "rotating_free",
+      "quota_scope": "per_channel",
+      "S_plan": 0.361,
+      "S_exec": 0.212,
+      "R": 0.472,
+      "E": 0.101,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:nemotron3ultra"
+    },
+    {
+      "provider": "crowllm",
+      "auth_type": "free_account",
+      "model_id": "nemotron-3-ultra-550b-a55b-uncensored:free",
+      "plane_key": "nemotron3ultra",
+      "display_name": "Nemotron 3 Ultra",
+      "tier": "M4",
+      "trust_tier": "L4",
+      "access_mode": "api_key",
+      "free_type": "rotating_free",
+      "quota_scope": "per_channel",
+      "S_plan": 0.361,
+      "S_exec": 0.212,
+      "R": 0.472,
+      "E": 0.101,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:nemotron3ultra"
+    },
+    {
+      "provider": "crowllm",
+      "auth_type": "free_account",
+      "model_id": "nemotron-3-ultra-550b-a55b:free",
+      "plane_key": "nemotron3ultra",
+      "display_name": "Nemotron 3 Ultra",
+      "tier": "M4",
+      "trust_tier": "L4",
       "access_mode": "api_key",
       "free_type": "rotating_free",
       "quota_scope": "per_channel",
@@ -9600,6 +9747,31 @@
       "match_rule": "exact:qwen3.527b"
     },
     {
+      "provider": "crowllm",
+      "auth_type": "free_account",
+      "model_id": "jais-3-mova-36b-a4b:free",
+      "plane_key": "jais3mova36ba4b",
+      "display_name": "Jais-3-MoVA-36B-A4B",
+      "tier": "M4",
+      "trust_tier": "L4",
+      "access_mode": "api_key",
+      "free_type": "rotating_free",
+      "quota_scope": "per_channel",
+      "S_plan": "",
+      "S_exec": -0.042,
+      "R": "",
+      "E": -0.042,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:jais3mova36ba4b"
+    },
+    {
       "provider": "huggingface",
       "auth_type": "free_account",
       "model_id": "Qwen/Qwen3.5-35B-A3B",
@@ -9950,6 +10122,56 @@
       "match_rule": "exact:nemotron3.5lightning"
     },
     {
+      "provider": "crowllm",
+      "auth_type": "free_account",
+      "model_id": "nemotron-3.5-lightning-30b-a3b-uncensored:free",
+      "plane_key": "nemotron3.5lightning",
+      "display_name": "Nemotron 3.5 Lightning",
+      "tier": "M4",
+      "trust_tier": "L4",
+      "access_mode": "api_key",
+      "free_type": "rotating_free",
+      "quota_scope": "per_channel",
+      "S_plan": 0.121,
+      "S_exec": -0.168,
+      "R": 0.338,
+      "E": -0.385,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:nemotron3.5lightning"
+    },
+    {
+      "provider": "crowllm",
+      "auth_type": "free_account",
+      "model_id": "nemotron-3.5-lightning-30b-a3b:free",
+      "plane_key": "nemotron3.5lightning",
+      "display_name": "Nemotron 3.5 Lightning",
+      "tier": "M4",
+      "trust_tier": "L4",
+      "access_mode": "api_key",
+      "free_type": "rotating_free",
+      "quota_scope": "per_channel",
+      "S_plan": 0.121,
+      "S_exec": -0.168,
+      "R": 0.338,
+      "E": -0.385,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:nemotron3.5lightning"
+    },
+    {
       "provider": "openrouter",
       "auth_type": "free_account",
       "model_id": "nvidia/nemotron-3.5-lightning:free",
@@ -10080,6 +10302,31 @@
       "provider": "blockrun",
       "auth_type": "free_account",
       "model_id": "poolside/laguna-xs-2.1",
+      "plane_key": "lagunaxs2.1",
+      "display_name": "Laguna XS 2.1",
+      "tier": "M4",
+      "trust_tier": "L4",
+      "access_mode": "api_key",
+      "free_type": "rotating_free",
+      "quota_scope": "per_channel",
+      "S_plan": "",
+      "S_exec": -0.185,
+      "R": "",
+      "E": -0.185,
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:lagunaxs2.1"
+    },
+    {
+      "provider": "crowllm",
+      "auth_type": "free_account",
+      "model_id": "laguna-xs-2.1:free",
       "plane_key": "lagunaxs2.1",
       "display_name": "Laguna XS 2.1",
       "tier": "M4",
@@ -10628,6 +10875,31 @@
       ],
       "upstream_status": "radar_verified",
       "match_rule": "exact:qwen34b"
+    },
+    {
+      "provider": "crowllm",
+      "auth_type": "free_account",
+      "model_id": "nemotron-3.5-bolt-e4b:free",
+      "plane_key": "nemotron3.5bolte4b",
+      "display_name": "Nemotron 3.5 Bolt E4B BF16",
+      "tier": "仅R",
+      "trust_tier": "L4",
+      "access_mode": "api_key",
+      "free_type": "rotating_free",
+      "quota_scope": "per_channel",
+      "S_plan": 0.183,
+      "S_exec": "",
+      "R": 0.183,
+      "E": "",
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "latency": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified",
+      "match_rule": "exact:nemotron3.5bolte4b"
     },
     {
       "provider": "huggingface",
@@ -12076,34 +12348,6 @@
     {
       "provider": "requesty",
       "auth_type": "free_account",
-      "model_id": "mistral/leanstral-1-5",
-      "raw_name": "mistral/leanstral-1-5",
-      "tier": "UNRATED",
-      "capacity": "task",
-      "capacity_reason": "ctx=unknown; RPD=200",
-      "context_window": null,
-      "upstream_sources": [
-        "radar:awesome-free-ai-coding"
-      ],
-      "upstream_status": "radar_verified"
-    },
-    {
-      "provider": "requesty",
-      "auth_type": "free_account",
-      "model_id": "nvidia/nemotron-3-nano-30b-a3b",
-      "raw_name": "nvidia/nemotron-3-nano-30b-a3b",
-      "tier": "UNRATED",
-      "capacity": "task",
-      "capacity_reason": "ctx=unknown; RPD=200",
-      "context_window": null,
-      "upstream_sources": [
-        "radar:awesome-free-ai-coding"
-      ],
-      "upstream_status": "radar_verified"
-    },
-    {
-      "provider": "requesty",
-      "auth_type": "free_account",
       "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
       "raw_name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
       "tier": "UNRATED",
@@ -12698,6 +12942,76 @@
       "tier": "UNRATED",
       "capacity": "burst",
       "capacity_reason": "ctx=unknown; RPD=33 (<100安全线)",
+      "context_window": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified"
+    },
+    {
+      "provider": "crowllm",
+      "auth_type": "free_account",
+      "model_id": "glm-4.6v-flash:free",
+      "raw_name": "glm-4.6v-flash:free",
+      "tier": "UNRATED",
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified"
+    },
+    {
+      "provider": "crowllm",
+      "auth_type": "free_account",
+      "model_id": "particle-1-uncensored:free",
+      "raw_name": "particle-1-uncensored:free",
+      "tier": "UNRATED",
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified"
+    },
+    {
+      "provider": "crowllm",
+      "auth_type": "free_account",
+      "model_id": "particle-1:free",
+      "raw_name": "particle-1:free",
+      "tier": "UNRATED",
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified"
+    },
+    {
+      "provider": "crowllm",
+      "auth_type": "free_account",
+      "model_id": "solar-mini4:free",
+      "raw_name": "solar-mini4:free",
+      "tier": "UNRATED",
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
+      "context_window": null,
+      "upstream_sources": [
+        "radar:awesome-free-ai-coding"
+      ],
+      "upstream_status": "radar_verified"
+    },
+    {
+      "provider": "crowllm",
+      "auth_type": "free_account",
+      "model_id": "typhoon-v2.5-30b-a3b-instruct",
+      "raw_name": "typhoon-v2.5-30b-a3b-instruct",
+      "tier": "UNRATED",
+      "capacity": "burst",
+      "capacity_reason": "ctx=unknown; 限额未知/保守归burst",
       "context_window": null,
       "upstream_sources": [
         "radar:awesome-free-ai-coding"

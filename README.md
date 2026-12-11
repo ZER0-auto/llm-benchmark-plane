@@ -15,7 +15,7 @@
 所有分数以 `DeepSeek V4.1 Flash 1017 = 1.000` 为基准，在 R 与 E 两个源池内分别做留一法交叉验证与相关性门控 RMA 校准，按自然空档切分为五档：
 
 - **M0**（规划，`0.7R + 0.3E ≥ 1.256`）：复杂方案设计、架构拆解与跨模块审查
-- **M1**（执行，`0.3R + 0.7E ≥ 0.938`）：常规编码与工具调用主力
+- **M1**（执行，`0.3R + 0.7E ≥ 0.944`）：常规编码与工具调用主力
 - **M2**（细则执行，`E ≥ 0.691`）：有明确规范时的批量实现与改写
 - **M3**（轻量，`0.491 ≤ E < 0.691`）：简单格式化、摘要与兜底
 - **M4**（`E < 0.491`）：非必要不考虑
@@ -49,12 +49,12 @@
 | **M1** | Muse Wonder 1.0 | 1.073 | 1.030 | 1.104 | 0.999 | — |
 | **M1** | GPT-5.6 Sol | 1.086 | 1.028 | 1.129 | 0.984 | — |
 | **M1** | DeepSeek V4.1 Flash 1017 | 1.000 | 1.000 | 1.000 | 1.000 | cheapllm-shop(burst), chutes(task), huggingface(burst), modelscope(task), navy(burst), opencode(task), ovh(burst) |
+| **M1** | Hy4 | 1.007 | 0.997 | 1.015 | 0.989 | huggingface(burst) |
 | **M1** | Muse Wonder Full | 0.860 | 0.979 | 0.770 | 1.069 | — |
 | **M1** | Amazon Ergo | 0.948 | 0.978 | 0.926 | 1.001 | chutes(task), huggingface(burst) |
 | **M1** | GLM-5.4 | 0.952 | 0.960 | 0.946 | 0.966 | aihubmix(burst), navy(burst) |
-| **M1** | Hy4 | 0.893 | 0.948 | 0.852 | 0.989 | huggingface(burst) |
 
-### M1 / M2 长任务免费渠道（共 40 条 `task` 级，完整 85 渠道见 [`out/free_channels.csv`](out/free_channels.csv)）
+### M1 / M2 长任务免费渠道（共 38 条 `task` 级，完整 86 渠道见 [`out/free_channels.csv`](out/free_channels.csv)）
 
 | 档位 | 模型 | 渠道 | Model ID | 执行 E |
 | --- | --- | --- | --- | ---: |

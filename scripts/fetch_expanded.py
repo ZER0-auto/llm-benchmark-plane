@@ -12,8 +12,10 @@ import csv
 import io
 import json
 import re
+import sys
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
 UA = "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
@@ -371,6 +373,82 @@ def fetch_designarena(url: str) -> dict[str, float]:
     return scores
 
 
+def refresh_release_dates(out_dir=OUT_DIR):
+    """Fail-soft incremental refresh of data/expanded/_release_dates.json.
+
+    Source 1 (authoritative, overrides): Artificial Analysis HLE page embeds the
+    official releaseDate next to each model slug/name.
+    Source 2 (fill-only): OpenRouter catalog, earliest UTC created date per model.
+    Existing entries are always preserved; network errors never destroy the cache.
+    """
+    rd_path = out_dir / "_release_dates.json"
+    merged = {}
+    if rd_path.exists():
+        try:
+            with open(rd_path, encoding="utf-8") as f:
+                merged = dict(json.load(f))
+        except Exception as e:  # noqa: BLE001 - unreadable cache must stay untouched
+            print(f"release dates: existing cache unreadable ({e}), keeping it untouched")
+            return
+    before = len(merged)
+
+    # Source 1: AA HLE page -> official releaseDate (highest priority).
+    try:
+        req = urllib.request.Request(
+            "https://artificialanalysis.ai/evaluations/humanitys-last-exam",
+            headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            page = resp.read().decode("utf-8", "replace")
+        page = page.replace('\\"', '"')
+        pat = re.compile(
+            r'"slug":"([^"]+)","name":"([^"]+)","deprecated":(?:true|false),"releaseDate":"(\d{4}-\d{2}-\d{2})"')
+        n1 = 0
+        for _slug, name, dt in pat.findall(page):
+            merged[name] = dt
+            n1 += 1
+        print(f"release dates: AA HLE official {n1} entries")
+    except Exception as e:  # noqa: BLE001 - fail soft, keep existing cache
+        print(f"release dates: AA HLE fetch failed, keeping existing ({e})")
+
+    # Source 2: OpenRouter catalog -> fill only missing models.
+    try:
+        req = urllib.request.Request(
+            "https://openrouter.ai/api/v1/models", headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            catalog = json.load(resp)
+
+        def norm(s):
+            return re.sub(r"[\s\-_·]", "", s).lower()
+
+        known = {norm(k) for k in merged}
+        earliest = {}
+        for item in catalog.get("data", []):
+            mid = item.get("id") or ""
+            if mid.startswith("openrouter/") or mid.endswith("-latest") or ":extended" in mid:
+                continue
+            short_id = mid.split("/")[-1].split(":")[0]
+            created = item.get("created")
+            if not short_id or not isinstance(created, (int, float)):
+                continue
+            dt = datetime.fromtimestamp(created, timezone.utc).strftime("%Y-%m-%d")
+            if short_id not in earliest or dt < earliest[short_id]:
+                earliest[short_id] = dt
+        n2 = 0
+        for short_id, dt in sorted(earliest.items()):
+            if norm(short_id) in known:
+                continue
+            merged[short_id] = dt
+            known.add(norm(short_id))
+            n2 += 1
+        print(f"release dates: OpenRouter filled {n2} missing entries")
+    except Exception as e:  # noqa: BLE001 - fail soft, keep existing cache
+        print(f"release dates: OpenRouter fetch failed, keeping existing ({e})")
+
+    with open(rd_path, "w", encoding="utf-8") as f:
+        json.dump({k: merged[k] for k in sorted(merged)}, f, indent=2, ensure_ascii=False)
+    print(f"release dates: {before} -> {len(merged)} entries -> {rd_path}")
+
+
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     lb_cache = {}
@@ -469,6 +547,11 @@ def main():
         label = f"{'公开' if is_pub else '私有'} {pool}"
         print(f"  {label}: {len(orgs)} 家独立机构 -> {sorted(orgs)}")
 
+    refresh_release_dates(OUT_DIR)
+
 
 if __name__ == "__main__":
-    main()
+    if "--dates-only" in sys.argv:
+        refresh_release_dates(OUT_DIR)
+    else:
+        main()
