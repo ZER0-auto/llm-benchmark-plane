@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-11T06:50:42Z",
+  "generated_at": "2026-12-11T06:55:42Z",
   "benchmark_ref": {
     "generated_at": "2026-12-05",
     "cuts": {
@@ -1906,7 +1906,7 @@
       "source": "radar:awesome-free-ai-coding",
       "url": "https://raw.githubusercontent.com/mvalentsev/awesome-free-ai-coding/main/configs/opencode.json",
       "status": 200,
-      "ms": 1020,
+      "ms": 158,
       "free_count": 328,
       "error": null
     },
@@ -1914,7 +1914,7 @@
       "source": "radar:awesome-freellm-apis",
       "url": "https://raw.githubusercontent.com/open-free-llm-api/awesome-freellm-apis/main/status.json",
       "status": 200,
-      "ms": 1568,
+      "ms": 141,
       "providers_enriched": 22,
       "error": null
     },
@@ -1922,7 +1922,7 @@
       "source": "radar:ClawLabsAI/free-ai-models",
       "url": "https://raw.githubusercontent.com/ClawLabsAI/free-ai-models/main/data/models.json",
       "status": 200,
-      "ms": 1222,
+      "ms": 127,
       "free_count": 14,
       "error": null
     },
@@ -1930,7 +1930,7 @@
       "source": "official:nvidia",
       "url": "https://integrate.api.nvidia.com/v1/models",
       "status": 200,
-      "ms": 1745,
+      "ms": 185,
       "free_count": 24,
       "error": null
     },
@@ -1938,7 +1938,7 @@
       "source": "official:modelscope",
       "url": "https://api-inference.modelscope.cn/v1/models",
       "status": 200,
-      "ms": 292,
+      "ms": 938,
       "free_count": 42,
       "error": null
     },
@@ -1946,7 +1946,7 @@
       "source": "official:huggingface",
       "url": "https://router.huggingface.co/v1/models",
       "status": 200,
-      "ms": 2401,
+      "ms": 246,
       "free_count": 102,
       "error": null
     },
@@ -1954,7 +1954,7 @@
       "source": "official:chutes",
       "url": "https://llm.chutes.ai/v1/models",
       "status": 200,
-      "ms": 7276,
+      "ms": 158,
       "free_count": 27,
       "error": null
     },
@@ -1962,7 +1962,7 @@
       "source": "official:sambanova",
       "url": "https://api.sambanova.ai/v1/models",
       "status": 200,
-      "ms": 2009,
+      "ms": 293,
       "free_count": 4,
       "error": null
     },
@@ -1970,7 +1970,7 @@
       "source": "official:opencode",
       "url": "https://opencode.ai/zen/v1/models",
       "status": 200,
-      "ms": 1035,
+      "ms": 226,
       "free_count": 11,
       "error": null
     },
@@ -1978,7 +1978,7 @@
       "source": "official:kilo",
       "url": "https://api.kilo.ai/api/openrouter/models",
       "status": 200,
-      "ms": 2482,
+      "ms": 338,
       "free_count": 19,
       "error": null
     },
@@ -1986,7 +1986,7 @@
       "source": "official:requesty",
       "url": "https://router.requesty.ai/v1/models",
       "status": 200,
-      "ms": 4980,
+      "ms": 517,
       "free_count": 4,
       "error": null
     },
@@ -1994,7 +1994,7 @@
       "source": "official:openrouter",
       "url": "https://openrouter.ai/api/v1/models",
       "status": 200,
-      "ms": 2166,
+      "ms": 205,
       "free_count": 14,
       "error": null
     },
@@ -2002,7 +2002,7 @@
       "source": "official:navy",
       "url": "https://api.navy/v1/models",
       "status": 200,
-      "ms": 3219,
+      "ms": 822,
       "free_count": 77,
       "error": null
     },
@@ -2010,7 +2010,7 @@
       "source": "official:ovh",
       "url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models",
       "status": 200,
-      "ms": 1908,
+      "ms": 756,
       "free_count": 22,
       "error": null
     },
@@ -2018,7 +2018,7 @@
       "source": "official:routeway",
       "url": "https://api.routeway.ai/v1/models",
       "status": 200,
-      "ms": 2250,
+      "ms": 203,
       "free_count": 6,
       "error": null
     },
@@ -2026,7 +2026,7 @@
       "source": "official:fireworks-ai",
       "url": "https://api.fireworks.ai/inference/v1/models",
       "status": 401,
-      "ms": 1775,
+      "ms": 178,
       "free_count": 0,
       "error": "HTTP 401"
     },
@@ -2034,7 +2034,7 @@
       "source": "official:aihubmix",
       "url": "https://aihubmix.com/v1/models",
       "status": 200,
-      "ms": 2924,
+      "ms": 158,
       "free_count": 0,
       "error": null
     }
@@ -2754,8 +2754,8 @@
       "R": 0.888,
       "E": 0.862,
       "capacity": "task",
-      "capacity_reason": "ctx=131k(需压缩); 可持续配额(Ultra-fast RDU inference, free tier RP)",
-      "context_window": 131072,
+      "capacity_reason": "ctx=1048k; 可持续配额(Ultra-fast RDU inference, free tier RP)",
+      "context_window": 1048576,
       "latency": null,
       "upstream_sources": [
         "official:sambanova"
@@ -6369,8 +6369,8 @@
       "R": 0.485,
       "E": 0.181,
       "capacity": "task",
-      "capacity_reason": "ctx=262k; 可持续配额(Ultra-fast RDU inference, free tier RP)",
-      "context_window": 262144,
+      "capacity_reason": "ctx=131k(需压缩); 可持续配额(Ultra-fast RDU inference, free tier RP)",
+      "context_window": 131072,
       "latency": null,
       "upstream_sources": [
         "official:sambanova"
