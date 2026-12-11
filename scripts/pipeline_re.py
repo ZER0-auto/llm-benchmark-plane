@@ -1560,17 +1560,27 @@ def main():
             free_map.setdefault(pk, []).append(f"{m['provider']}({m['capacity']})")
 
     release_dates_map = {}
+    rd_direct = {}
+    rd_alias = {}
     rd_file = DATA / "expanded" / "_release_dates.json"
     if rd_file.exists():
         for raw_nm, dt in json.load(open(rd_file, encoding="utf-8")).items():
-            ck, _, _, _ = canon_expanded_name(raw_nm)
-            bk = ck.split("@")[0]
-            # v3.17: Stage-2 auto-merge aliases must resolve before the date lookup,
-            # otherwise the merged-away key never finds its release date.
-            if bk in auto_merge_map:
-                bk = auto_merge_map[bk][0]
-            if bk and (bk not in release_dates_map or dt > release_dates_map[bk]):
-                release_dates_map[bk] = dt
+            # v3.19: also map hyphenated single-digit versions (e.g. solar-mini-4-5 -> 4.5)
+            # and merge via earliest-wins (<) since third-party listings never precede release.
+            # Prefer direct normalized matches over rolling-alias redirects (e.g. Muse Spark -> 1.3).
+            cands = {raw_nm, re.sub(r"(?<!\d)(\d)-(\d)(?!\d)", r"\1.\2", raw_nm)}
+            for cand_nm in cands:
+                ck, _, _, _ = canon_expanded_name(cand_nm)
+                bk0 = ck.split("@")[0]
+                bk = auto_merge_map[bk0][0] if bk0 in auto_merge_map else bk0
+                if not bk:
+                    continue
+                raw_flat = re.sub(r"[\s\-_·]+", "", cand_nm.strip()).lower()
+                is_direct = (raw_flat not in ALIAS) and (bk0 not in auto_merge_map)
+                bucket = rd_direct if is_direct else rd_alias
+                if bk not in bucket or dt < bucket[bk]:
+                    bucket[bk] = dt
+        release_dates_map = {**rd_alias, **rd_direct}
 
     # v3.17: dynamic Beijing-time "today" drives every recency decision (no fixed date).
     today_bjt = (_dt.now(_tz.utc) + _td(hours=8)).date()

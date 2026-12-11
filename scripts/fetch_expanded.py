@@ -22,6 +22,24 @@ UA = "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/craw
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "data" / "expanded"
 
+# v3.19: HuggingFace Hub orgs queried for model repo createdAt dates, plus a
+# suffix filter that drops derivative/quantization repos (never a base release).
+HF_RELEASE_ORGS = ("Qwen", "zai-org", "THUDM", "MiniMaxAI", "moonshotai", "deepseek-ai",
+                   "stepfun-ai", "inclusionAI", "upstage", "mistralai", "nvidia",
+                   "meta-llama", "google", "openai")
+_HF_SKIP_RE = re.compile(r"(?:tokenizer|gguf|fp8|fp4|bf16|nvfp4|awq|gptq|int4|int8|bnb|mlx|exl2|onnx)$", re.I)
+
+
+def _merge_earliest(merged, key, dt):
+    """Keep the earliest well-formed date per key; later listings never win."""
+    if not key or not dt or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(dt)):
+        return False
+    cur = merged.get(key)
+    if cur is None or dt < cur:
+        merged[key] = dt
+        return True
+    return False
+
 # (source_id, org, pool, is_public, kind, target, note)
 EXPANDED_REGISTRY = [
     # --- LiveBench 2.0 (Abacus.AI, private contamination-free rolling sets) ---
@@ -376,10 +394,13 @@ def fetch_designarena(url: str) -> dict[str, float]:
 def refresh_release_dates(out_dir=OUT_DIR):
     """Fail-soft incremental refresh of data/expanded/_release_dates.json.
 
-    Source 1 (authoritative, overrides): Artificial Analysis HLE page embeds the
-    official releaseDate next to each model slug/name.
-    Source 2 (fill-only): OpenRouter catalog, earliest UTC created date per model.
-    Existing entries are always preserved; network errors never destroy the cache.
+    v3.19: every source merges earliest-wins (``_merge_earliest``), because a
+    third-party listing can only appear after the real release, never before.
+    Source 1: Artificial Analysis HLE page embeds the official releaseDate.
+    Source 2: OpenRouter catalog, earliest UTC created date per model.
+    Source 3: HuggingFace Hub model repo createdAt across HF_RELEASE_ORGS.
+    Existing entries are preserved unless a strictly earlier date is found;
+    network errors never destroy the cache.
     """
     rd_path = out_dir / "_release_dates.json"
     merged = {}
@@ -404,23 +425,19 @@ def refresh_release_dates(out_dir=OUT_DIR):
             r'"slug":"([^"]+)","name":"([^"]+)","deprecated":(?:true|false),"releaseDate":"(\d{4}-\d{2}-\d{2})"')
         n1 = 0
         for _slug, name, dt in pat.findall(page):
-            merged[name] = dt
-            n1 += 1
-        print(f"release dates: AA HLE official {n1} entries")
+            if _merge_earliest(merged, name, dt):
+                n1 += 1
+        print(f"release dates: AA HLE official {n1} entries merged")
     except Exception as e:  # noqa: BLE001 - fail soft, keep existing cache
         print(f"release dates: AA HLE fetch failed, keeping existing ({e})")
 
-    # Source 2: OpenRouter catalog -> fill only missing models.
+    # Source 2: OpenRouter catalog -> earliest date per model, earliest-wins merge.
     try:
         req = urllib.request.Request(
             "https://openrouter.ai/api/v1/models", headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=60) as resp:
             catalog = json.load(resp)
 
-        def norm(s):
-            return re.sub(r"[\s\-_·]", "", s).lower()
-
-        known = {norm(k) for k in merged}
         earliest = {}
         for item in catalog.get("data", []):
             mid = item.get("id") or ""
@@ -435,14 +452,32 @@ def refresh_release_dates(out_dir=OUT_DIR):
                 earliest[short_id] = dt
         n2 = 0
         for short_id, dt in sorted(earliest.items()):
-            if norm(short_id) in known:
-                continue
-            merged[short_id] = dt
-            known.add(norm(short_id))
-            n2 += 1
-        print(f"release dates: OpenRouter filled {n2} missing entries")
+            if _merge_earliest(merged, short_id, dt):
+                n2 += 1
+        print(f"release dates: OpenRouter merged {n2} entries")
     except Exception as e:  # noqa: BLE001 - fail soft, keep existing cache
         print(f"release dates: OpenRouter fetch failed, keeping existing ({e})")
+
+    # Source 3: HuggingFace Hub repo createdAt (single-org failure stays fail-soft).
+    n3 = 0
+    for org in HF_RELEASE_ORGS:
+        try:
+            req = urllib.request.Request(
+                f"https://huggingface.co/api/models?author={org}&sort=createdAt&direction=-1&limit=25",
+                headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                items = json.load(resp)
+        except Exception as e:  # noqa: BLE001 - one org outage must not abort the rest
+            print(f"release dates: HF Hub {org} fetch failed, skipping ({e})")
+            continue
+        for item in items if isinstance(items, list) else []:
+            mid = (item.get("id") or "").split("/")[-1]
+            dt = (item.get("createdAt") or "")[:10]
+            if _HF_SKIP_RE.search(mid):
+                continue
+            if _merge_earliest(merged, mid, dt):
+                n3 += 1
+    print(f"release dates: HF Hub merged {n3} entries")
 
     with open(rd_path, "w", encoding="utf-8") as f:
         json.dump({k: merged[k] for k in sorted(merged)}, f, indent=2, ensure_ascii=False)

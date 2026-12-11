@@ -170,7 +170,7 @@
 169,M4,Mistral Medium 3.5 128B,mistralmedium3.5128b,default,default,仅执行,,0.211,,0.211,,0,1,1,,,bl_swebench_verified
 170,M4,MiniMax M2,minimaxm2,default,default,仅执行,,0.205,,0.205,,0,2,2,aihubmix(burst),,sierra_tau_bench+andon_vending2
 171,M4,K-EXAONE 2.0,kexaone2.0,default,default,双池,0.343,0.262,0.403,0.202,E单源收缩(-0.27→0.20),3,1,4,,bl_hmmtfeb2026+bl_ifbench+bl_ifeval,bl_swebench_verified
-172,M4,GLM 5,glm5,default,default,双池,0.4,0.285,0.486,0.198,,14,12,26,"aihubmix(burst), huggingface(burst)",arc_agi_2+gpqa_diamond+aime_pub+matharena+bl_lisanbench+simplebench+lmarena_text+ppbench+thudm_longbench_v2+supergpqa+bl_browsecomp+bl_hmmtfeb2026+bl_ifeval+bl_wideresearch,sakana_ale_bench+bl_cybergym+bl_nl2repo+bl_deepswe11+sierra_tau_bench+designarena_webdev+andon_vending2+nebius_swe_rebench+bl_reactnative+bl_swebench_multilingual+bl_swebench_pro+bl_swebench_verified
+172,M4,GLM 5,glm5,default,default,双池,0.4,0.285,0.486,0.198,,14,12,26,aihubmix(burst),arc_agi_2+gpqa_diamond+aime_pub+matharena+bl_lisanbench+simplebench+lmarena_text+ppbench+thudm_longbench_v2+supergpqa+bl_browsecomp+bl_hmmtfeb2026+bl_ifeval+bl_wideresearch,sakana_ale_bench+bl_cybergym+bl_nl2repo+bl_deepswe11+sierra_tau_bench+designarena_webdev+andon_vending2+nebius_swe_rebench+bl_reactnative+bl_swebench_multilingual+bl_swebench_pro+bl_swebench_verified
 173,M4,Manus 1.0,manus1.0,default,manus,仅执行,,0.194,,0.194,,0,1,1,,,scale_rli
 174,M4,Manus 1.5,manus1.5,default,manus,仅执行,,0.194,,0.194,,0,1,1,,,scale_rli
 175,M4,GPT 5.2 [medium],gpt5.2@medium,medium,medium,仅执行,,0.194,,0.194,,0,1,1,,,scale_rli

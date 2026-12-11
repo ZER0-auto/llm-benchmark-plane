@@ -1087,6 +1087,36 @@ class TestBenchmarkRE(unittest.TestCase):
             self.assertNotIn(self.by_key["swe2.1"]["tier"], ("M0", "M1"),
                              f"SWE-2.1 over-promoted to {self.by_key['swe2.1']['tier']}")
 
+    # 38. v3.19: earliest-wins release dates (AA/OpenRouter/HF Hub) + rolling-alias guard
+    def test_38_release_date_earliest_wins(self):
+        fe_src = (SCRIPTS / "fetch_expanded.py").read_text(encoding="utf-8")
+        self.assertIn("_merge_earliest", fe_src,
+                      "fetch_expanded.py lost the earliest-wins merge helper")
+        self.assertIn("HF_RELEASE_ORGS", fe_src,
+                      "fetch_expanded.py lost the HuggingFace Hub org source")
+        self.assertNotIn("merged[name] = dt", fe_src,
+                         "refresh_release_dates still overwrites existing dates unconditionally")
+
+        pre_src = (SCRIPTS / "pipeline_re.py").read_text(encoding="utf-8")
+        self.assertNotIn("dt > release_dates_map[bk]", pre_src,
+                         "release_dates_map still lets a later date win")
+        self.assertTrue("dt < bucket[bk]" in pre_src or "dt < release_dates_map[bk]" in pre_src,
+                        "release_dates_map merge is not earliest-wins")
+
+        def rd(key):
+            self.assertIn(key, self.by_key, f"Missing model {key}")
+            val = self.by_key[key].get("release_date", "")
+            self.assertRegex(val, r"^\d{4}-\d{2}-\d{2}$", f"{key} has invalid release_date: {val!r}")
+            return val
+
+        for key, latest in (("glm5.4", "2026-11-23"),
+                            ("solarmini4.5", "2026-11-24"),
+                            ("ling3.2flash", "2026-11-13")):
+            val = rd(key)
+            self.assertLessEqual(val, latest, f"{key} release_date regressed to {val}")
+        self.assertEqual(rd("musespark1.3"), "2026-09-02",
+                         "musespark1.3 polluted by the rolling 'Muse Spark' alias")
+
 
 if __name__ == "__main__":
     unittest.main()
