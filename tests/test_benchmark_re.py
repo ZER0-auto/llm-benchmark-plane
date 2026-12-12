@@ -1269,6 +1269,74 @@ class TestBenchmarkRE(unittest.TestCase):
                     bad.append(("press", tx, ty, round(cy, 1), round(abs(ly - cy), 1)))
         self.assertEqual(bad, [], f"{len(bad)} model labels cross/press a cut line: {bad[:5]}")
 
+    # 41. v3.21: dynamic Vals/AA fallback canonicalization + off-peak cron
+    def test_41_dynamic_vals_aa_fallback_and_non_hourly_cron(self):
+        import re
+        sys.path.insert(0, str(SCRIPTS))
+        import pipeline_re as pre
+
+        vals = pre.load_vals()
+        vals_keys = {r["key"].split("@")[0] for rs in vals.values() for r in rs}
+        for k in ("gemini4neon", "museember1.1", "glm5.4", "opus4.7"):
+            self.assertIn(k, vals_keys, f"Vals dynamic fallback missed {k}")
+
+        aa = pre.load_aa()
+        aa_rows = [r for rs in aa.values() for r in rs]
+        aa_keys = {r["key"].split("@")[0] for r in aa_rows}
+        for k in ("kimik3", "deepseekv4.1flash", "step5preview"):
+            self.assertIn(k, aa_keys, f"AA dynamic fallback missed {k}")
+        low = [r for r in aa_rows if r["raw_name"] == "gpt-6-1-sol-low"]
+        self.assertTrue(low, "AA fallback dropped the GPT-6.1 Sol low variant")
+        for r in low:
+            self.assertNotEqual(r["key"], "gpt6.1sol",
+                                "GPT-6.1 Sol (Low) polluted the default gpt6.1sol tier")
+            self.assertIn("@low", r["key"], f"AA low tier lost in key {r['key']}")
+
+        wf = (BASE / ".github" / "workflows" / "daily-update.yml").read_text(encoding="utf-8")
+        m = re.search(r"cron:\s*'([^']+)'", wf)
+        self.assertIsNotNone(m, "daily-update.yml lost its cron schedule")
+        self.assertNotEqual(m.group(1).split()[0], "0",
+                            "cron still fires on the congested hour boundary")
+
+    # 42. v3.21: 15-day new-model dual-axis sparse EB completion
+    def test_42_new_model_15d_sparse_axis_eb(self):
+        sys.path.insert(0, str(SCRIPTS))
+        import pipeline_re as pre
+
+        self.assertTrue(hasattr(pre, "stabilize_new_model_sparse_axis"),
+                        "pipeline_re.py lost stabilize_new_model_sparse_axis")
+        fn = pre.stabilize_new_model_sparse_axis
+
+        R, E, note = fn(1.360, 1.504, 0.099, 0.195, 3, 3, 0, delta_fam=0.005)
+        self.assertGreater(R, 1.445, f"sparse R not completed: {R}")
+        self.assertAlmostEqual(E, 1.504, places=9)
+        self.assertIn("新模型双轴补全", note)
+        self.assertTrue(note.startswith("R"), note)
+
+        R15, E15, note15 = fn(1.360, 1.504, 0.099, 0.195, 3, 3, 15, delta_fam=0.005)
+        self.assertEqual((R15, E15, note15), (1.360, 1.504, ""),
+                         "stabilizer must expire at day 15")
+
+        Rw, Ew, notew = fn(1.360, 1.504, 0.30, 0.195, 3, 3, 0, delta_fam=0.005)
+        self.assertEqual((Rw, Ew, notew), (1.360, 1.504, ""),
+                         "fully covered R must never be moved")
+
+        Rs, Es, notes = fn(1.360, 1.504, 0.099, 0.195, 3, 1, 0, delta_fam=0.005)
+        self.assertEqual((Rs, Es, notes), (1.360, 1.504, ""),
+                         "single-org opposite axis must not trigger")
+
+        Re, Ee, notee = fn(1.504, 1.300, 0.195, 0.099, 3, 3, 0, delta_fam=0.005)
+        self.assertGreater(Ee, 1.40, f"sparse E not completed symmetrically: {Ee}")
+        self.assertAlmostEqual(Re, 1.504, places=9)
+        self.assertTrue(notee.startswith("E新模型双轴补全"), notee)
+
+        r = self.by_key["gpt6.3astra"]
+        self.assertTrue(r.get("is_new"), "GPT-6.3 Astra not flagged is_new")
+        self.assertIn("新模型双轴补全", r.get("shrink_note", ""),
+                      f"GPT-6.3 Astra shrink_note={r.get('shrink_note')!r}")
+        self.assertEqual(r["tier"], "M0", f"GPT-6.3 Astra tier={r['tier']}")
+        self.assertEqual(r["rank"], 1, f"GPT-6.3 Astra rank={r['rank']}")
+
 
 if __name__ == "__main__":
     unittest.main()

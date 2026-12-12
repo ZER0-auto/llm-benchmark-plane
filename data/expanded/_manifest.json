@@ -5,7 +5,7 @@
     "pool": "R",
     "public": false,
     "note": "LiveBench 2.0 Reasoning",
-    "count": 46
+    "count": 47
   },
   {
     "id": "lb2_research",
@@ -13,7 +13,7 @@
     "pool": "R",
     "public": false,
     "note": "LiveBench 2.0 Research",
-    "count": 46
+    "count": 47
   },
   {
     "id": "lb2_data_analysis",
@@ -21,7 +21,7 @@
     "pool": "R",
     "public": false,
     "note": "LiveBench 2.0 Data Analysis",
-    "count": 46
+    "count": 47
   },
   {
     "id": "lb2_coding",
@@ -29,7 +29,7 @@
     "pool": "E",
     "public": false,
     "note": "LiveBench 2.0 Coding",
-    "count": 46
+    "count": 47
   },
   {
     "id": "lb2_agentic",
@@ -37,7 +37,7 @@
     "pool": "E",
     "public": false,
     "note": "LiveBench 2.0 Agentic",
-    "count": 46
+    "count": 47
   },
   {
     "id": "lb2_design",
@@ -45,7 +45,7 @@
     "pool": "E",
     "public": false,
     "note": "LiveBench 2.0 Design",
-    "count": 46
+    "count": 47
   },
   {
     "id": "scale_hle_diamond",
@@ -174,7 +174,7 @@
     "pool": "R",
     "public": false,
     "note": "Pydantic Research Deck",
-    "count": 48
+    "count": 51
   },
   {
     "id": "pydantic_sql",
@@ -182,7 +182,7 @@
     "pool": "E",
     "public": false,
     "note": "Pydantic SQL Data Analysis",
-    "count": 48
+    "count": 51
   },
   {
     "id": "pydantic_ui",
@@ -702,7 +702,7 @@
     "pool": "E",
     "public": true,
     "note": "Terminal-Bench 2.1",
-    "count": 56
+    "count": 57
   },
   {
     "id": "bl_vulcanbench",
@@ -774,7 +774,7 @@
     "pool": "E",
     "public": false,
     "note": "Pydantic Structured Output",
-    "count": 48
+    "count": 51
   },
   {
     "id": "bl_yc_bench",

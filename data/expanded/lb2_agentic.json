@@ -27,6 +27,7 @@
     "gpt-6.1-terra": 55.3,
     "gpt-6.2-astra": 70.8,
     "gpt-6.2-sol": 63.6,
+    "gpt-6.3-astra": 74.4,
     "grok-4.6": 18.7,
     "grok-4.7": 45.3,
     "inkling-2-mini": 18.9,

@@ -510,21 +510,57 @@ def load_shishan():
                     "value": 100.0 * sig(th[v["name"]] - shift)})
     return out
 
+_VENDOR_PREFIX_RE = re.compile(r"^[^/\s]+/")
+_DATE8_SUFFIX_RE = re.compile(r"[-_]?(?:19|20)\d{6}$")
+_DATE4_SUFFIX_RE = re.compile(r"[-_](\d{4})$")
+_THINK_SUFFIX_RE = re.compile(
+    r"[-_](?=(?:thinking|reasoning|low|medium|high|xhigh|max|minimal)$)", re.I)
+
+
+def _fallback_vals_canon(raw_model):
+    """v3.21: canonicalize an unmapped Vals model id with zero per-model table.
+
+    Structural pipeline: vendor prefix -> '_' to '-' -> date suffix ->
+    version hyphen to dot ('4-7' -> '4.7') -> thinking-tier hyphen to space
+    (so canon_expanded_name's trailing-effort parser can still emit
+    '@low' / '@medium') -> canon_expanded_name.
+    """
+    s = (raw_model or "").strip()
+    s = _VENDOR_PREFIX_RE.sub("", s)
+    s = s.replace("_", "-")
+    s = _DATE8_SUFFIX_RE.sub("", s)
+    m = _DATE4_SUFFIX_RE.search(s)
+    if m:
+        mm, dd = int(m.group(1)[:2]), int(m.group(1)[2:])
+        if 1 <= mm <= 12 and 1 <= dd <= 31:
+            s = s[:m.start()]
+    s = re.sub(r"(?<![0-9])(\d)-(\d)(?![0-9])", r"\1.\2", s)
+    s = _THINK_SUFFIX_RE.sub(" ", s)
+    return canon_expanded_name(s)
+
+
 def load_vals():
     agg = {}
     for r in csv.DictReader(open(DATA / "vals/vals_rows.csv", encoding="utf-8-sig")):
         if r["slug"] not in CORE_SOURCES: continue
         name = VALS_MAP.get(r["model"])
-        if not name: continue
+        if name:
+            bname, eb, etag = parse_name_and_effort(name)
+            k, disp, etag = make_key(bname, eb), make_display(bname, eb), "default"
+        else:
+            # v3.21: dynamic fallback - an unmapped Vals id is canonicalized
+            # structurally (vendor/date/version/thinking suffix), never by
+            # hardcoding a model name. Keep the parsed effort bucket and tag.
+            k, disp, eb, etag = _fallback_vals_canon(r["model"])
+            if not k or len(k) < 3:
+                continue
         try: acc = float(r["accuracy"])
         except Exception: continue
-        bname, eb, etag = parse_name_and_effort(name)
-        k = make_key(bname, eb)
         a = agg.setdefault(r["slug"], {})
         cur = a.get(k)
         if cur is None or acc > cur["value"]:
-            a[k] = {"key": k, "name": make_display(bname, eb), "raw_name": r["model"],
-                    "effort": eb, "effort_tag": "default",
+            a[k] = {"key": k, "name": disp, "raw_name": r["model"],
+                    "effort": eb, "effort_tag": etag,
                     "version": r.get("updated", ""), "date": (r.get("updated") or "")[:10], "value": acc}
     return {s: list(v.values()) for s, v in agg.items()}
 
@@ -533,14 +569,24 @@ def load_aa():
     for r in csv.DictReader(open(DATA / "aa/aa_rows.csv", encoding="utf-8-sig")):
         if r["source_id"] not in CORE_SOURCES: continue
         k = AA_MAP.get(r["model_slug"])
-        if not k: continue
-        k = norm_base(k)
+        if k:
+            k = norm_base(k)
+            bname, eb, etag = parse_name_and_effort(r["model_name"])
+            disp = bname
+        else:
+            # v3.21: dynamic fallback for unmapped AA slugs. Drop the
+            # leaderboard's ", Default Fallback" marker, canonicalize the
+            # display name, and keep non-default tiers (@low / @medium) so a
+            # variant can never overwrite the default model's evidence.
+            clean_nm = re.sub(r",\s*Default Fallback", "", r["model_name"] or "").strip()
+            k, disp, eb, etag = canon_expanded_name(clean_nm)
+            if not k or len(k) < 3:
+                continue
         try: val = float(r["score"])
         except Exception: continue
-        bname, eb, etag = parse_name_and_effort(r["model_name"])
         agg.setdefault(r["source_id"], []).append({
-            "key": k, "name": bname, "raw_name": r["model_slug"],
-            "effort": "default", "effort_tag": etag,
+            "key": k, "name": disp, "raw_name": r["model_slug"],
+            "effort": eb, "effort_tag": etag,
             "version": "aa-live", "date": (r.get("fetched_at") or "")[:10], "value": val})
     return agg
 
@@ -555,6 +601,7 @@ EFF_MAP_CANON = {
     "gemini4argon": "Gemini 4 Argon",
     "gemini4hydrogen": "Gemini 4 Hydrogen",
     "gpt6.2astra": "GPT-6.2 Astra",
+    "gpt6.3astra": "GPT-6.3 Astra",
     "gpt6.2sol": "GPT-6.2 Sol",
     "gpt6.1sol": "GPT-6.1 Sol",
     "gpt6.1terra": "GPT-6.1 Terra",
@@ -912,6 +959,50 @@ def _all_public(sids):
 def _sparse_evidence(n_orgs, w_sum, all_pub):
     """An axis is sparse when its total weight is thin for its org/board shape."""
     return (w_sum < EB_FULL) or (n_orgs == 1 and w_sum < 0.12) or (all_pub and w_sum < 0.08)
+
+
+def stabilize_new_model_sparse_axis(R, E, wR, wE, n_oR, n_oE, age_days,
+                                    delta_fam=0.0, max_days=15, full_w=0.30,
+                                    min_gap=0.05):
+    """v3.21: 15-day new-model dual-axis completion for a sparse single axis.
+
+    A just-released model often has solid evidence on one axis and a thin
+    handful of boards on the other. Its two axes must agree on the same
+    checkpoint, so the sparse axis is pulled toward the opposite axis (offset
+    by the family's inherited R-E skew, clamped to +-0.08) with a
+    freshness-decayed pseudo-count tau. No model name, date or tier interval is
+    hardcoded: the window, freshness and weights are all parameters.
+
+    Returns (R, E, note); the note is '' when nothing moved.
+    """
+    try:
+        age = float(age_days)
+    except (TypeError, ValueError):
+        return R, E, ""
+    if R is None or E is None or not (0 <= age < max_days):
+        return R, E, ""
+    fresh = (max_days - age) / float(max_days)
+    d_fam = max(-0.08, min(0.08, float(delta_fam or 0.0)))
+    # Sparse R: only when E is the better-covered side and backed by >= 2 orgs.
+    if wR < full_w and wE > wR and n_oE >= 2:
+        r_prior = E + d_fam
+        if R < r_prior - min_gap:
+            tau = min(wE, full_w - wR) * fresh
+            if tau > 1e-12:
+                r_new = (wR * R + tau * r_prior) / (wR + tau)
+                if r_new - R > 0.01:
+                    return r_new, E, f"R新模型双轴补全({R:.2f}→{r_new:.2f})"
+    # Sparse E: exact mirror.
+    if wE < full_w and wR > wE and n_oR >= 2:
+        e_prior = R - d_fam
+        if E < e_prior - min_gap:
+            tau = min(wR, full_w - wE) * fresh
+            if tau > 1e-12:
+                e_new = (wE * E + tau * e_prior) / (wE + tau)
+                if e_new - E > 0.01:
+                    return R, e_new, f"E新模型双轴补全({E:.2f}→{e_new:.2f})"
+    return R, E, ""
+
 
 def publisher_of(sid):
     return SOURCES.get(sid, {}).get("org", ORG_MAP_CORE.get(sid, "other"))
@@ -1677,6 +1768,7 @@ def main():
                             lk),
         )
         lineage_final_R, lineage_final_E = {}, {}
+        lineage_final_pairs = {}
 
         p_rows = []
         for k in ordered_keys:
@@ -1794,6 +1886,37 @@ def main():
                         R = R_eb
                         shrink_note = (shrink_note + "; " if shrink_note else "") + f"R低覆盖收缩({R_raw:.2f}→{R_eb:.2f})"
 
+            # v3.21: recency + release date move ahead of lineage registration so a
+            # brand-new model can be stabilized before it seeds its family lineage.
+            base_k = k.split("@")[0]
+            rel_dt = release_dates_map.get(base_k, "")
+            age_days = None
+            if rel_dt:
+                try:
+                    y1, m1, d1 = map(int, rel_dt.split("-"))
+                    age_days = (today_bjt - _date(y1, m1, d1)).days
+                except Exception:
+                    age_days = None
+            is_new = age_days is not None and 0 <= age_days <= 15
+
+            # v3.21: a just-released model with one thin axis inherits its family's
+            # R-E skew from the nearest mature predecessor and gets the sparse axis
+            # completed toward the opposite axis (freshness-decayed, zero hardcoding).
+            if (is_new and effort_of[k] == "default" and R is not None
+                    and E is not None and len(orgs_all) >= 2):
+                _delta_fam = 0.0
+                if k in key_lineage:
+                    _fam_key, _ord_k = key_lineage[k]
+                    _mature = [t for t in lineage_final_pairs.get(_fam_key, [])
+                               if t[0] < _ord_k]
+                    if _mature:
+                        _, _R_prev, _E_prev = max(_mature, key=lambda t: t[0])
+                        _delta_fam = _R_prev - _E_prev
+                R, E, _nm_note = stabilize_new_model_sparse_axis(
+                    R, E, wR_sum, wE_sum, n_oR, n_oE, age_days, delta_fam=_delta_fam)
+                if _nm_note:
+                    shrink_note = (shrink_note + "; " if shrink_note else "") + _nm_note
+
             # v3.18: register a predecessor anchor only when the axis is backed by
             # >= 3 boards from >= 2 independent orgs (a single board must never seed
             # the lineage prior and self-promote into M1/M0).
@@ -1803,6 +1926,8 @@ def main():
                     lineage_final_R.setdefault(_fam_key, []).append((_ord_k, R))
                 if len(pE) >= 3 and n_oE >= 2:
                     lineage_final_E.setdefault(_fam_key, []).append((_ord_k, E))
+                if len(pR) >= 3 and n_oR >= 2 and len(pE) >= 3 and n_oE >= 2:
+                    lineage_final_pairs.setdefault(_fam_key, []).append((_ord_k, R, E))
 
             if R is not None and E is not None:
                 s_plan = 0.70 * R + 0.30 * E
@@ -1819,14 +1944,6 @@ def main():
             err_r = round(math.sqrt(sum((rel_R[s]["loo_rmse"] ** 2) for _, _, s in pR if s in rel_R)) / len(pR), 3) if pR else ""
             err_e = round(math.sqrt(sum((rel_E[s]["loo_rmse"] ** 2) for _, _, s in pE if s in rel_E)) / len(pE), 3) if pE else ""
             is_preview = (avail != "双池") or (len(pR) + len(pE) <= 2)
-            rel_dt = release_dates_map.get(base_k, "")
-            is_new = False
-            if rel_dt:
-                try:
-                    y1, m1, d1 = map(int, rel_dt.split("-"))
-                    is_new = 0 <= (today_bjt - _date(y1, m1, d1)).days <= 14
-                except Exception:
-                    pass
             p_rows.append({
                 "name": names[k], "key": k, "vendor": infer_vendor(k, names[k]), "effort": effort_of[k],
                 "effort_tags": "/".join(tags) if tags else "default",
@@ -1875,7 +1992,8 @@ def main():
         # v3.16: M0 改为二阶段连续 FCM（先 k=3 取上 frontier，再 k=2 二分出真正的 M0 精英带），
         # M1 与 M0 严格解耦（在全部 upper_exec 上 k=4 取第 2 条切线），M2/M3 在 rem_e_pos 上中位池
         # 拟合 k=3；最后只保留与绘图一致的纯视觉断层居中对齐。
-        main_dual = [r for r in p_rows if r["avail"] == "双池" and r["effort"] == "default" and r["n_total"] >= 3]
+        main_dual = [r for r in p_rows if r["avail"] == "双池" and r["effort"] == "default"
+                     and r["n_total"] >= 3 and not r.get("is_new")]
         dual_plan_pos = [float(r["S_plan"]) for r in main_dual if r["S_plan"] != "" and float(r["S_plan"]) >= 0.0]
         med_plan = statistics.median(dual_plan_pos) if dual_plan_pos else 0.0
         upper_plan = [x for x in dual_plan_pos if x >= med_plan]

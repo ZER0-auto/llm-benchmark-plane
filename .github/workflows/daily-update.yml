@@ -2,8 +2,8 @@ name: Daily Benchmark Update
 
 on:
   schedule:
-    # UTC 22:00 = 北京时间次日 06:00，避开 UTC 00:00 的调度拥堵高峰
-    - cron: '0 22 * * *'
+    # UTC 21:37 = 北京时间次日 05:37，错峰避开 GitHub Actions 整点调度拥堵
+    - cron: '37 21 * * *'
   workflow_dispatch:
     inputs:
       skip_fetch:
