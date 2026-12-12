@@ -1275,22 +1275,44 @@ class TestBenchmarkRE(unittest.TestCase):
         sys.path.insert(0, str(SCRIPTS))
         import pipeline_re as pre
 
-        vals = pre.load_vals()
-        vals_keys = {r["key"].split("@")[0] for rs in vals.values() for r in rs}
-        for k in ("gemini4neon", "museember1.1", "glm5.4", "opus4.7"):
-            self.assertIn(k, vals_keys, f"Vals dynamic fallback missed {k}")
+        # (1) Unconditional pure-function contract: no local CSV needed.
+        for raw, want in (("google/gemini-4-neon", "gemini4neon"),
+                          ("meta/muse-ember-1-1", "museember1.1"),
+                          ("zai/glm-5.4", "glm5.4"),
+                          ("anthropic/claude-opus-4-7", "opus4.7")):
+            key, _disp, _eb, _etag = pre._fallback_vals_canon(raw)
+            self.assertEqual(key, want, f"Vals fallback {raw!r} -> {key!r}, want {want!r}")
 
-        aa = pre.load_aa()
-        aa_rows = [r for rs in aa.values() for r in rs]
-        aa_keys = {r["key"].split("@")[0] for r in aa_rows}
-        for k in ("kimik3", "deepseekv4.1flash", "step5preview"):
-            self.assertIn(k, aa_keys, f"AA dynamic fallback missed {k}")
-        low = [r for r in aa_rows if r["raw_name"] == "gpt-6-1-sol-low"]
-        self.assertTrue(low, "AA fallback dropped the GPT-6.1 Sol low variant")
-        for r in low:
-            self.assertNotEqual(r["key"], "gpt6.1sol",
-                                "GPT-6.1 Sol (Low) polluted the default gpt6.1sol tier")
-            self.assertIn("@low", r["key"], f"AA low tier lost in key {r['key']}")
+        for nm, want in (("Kimi K3", "kimik3"),
+                         ("DeepSeek V4.1 Flash", "deepseekv4.1flash"),
+                         ("Step 5 Preview", "step5preview")):
+            key, _disp, _eb, _etag = pre.canon_expanded_name(nm)
+            self.assertEqual(key, want, f"AA canon {nm!r} -> {key!r}, want {want!r}")
+        low_key, _disp, _eb, _etag = pre.canon_expanded_name("GPT-6.1 Sol (Low)")
+        self.assertIn("@low", low_key, f"AA low tier lost in key {low_key}")
+        self.assertNotEqual(low_key, "gpt6.1sol",
+                            "GPT-6.1 Sol (Low) polluted the default gpt6.1sol tier")
+
+        # (2) Conditional integration: the vals/aa CSVs are gitignored, so a
+        # clean clone or a skip_fetch=true run has no local evidence to load.
+        if (pre.DATA / "vals/vals_rows.csv").exists():
+            vals = pre.load_vals()
+            vals_keys = {r["key"].split("@")[0] for rs in vals.values() for r in rs}
+            for k in ("gemini4neon", "museember1.1", "glm5.4", "opus4.7"):
+                self.assertIn(k, vals_keys, f"Vals dynamic fallback missed {k}")
+
+        if (pre.DATA / "aa/aa_rows.csv").exists():
+            aa = pre.load_aa()
+            aa_rows = [r for rs in aa.values() for r in rs]
+            aa_keys = {r["key"].split("@")[0] for r in aa_rows}
+            for k in ("kimik3", "deepseekv4.1flash", "step5preview"):
+                self.assertIn(k, aa_keys, f"AA dynamic fallback missed {k}")
+            low = [r for r in aa_rows if r["raw_name"] == "gpt-6-1-sol-low"]
+            self.assertTrue(low, "AA fallback dropped the GPT-6.1 Sol low variant")
+            for r in low:
+                self.assertNotEqual(r["key"], "gpt6.1sol",
+                                    "GPT-6.1 Sol (Low) polluted the default gpt6.1sol tier")
+                self.assertIn("@low", r["key"], f"AA low tier lost in key {r['key']}")
 
         wf = (BASE / ".github" / "workflows" / "daily-update.yml").read_text(encoding="utf-8")
         m = re.search(r"cron:\s*'([^']+)'", wf)
