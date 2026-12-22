@@ -5,6 +5,7 @@
   "public": false,
   "note": "Vals Reverse Engineering Bench",
   "scores": {
+    "GPT-6.3 Astra": 82.061,
     "GPT-6 Astra": 56.87,
     "GPT-6.1 Sol": 50.763,
     "Gemini 4 Argon": 44.275,
@@ -43,6 +44,6 @@
     "Muse Spark 1.2": 0.0,
     "Gemini 3.1 Pro Preview": 0.0,
     "Inkling": 0.0,
-    "Inkling Mini 1117": 0.0
+    "Inkling 2 Mini": 0.0
   }
 }

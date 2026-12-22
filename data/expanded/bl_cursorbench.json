@@ -5,6 +5,7 @@
   "public": false,
   "note": "CursorBench",
   "scores": {
+    "GPT-6.3 Astra": 67.7,
     "Gemini 4 Neon": 65.4,
     "GPT-6.2 Astra": 65.2,
     "Gemini 4 Carbon": 61.5,

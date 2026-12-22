@@ -5,7 +5,7 @@
     "pool": "R",
     "public": false,
     "note": "LiveBench 2.0 Reasoning",
-    "count": 47
+    "count": 34
   },
   {
     "id": "lb2_research",
@@ -13,7 +13,7 @@
     "pool": "R",
     "public": false,
     "note": "LiveBench 2.0 Research",
-    "count": 47
+    "count": 34
   },
   {
     "id": "lb2_data_analysis",
@@ -21,7 +21,7 @@
     "pool": "R",
     "public": false,
     "note": "LiveBench 2.0 Data Analysis",
-    "count": 47
+    "count": 34
   },
   {
     "id": "lb2_coding",
@@ -29,7 +29,7 @@
     "pool": "E",
     "public": false,
     "note": "LiveBench 2.0 Coding",
-    "count": 47
+    "count": 34
   },
   {
     "id": "lb2_agentic",
@@ -37,7 +37,7 @@
     "pool": "E",
     "public": false,
     "note": "LiveBench 2.0 Agentic",
-    "count": 47
+    "count": 34
   },
   {
     "id": "lb2_design",
@@ -45,7 +45,7 @@
     "pool": "E",
     "public": false,
     "note": "LiveBench 2.0 Design",
-    "count": 47
+    "count": 34
   },
   {
     "id": "scale_hle_diamond",
@@ -53,7 +53,8 @@
     "pool": "R",
     "public": false,
     "note": "Scale HLE Diamond",
-    "count": 36
+    "count": 36,
+    "status": "KEEP-CACHED"
   },
   {
     "id": "scale_rsi_bench",
@@ -61,7 +62,8 @@
     "pool": "E",
     "public": false,
     "note": "Scale RSI Bench",
-    "count": 13
+    "count": 13,
+    "status": "KEEP-CACHED"
   },
   {
     "id": "scale_cooperation",
@@ -69,7 +71,8 @@
     "pool": "E",
     "public": false,
     "note": "Scale Cooperation Bench",
-    "count": 22
+    "count": 22,
+    "status": "KEEP-CACHED"
   },
   {
     "id": "scale_mcp_atlas",
@@ -77,7 +80,8 @@
     "pool": "E",
     "public": false,
     "note": "Scale MCP Atlas",
-    "count": 37
+    "count": 37,
+    "status": "KEEP-CACHED"
   },
   {
     "id": "scale_hil",
@@ -85,7 +89,8 @@
     "pool": "E",
     "public": false,
     "note": "Scale HiL-Bench",
-    "count": 41
+    "count": 41,
+    "status": "KEEP-CACHED"
   },
   {
     "id": "scale_rli",
@@ -93,7 +98,8 @@
     "pool": "E",
     "public": false,
     "note": "Scale Remote Labor Index",
-    "count": 26
+    "count": 26,
+    "status": "KEEP-CACHED"
   },
   {
     "id": "scale_swe_pro_v2",
@@ -101,7 +107,8 @@
     "pool": "E",
     "public": true,
     "note": "SWE-Bench Pro V2 Public",
-    "count": 19
+    "count": 19,
+    "status": "KEEP-CACHED"
   },
   {
     "id": "epoch_frontiermath",
@@ -166,7 +173,7 @@
     "pool": "R",
     "public": false,
     "note": "Pydantic AI Decision",
-    "count": 17
+    "count": 43
   },
   {
     "id": "pydantic_research",
@@ -174,7 +181,7 @@
     "pool": "R",
     "public": false,
     "note": "Pydantic Research Deck",
-    "count": 51
+    "count": 54
   },
   {
     "id": "pydantic_sql",
@@ -182,7 +189,7 @@
     "pool": "E",
     "public": false,
     "note": "Pydantic SQL Data Analysis",
-    "count": 51
+    "count": 54
   },
   {
     "id": "pydantic_ui",
@@ -190,7 +197,7 @@
     "pool": "E",
     "public": false,
     "note": "Pydantic UI Compose",
-    "count": 17
+    "count": 43
   },
   {
     "id": "pydantic_browser",
@@ -230,7 +237,7 @@
     "pool": "R",
     "public": false,
     "note": "ETH MathArena",
-    "count": 124
+    "count": 126
   },
   {
     "id": "sierra_tau_bench",
@@ -238,7 +245,8 @@
     "pool": "E",
     "public": true,
     "note": "Sierra tau-bench",
-    "count": 14
+    "count": 14,
+    "status": "KEEP-CACHED"
   },
   {
     "id": "designarena_webdev",
@@ -246,7 +254,7 @@
     "pool": "E",
     "public": false,
     "note": "Design Arena Overall",
-    "count": 58
+    "count": 55
   },
   {
     "id": "andon_vending2",
@@ -270,7 +278,7 @@
     "pool": "E",
     "public": false,
     "note": "LMArena Agent",
-    "count": 76
+    "count": 75
   },
   {
     "id": "ppbench",
@@ -350,7 +358,7 @@
     "pool": "E",
     "public": false,
     "note": "AA CWE-Bench",
-    "count": 22
+    "count": 20
   },
   {
     "id": "bl_aalivecodebench",
@@ -398,7 +406,7 @@
     "pool": "R",
     "public": false,
     "note": "ARC-AGI-3",
-    "count": 90
+    "count": 95
   },
   {
     "id": "bl_browsecomp",
@@ -414,7 +422,7 @@
     "pool": "E",
     "public": false,
     "note": "Bug Hunt Bench",
-    "count": 21
+    "count": 23
   },
   {
     "id": "bl_cursorbench",
@@ -422,7 +430,7 @@
     "pool": "E",
     "public": false,
     "note": "CursorBench",
-    "count": 18
+    "count": 19
   },
   {
     "id": "bl_cwebench",
@@ -430,7 +438,7 @@
     "pool": "E",
     "public": true,
     "note": "CWE-Bench",
-    "count": 23
+    "count": 27
   },
   {
     "id": "bl_cybergym",
@@ -470,7 +478,7 @@
     "pool": "R",
     "public": false,
     "note": "Google FACTS Search",
-    "count": 31
+    "count": 33
   },
   {
     "id": "bl_frontiercode",
@@ -486,7 +494,7 @@
     "pool": "E",
     "public": false,
     "note": "FrontierCode 2",
-    "count": 32
+    "count": 33
   },
   {
     "id": "bl_frontiercs2",
@@ -494,7 +502,7 @@
     "pool": "E",
     "public": false,
     "note": "FrontierCS 2",
-    "count": 27
+    "count": 29
   },
   {
     "id": "bl_frontiermemory",
@@ -502,7 +510,7 @@
     "pool": "R",
     "public": false,
     "note": "FrontierMemory",
-    "count": 24
+    "count": 26
   },
   {
     "id": "bl_frontierphysics",
@@ -518,7 +526,7 @@
     "pool": "E",
     "public": false,
     "note": "FrontierRSI",
-    "count": 14
+    "count": 18
   },
   {
     "id": "bl_frontierswe",
@@ -614,7 +622,7 @@
     "pool": "E",
     "public": true,
     "note": "PostTrainBench",
-    "count": 25
+    "count": 26
   },
   {
     "id": "bl_reactnative",
@@ -630,7 +638,7 @@
     "pool": "R",
     "public": false,
     "note": "ResearchClaw Bench",
-    "count": 25
+    "count": 26
   },
   {
     "id": "bl_scale_multichallenge",
@@ -702,7 +710,7 @@
     "pool": "E",
     "public": true,
     "note": "Terminal-Bench 2.1",
-    "count": 57
+    "count": 59
   },
   {
     "id": "bl_vulcanbench",
@@ -710,7 +718,7 @@
     "pool": "E",
     "public": false,
     "note": "VulcanBench",
-    "count": 22
+    "count": 23
   },
   {
     "id": "bl_wideresearch",
@@ -742,7 +750,7 @@
     "pool": "E",
     "public": false,
     "note": "Vals Reverse Engineering Bench",
-    "count": 39
+    "count": 40
   },
   {
     "id": "bl_compilebench",
@@ -766,7 +774,7 @@
     "pool": "E",
     "public": false,
     "note": "Design Arena Website",
-    "count": 114
+    "count": 116
   },
   {
     "id": "pydantic_structured_output",
@@ -774,7 +782,7 @@
     "pool": "E",
     "public": false,
     "note": "Pydantic Structured Output",
-    "count": 51
+    "count": 54
   },
   {
     "id": "bl_yc_bench",
@@ -782,7 +790,7 @@
     "pool": "E",
     "public": false,
     "note": "YC Bench",
-    "count": 82
+    "count": 83
   },
   {
     "id": "bl_pinchbench",
@@ -830,7 +838,7 @@
     "pool": "R",
     "public": false,
     "note": "Game Arena",
-    "count": 46
+    "count": 47
   },
   {
     "id": "bl_ebr_bench",
@@ -838,7 +846,7 @@
     "pool": "R",
     "public": false,
     "note": "EBR Bench",
-    "count": 35
+    "count": 36
   },
   {
     "id": "bl_babaisbench",
@@ -862,7 +870,7 @@
     "pool": "R",
     "public": false,
     "note": "AA Omniscience Index",
-    "count": 185
+    "count": 187
   },
   {
     "id": "bl_facts_grounding",
@@ -870,7 +878,7 @@
     "pool": "R",
     "public": false,
     "note": "Google FACTS Grounding",
-    "count": 30
+    "count": 32
   },
   {
     "id": "bl_facts",

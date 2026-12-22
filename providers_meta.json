@@ -8,12 +8,13 @@
     "auth_env_hint": "NVIDIA_API_KEY",
     "probe_policy": "allow_on_demand",
     "signup_url": "https://build.nvidia.com/",
-    "quota": {"rpm": 40, "rph": null, "rpd": null, "tpd": null, "note": "40 RPM/key, multi-key stackable, no monthly cap"},
+    "quota": {"rpm": 40, "rph": null, "rpd": null, "tpd": null, "note": "40 RPM/key for most models, no per-token billing"},
     "trust_tier": "L1",
     "access_mode": "api_key",
     "free_type": "daily_reset",
     "quota_scope": "per_model",
-    "constraints": "40 RPM/Key，多 Key 可叠加，无月上限，单模型独立池"
+    "constraints": "40 RPM/Key（多数模型，官方 FAQ 口径），无按 Token 计费；多 Key 叠加与每日重置未见官方文档，已标未核实",
+    "last_verified": "2026-12-19"
   },
   "modelscope": {
     "display_name": "ModelScope (魔搭)",
@@ -24,12 +25,13 @@
     "auth_env_hint": "MODELSCOPE_API_KEY",
     "probe_policy": "skip_credit_burn",
     "signup_url": "https://modelscope.cn/",
-    "quota": {"rpm": 20, "rph": null, "rpd": 2000, "tpd": null, "note": "2000 RPD free tier; avoid high-frequency probes"},
+    "quota": {"rpm": null, "rph": null, "rpd": null, "tpd": null, "note": "以官网为准（API-Inference 现按魔粒 Magicube 计费，需绑定阿里云实名）"},
     "trust_tier": "L1",
     "access_mode": "api_key",
     "free_type": "daily_reset",
     "quota_scope": "hybrid",
-    "constraints": "2000 RPD 渠道总池 + 单模型子上限，免绑卡直连，避免高频探活"
+    "constraints": "API-Inference 按魔粒计费，需绑定阿里云并实名；原 2000 RPD 口径已从官方文档移除（核实 2026-12-19），避免高频探活",
+    "last_verified": "2026-12-19"
   },
   "huggingface": {
     "display_name": "HuggingFace Inference Router",
@@ -39,29 +41,31 @@
     "auth_type": "free_account",
     "auth_env_hint": "HF_TOKEN",
     "probe_policy": "allow_on_demand",
-    "signup_url": "https://huggingface.co/settings/tokens",
-    "quota": {"rpm": 15, "rph": null, "rpd": null, "tpd": null, "note": "Monthly free inference credits (burst/light task)"},
+    "signup_url": "https://huggingface.co/join",
+    "quota": {"rpm": null, "rph": null, "rpd": null, "tpd": null, "note": "免费账号无月度推理额度（PRO $2/月），以官网为准"},
     "trust_tier": "L2",
     "access_mode": "api_key",
     "free_type": "monthly_credit",
     "quota_scope": "per_channel",
-    "constraints": "月度免费推理额度，适合突发/轻量任务，避免持续高频调用"
+    "constraints": "免费账号已无月度免费推理额度（仅 PRO 含 $2/月），按量付费；建议删除候选（核实 2026-12-19）",
+    "last_verified": "2026-12-19"
   },
   "chutes": {
     "display_name": "Chutes AI",
     "base_url": "https://llm.chutes.ai/v1",
-    "models_url": "https://llm.chutes.ai/v1/models",
+    "models_url": null,
     "api_format": "openai-compat",
     "auth_type": "free_account",
     "auth_env_hint": "CHUTES_API_KEY",
     "probe_policy": "allow_on_demand",
     "signup_url": "https://chutes.ai/",
-    "quota": {"rpm": 20, "rph": null, "rpd": 200, "tpd": null, "note": "Community decentralized inference, ~200 RPD free"},
+    "quota": {"rpm": null, "rph": null, "rpd": null, "tpd": null, "note": "无免费层（原 200 RPD 已于 2026-03-15 停止），现为预付/月费制"},
     "trust_tier": "L2",
     "access_mode": "api_key",
     "free_type": "daily_reset",
     "quota_scope": "per_channel",
-    "constraints": "每日免费额度，社区算力波动大，适合中等批量任务"
+    "constraints": "免费层已于 2026-03-15 停止（官方公告），现为预付制；建议删除候选（核实 2026-12-19）",
+    "last_verified": "2026-12-19"
   },
   "sambanova": {
     "display_name": "SambaNova Cloud",
@@ -72,12 +76,13 @@
     "auth_env_hint": "SAMBANOVA_API_KEY",
     "probe_policy": "allow_on_demand",
     "signup_url": "https://cloud.sambanova.ai/",
-    "quota": {"rpm": 20, "rph": null, "rpd": 200, "tpd": null, "note": "Ultra-fast RDU inference, free tier RPD/TPM"},
+    "quota": {"rpm": 20, "rph": null, "rpd": 20, "tpd": 200000, "note": "Free tier: 20 RPM / 20 RPD / 200K TPD (per model)"},
     "trust_tier": "L2",
     "access_mode": "api_key",
     "free_type": "daily_reset",
     "quota_scope": "per_model",
-    "constraints": "每日额度按模型独立计算，高峰限流，适合中短任务"
+    "constraints": "免费层按模型独立计算：20 RPM / 20 RPD / 200K TPD；当前官方仅列 2 个预览模型，高峰限流",
+    "last_verified": "2026-12-19"
   },
   "google-ai-studio": {
     "display_name": "Google AI Studio (Gemini)",
@@ -88,12 +93,13 @@
     "auth_env_hint": "GEMINI_API_KEY",
     "probe_policy": "allow_on_demand",
     "signup_url": "https://aistudio.google.com/",
-    "quota": {"rpm": 15, "rph": null, "rpd": 1500, "tpd": null, "note": "1M context, 15 RPM / up to 1500 RPD on Flash"},
+    "quota": {"rpm": null, "rph": null, "rpd": null, "tpd": null, "note": "以官网为准（免费层按模型/项目限流，数值在 AI Studio 控制台查看）"},
     "trust_tier": "L1",
     "access_mode": "api_key",
     "free_type": "daily_reset",
     "quota_scope": "per_model",
-    "constraints": "1M 上下文，Flash 15 RPM / 最高 1500 RPD，单模型独立池；免费层默认用于改进产品"
+    "constraints": "免费层按项目/模型限流，具体数值以 AI Studio rate-limit 页面为准；免费层内容默认用于改进产品；部分模型无免费层",
+    "last_verified": "2026-12-19"
   },
   "alibaba-model-studio": {
     "display_name": "Alibaba Model Studio (百炼国际)",
@@ -104,12 +110,13 @@
     "auth_env_hint": "DASHSCOPE_API_KEY",
     "probe_policy": "allow_on_demand",
     "signup_url": "https://modelstudio.console.alibabacloud.com/",
-    "quota": {"rpm": 20, "rph": null, "rpd": 500, "tpd": null, "note": "1M free tokens per model quota on international DashScope"},
+    "quota": {"rpm": null, "rph": null, "rpd": null, "tpd": null, "note": "New-user free quota ~1M tokens/model, valid 90 days, Singapore only; rate limits not documented"},
     "trust_tier": "L1",
     "access_mode": "api_key",
     "free_type": "one_time_trial",
     "quota_scope": "per_model",
-    "constraints": "百炼国际单模型 1M 免费 Token 一次性赠金（单模型独立池）"
+    "constraints": "新用户单模型约 100 万免费 Token（领取后 90 天有效，仅新加坡区，一次性）；免费模型清单动态缩减，限流未在官网公布",
+    "last_verified": "2026-12-19"
   },
   "amd-token-factory": {
     "display_name": "AMD Token Factory",
@@ -120,12 +127,13 @@
     "auth_env_hint": "AMD_API_KEY",
     "probe_policy": "allow_on_demand",
     "signup_url": "https://developer.amd.com.cn/",
-    "quota": {"rpm": 20, "rph": null, "rpd": 300, "tpd": null, "note": "AMD CN dev portal free inference"},
+    "quota": {"rpm": 20, "rph": null, "rpd": null, "tpd": null, "note": "Free trial; 20 RPM/account (30/key, 120/IP), 8 concurrent/key; daily cap in points"},
     "trust_tier": "L1",
     "access_mode": "api_key",
     "free_type": "daily_reset",
     "quota_scope": "per_channel",
-    "constraints": "AMD 开发者平台免费推理，全渠道共享池"
+    "constraints": "免费试用服务：20 RPM/账号（30/Key、120/IP），每 Key 8 并发；每日上限以积分计、00:00（UTC+8）重置；实际额度见 /v1/usage",
+    "last_verified": "2026-12-19"
   },
   "opencode": {
     "display_name": "OpenCode Zen",
@@ -136,12 +144,13 @@
     "auth_env_hint": "OPENCODE_API_KEY",
     "probe_policy": "allow_on_demand",
     "signup_url": "https://opencode.ai/",
-    "quota": {"rpm": 20, "rph": null, "rpd": 800, "tpd": null, "note": "Dynamic daily quota (~800 RPD empirical), IP-bound"},
+    "quota": {"rpm": null, "rph": null, "rpd": null, "tpd": null, "note": "以官网为准（官方未公布数值；实测经验 ~800 RPD）"},
     "trust_tier": "L1",
     "access_mode": "cli_harness",
     "free_type": "rotating_free",
     "quota_scope": "per_channel",
-    "constraints": "仅锁 IP；高额度动态日配额（实测 ~800 RPD），CLI 底座直调，含 M1 DeepSeek V4.1 Flash 1017 及高频轮换限时免费 M2/M3"
+    "constraints": "免费模型限时轮换且仅限 OpenCode 客户端；官方未公布具体配额（实测经验 ~800 RPD）；官方文档端点与 /zen/v1 存在差异（核实 2026-12-19）",
+    "last_verified": "2026-12-19"
   },
   "kilo": {
     "display_name": "Kilo Gateway",
@@ -152,12 +161,13 @@
     "auth_env_hint": "KILO_API_KEY",
     "probe_policy": "allow_on_demand",
     "signup_url": "https://kilo.ai/",
-    "quota": {"rpm": null, "rph": 200, "rpd": null, "tpd": null, "note": "200 req/hr/IP, no monthly cap"},
+    "quota": {"rpm": null, "rph": null, "rpd": null, "tpd": null, "note": "以官网为准（免费模型池永久 $0；历史官方快照为 200 req/hr，现页未展示）"},
     "trust_tier": "L2",
     "access_mode": "api_key",
     "free_type": "daily_reset",
     "quota_scope": "per_channel",
-    "constraints": "每小时 200 次上限，无月上限，适合轻中等任务"
+    "constraints": "免费模型池永久 $0；每小时额度以官网为准（历史快照 200 req/hr，匿名 100 req/hr），按账号/IP 计",
+    "last_verified": "2026-12-19"
   },
   "requesty": {
     "display_name": "Requesty Router",
@@ -168,12 +178,13 @@
     "auth_env_hint": "REQUESTY_API_KEY",
     "probe_policy": "allow_on_demand",
     "signup_url": "https://www.requesty.ai/",
-    "quota": {"rpm": null, "rph": null, "rpd": 200, "tpd": null, "note": "200 RPD/key, multi-key stackable"},
+    "quota": {"rpm": 20, "rph": null, "rpd": 200, "tpd": null, "note": "New orgs: 20 RPM / 200 RPD; paying orgs: 60 RPM / 1000 RPD; per organization"},
     "trust_tier": "L2",
     "access_mode": "api_key",
     "free_type": "daily_reset",
     "quota_scope": "per_channel",
-    "constraints": "每日 200 次/Key，可多 Key 叠加，适合轻量任务"
+    "constraints": "新组织 20 RPM / 200 RPD，付费组织 60 RPM / 1000 RPD，按组织计（多 Key 不叠加），适合轻量任务",
+    "last_verified": "2026-12-19"
   },
   "openrouter": {
     "display_name": "OpenRouter (:free)",
@@ -184,12 +195,13 @@
     "auth_env_hint": "OPENROUTER_API_KEY",
     "probe_policy": "allow_on_demand",
     "signup_url": "https://openrouter.ai/",
-    "quota": {"rpm": 20, "rph": null, "rpd": 50, "tpd": null, "note": "50 RPD free (1000 RPD with $10 lifetime topup); shared across :free models"},
+    "quota": {"rpm": 20, "rph": null, "rpd": 50, "tpd": null, "note": "20 RPM, 50 RPD free (<$10 lifetime credits) or 1000 RPD (>= $10); shared across :free models"},
     "trust_tier": "L2",
     "access_mode": "api_key",
     "free_type": "daily_reset",
     "quota_scope": "per_channel",
-    "constraints": ":free 模型共享每日 50 次（充值 $10 后 1000），仅适合轻量任务"
+    "constraints": ":free 模型共享每日 50 次（累计充值 $10 后 1000），20 RPM，按账号计，仅适合轻量任务",
+    "last_verified": "2026-12-19"
   },
   "navy": {
     "display_name": "Navy API",
@@ -200,12 +212,13 @@
     "auth_env_hint": "NAVY_API_KEY",
     "probe_policy": "allow_on_demand",
     "signup_url": "https://api.navy/",
-    "quota": {"rpm": 20, "rph": null, "rpd": null, "tpd": 150000, "note": "150K tokens/day personal pool, Discord required"},
+    "quota": {"rpm": null, "rph": null, "rpd": null, "tpd": 150000, "note": "150K tokens/day（官方 Discord 口径）；官网 504 不可达，以官网为准"},
     "trust_tier": "L3",
     "access_mode": "api_key",
     "free_type": "daily_reset",
     "quota_scope": "per_channel",
-    "constraints": "每日 15 万 Token 共享池，需 Discord，适合轻量任务"
+    "constraints": "每日 15 万 Token 共享池（官方 Discord 口径，官网 504 未能核实），适合轻量任务",
+    "last_verified": "2026-12-19"
   },
   "ovh": {
     "display_name": "OVH AI Endpoints",
@@ -215,13 +228,14 @@
     "auth_type": "keyless",
     "auth_env_hint": "OVH_API_KEY",
     "probe_policy": "low_rpm_caution",
-    "signup_url": "https://endpoints.ai.cloud.ovh.net/",
-    "quota": {"rpm": 2, "rph": null, "rpd": null, "tpd": null, "note": "2 RPM/IP keyless, payload <= 2MB"},
+    "signup_url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/",
+    "quota": {"rpm": 2, "rph": null, "rpd": null, "tpd": null, "note": "Anonymous keyless: 2 RPM/IP/model, payload <= 2MB; authenticated 400 RPM/project/model"},
     "trust_tier": "L3",
     "access_mode": "api_key",
     "free_type": "rotating_free",
-    "quota_scope": "per_channel",
-    "constraints": "2 RPM/IP 无 Key，payload ≤ 2MB，仅适合小请求"
+    "quota_scope": "per_model",
+    "constraints": "匿名免 Key：2 RPM（按 IP 与模型），payload ≤ 2MB；认证后 400 RPM/项目/模型，无日/月上限",
+    "last_verified": "2026-12-19"
   },
   "routeway": {
     "display_name": "RouteWay",
@@ -232,12 +246,13 @@
     "auth_env_hint": "ROUTEWAY_API_KEY",
     "probe_policy": "allow_on_demand",
     "signup_url": "https://routeway.ai/",
-    "quota": {"rpm": 5, "rph": null, "rpd": 200, "tpd": null, "note": "5 RPM / 200 RPD"},
+    "quota": {"rpm": 5, "rph": null, "rpd": 200, "tpd": null, "note": "5 RPM / 200 RPD (Rate Limits page); FAQ page says 20 RPM (official docs conflict)"},
     "trust_tier": "L3",
     "access_mode": "api_key",
     "free_type": "daily_reset",
     "quota_scope": "per_channel",
-    "constraints": "5 RPM / 200 RPD，适合轻量任务"
+    "constraints": "5 RPM / 200 RPD（官方 Rate Limits 页；FAQ/Models 页写 20 RPM，官方文档自相矛盾），每日 00:00 UTC 重置，单并发",
+    "last_verified": "2026-12-19"
   },
   "siliconflow-cn": {
     "display_name": "SiliconFlow (硅基流动)",
@@ -248,12 +263,13 @@
     "auth_env_hint": "SILICONFLOW_API_KEY",
     "probe_policy": "allow_on_demand",
     "signup_url": "https://cloud.siliconflow.cn/",
-    "quota": {"rpm": 20, "rph": null, "rpd": 1000, "tpd": null, "note": "CN-direct free open models, ~1000 RPD"},
+    "quota": {"rpm": null, "rph": null, "rpd": null, "tpd": null, "note": "以官网为准（固定免费模型 + 新用户 ¥14 一次性额度；未公布 20 RPM/1000 RPD）"},
     "trust_tier": "L2",
     "access_mode": "api_key",
     "free_type": "daily_reset",
     "quota_scope": "per_channel",
-    "constraints": "国内直连开源模型，约 1000 RPD，适合中等批量"
+    "constraints": "固定免费模型 + 新用户一次性 ¥14 额度；免费模型限额按模型在官网/控制台公布，未公布统一 RPM/RPD",
+    "last_verified": "2026-12-19"
   },
   "zai-glm": {
     "display_name": "Z.AI / 智谱开放平台",
@@ -264,12 +280,13 @@
     "auth_env_hint": "ZHIPU_API_KEY",
     "probe_policy": "allow_on_demand",
     "signup_url": "https://open.bigmodel.cn/",
-    "quota": {"rpm": 10, "rph": null, "rpd": null, "tpd": null, "note": "Free Flash models, 200K context, concurrency limit"},
+    "quota": {"rpm": null, "rph": null, "rpd": null, "tpd": null, "note": "以官网为准（GLM-4.7-Flash 等免费，按模型并发限流）"},
     "trust_tier": "L2",
     "access_mode": "api_key",
     "free_type": "daily_reset",
     "quota_scope": "per_model",
-    "constraints": "免费 Flash 系列，200K 上下文，有并发限制"
+    "constraints": "免费 Flash 系列（GLM-4.7-Flash / GLM-4.5-Flash / GLM-4.6V-Flash），200K 上下文，按模型并发限制（数值登录控制台可见）",
+    "last_verified": "2026-12-19"
   },
   "cloudflare-workers-ai": {
     "display_name": "Cloudflare Workers AI",
@@ -280,12 +297,13 @@
     "auth_env_hint": "CLOUDFLARE_API_TOKEN",
     "probe_policy": "allow_on_demand",
     "signup_url": "https://dash.cloudflare.com/",
-    "quota": {"rpm": 20, "rph": null, "rpd": null, "tpd": 300000, "note": "10,000 neurons/day free tier"},
+    "quota": {"rpm": 300, "rph": null, "rpd": null, "tpd": null, "note": "10,000 Neurons/day free (resets 00:00 UTC); text-gen 300 RPM, paid-only models 20 RPM"},
     "trust_tier": "L1",
     "access_mode": "api_key",
     "free_type": "daily_reset",
     "quota_scope": "per_channel",
-    "constraints": "10,000 Neurons/日，全渠道共享池"
+    "constraints": "10,000 Neurons/日免费额度（00:00 UTC 重置）；文本生成默认 300 RPM/账号/模型，部分模型需付费计划（20 RPM）",
+    "last_verified": "2026-12-19"
   },
   "cohere": {
     "display_name": "Cohere",
@@ -296,28 +314,30 @@
     "auth_env_hint": "COHERE_API_KEY",
     "probe_policy": "allow_on_demand",
     "signup_url": "https://dashboard.cohere.com/",
-    "quota": {"rpm": 20, "rph": null, "rpd": 33, "tpd": null, "note": "1,000 free calls/month (~33 RPD)"},
+    "quota": {"rpm": 20, "rph": null, "rpd": 33, "tpd": null, "note": "Trial key: 1000 calls/month (~33 RPD avg, not credits), 20 RPM per model, non-production"},
     "trust_tier": "L3",
     "access_mode": "api_key",
     "free_type": "monthly_credit",
     "quota_scope": "per_channel",
-    "constraints": "每月 1000 次免费调用（约 33 RPD），适合轻量任务"
+    "constraints": "试用 Key：每月 1000 次调用（非 credit，约 33 次/日平均），20 RPM/模型，按账号；仅试用不可商用",
+    "last_verified": "2026-12-19"
   },
   "fireworks-ai": {
     "display_name": "Fireworks AI",
     "base_url": "https://api.fireworks.ai/inference/v1",
-    "models_url": "https://api.fireworks.ai/inference/v1/models",
+    "models_url": null,
     "api_format": "openai-compat",
     "auth_type": "free_account",
     "auth_env_hint": "FIREWORKS_API_KEY",
     "probe_policy": "allow_on_demand",
-    "signup_url": "https://fireworks.ai/",
-    "quota": {"rpm": null, "rph": null, "rpd": null, "tpd": null, "note": "One-time free grant for new accounts"},
+    "signup_url": "https://app.fireworks.ai/signup",
+    "quota": {"rpm": 10, "rph": null, "rpd": null, "tpd": null, "note": "Prepaid credits only; no documented free grant; 10 RPM without payment method"},
     "trust_tier": "L2",
     "access_mode": "api_key",
     "free_type": "one_time_trial",
     "quota_scope": "per_channel",
-    "constraints": "一次性赠金，额度耗尽即止，适合验证与短任务"
+    "constraints": "官方定价为预付制，未见新账号免费赠金记载（第三方提及 $1）；无支付方式时 10 RPM/账号；建议删除候选（核实 2026-12-19）",
+    "last_verified": "2026-12-19"
   },
   "aihubmix": {
     "display_name": "AIHubMix",
@@ -328,12 +348,13 @@
     "auth_env_hint": "AIHUBMIX_API_KEY",
     "probe_policy": "allow_on_demand",
     "signup_url": "https://aihubmix.com/",
-    "quota": {"rpm": null, "rph": null, "rpd": null, "tpd": null, "note": "Rotating limited-time free models"},
+    "quota": {"rpm": 10, "rph": null, "rpd": 100, "tpd": 1000000, "note": "10 trial calls total before top-up; after one-time $1 top-up: 10 RPM / 100 RPD / 1M tokens/day shared"},
     "trust_tier": "L3",
     "access_mode": "api_key",
-    "free_type": "rotating_free",
+    "free_type": "daily_reset",
     "quota_scope": "per_channel",
-    "constraints": "限时轮换免费模型，变动频繁，适合轻量试用"
+    "constraints": "41 款永久免费模型；充值前共 10 次试用；一次性充值 $1 后 10 RPM / 100 RPD / 1M TPD 共享池（每日重置）",
+    "last_verified": "2026-12-19"
   },
   "minimax-code-cli": {
     "display_name": "MiniMax Code CLI (mcode)",
@@ -344,12 +365,13 @@
     "auth_env_hint": "MINIMAX_API_KEY",
     "probe_policy": "skip_credit_burn",
     "signup_url": "https://platform.minimaxi.com/",
-    "quota": {"rpm": null, "rph": null, "rpd": null, "tpd": null, "note": "Credit-based (daily check-in + activity), no 5h rolling window"},
+    "quota": {"rpm": null, "rph": null, "rpd": null, "tpd": null, "note": "以官网为准（官方文档未见 CLI 免费额度/签到；未充值 API 账号 20 RPM / 1M TPM）"},
     "trust_tier": "L1",
     "access_mode": "cli_harness",
     "free_type": "daily_checkin",
     "quota_scope": "per_channel",
-    "constraints": "仅积分制（无 5h 滚动窗口），每日签到/活跃积分续杯，mcode CLI 底座直调"
+    "constraints": "官方文档未见 CLI 免费额度或签到机制；M Plan（付费）含 5h 滚动窗口 + 周窗口；建议删除候选（核实 2026-12-19）",
+    "last_verified": "2026-12-19"
   },
   "trae-cn": {
     "display_name": "TRAE CN (TRAE CLI)",
@@ -360,12 +382,13 @@
     "auth_env_hint": "TRAE_API_KEY",
     "probe_policy": "skip_credit_burn",
     "signup_url": "https://www.trae.cn/",
-    "quota": {"rpm": null, "rph": null, "rpd": null, "tpd": null, "note": "500/month + 100 daily check-in credits"},
+    "quota": {"rpm": null, "rph": null, "rpd": null, "tpd": null, "note": "Free user: 500 credits/month + 50 daily check-in; CLI requires paid plan"},
     "trust_tier": "L1",
     "access_mode": "cli_harness",
     "free_type": "daily_checkin",
     "quota_scope": "per_channel",
-    "constraints": "每月 500 + 每日签到 100 积分，TRAE CLI 底座直调，账号共享池"
+    "constraints": "免费用户：每月登录 500 积分 + 每日签到 50 积分；TRAE CLI 需付费订阅（免费额度仅限 TRAE 客户端/IDE）（核实 2026-12-19）",
+    "last_verified": "2026-12-19"
   },
   "workbuddy": {
     "display_name": "WorkBuddy (Code CLI)",
@@ -375,28 +398,31 @@
     "auth_type": "free_account",
     "auth_env_hint": "WORKBUDDY_API_KEY",
     "probe_policy": "skip_credit_burn",
-    "signup_url": "https://copilot.tencent.com/work/",
-    "quota": {"rpm": null, "rph": null, "rpd": null, "tpd": null, "note": "Free 100/month + daily client activity rewards"},
+    "signup_url": "https://www.workbuddy.cn/",
+    "quota": {"rpm": null, "rph": null, "rpd": null, "tpd": null, "note": "Free plan: 500 credits/month (monthly, no carry-over); intl check-in Free 25/day"},
     "trust_tier": "L1",
     "access_mode": "cli_harness",
     "free_type": "daily_checkin",
     "quota_scope": "per_channel",
-    "constraints": "Free 100/月 + 每日客户端活跃奖励，WorkBuddy Code CLI 底座直调"
+    "constraints": "体验版免费：每月 500 积分（月有效不结转）；国际站每日签到 25 积分/日；原每日活跃奖励已停止发放（核实 2026-12-19）",
+    "last_verified": "2026-12-19"
   },
   "tencent-tokenhub": {
     "display_name": "Tencent TokenHub",
-    "base_url": "https://cloud.tencent.com/product/lkeap",
+    "base_url": "https://tokenhub.tencentcloudmaas.com/v1",
     "models_url": null,
     "api_format": "openai-compat",
     "auth_type": "free_account",
     "auth_env_hint": "TENCENT_TOKENHUB_API_KEY",
     "probe_policy": "skip_credit_burn",
-    "signup_url": "https://cloud.tencent.com/product/lkeap",
-    "quota": {"rpm": null, "rph": null, "rpd": null, "tpd": null, "note": "One-time free grant, shared across channel"},
+    "signup_url": "https://cloud.tencent.com/product/tokenhub",
+    "quota": {"rpm": null, "rph": null, "rpd": null, "tpd": null, "note": "One-time free grant: 1M tokens per model per main account, valid 1 year; campaign ends 2026-12-31"},
     "trust_tier": "L1",
     "access_mode": "api_key",
     "free_type": "one_time_trial",
     "quota_scope": "per_channel",
-    "constraints": "一次性免费赠金，全渠道共享池"
+    "constraints": "一次性免费额度：每主账号每模型约 100 万 Token，领取后 1 年内有效；活动截止 2026-12-31（可能延期），同账号所有模型共享额度",
+    "last_verified": "2026-12-19",
+    "valid_until": "2026-12-31"
   }
 }

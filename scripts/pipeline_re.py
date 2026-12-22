@@ -19,8 +19,9 @@ sys.path.insert(0, str(BASE / "scripts"))
 from vals_map import VALS_MAP
 from aa_map import AA_MAP
 
-ANCHOR_KEY = "deepseekv4.1flash1017"
-SECONDARY_KEY = "deepseekv4.1flash"
+ANCHOR_KEY = "deepseekv4.1flash1214"
+# 严格 1214 锚定：1017 / 未标日期版本与 1214 有实测性能差，不能当作 1214 的链式替身。
+# 缺 1214 的来源统一走下方 anchor-free RMA，用共同模型与锚定池校准。
 ZERO_KEY = "minimaxm3"
 ZERO_OK_MAX = 0.50
 ZERO_APPLY_MAX = 0.75
@@ -594,6 +595,7 @@ HARNESS_RE = re.compile(r"\s*\((?:codex|claude[\s\-]code|mini-swe-agent|mcp-atla
 TRAIL_EFF_RE = re.compile(r"\s+(?:xhigh|high|max|medium|low|minimal)$", re.I)
 CLAUDE_PREF_RE = re.compile(r"^claude[\s\-_]+", re.I)
 EFF_MAP_CANON = {
+    "deepseekv4.1flash1214": "DeepSeek V4.1 Flash 1214",
     "deepseekv4.1flash1017": "DeepSeek V4.1 Flash 1017",
     "deepseekv4.1flash": "DeepSeek V4.1 Flash",
     "gemini4neon": "Gemini 4 Neon",
@@ -1525,25 +1527,20 @@ def main():
             a = [r["value"] for r in rs if r["key"] == ANCHOR_KEY]
             if a: anchor_of[(s, ver)] = max(a)
 
-    vals_ok, vals_chained = {}, {}
+    vals_ok = {}
     for slug, rows in vals.items():
         if slug not in SOURCES: continue
         if len(rows) < MIN_MODELS_PER_VERSION:
             continue
         # Batch-1 robustness: a board that carries the main anchor but with a near-zero anchor
         # value (bl_arcagi3-style ultra-hard board, anc_v < 5% of board max) would amplify
-        # val/anchor ~100x -> defer it to chained/anchor-free RMA guidance instead of vals_ok.
+        # val/anchor ~100x -> defer it to anchor-free RMA guidance instead of vals_ok.
         anchor_rows = [r for r in rows if r["key"] == ANCHOR_KEY]
         if anchor_rows:
             anc_v = anchor_rows[0]["value"]
             max_v = max(r["value"] for r in rows)
             if anc_v > 0 and anc_v >= 0.05 * max_v:
                 vals_ok[slug] = rows
-                continue
-        if any(r["key"] == SECONDARY_KEY for r in rows):
-            vals_chained[slug] = rows
-    if any(r["key"] == SECONDARY_KEY for r in shi_rows):
-        vals_chained["shishan"] = shi_rows
 
     for slug, rows in vals_ok.items():
         per_source[slug] = {r["key"]: r for r in rows}
@@ -1551,36 +1548,14 @@ def main():
             a = [r["value"] for r in rows if r["version"] == ver and r["key"] == ANCHOR_KEY]
             if a: anchor_of[(slug, ver)] = a[0]
 
-    sec_r_items, sec_e_items = [], []
-    for s, rows in per_source.items():
-        if SECONDARY_KEY not in rows: continue
-        r = rows[SECONDARY_KEY]
-        a = anchor_of.get((s, r["version"]))
-        if not a: continue
-        (sec_r_items if SOURCES[s]["pool"] == "R" else sec_e_items).append((SOURCES[s]["w_prior"], r["value"] / a))
-    sec_R = fit_1d_robust(sec_r_items) or 0.85
-    sec_E = fit_1d_robust(sec_e_items) or 0.78
-
+    # 严格 1214 锚定：所有没有有效 1214 锚点的来源（1017-only、未标日期、锚点近零）
+    # 都走 anchor-free RMA，绝不把旧 1017/未标日期快照当 1214 的替代锚点。
     anchor_free = {}
-    for slug, rows in vals_chained.items():
-        ref = next((r for r in rows if r["key"] == SECONDARY_KEY), None)
-        ceiling = 1.0 if max(r["value"] for r in rows) <= 1.05 else 100.0
-        sec_fac = sec_R if SOURCES[slug]["pool"] == "R" else sec_E
-        ok = False
-        if ref and ref["value"] > 0:
-            scale = ref["value"] / sec_fac
-            if not (scale < 0.05 * ceiling or (scale > ceiling and slug != "shishan")):
-                ok = True
-                for r in rows:
-                    if r["key"] == SECONDARY_KEY: continue
-                    per_source.setdefault(slug, {})[r["key"]] = r
-                    anchor_of[(slug, r["version"])] = scale
-        if not ok:
-            anchor_free[slug] = rows
-    # Also catch any CORE_SOURCES present in vals without primary/secondary anchor
     for slug, rows in vals.items():
-        if slug in SOURCES and slug not in per_source and slug not in anchor_free and len(rows) >= MIN_MODELS_PER_VERSION:
+        if slug in SOURCES and slug not in per_source and len(rows) >= MIN_MODELS_PER_VERSION:
             anchor_free[slug] = rows
+    if "shishan" not in per_source and len(shi_rows) >= MIN_MODELS_PER_VERSION:
+        anchor_free["shishan"] = shi_rows
 
     zero_of, zero_pen = {}, {}
     for s, rows in per_source.items():

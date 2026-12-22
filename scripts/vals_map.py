@@ -5,6 +5,7 @@ VALS_MAP = {
     "deepseek/deepseek-v4-flash-0731": "DeepSeek V4 Flash 0731",
     "deepseek/deepseek-v4-pro-0813": "DeepSeek V4 Pro 0813",
     "deepseek/deepseek-v4.1-flash": "DeepSeek V4.1 Flash",
+    "deepseek/deepseek-v4.1-flash-1214": "DeepSeek V4.1 Flash 1214",
     "deepseek/deepseek-v4.1-flash-1017": "DeepSeek V4.1 Flash 1017",
     "anthropic/claude-fable-5-1": "Fable 5.1",
     "zai/glm-5.2": "GLM-5.2",

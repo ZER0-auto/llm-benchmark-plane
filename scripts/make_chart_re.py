@@ -117,7 +117,7 @@ def build_static_svg(meta_obj, row_list):
         '</style>',
         f'<rect width="{W}" height="{H}" rx="10" fill="#ffffff" stroke="#e2e8f0"/>',
         f'<text x="20" y="28" class="title">LLM 能力分档（{esc(str(meta_obj.get("generated_at", "")))}）</text>',
-        f'<text x="20" y="47" class="sub">基准 DeepSeek V4.1 Flash 1017 = 1.000 · '
+        f'<text x="20" y="47" class="sub">基准 DeepSeek V4.1 Flash 1214 = 1.000 · '
         f'M0 {meta_obj["tier_counts"].get("M0",0)} / M1 {meta_obj["tier_counts"].get("M1",0)} / '
         f'M2 {meta_obj["tier_counts"].get("M2",0)} / M3 {meta_obj["tier_counts"].get("M3",0)} / '
         f'M4 {meta_obj["tier_counts"].get("M4",0)} · ★ 免费可用</text>',
@@ -488,7 +488,7 @@ function updateMetaUI(){
   const pw = pm.public_weight || { R: 0.2, E: 0.2 };
   const capPct = Math.round((pm.public_cap || Number(activeCap)) * 100);
   document.getElementById("subline").textContent =
-    `基准 DeepSeek V4.1 Flash 1017 = 1.000 · R ${META.r_sources.length} 源 / E ${META.e_sources.length} 源 · 公开上限 ${capPct}%（实得 R ${(pw.R*100).toFixed(1)}% / E ${(pw.E*100).toFixed(1)}%）· NRMSE R ${pm.nrmse.R} / E ${pm.nrmse.E} · 更新 ${META.generated_at}`;
+    `基准 DeepSeek V4.1 Flash 1214 = 1.000 · R ${META.r_sources.length} 源 / E ${META.e_sources.length} 源 · 公开上限 ${capPct}%（实得 R ${(pw.R*100).toFixed(1)}% / E ${(pw.E*100).toFixed(1)}%）· NRMSE R ${pm.nrmse.R} / E ${pm.nrmse.E} · 更新 ${META.generated_at}`;
   document.getElementById("refbar").innerHTML =
     `<span>分档线：<b>M0 ≥ ${cuts.M0}</b> · <b>M1 ≥ ${cuts.M1}</b> · <b>M2 ≥ ${cuts.M2}</b> · <b>M3 ≥ ${cuts.M3}</b></span>`+
     `<span>数量：M0 <b>${pm.tier_counts.M0||0}</b> · M1 <b>${pm.tier_counts.M1||0}</b> · M2 <b>${pm.tier_counts.M2||0}</b> · M3 <b>${pm.tier_counts.M3||0}</b> · M4 <b>${pm.tier_counts.M4||0}</b> · 仅R <b>${pm.tier_counts["仅R"]||0}</b></span>`;
@@ -797,7 +797,7 @@ function renderSources(){
   }
   const elCard = document.getElementById("sources-card");
   if(elCard){
-    elCard.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:13px">评测数据来源与当前校准权重（公开上限 ${capPct}%）</b><span class="src-meta">基准：DeepSeek V4.1 Flash 1017 = 1.000 · 更新：${META.generated_at}</span></div>` +
+    elCard.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:13px">评测数据来源与当前校准权重（公开上限 ${capPct}%）</b><span class="src-meta">基准：DeepSeek V4.1 Flash 1214 = 1.000 · 更新：${META.generated_at}</span></div>` +
       `<div class="src-grid">${buildCol("R 推理池", pm.w_R, pm.rel_R, pw.R)}${buildCol("E 执行池", pm.w_E, pm.rel_E, pw.E)}</div>` +
       `<div class="src-foot"><span>免费渠道目录上游：</span>` +
       `<a href="https://github.com/mvalentsev/awesome-free-ai-coding" target="_blank" rel="noopener">awesome-free-ai-coding</a>` +

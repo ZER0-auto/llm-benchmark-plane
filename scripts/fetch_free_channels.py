@@ -156,7 +156,7 @@ def classify_capacity(provider, ctx, providers_meta):
     if p == "huggingface":
         return "burst", f"{ctx_note}; 月度免费额度(适合突发/轻任务)"
     if (rpm and rpm >= 15 and not tpd and (rpd is None or rpd >= 200)) or (rph and rph >= 100):
-        return "task", f"{ctx_note}; 可持续配额({q.get('note', '')[:38]})"
+        return "task", f"{ctx_note}; 可持续配额({q.get('note', '')})"
     if rpd is not None and rpd >= 200:
         return "task", f"{ctx_note}; RPD={rpd}"
     return "burst", f"{ctx_note}; 限额未知/保守归burst"

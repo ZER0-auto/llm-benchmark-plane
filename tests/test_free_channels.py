@@ -23,7 +23,7 @@ class TestFreeChannels(unittest.TestCase):
         self.assertGreaterEqual(len(pm), 6)
         self.assertNotIn("groq", pm, "Banned provider groq must not be enabled in providers_meta.json")
         for pid, cfg in pm.items():
-            for req in ("base_url", "api_format", "auth_env_hint", "probe_policy", "quota"):
+            for req in ("base_url", "api_format", "auth_env_hint", "probe_policy", "quota", "last_verified"):
                 self.assertIn(req, cfg, f"Provider {pid} missing required field {req}")
             self.assertTrue(cfg["base_url"].startswith("https://"), f"Invalid base_url for {pid}")
             self.assertNotIn("api_key", cfg, f"Secret field api_key must never exist in {pid}")
@@ -74,7 +74,8 @@ class TestFreeChannels(unittest.TestCase):
         self.assertEqual(ffc.classify_capacity("ovh", 256000, pm)[0], "burst")
         self.assertEqual(ffc.classify_capacity("nvidia", 262144, pm)[0], "task")
         self.assertEqual(ffc.classify_capacity("nvidia", None, pm)[0], "task")
-        self.assertEqual(ffc.classify_capacity("opencode", 200000, pm)[0], "task")
+        # opencode 官方未公布数值（留空 => 保守归 burst）
+        self.assertEqual(ffc.classify_capacity("opencode", 200000, pm)[0], "burst")
 
     def test_06_no_false_model_matching(self):
         import fetch_free_channels as ffc

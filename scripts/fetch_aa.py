@@ -20,10 +20,17 @@ EVAL_SOURCES = [
     ("aa_omniscience", "https://artificialanalysis.ai/evaluations/omniscience", "omniscience"),
     ("aa_automation", "https://artificialanalysis.ai/evaluations/automationbench-aa", "automationBenchPartialScore"),
 ]
-ANCHOR = "deepseek-v4-1-flash-1017"
+ANCHOR = "DeepSeek V4.1 Flash 1214"
+_ANCHOR_RE = re.compile(r"deepseek.*v?4[\s._-]*1.*flash.*1214", re.I)
 
 _HEAD_RE = re.compile(r'"slug":"([a-z0-9\-]+)","name":"([^"]+)","shortName"')
 _SCORE_RE = re.compile(r'"score":(-?[0-9]+(?:\.[0-9]+)?)')
+
+
+def is_anchor(row):
+    """AA 2026-12 起把基准换成了 1214：slug 仍是 deepseek-v4-1-flash，显示名带 1214。"""
+    raw = f"{row.get('model_slug', '')} {row.get('model_name', '')}".replace("-", " ").replace("_", " ")
+    return bool(_ANCHOR_RE.search(raw))
 
 
 def parse_eval_page(page, sid, legacy_field):
@@ -55,16 +62,15 @@ def main():
         part = parse_eval_page(page, sid, legacy_field)
         if not part:
             raise SystemExit(f"{sid}: AA 页面没解析出任何分数（结构变了？），不覆盖现有数据")
-        hit = next((r["model_slug"] for r in part if r["model_slug"] == ANCHOR), None)
-        print(f"{sid}: {len(part)} rows, anchor {'hit: ' + hit if hit else 'MISS'}")
-        if not hit:
-            # 分项都挂在同一个 version 上，缺了基准这一版会被整体丢弃（usable_versions）
-            raise SystemExit(f"{sid}: AA 数据里没有基准 slug {ANCHOR}：整版证据会被丢弃，不覆盖现有数据")
+        hit = next((r["model_slug"] for r in part if is_anchor(r)), None)
+        print(f"{sid}: {len(part)} rows, anchor {'hit: ' + hit if hit else 'MISS (anchor-free RMA)'}")
         rows.extend(part)
     # fail-closed：页面结构一变（或整个榜下架），解析可能"成功"但一行都没有。
     # 那样会把现有的 AA 证据整片冲掉，而且退出码还是 0——周表会把它记成 fresh。
     if not rows:
         raise SystemExit("AA 页面没解析出任何分数（结构变了？），不覆盖现有数据")
+    if not any(is_anchor(r) for r in rows):
+        raise SystemExit(f"AA 数据里没有任何 {ANCHOR} 基准：无法锚定整体尺度，不覆盖现有数据")
 
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, "aa_rows.csv")

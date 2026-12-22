@@ -6,6 +6,7 @@
   "note": "Terminal-Bench 2.1",
   "scores": {
     "Copilot Fusion": 71.21,
+    "GPT-6.3 Astra": 68.18,
     "Claude Opus 5.5": 65.76,
     "Claude Fable 5.2": 65.76,
     "Gemini 4 Carbon": 64.55,
@@ -17,6 +18,7 @@
     "GPT-6 Astra": 60.3,
     "Kimi K3.1 Pro": 59.7,
     "Claude Fable 5.1": 57.58,
+    "DeepSeek V4.1 Flash 1214": 56.97,
     "Gemini 4 Hydrogen": 56.36,
     "Gemini 4 Argon": 55.45,
     "Claude Opus 5": 53.33,

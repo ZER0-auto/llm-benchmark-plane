@@ -5,6 +5,7 @@
   "public": false,
   "note": "EBR Bench",
   "scores": {
+    "GPT-6.3 Astra": 100.0,
     "Gemini 4 Neon": 98.1,
     "GPT-6.2 Astra": 92.4,
     "Claude Fable 5.2": 90.5,

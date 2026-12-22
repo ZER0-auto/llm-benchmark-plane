@@ -27,6 +27,7 @@ AA_MAP = {
     "gemini-3-8-flash":         "gemini3.8flash",
     "grok-4-7":                 "grok4.7",
     "kimi-k3-1-pro":            "kimik3.1pro",
+    "deepseek-v4-1-flash":      "deepseekv4.1flash1214",  # display name = "DeepSeek V4.1 Flash 1214 (Max)"
     "deepseek-v4-1-flash-1017": "deepseekv4.1flash1017",
     "glm-5-3":                  "glm5.3",
     "glm-5-3-flash":            "glm5.3flash",
